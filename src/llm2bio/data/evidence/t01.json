@@ -1,0 +1,15 @@
+{
+  "task": "t01",
+  "unit": "presentation",
+  "aggregation": "mean",
+  "model": [
+    1,
+    0,
+    0
+  ],
+  "comparison": [
+    1,
+    1,
+    1
+  ]
+}

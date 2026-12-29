@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm2bio"
+version = "0.1.0"
+description = "Portable evaluations for multimodal spatial and single-cell biology"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
+keywords = ["spatial transcriptomics", "single-cell", "multimodal", "benchmark"]
+
+[project.optional-dependencies]
+osmfish = ["h5py>=3.10"]
+test = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://code2bioinformatics.github.io/LLM2Bio/"
+Repository = "https://github.com/Code2Bioinformatics/LLM2Bio"
+Issues = "https://github.com/Code2Bioinformatics/LLM2Bio/issues"
+
+[project.scripts]
+llm2bio = "llm2bio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "."]
+include = ["llm2bio", "llm2bio.*", "benchmarks", "benchmarks.*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+llm2bio = ["data/*.json", "data/evidence/*.json"]
+"*" = ["example.json", "README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "benchmarks"]
+addopts = "--strict-markers -ra"

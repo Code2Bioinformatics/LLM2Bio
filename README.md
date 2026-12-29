@@ -1,0 +1,117 @@
+<p align="center">
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/">
+    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read spatial biology? A point rendering of the mouse brain reconstructed in task T18.">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/"><strong>Project page</strong></a>
+  &nbsp; · &nbsp;
+  <a href="reports/METHODS.md"><strong>Study design</strong></a>
+  &nbsp; · &nbsp;
+  <a href="reports/RESULTS.md"><strong>23 results</strong></a>
+  &nbsp; · &nbsp;
+  <a href="reports/METHODS.md"><strong>Methods</strong></a>
+  &nbsp; · &nbsp;
+  <a href="benchmarks/README.md"><strong>Task recipes</strong></a>
+  &nbsp; · &nbsp;
+  <a href="SOURCES.md"><strong>Data sources</strong></a>
+</p>
+
+# LLM2Bio
+
+Can a multimodal language model read a tissue map, order cells in time or fill in missing anatomy? **LLM2Bio** tests these questions with small, inspectable experiments in spatial transcriptomics and single-cell biology.
+
+In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
+
+[Rotate the mouse brain](https://code2bioinformatics.github.io/LLM2Bio/#top) · [Watch tissue dynamics](https://code2bioinformatics.github.io/LLM2Bio/#dynamics) · [Inspect the 217 spatial bins](https://code2bioinformatics.github.io/LLM2Bio/#resolution)
+
+<sub>Cover derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, [2017 annotation](https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd). See [Wang et al.](https://doi.org/10.1016/j.cell.2020.04.007) and the [terms for research use](SOURCES.md#allen-mouse-brain-ccfv3).</sub>
+
+## Selected findings
+
+| Task | Evaluation | Model | Comparison | What the comparison tests |
+| :--- | :--- | ---: | ---: | :--- |
+| [T02](pipelines/temporal/) · Single-cell time | Kendall τ-b ↑ | 0.7671 | 0.7851 | First principal component on 384 held-out cells |
+| [T12](pipelines/temporal/) · Time-variable genes | Spearman ρ ↑ | 0.8437 | 0.8521 | Direct effect size on the second 96-gene panel |
+| [T14](pipelines/layers/) · Cortical layers | Macro F1 ↑ | 0.8043 | 0.6739 | Same reader with the table alone |
+| [T18](pipelines/atlas/) · Known-order 3D reconstruction | Internal Dice ↑ | 0.8583 | 0.8582 | Distance interpolation on 112 hidden planes |
+| [T19](benchmarks/t19/) · Intermediate tissue maps | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
+| [T21](benchmarks/t21/) · Expression super-resolution | Error reduction ↑ | 0.4902 | 0.5436 | Spatially blocked ridge regression |
+| [T23](pipelines/pbmc/) · Cell mixture fractions | RMSE ↓ | 0.0689 | 0.0852 | Fixed-size Poisson fit on 120 artificial mixtures |
+
+Arrows indicate the preferred direction. Each row uses the same evaluation cases for both columns. Supervision, assumptions and inputs vary by task. The [complete table](reports/RESULTS.md) includes ties and unfavorable results. The [CSV](docs/results.csv) retains unrounded scores.
+
+**Three limits matter.** Time of collection is a proxy for cell state. The T18 difference is just 0.00011653 in one atlas, and whole-brain Dice favors interpolation. T21 starts with known positions and measured bin totals. These studies establish feasibility on specific inputs. They do not establish that one model can replace a full analysis pipeline.
+
+## Run a check in minutes
+
+Use Python 3.11 or newer in a fresh environment.
+
+```sh
+git clone https://github.com/Code2Bioinformatics/LLM2Bio.git
+cd LLM2Bio
+python -m pip install -e .
+llm2bio verify
+llm2bio demo t14
+```
+
+After installation, these commands work offline without credentials.
+
+- `llm2bio verify` checks file hashes and recomputes **46 scores** across 23 tasks. The [released evidence](src/llm2bio/data/evidence/) contains predictions, ranks, errors or group-level contributions depending on the task.
+- `llm2bio demo t14` prepares a **synthetic** question and scores a fixed example answer and a small local baseline. It makes no model call.
+- `llm2bio results t14` prints the study population, metric, selected comparison, source and limitations.
+
+## Replay a study
+
+The [methods](reports/METHODS.md) explain all 23 tasks. Four pipelines expose additional steps behind selected results.
+
+| Pipeline | What it reconstructs | Starting point |
+| :--- | :--- | :--- |
+| [Temporal ordering and genes](pipelines/temporal/) | T02 and T12, paired comparisons and experiment resampling | Anonymous ranks and recorded resampling combinations |
+| [Cortical layers](pipelines/layers/) | T14, all spot transitions, boundary errors and section means | 192 paired label records |
+| [Atlas](pipelines/atlas/) | T18, volumetric Dice for each brain region | Three volumes of six binary masks |
+| [Purified blood](pipelines/pbmc/) | T06B and T23, sample splits, predictions and fitted controls | Four public 10x archives and recorded answers |
+
+```sh
+python pipelines/temporal/run.py --check
+python pipelines/layers/replay.py
+python pipelines/atlas/replay.py
+```
+
+For an end-to-end example, the following command downloads four filtered 10x archives (63.3 MB), checks their hashes, builds the original splits, writes 28 English input pages and compares the recorded predictions with local controls. Choose a fresh output folder outside the checkout.
+
+```sh
+python pipelines/pbmc/run.py --download --out ../pbmc-replay
+```
+
+## Evaluate another reader
+
+Each [task package](benchmarks/) defines what a reader sees, how an answer is formatted, a portable baseline and a scoring rule. The examples use simplified inputs. The research runs sometimes used additional images, preprocessing or stronger comparisons.
+
+```sh
+python examples/read_one.py t14 runs/t14
+llm2bio score t14 runs/t14/reference.json runs/t14/example_answer.json
+llm2bio baseline t14 runs/t14/data.json
+```
+
+Give the reader **only** `runs/t14/question.json`. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The original experiments used Codex reader sessions identified in host metadata as `gpt-6.3-astra` without task-specific fine-tuning. The English prompts are adaptations of the original Chinese instructions. A fresh run may differ.
+
+## Add a spatial or virtual-cell task
+
+The [virtual-cell example](examples/virtual_cell.py) registers a synthetic forecast using the same interface. A recipe provides `prepare`, `baseline`, `score` and `example`. Built-in packages under `benchmarks/tNN/` are discovered automatically. New research results enter the release catalog separately.
+
+```sh
+python -m pip install -e ".[test]"
+python examples/virtual_cell.py
+python -m pytest -q
+python scripts/sync_results.py --check
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the package layout, evaluation checklist and data boundary.
+
+## Attribution and scope
+
+This is an exploratory software release. Code handles selection, normalization, rendering and scoring. Reader decisions and the traditional controls are separate. All comparison scores were calculated on the study samples. Several controls and input revisions were added during follow-up. The [methods appendix](reports/METHODS.md) identifies them.
+
+Scoring checks do not reconstruct unshared raw data, establish the model's training history or repeat a model call. Cite [the software](CITATION.cff) and the [original data and methods](SOURCES.md) relevant to your analysis. Third-party materials retain their own terms.

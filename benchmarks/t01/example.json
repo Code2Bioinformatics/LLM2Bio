@@ -1,0 +1,12 @@
+{
+  "data": {
+    "modules": ["stress", "neuronal"],
+    "slices": [
+      {"contralateral": [[0, 3], [0, 2]], "injured": [[1, 2], [1, 1]]},
+      {"contralateral": [[0, 3], [0, 2]], "injured": [[0, 3], [0, 2]]},
+      {"contralateral": [[0, 3], [0, 2]], "injured": [[3, 0], [2, 0]]}
+    ]
+  },
+  "reference": {"order": "CAB"},
+  "prediction": {"order": "CBA"}
+}

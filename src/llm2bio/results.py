@@ -1,0 +1,69 @@
+"""Recompute paired endpoints from the released, de-identified contributions."""
+
+from __future__ import annotations
+
+from hashlib import sha256
+from importlib.resources import files
+import json
+import math
+
+_DATA = files("llm2bio").joinpath("data")
+
+
+def catalog() -> list[dict]:
+    """Read the release catalog. A task can have additional secondary endpoints."""
+    return json.loads(_DATA.joinpath("results.json").read_text(encoding="utf-8"))
+
+
+def _aggregate(rule, values, target=None) -> float:
+    if not values or not all(type(x) in (int, float) and math.isfinite(x) for x in values):
+        raise ValueError("A score vector must contain finite numbers")
+    if rule in ("mean", "rmse"):
+        if rule == "rmse" and min(values) < 0:
+            raise ValueError("A mixture contribution must be a mean squared error")
+        mean = math.fsum(values) / len(values)
+        return math.sqrt(mean) if rule == "rmse" else mean
+    if target is None or len(values) != len(target):
+        raise ValueError("Unpaired targets")
+    if rule == "macro_f1":
+        from sklearn.metrics import f1_score
+
+        return float(f1_score(target, values, average="macro", zero_division=0))
+    if rule in ("kendall_b", "spearman"):
+        from scipy.stats import kendalltau, spearmanr
+
+        fn = kendalltau if rule == "kendall_b" else spearmanr
+        return float(fn(target, values).statistic)
+    raise ValueError(f"Unsupported aggregation {rule}")
+
+
+def verify(key: str | None = None) -> list[dict]:
+    """Check file integrity, declared sample counts and both unrounded scores."""
+    records = catalog()
+    if len({r["id"] for r in records}) != len(records):
+        raise ValueError("Repeated catalog IDs")
+    out = []
+    for row in records:
+        code = row["id"]
+        if key and code != key.lower():
+            continue
+        raw = _DATA.joinpath("evidence", f"{code}.json").read_bytes()
+        if sha256(raw).hexdigest() != row["evidence_sha256"]:
+            raise ValueError(f"{code} evidence checksum mismatch")
+        case = json.loads(raw)
+        if (code, row["aggregation"], row["unit"]) != (
+            case["task"], case["aggregation"], case["unit"]
+        ):
+            raise ValueError(f"{code} metadata mismatch")
+        result = {"id": code, "units": row["units"]}
+        for method in ("model", "comparison"):
+            if len(case[method]) != row["units"]:
+                raise ValueError(f"{code} {method} count mismatch")
+            value = _aggregate(row["aggregation"], case[method], case.get("target"))
+            if not math.isclose(value, row[method], rel_tol=0, abs_tol=1e-10):
+                raise ValueError(f"{code} {method} did not reproduce")
+            result[method] = value
+        out.append(result)
+    if not out:
+        raise ValueError(f"No published result for {key}")
+    return out

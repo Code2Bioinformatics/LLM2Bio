@@ -1,0 +1,13 @@
+{
+  "task": "t15",
+  "unit": "donor",
+  "aggregation": "mean",
+  "model": [
+    1.0,
+    1.0
+  ],
+  "comparison": [
+    1.0,
+    1.0
+  ]
+}

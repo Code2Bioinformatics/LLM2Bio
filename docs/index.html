@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1b">
+  <title>LLM2Bio | Reading spatial and single-cell biology</title>
+  <meta name="description" content="Explore 23 spatial and single-cell biology tasks with a general-purpose multimodal model. Inspect the 3D reconstruction, compare inputs and verify the scores.">
+  <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LLM2Bio | Can a generalist model read spatial biology?">
+  <meta property="og:description" content="23 tasks, matched comparisons and a 3D reconstruction you can explore.">
+  <meta property="og:url" content="https://code2bioinformatics.github.io/LLM2Bio/">
+  <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
+  <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+  <script defer src="assets/volume.js"></script>
+  <script defer src="assets/shares.js"></script>
+  <script defer src="assets/results.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h10a1 1 0 0 1 1 1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5 11-12"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.2A9 9 0 0 1 9.8 3.3a9.1 9.1 0 1 0 10.9 10.9Z"/></symbol>
+  <symbol id="reset-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8C5.62.8.5 5.96.5 12.29c0 5.08 3.3 9.38 7.86 10.91.58.11.79-.25.79-.55l-.02-2.14c-3.2.69-3.87-1.35-3.87-1.35-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.75 2.69 1.24 3.35.95.1-.74.4-1.25.73-1.54-2.56-.3-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.07 0 0 .97-.31 3.17 1.18A11.01 11.01 0 0 1 12 6.29c.98 0 1.97.14 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.6.23 2.77.11 3.07.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.26 5.69.42.37.78 1.06.78 2.14l-.02 3.15c0 .3.21.67.8.55A11.49 11.49 0 0 0 23.5 12.29C23.5 5.96 18.35.8 12 .8Z"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="bar">
+  <div class="wrap head">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="38" alt="">LLM2Bio</a>
+    <nav aria-label="Main" id="nav">
+      <a href="#explore">Explore</a><a href="#approach">Method</a><a href="#results">Results</a><a href="#reproduce">Code</a><a href="#cite">Cite</a>
+    </nav>
+    <div class="tools">
+      <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="GitHub repository"><svg><use href="#git"/></svg></a>
+      <button class="ic" id="theme" aria-label="Use light theme"><svg><use href="#sun"/></svg></button>
+      <button class="ic" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <div class="eyebrow"><span class="signal"></span> Code2Bioinformatics <span class="sep">/</span> Research</div>
+        <h1>Can a generalist<br>model read<br><em>spatial biology?</em></h1>
+        <p>We tested a multimodal model on <b>23 tasks</b>, from ordering single cells in time to reconstructing missing sections of a mouse brain.</p>
+        <div class="actions"><a class="btn accent" href="#results">Explore results <svg><use href="#arrow"/></svg></a><a class="btn" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md"><svg><use href="#paper"/></svg> Study methods</a></div>
+      </div>
+      <figure class="hero-fig">
+        <div class="orb"><canvas id="cloud" width="1200" height="940" tabindex="0" aria-label="Interactive 3D mouse brain. Drag to rotate, or use arrow keys. Press Home to reset."></canvas></div>
+        <figcaption><span class="figure-id">T18</span> Mouse brain reconstruction <span class="dot"></span><span class="hint">Drag to rotate</span>
+          <button id="reset" class="ic small" title="Reset orientation" aria-label="Reset 3D view"><svg><use href="#reset-icon"/></svg></button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap part" id="explore">
+    <div class="kicker">01 &nbsp; / &nbsp; Experiments</div>
+    <div class="rowhead"><h2>Look inside the predictions.</h2></div>
+    <div class="tabs" role="tablist" aria-label="Experiments">
+      <button id="atab" role="tab" aria-selected="true" aria-controls="atlas">3D reconstruction</button>
+      <button id="dtab" role="tab" aria-selected="false" aria-controls="dynamics">Tissue dynamics</button>
+      <button id="stab" role="tab" aria-selected="false" aria-controls="resolution">Super-resolution</button>
+    </div>
+    <div class="stage">
+      <article role="tabpanel" id="atlas" aria-labelledby="atab">
+        <div class="stage-head"><h3>What belongs between two sections?</h3><span class="tag">T18 &nbsp; / &nbsp; Allen CCFv3</span></div>
+        <p>The model knew the order of 17 sections. It estimated the other 112. Move through the stack to compare the masks on each plane.</p>
+        <div class="triptych">
+          <figure><figcaption>Reference atlas</figcaption><canvas id="view-atlas" width="570" height="400" aria-label="Reference anatomical masks"></canvas></figure>
+          <figure><figcaption id="model-title">Model estimate</figcaption><canvas id="view-model" width="570" height="400" aria-label="Model masks"></canvas></figure>
+          <figure><figcaption id="field-title">Distance interpolation</figcaption><canvas id="view-field" width="570" height="400" aria-label="Interpolation masks"></canvas></figure>
+        </div>
+        <div class="rangebar">
+          <button class="ic" id="prev-plane" aria-label="Previous section"><svg class="back"><use href="#arrow"/></svg></button>
+          <label for="plane" class="sr-only">Atlas plane</label>
+          <div class="track"><input id="plane" type="range" min="0" max="128" value="59"><div class="ticks"></div></div>
+          <button class="ic" id="next-plane" aria-label="Next section"><svg><use href="#arrow"/></svg></button>
+          <output for="plane" id="plane-label">AP 61</output>
+        </div>
+        <div class="legend" id="anatomy"></div>
+        <div class="figure-note"><p>Mean Dice over five internal regions was <b>0.8583</b> for the model and <b>0.8582</b> for interpolation. Their difference was just 0.00011653. Whole-brain Dice favored interpolation.</p><a class="inline" href="#t18">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 annotation</a>. <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell</a>. Colored regions can overlap. Scores use independent masks.</div>
+      </article>
+      <article hidden role="tabpanel" id="dynamics" aria-labelledby="dtab">
+        <div class="stage-head"><h3>Can two days reveal the days between?</h3><span class="tag">T19 &nbsp; / &nbsp; ARTISTA</span></div>
+        <p>Days 2 and 20 were visible. Days 5, 10 and 15 were hidden. Watch how the estimates change when measured cell density becomes available.</p>
+        <video id="movie" preload="none" controls playsinline poster="assets/poster.jpg" aria-label="Animation comparing predicted and measured spatial distributions"><source src="assets/dynamics.mp4" type="video/mp4"><track src="assets/dynamics.vtt" kind="captions" label="English" srclang="en">Your browser cannot play this video.</video>
+        <div class="figure-note"><p>The endpoint mean matched the measured maps about as closely as the model. With measured density at intermediate times, the model recovered the correct order in all three repeats.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Axolotl telencephalon regeneration, <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a>. Separate tissue sections at each time point cannot trace individual cells.</div>
+      </article>
+      <article hidden role="tabpanel" id="resolution" aria-labelledby="stab">
+        <div class="stage-head"><h3>One bin. Four cells. Who gets the signal?</h3><span class="tag">T21 &nbsp; / &nbsp; osmFISH</span></div>
+        <p>Each bin contains four distinct locations. Given the total for a gene and eight guide genes, predict how that total splits among the four cells.</p>
+        <div class="select-line"><label>Target gene <select id="gene"><option>Gad2</option><option>Aldoc</option><option>Plp1</option><option>Tbr1</option></select></label><span id="case-note"></span></div>
+        <div id="bars" aria-live="polite"></div>
+        <div class="rangebar"><button class="ic" id="prev-bin" aria-label="Previous bin"><svg class="back"><use href="#arrow"/></svg></button><label class="sr-only" for="bin">Spatial bin</label><input id="bin" type="range" min="1" max="217" value="1"><button id="next-bin" class="ic" aria-label="Next bin"><svg><use href="#arrow"/></svg></button><output for="bin" id="bin-label"></output></div>
+        <div class="legend" id="cell-key"></div>
+        <div class="figure-note"><p>Relative to splitting every total evenly, squared error fell by <b>49.02%</b> with the model and <b>54.36%</b> with supervised ridge regression, averaged over four genes.</p><a class="inline" href="#t21">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Cells are numbered in randomized order within each bin. The panels show fractions. The score uses counts. Data from <a href="https://doi.org/10.1038/s41592-018-0175-z">Codeluppi et al., Nature Methods</a>.</div>
+      </article>
+    </div>
+  </section>
+  <section id="approach" class="part band">
+    <div class="wrap">
+      <div class="kicker">02 &nbsp; / &nbsp; Method</div>
+      <h2>What did the model actually see?</h2>
+      <div class="method">
+        <div class="intro-method"><p>We turned measurements into maps, point clouds or compact tables. A general-purpose model read the inputs and returned a structured answer.</p><p>Code handled sampling, rendering and scoring. We used Codex sessions labeled <b>gpt-6.3-astra</b> without task-specific fine-tuning. Comparisons include fixed rules, trained methods and alternative inputs.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
+        <figure class="gain">
+          <figcaption><span class="smallhead">T14 &nbsp; / &nbsp; Cortical layer calls</span><strong>What a spatial map adds</strong></figcaption>
+          <div class="slope-title"><span>Same table</span><span>Table + map</span></div>
+          <svg id="slope" viewBox="0 0 470 202" role="img" aria-label="Section-level macro F1 increased in seven of eight sections. The mean rose from 0.6739 to 0.8043."></svg>
+          <p>Thin lines show eight DLPFC sections. The bold line shows mean macro F1. The added map corrected <b>35</b> spot labels and introduced <b>8</b> errors across 192 spots.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section id="results" class="wrap part">
+    <div class="kicker">03 &nbsp; / &nbsp; Benchmark</div>
+    <div class="rowhead"><h2>Compare all 23 tasks.</h2><a class="inline" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div>
+    <p class="lead">Read each row on its own scale. The arrow shows which way is better. Open a task for its input, comparison, scores to eight places and limits.</p>
+    <div class="filters">
+      <div id="groups" aria-label="Filter tasks"></div>
+      <label class="searchbox"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search tasks" placeholder="Find a task"></label>
+    </div>
+    <div id="shown" role="status"></div>
+    <div class="table-head" aria-hidden="true"><span>Task</span><span>Metric</span><span>Model</span><span>Comparison</span><span>Compared with</span><span></span></div>
+    <div id="table"></div>
+    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results.csv">download all results</a>.</p></noscript>
+    <p class="footnote">One selected comparison per task. Some rows compare two input formats. A shared dataset, repeated prompt or nearby location does not add an independent biological sample.</p>
+  </section>
+  <section id="reproduce" class="band part">
+    <div class="wrap">
+      <div class="kicker">04 &nbsp; / &nbsp; Reproduce</div>
+      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute the published scores offline from the released contributions. Try a synthetic case or add a new spatial or virtual-cell task.</p>
+        <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
+      </div>
+      <div class="codebox"><div class="codebar"><span>Terminal &nbsp; / &nbsp; Python 3.11+</span><button data-copy="command" aria-label="Copy commands"><svg><use href="#copy"/></svg> Copy</button></div>
+        <pre><code id="command">git clone https://github.com/Code2Bioinformatics/LLM2Bio.git
+cd LLM2Bio
+python -m pip install -e .
+llm2bio verify
+llm2bio demo t14</code></pre>
+        <div class="after-code">No API key required. The demo uses a fixed example answer.</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="cite" class="wrap part twocol">
+    <div><div class="kicker">05 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>This is an exploratory software release. Please also cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
+      <pre><code id="bibtex">@software{llm2bio,
+  author  = {{Code2Bioinformatics}},
+  title   = {{LLM2Bio}: Multimodal evaluation for
+             spatial and single-cell biology},
+  version = {0.1.0},
+  url     = {https://github.com/Code2Bioinformatics/LLM2Bio}
+}</code></pre></div>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top"><img width="32" height="32" alt="" src="assets/mark.svg">LLM2Bio</a><span>Code2Bioinformatics &nbsp; / &nbsp; Research software</span><a href="https://github.com/Code2Bioinformatics/LLM2Bio">GitHub <svg><use href="#ext"/></svg></a></div></footer>
+</body>
+</html>
