@@ -21,7 +21,9 @@ invalid map values raise ValueError.
 - **Atlas masks** use a binary `Brain` channel and optional binary region
   channels inside it. Internal channels may overlap. The control interpolates
   signed Euclidean distances in grid units (empty plane value -6), keeps
-  nonnegative values and clips each region to `Brain`. For each region,
+  nonnegative values and clips each region to `Brain`. A tolerance of
+  1e-12 grid units retains boundary ties when decimal positions round
+  slightly below zero during interpolation. For each region,
   `score` computes Dice from voxel counts pooled over all hidden planes.
   `macro_internal` averages the internal Dice scores equally, excluding
   `Brain`. Both-empty Dice is null and excluded from the macro average.

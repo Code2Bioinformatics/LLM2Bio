@@ -3,16 +3,17 @@
 The [ARTISTA collection](https://db.cngb.org/stomics/artista/download/)
 provides axolotl telencephalon sections and post-injury dates. The original
 experiment used one section each at days 2, 5, 10, 15 and 20, following the
-[stVCR analysis](https://doi.org/10.1038/s41592-026-03010-3). Three blind
-permutations each used point density, spatial expression maps or paired
-hemisphere tables. Those are repeated views of a single sequence. Cell
-count and batch may identify sampling day. Count ordering was a post hoc
-diagnostic. Other controls included a neuronal minus stress contrast and
-hemisphere distance ordering.
+[stVCR analysis](https://doi.org/10.1038/s41592-026-03010-3). Each input
+condition used three shuffles of the same five sections. The release
+reports exact recovery from spatial expression maps against a post hoc
+diagnostic that sorts by increasing cell count. The same count order was
+used for all three shuffles. Count and batch may identify sampling day.
+Other conditions showed point density or paired hemisphere tables.
 
 ## Portable table recipe
 
-Shuffle slices before assigning letters A through Z in input order. Supply
+This recipe implements the hemisphere table condition. Shuffle slices
+before assigning letters A through Z in input order. Supply
 `data.modules` as neutral biological names and `data.slices` as 2 to 26
 objects with `contralateral` and `injured` matrices. Each side has one row
 per cell and one column per module in the same order. Use at least one

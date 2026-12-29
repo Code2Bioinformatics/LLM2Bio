@@ -15,9 +15,11 @@ sections with equal weights. The baseline uses darkness for every gene.
 The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
 supplied six sections selected for immune annotation coverage. Each had 16
 windows of radius 3.5 spot pitches covering at least 30 spots each. The
-experiment compared supplied high-resolution crops and 25 x 25 downsampling,
-darkness and leave-one-patient-out ridge regression on color and texture.
-Crops are derived from tissue images with limited resolution. T05 shares
+release compares the original crops with an Extra Trees regression control
+trained on image features from the other five patients. Other comparisons
+included ridge regression, darkness and images downsampled to 25 x 25 pixels.
+The original crops measured 49 to 141 pixels across. Their square outlines
+can include tissue outside the circular expression regions. T05 shares
 these windows and exposes expression candidates, so run in isolation.
 
 This portable version accepts pre-cropped images and precomputed targets.

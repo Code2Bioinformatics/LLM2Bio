@@ -74,7 +74,9 @@ def baseline(data: dict) -> dict:
         if name != "counts":
             stack = np.stack([_distance(m.astype(bool)) for m in stack])
         values = (1 - w) * stack[left] + w * stack[right]
-        result[name] = values if name == "counts" else (values >= 0).astype(int)
+        # Decimal millimeter positions can round a zero-distance boundary
+        # slightly below zero. Include boundary ties as on the integer grid.
+        result[name] = values if name == "counts" else (values >= -1e-12).astype(int)
     if "Brain" in result:
         for mask in result.values():
             mask &= result["Brain"]

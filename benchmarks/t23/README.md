@@ -11,7 +11,7 @@ enrichment and does not certify individual cell identity.
 
 Use this fixed marker block order for all gene columns. Supply `markers`
 as a mapping from code to a nonempty list of distinct symbols. The original
-panel omitted any absent or ambiguous symbols consistently across inputs.
+panel omitted TRAC from all inputs because the source matrices lacked it.
 
 | Code | Enrichment | Candidate markers |
 | --- | --- | --- |
@@ -24,10 +24,16 @@ panel omitted any absent or ambiguous symbols consistently across inputs.
   positive integer total per pool in `cells`. The panel-only baseline
   normalizes mean UMI per marker within each block.
 - Optional `means` (four sources by genes) adds reference information.
-  The original reserved 512 cells per library for these per-cell means.
-  The baseline fits nonnegative least squares against the displayed means
-  rounded to three decimals, then normalizes the coefficients.
+  The study reserved 512 cells per library for these per-cell means.
+  The portable baseline fits nonnegative least squares against the displayed
+  means rounded to three decimals, then normalizes the coefficients.
   Other original controls included uniform weights and raw block sums.
+
+The released comparison used 23 retained markers and supplied the pool
+size and reference means to both methods. The selected comparator was a
+follow-up Poisson fit that constrained the four continuous source counts
+to sum to the known pool size. The portable least-squares fit does not
+use the pool size to constrain its solution.
 
 ## Reference and scoring
 

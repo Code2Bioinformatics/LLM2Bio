@@ -10,9 +10,10 @@ distinct zero-based rows in output order. The default selects all rows.
 Only rounded anonymous feature tuples are shown. Do not send the background,
 labels or reference to the reader. Choose a `mode` for the observation scale.
 
-- `global` (default) shows each layer as a percentage of its positive gene
-  mean, including targets. This follows an exploratory re-reading of the
-  same observations with changed prompts and fields.
+- `global` (default) divides each layer by its gene-specific mean over all
+  rows, including zeros and targets, and multiplies by 100. Each mean must
+  be positive. This follows an exploratory re-reading of the same
+  observations with changed prompts and fields.
 - `local` shows global midrank percentiles of S and U, the U midrank
   percentile among the closest 5% by S (minimum one, include cutoff ties),
   and quartiles of global U percentiles in this neighborhood.
@@ -28,8 +29,11 @@ labels or reference to the reader. Choose a `mode` for the observation scale.
    For eligible Pre-endocrine targets, `terminal_reference(data, labels)`
    finds the more numerous Alpha or Beta group among 30 nearest other rows
    in standardized S and subtracts target S from its standardized centroid.
-   The original separated 48 earlier and 145 additional cells. This proxy
-   shares S with the input and cannot validate physical velocity.
+   The release uses the 145 targets outside the 48-cell pilot, comparing
+   mean cosine for the revised global table with a through-origin OLS
+   residual scaled by its gene-specific standard deviation. The portable
+   baseline uses a five-level rule. This proxy shares S with the input
+   and cannot validate physical velocity.
 2. `simulate(seed)` returns data and a private reference. The original used
    seeds 113487 through 113490, each with 12 targets among 1,200 periodic
    states. Sinusoidal transcription drives two linear stages. Observations

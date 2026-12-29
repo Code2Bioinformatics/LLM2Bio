@@ -1,8 +1,10 @@
 # T21 | Spatial super-resolution
 
-This portable recipe redistributes measured totals. The synthetic example
-illustrates C only and contains no study results. Use one mode per call.
-All arrays have a leading case dimension. The following shapes omit it.
+This portable recipe redistributes measured totals. The release uses
+**mode C with guide genes** and compares the reader with ridge regression
+holding out one of five contiguous spatial bands at a time. The synthetic
+example illustrates C only and contains no study results. Use one mode per
+call. All arrays have a leading case dimension. The following shapes omit it.
 
 * **A, grid.** From [ARTISTA](https://db.cngb.org/stomics/artista/), the study
   used 60 coarse bins across five regeneration times. A 16 by 32 count map
@@ -51,7 +53,10 @@ totals. Missing weights and shape errors raise ValueError. The caller must
 ensure reference sums match the supplied totals. Each row is normalized
 (uniform if zero) and multiplied by its reference total.
 
-Skill is one minus SSE divided by uniform SSE. Direction scores unequal
+Skill is one minus SSE divided by uniform SSE. The released endpoint is
+`macro_genes.skill`, averaging the four gene-specific reductions after
+summing squared errors across all evaluated locations for each gene.
+Direction scores unequal
 true pairs with half credit for predicted ties. Top-1 splits credit over
 predicted maxima on nonflat rows. Share MAE uses nonempty rows. Residual
 correlation removes row means. Undefined statistics are null. Gene macros

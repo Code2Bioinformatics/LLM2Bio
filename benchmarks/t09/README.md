@@ -8,9 +8,10 @@ neutrophil descendants. The example uses synthetic clones only.
   Use exactly this order for the two panels.
   - Monocyte markers are Csf1r, Irf8, Klf4, Ly86, Fcgr1, Ctss, Cx3cr1.
   - Neutrophil markers are Csf3r, Gfi1, Elane, Mpo, Prtn3, Cebpe, Ngp.
-- `mode` defaults to "all". This reports mean log1p values, two detection
-  percentages over cell-gene pairs and early cell count. In "one" mode
-  put a preselected cell first. Only its log1p values are used.
+- Set `data.mode` to `"one"` for the released single-cell condition. Put
+  the preselected cell first. Only its log1p values are used. The default
+  `"all"` reports mean log1p values, two detection percentages over
+  cell-gene pairs and early cell count.
 - `reference.descendants` holds paired integer counts [monocyte,
   neutrophil] pooled across days 4 and 6 per clone. Require at least five
   combined observations. Supply `prediction.percent` in the same order
@@ -28,8 +29,9 @@ The [LARRY in vitro mouse hematopoiesis data](https://www.ncbi.nlm.nih.gov/geo/q
 provided clone membership, sampling time and cell annotations. The
 experiment used normalized SPRING display values and randomly selected
 one early cell per clone for the single-cell arm. Of 371 eligible clones,
-72 earlier and 96 additional clones were evaluated, leaving 203 for
-ridge regression. Other comparisons used expression and detection
+72 were in the pilot. The release reports Spearman correlation on 96
+additional clones against ridge regression trained on the remaining 203.
+Other comparisons used expression and detection
 contrasts and paired clone bootstrap intervals. This portable reference
 omits training and resampling. Many clones have just one early cell.
 Sampling noise and conditioning on later lineage counts limit inference

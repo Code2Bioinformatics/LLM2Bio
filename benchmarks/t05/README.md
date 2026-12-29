@@ -8,15 +8,19 @@ per 10,000 across the circular region, averaging genes per module and then
 standardizing each module across all regions in the section. Keep the true
 region's letter in reference.answers. Supply prediction.rankings as complete
 four-letter permutations. Missing or malformed rankings raise ValueError.
-Accuracy and mean reciprocal rank weight each question equally.
+Accuracy and mean reciprocal rank weight each question equally within
+the section. The release averages top-1 accuracy equally across patients.
 
 The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
-provided six sections selected for both TLS and ordinary lymphoid aggregates.
-The experiment used 16 non-overlapping expression windows per section
+provided six sections selected for both tertiary lymphoid structures and
+ordinary lymphoid aggregates. The experiment used 16 disjoint expression
+regions per section
 (radius 3.5 array pitches, at least 30 spots), three random distractors per
-question and balanced correct positions. Candidates could recur. It compared
-top-15 genes with module profiles, chance, darkness and leave-one-patient-out
-ridge regression on image color and texture.
+question and balanced correct positions. Square H&E crops could overlap,
+and candidates could recur. The release compares module-profile retrieval
+with ridge regression trained on image color and texture from the other
+five patients. That control ranked candidates by cosine similarity.
+Other comparisons included top-15 gene lists, chance and darkness.
 
 This portable module version takes preassembled candidates. Its darkness
 control compares negative brightness with mean epithelial and immune signal

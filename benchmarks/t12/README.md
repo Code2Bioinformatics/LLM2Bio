@@ -1,25 +1,35 @@
 # T12 - Temporal gene ranking
 
-The original benchmark used [H9 differentiation](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75748)
-cell splits, [iPSC differentiation](https://www.nature.com/articles/s41467-020-14457-z)
-with 32 discovery and 32 validation donors, Goolam to Deng mouse transfer
-and paired simulations. H9 splits overlap across repetitions. Both iPSC panels
-reuse donors. Controls included discovery eta squared, Kruskal-Wallis, Friedman
-and cell versus donor aggregation. Simulation also allowed AUROC and average
-precision against planted signals.
+The released [iPSC differentiation](https://www.nature.com/articles/s41467-020-14457-z)
+comparison used 32 discovery and 32 validation donors from disjoint
+differentiation experiments. The second 96-gene panel used the same donors
+as the first, with different genes. The reader saw daily means, standard
+deviations and detection fractions across discovery cells. The comparator
+used single-cell time effects (eta squared). Both were ranked against
+time effects computed from donor-level profiles in validation.
 
-Supply data.expression as normalized observations by anonymous genes (at least
-two columns) and data.time as numeric stages. For repeated measures, sum raw
-counts by donor and time, normalize per 10000 over the full library, apply log1p
-and subset genes before calling this recipe. Supply data.blocks as donor IDs,
-one observation per donor per stage. Blocks trigger within-donor centering.
-Without blocks the recipe uses unpaired observations.
+Other experiments used [H9 differentiation](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75748)
+cell splits, mouse embryo transfer and paired simulations. H9 splits overlap
+across repetitions. Controls included Kruskal-Wallis, Friedman and cell
+versus donor aggregation.
 
-The portable statistics view shows sample sizes, means and population SDs.
-These permit recovery of discovery eta squared, the baseline. Generate
-reference.eta2 by calling eta2 on separate validation data in the same gene
-order. This is replicated association, with zero assigned to constant genes.
-Prediction.scores are percentages. Missing or out-of-range entries fail.
+Supply `data.expression` as observations by anonymous genes (at least two
+columns) and `data.time` as numeric stages. For the released comparison,
+prepare the two sides separately.
+
+1. For discovery, normalize each cell to 10,000 over its full library,
+   apply log1p and subset the genes. Omit `data.blocks` to keep these
+   observations uncentered.
+2. For validation, first sum counts from the 12 cells per donor and day.
+   Normalize each pooled library and transform as above. Supply donor IDs
+   in `blocks`, one observation per donor per day. This triggers within-donor
+   centering before `eta2` computes the validation target.
+
+The portable view omits detection fractions. Its sample sizes, means and
+population standard deviations suffice to recover discovery eta squared,
+the baseline. Generate `reference.eta2` by calling `eta2` on the validation
+data in the same gene order. Constant genes receive zero.
+`prediction.scores` are percentages. Missing or out-of-range entries fail.
 Metrics are Spearman (null for constant ranks), top-10 overlap with fractional
 weights for ties and k capped at panel size, and absolute error in percentage
 points. This version omits plotting, resampling and simulation-specific tests.

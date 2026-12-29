@@ -1,0 +1,256 @@
+// Qualitative plates, keyboard navigation and the five measured sampling days.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const data = window.L2B_RESULTS;
+  const base = "assets/gallery/";
+  const make = (tag, text, className) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+  const families = {
+    "Time":"#6eefdb", "Space":"#80cfff", "Multimodal":"#ffb480",
+    "Cell identity":"#ff99ba", "Gene selection":"#c6a1ff", "Reconstruction":"#ffdc82"
+  };
+  const plates = [
+    ["Section time ordering","ARTISTA · Axolotl forebrain",
+      "Three measured sections from days 2, 10 and 20 appear from top to bottom. Each point marks a cell. Warm, blue and green light encode neighborhood expression of injury, progenitor and neuronal marker groups. This illustration uses three marker groups for display. The ordering test used seven modules.",
+      "The full test used five days. A count of cells alone recovered their order, so the spatial pattern may be incidental."],
+    ["Single-cell time ordering","Cuomo · Human endoderm",
+      "Each ridge shows the model’s progress scores for 96 cells collected on that day. Small ticks mark observed scores and the dot marks the median. Each curve is scaled to its own peak.",
+      "The late days overlap. Collection time gives a reference order, while cells collected together can occupy different states."],
+    ["Section registration","DLPFC · Human cortex",
+      "Two sections carry the same PCP4 marker, rendered in cyan and coral. At left they retain their starting positions. At right the model has rotated, translated and rescaled one section. Pale areas show overlap.",
+      "Layer agreement improved mainly across the two larger gaps. Matching layers can still hide position errors."],
+    ["Cortical segmentation","DLPFC · Human cortex",
+      "The model drew seven regions on this section. Its outlines and assignments appear at left. The two maps at right show the spatial expression of MBP above PCP4.",
+      "The model knew which classes were available. The experiment asks where to draw the boundaries."],
+    ["Histology matching","Visium · Breast tissue",
+      "A thread follows the rank of the correct expression profile for one histology window. The same four candidates were described using top genes on the left and modules on the right.",
+      "Module summaries moved more correct profiles into first place. Reused candidates make the questions dependent."],
+    ["Cell-type annotation","Xin · Human islets",
+      "Each wheel represents a reference class. Every sector is one cell. Inner rings show marker summaries for alpha, beta, delta and PP cells. The outer ring shows the model’s prediction.",
+      "The highlighted alpha cell was called PP. The nearest-centroid control made the same error."],
+    ["Cell-cycle phase","FUCCI · Human stem cells",
+      "Lines connect the fluorescence-based phase on the outer ring to the model’s RNA estimate on the inside. Color follows the measured phase. Phase advances clockwise and wraps around at the top.",
+      "A supervised circular regression tracked the measured cycle more closely on these cells."],
+    ["Lymphoid structures","Visium · Breast tissue",
+      "Blue shows measured library depth. Mint marks pathology-labeled tertiary lymphoid structures, coral marks other aggregates and white rims locate the scored centers. The four sections are displayed at independent scales.",
+      "Joint image and RNA input helped in some sections. Pathology annotations by van der Leij and Swarbrick, adapted under CC BY 4.0."],
+    ["Clone fate bias","LARRY · Mouse blood development",
+      "Ribbons connect an estimate from one early cell to the observed monocyte fraction in its clone. Each interval spans 20 percentage points. The width counts clones and color follows the observed fraction.",
+      "The data link relatives using barcodes. These ribbons summarize clone outcomes and cannot trace the fate of a particular cell."],
+    ["RNA direction","Pancreas · Mouse development",
+      "Each arrow represents one cell. Right points toward agreement with the terminal-neighborhood proxy, up is orthogonal and left points away. Cells are grouped by branch and sorted by cosine similarity.",
+      "The grid arranges scores for viewing. Neither the positions nor the arrows are measured tissue motion."],
+    ["Spatially variable genes","DLPFC · Human cortex",
+      "Each column pairs genes with similar abundance and detection. Brighter colors indicate stronger smoothed expression. The model saw the maps without gene names.",
+      "The test asked which map would show a stronger layer effect in other donors. The donors often disagreed."],
+    ["Time-variable genes","Cuomo · Human endoderm",
+      "Each column follows one gene over four days. Discovery and validation cohorts use the same 96 columns, ordered by discovery peak day. Color shows the daily donor-level mean standardized within each cohort and gene.",
+      "Cell summaries helped the reader rank time effects. Computing an effect size directly from the summaries worked slightly better."],
+    ["RNA localization","Bento · Subcellular imaging",
+      "Each panel shows measured RNA molecules for one gene relative to a cell outline and its blue nucleus. Compare the edge-associated CBL pattern with the nuclear enrichment of MALAT1.",
+      "Several localization patterns can coexist in one cell. We scored five labels independently across 380 distinct cell–gene views."],
+    ["Spot layer assignment","DLPFC · Human cortex",
+      "Seven expression modules color the section. The two enlargements show a spot and its six neighbors. The upper call changed from correct to incorrect when the map was added. The lower call was corrected.",
+      "The whole-section view helped on seven of eight sections. It also provided expression information beyond the local neighborhood."],
+    ["Section neighbors","DLPFC · Human cortex",
+      "Four measured sections from one donor appear in recorded order. The two close pairs are grouped together. Color combines MBP, CUX2 and PCP4 expression. The gaps are schematic.",
+      "Identifying pairs was easier than placing every section in order. Only two donors contributed to this test."],
+    ["Segmentation quality","DLPFC · Human cortex",
+      "Two synthetic partitions of the same tissue are compared against white reference contours. Coral marks disagreement with the annotated layers. The closer fit is on the left.",
+      "The experiment tests sensitivity to controlled errors. The smoothest option was more accurate in exactly half the cases."],
+    ["Expression from histology","Visium · Breast tissue",
+      "The upper heatmap shows measured expression. The lower one shows model estimates from histology. Each section has 16 windows in matching order. Violet indicates lower expression and mint indicates higher expression.",
+      "Each panel was standardized separately by section and gene. Similar colors show relative variation, without implying equal molecule counts."],
+    ["3D brain reconstruction","Allen CCFv3 · Mouse brain",
+      "A point rendering of the model reconstruction. The translucent outer shell surrounds five internal regions. The reader supplied masks for 112 missing planes from 17 ordered anchors.",
+      "Order and spacing were known. The interactive lab lets you compare the model, atlas and geometric interpolation on each plane."],
+    ["Spatial dynamics","ARTISTA · Axolotl forebrain",
+      "This measured day 10 section was hidden from the reader. Color blends local injury, progenitor and neuronal marker expression. Use the timeline to see how the estimated signal differs from the measured maps.",
+      "The reader saw days 2 and 20. The reference sequence ranked fourth among six possible assignments of the intermediate predictions."],
+    ["Serial section ordering","MERFISH · Mouse brain",
+      "Nine measured sections from the first mouse appear in anatomical order. Color encodes local cell density from blue to warm yellow. The maps show mainly one hemisphere and are fitted separately for viewing.",
+      "Global order was close even when local neighbors changed. This experiment is independent of the known-order reconstruction."],
+    ["Gene super-resolution","osmFISH · Mouse cortex",
+      "The overview colors each position by its strongest scaled signal among four genes. The outlined region contains 15 tested bins. The enlargements compare measured counts and predicted allocations at 60 locations.",
+      "The model knew the four-cell totals and cell positions. This evaluates how well it assigns counts within a bin."],
+    ["Masked gene detection","osmFISH · Mouse cortex",
+      "The same section appears four times. Larger, brighter points denote higher predicted detection probabilities at the 868 test locations. Dim points show the rest of the tissue.",
+      "No total for the hidden gene was shown. A negative observation can mean the assay failed to detect a molecule."],
+    ["Cell mixture fractions","Purified PBMC · Human blood",
+      "Every circle is one of 120 mixtures of real cell profiles. The outer ring records known source proportions and the inner disk shows the model estimate. Mismatched arcs reveal allocation errors.",
+      "These pools were constructed from four purified libraries. The source of a cell and its type are linked in this design."]
+  ];
+  if (plates.length !== data.length) throw new Error("Missing illustration");
+  const highlight = [4,13,21,7,14,20].map(i => i - 1);
+  const order = data.map((r,i) => i);
+  const filters = ["Highlights","All 23","Space","Time","Cell identity","Gene selection","Multimodal","Reconstruction"];
+  const overlay = $("viewer"), board = $("board");
+  const pool = data.map((row,i) => {
+    const card = make("button", "", "plate-card");
+    const art = make("div","","plate-art");
+    const code = row.id.toUpperCase();
+    const pic = make("img");
+    pic.loading = highlight.includes(i) ? "eager" : "lazy";
+    pic.decoding = "async"; pic.width = 1440; pic.height = 960;
+    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.id + ".webp";
+    const lens = make("span", "↗", "pop");
+    art.append(pic,lens);
+    const bottom = make("div","","card-name");
+    bottom.append(make("span",code,"plate-id"),make("strong",plates[i][0]));
+    card.style.setProperty("--cat",families[row.family]);
+    card.setAttribute("aria-label","Open " + code + ", " + plates[i][0]);
+    card.append(art,bottom);
+    card.onclick = () => openPlate(i);
+    return card;
+  });
+  function choose(name, focus = false) {
+    const active = name === "Highlights" ? highlight : name === "All 23" ? order :
+      order.filter(i=> data[i].family === name);
+    for (const btn of $("lens").children) btn.setAttribute("aria-pressed",btn.textContent === name);
+    $("plates").replaceChildren(...active.map(i => pool[i]));
+    for (const i of active) {
+      const pic = pool[i].querySelector("img");
+      if (!pic.getAttribute("src")) pic.src = pic.dataset.file;
+    }
+    $("show-all").firstChild.textContent = name === "All 23" ? "Back to highlights " : "View all 23 tasks ";
+    $("show-all").onclick = () => choose(name === "All 23" ? "Highlights" : "All 23", true);
+    if (focus) $("gallery").scrollIntoView();
+  }
+  for (const filter of filters) {
+    const button=make("button",filter);
+    button.onclick=() => choose(filter);
+    $("lens").append(button);
+  }
+  choose("Highlights");
+  let current = 0;
+  function openPlate(i) {
+    current = (i + data.length) % data.length;
+    const row=data[current], [name,src,caption,note]=plates[current];
+    $("folio").textContent=row.id.toUpperCase()+"   /   "+src;
+    $("view-name").textContent=name;
+    $("view-caption").textContent=caption;
+    $("view-result").textContent=note;
+    $("view-data").href=row.source;
+    $("view-img").src=base+row.id+".webp";
+    $("view-img").alt=caption;
+    $("view-study").href="#"+row.id;
+    $("view-study").onclick=()=>{ overlay.close(); reveal(); };
+    $("current-view").textContent=String(current+1).padStart(2,"0")+"  /  23";
+    if (!overlay.open) overlay.showModal();
+  }
+  $("view-close").onclick=()=>overlay.close();
+  $("view-prev").onclick=()=>openPlate(current-1);
+  $("view-next").onclick=()=>openPlate(current+1);
+  overlay.onkeydown=e=>{
+    if (e.key==="ArrowLeft" || e.key==="ArrowRight") {
+      e.preventDefault();openPlate(current+(e.key==="ArrowLeft"?-1:1));
+    }
+  };
+  function showBoard() {
+    if (!board.open) {
+      $("poster-pic").src="assets/LLM2Bio-23-tasks.png";board.showModal();
+    }
+  }
+  $("open-board").onclick=showBoard;
+  $("board-close").onclick=()=>board.close();
+  for (const dialog of [board,overlay]) {
+    dialog.onclick=e=>{
+      if(e.target!==dialog) return;
+      const r=dialog.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();
+    };
+  }
+  // A pause holds the currently displayed measurement. A new frame does not
+  // represent movement or a tracked cell from the preceding section.
+  const days=[2,5,10,15,20], annotation=[7668,8106,9436,9663,11316];
+  const frames=window.TIMELINE;
+  const terms=["Share of cells per bin","ATF3 · TNC · S100A10","SOX2 · NES · SLC1A3","DCX · GAP43 · NPTX1"];
+  const palette=["0b1c33","174275","087fa7","4bdcc1","f5df79","ff7955"].map(h=>h.match(/../g).map(c=>parseInt(c,16)));
+  function paint(id,grid,peak){
+    const ctx=$(id).getContext("2d");
+    ctx.clearRect(0,0,512,256);
+    grid.forEach((row,y)=>row.forEach((v,x)=>{
+      const z=Math.sqrt(Math.max(0,Math.min(1,v/peak)))*5;
+      const low=Math.min(4,Math.floor(z)),t=z-low;
+      const rgb=palette[low].map((c,k)=>Math.round((1-t)*c+t*palette[low+1][k]));
+      ctx.fillStyle="rgb("+rgb.join(",")+")";
+      ctx.fillRect(32*x,32*y,30.5,30.5);
+    }));
+  }
+  let day = 2, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let inView = false, timer;
+  const obs=days.map((t,i)=>{
+    const img=make("img");img.alt="Day "+t+" tissue";img.width=1080;img.height=880;
+    img.src=base+"day-"+t+".webp";$("tissues").append(img);
+    const step=make("button","Day "+t);
+    step.onclick=()=>{day=i;playing=false;update();};
+    $("daystrip").append(step);
+    return img;
+  });
+  function schedule() {
+    clearTimeout(timer);
+    if(playing && inView && !document.hidden && !overlay.open && !board.open) {
+      timer=setTimeout(()=>{day=(day+1)%5;update();},2550);
+    }
+  }
+  function update(){
+    const ch=$("channel").selectedIndex;
+    for(const [i,img] of obs.entries()){
+      img.classList.toggle("now",i===day);
+      $("daystrip").children[i].setAttribute("aria-pressed",String(i===day));
+    }
+    $("daycount").textContent="Day "+days[day]+"  /  "+annotation[day].toLocaleString("en-US")+" cells";
+    $("signal-name").textContent=day===0||day===4?"Given to model":"Model prediction";
+    $("channel-label").textContent=terms[ch]+" · Shared square-root scale";
+    paint("signal-real",frames.reference[day][ch],frames.peak[ch]);
+    paint("signal-est",frames.estimate[day][ch],frames.peak[ch]);
+    $("auto").setAttribute("aria-label",playing?"Pause animation":"Play animation");
+    $("auto").innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 4l13 8L6 20z" fill="currentColor"/></svg>';
+    schedule();
+  }
+  $("auto").onclick=()=>{playing=!playing;update();};
+  $("channel").onchange=update;
+  const observer=new IntersectionObserver(entries=>{
+    inView=entries[0].isIntersecting;schedule();
+  },{threshold:0.15});
+  observer.observe($("story"));
+  document.addEventListener("visibilitychange",schedule);
+  for(const modal of [overlay,board]) modal.addEventListener("close",schedule);
+  update();
+  const genes=["Combined","Gad2","Aldoc","Plp1","Tbr1"];
+  for(const g of genes){
+    const b=make("button",g);
+    b.onclick=()=>{
+      for(const k of $("marker-list").children)k.setAttribute("aria-pressed",String(k===b));
+      $("marker-image").src=base+"osm-"+(g==="Combined"?"targets":g)+".webp";
+      $("marker-image").alt=g+" expression across 4,363 distinct cell positions";
+    };
+    $("marker-list").append(b);
+  }
+  $("marker-list").firstChild.click();
+  function reveal(){
+    $("score-list").hidden=false;$("reveal").setAttribute("aria-expanded","true");
+    $("reveal").textContent="Hide scores";
+  }
+  $("reveal").onclick=()=>{
+    if ($("score-list").hidden) reveal();
+    else {$("score-list").hidden=true;$("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="View all scores";}
+  };
+  function linkTarget(){
+    const h=location.hash.toLowerCase();
+    if (/^#t\d\d$/.test(h)) reveal();
+    if(h==="#all-tasks") choose("All 23",true);
+    if(h==="#board") showBoard();
+  }
+  document.addEventListener("click",e=>{
+    const link=e.target.closest('a[href^="#"]');
+    if(link && /^#t\d\d$/i.test(link.hash)) reveal();
+  });
+  window.addEventListener("hashchange",linkTarget);
+  linkTarget();
+})();

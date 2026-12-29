@@ -7,16 +7,21 @@ stage. Human cohorts included [H9](https://www.ncbi.nlm.nih.gov/geo/query/acc.cg
 cells from 32 donors in eight experiments). Mouse embryo panels used
 [Goolam](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-3321)
 and [Deng](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45719).
-Collection stage is a proxy for biological progression. The Cuomo comparison
-of smoothed marker groups against a three-group panel held out donors and
-experiments. Controls included oriented PC1, diffusion pseudotime and
-fixed marker rules. Unlabeled neighbors could include unscored cells.
+Collection stage is a proxy for biological progression.
+
+The Cuomo design separated discovery and validation by donor and experiment.
+The planned comparison tested four smoothed groups of eight markers (C07)
+against an earlier three-group panel (C00). The release reports Kendall
+tau-b for C07 against the first principal component of highly variable
+genes, oriented by a late-minus-early marker contrast. All 384 scored
+cells used unscored neighbors from the 1,536-cell validation cohort.
 
 ## Portable module recipe
 
 Supply `data.expression` as a shuffled cells by markers nonnegative
 normalized expression matrix. Assign one integer per column in
-`data.groups`, starting at zero with no gaps. Groups encode a preselected
+`data.groups`, starting at zero with no gaps. Use at least two groups.
+Groups encode a preselected
 early-to-late marker prior, for example pluripotency, transition and
 endoderm. Keep cell stage labels separate. The optional `data.neighbors`
 matrix gives equal-length lists of distinct zero-based row indices including

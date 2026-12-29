@@ -28,3 +28,10 @@ def test_atlas():
     with pytest.raises(ValueError):
         prepare(dict(data, target_mm=[2]))
 
+
+def test_decimal_midpoint_includes_zero_distance_boundaries():
+    maps = {"Brain": [[[1, 1]], [[1, 1]]], "TH": [[[0, 1]], [[1, 0]]]}
+    for anchors, midpoint in [([2, 10], 6), ([0.2, 1.0], 0.6)]:
+        pred = baseline({"anchor_mm": anchors, "target_mm": [midpoint], "maps": maps})
+        assert pred["maps"]["TH"] == [[[1, 1]]]
+

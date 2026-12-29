@@ -17,6 +17,8 @@ Supply the same `tissue` and ordered `labels` in the reference. Predict
 - **Immune** uses integer UMI counts. B, M, T and N denote CD19 B cells,
   CD14 monocytes, CD4 helper T cells and CD56 NK cells. The prompt gives
   alphabetized columns without marker groups. Supply a marker per group.
+  The original blood panel used 23 of the [24 candidates](../t23/README.md)
+  because TRAC was absent from the source matrices.
 
 The portable baseline picks the highest mean among available markers, resolving
 ties in panel order. Accuracy, macro-F1 and recall use all four classes

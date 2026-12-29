@@ -30,8 +30,10 @@ cells from six donors. The [five genes](https://pmc.ncbi.nlm.nih.gov/articles/PM
 and phase orientation came from this cohort. Module design drew on
 [periodic expression](https://pmc.ncbi.nlm.nih.gov/articles/PMC117619/)
 and [cell cycle markers](https://satijalab.org/seurat/articles/cell_cycle_vignette.html).
-The original comparison used two 96-cell sets sharing donors, full-cohort
-RNA scaling, five-gene versus expanded prompts, and donor-held-out
-circular ridge and eight-bin prototype controls. This recipe omits the
-supervised fits and donor bootstrap. A same-cohort comparison cannot
-establish generalization to new donors.
+The released comparison uses 16 new cells per donor from the six pilot
+donors. The reader saw the expanded panel with RNA scaling across the
+full cohort. Circular ridge regression fitted sine and cosine of phase
+on the other five donors. Additional comparisons used a five-gene prompt
+and eight labeled phase prototypes. This recipe omits the supervised fits
+and donor bootstrap. A same-cohort comparison cannot establish
+generalization to new donors.

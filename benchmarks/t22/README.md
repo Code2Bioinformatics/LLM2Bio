@@ -28,6 +28,11 @@ totals, so keep the challenges separate.
 
 ## Evaluation and controls
 
+The release compares the reader using area and eight guide genes, without
+`data.table`, with logistic regression holding out one of five contiguous
+spatial bands at a time. Evaluate all 868 locations together and use
+`macro.auc`. The optional table belongs to a separate follow-up.
+
 `score` thresholds counts at one and reports ROC AUC, average precision,
 prevalence, Brier loss and positive counts per target. AUC needs both
 classes and AP needs positives. Undefined metrics and their four-gene

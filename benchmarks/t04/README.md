@@ -15,10 +15,13 @@ or null for unannotated spots). Prediction maps each name to an ordered
 polygon. Even-odd fill includes edges. First listed layer wins overlaps.
 Uncovered spots share an extra class. Primary adjusted Rand index (ARI)
 ignores class names, so also inspect named accuracy, coverage and counts.
-Original controls clustered coordinates, 30 PCs or standardized panel
-channels. panel_control(data, reference) runs the last with a fixed seed on
-numeric channels. baseline(data) adds a polygon-compatible equal-depth rule
-oriented by MBP. It assumes roughly horizontal layers.
+The release averages section ARIs equally and compares the polygons with
+a follow-up Ward clustering control that used additional smoothing and
+a spatial neighbor graph. Earlier k-means controls clustered coordinates,
+30 PCs or standardized panel channels. `panel_control(data, reference)`
+runs the last with a fixed seed on numeric channels. `baseline(data)`
+draws equal-depth bands oriented by MBP and assumes roughly horizontal
+layers. Neither portable control fits the Ward model.
 
 ## Data and scope
 

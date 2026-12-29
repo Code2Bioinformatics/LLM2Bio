@@ -40,9 +40,16 @@ Use the three objects in [example.json](example.json) separately.
 
 ## Evaluation and controls
 
+The release uses mass mode with anchors at days 2 and 20 (scenario A).
+Run each of the four channels separately and average `mean.js_distance`
+across channels. This weights the 12 day-by-channel distances equally.
+The selected comparator is `baseline(data, method="mean")`, the equally
+weighted mean of the visible distributions. The default method weights
+the two endpoints by elapsed time.
+
 Both E and H multiply predicted rates by **observed target counts** at
-scoring time. This tests rates conditional on tissue geometry. It is not
-an end-to-end signal forecast. Per-day metrics compare normalized mass.
+scoring time. These separate follow-ups test rates conditional on tissue
+geometry. Per-day metrics compare normalized mass.
 Base-2 Jensen-Shannon distance is primary. Other metrics cover total
 variation, Pearson and Spearman correlation, expected hotspot overlap
 (top tenth rounded up, fractional boundary ties), unit-square centroid

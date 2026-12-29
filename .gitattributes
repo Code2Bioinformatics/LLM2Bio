@@ -4,6 +4,7 @@
 *.ttf binary
 *.png binary
 *.webp binary
+*.gif binary
 *.jpg binary
 *.bin binary
 *.mp4 binary

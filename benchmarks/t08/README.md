@@ -16,9 +16,11 @@ and average precision equally across sections. The baseline rescales the
 seven-spot B-cell module while preserving rank.
 
 The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
-provided six eligible breast sections. The experiment compared expression
-alone and with H&E on 74 centers from four new sections, reporting 40 reused
-centers separately. Controls included chemokines, B cells and leave-one-patient-out
+provided six eligible breast sections. The release compares the same reader
+with and without H&E on 74 centers from four new patients. To prepare both
+conditions, keep `data.features` fixed and include `data.rgb` in just one.
+The 40 reused centers from two pilot patients were scored separately.
+Controls included chemokines, B cells and leave-one-patient-out
 image and expression ridge models. This portable version starts after
 marker aggregation and omits trained controls. Balanced sampling and overlapping
 neighborhoods limit prevalence and independence assumptions. The synthetic

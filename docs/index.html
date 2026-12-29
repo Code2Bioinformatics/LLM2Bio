@@ -19,12 +19,17 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="gallery.css">
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
   <script defer src="assets/results.js"></script>
   <script defer src="atlas.js"></script>
+  <script defer src="assets/gallery/grids.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="gallery.js"></script>
+  <script defer src="hero.js"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -42,44 +47,186 @@
 <a href="#main" class="skip">Skip to content</a>
 <header class="bar">
   <div class="wrap head">
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="38" height="38" alt="">LLM2Bio</a>
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">LLM2Bio</a>
     <nav aria-label="Main" id="nav">
-      <a href="#explore">Explore</a><a href="#approach">Method</a><a href="#results">Results</a><a href="#reproduce">Code</a><a href="#cite">Cite</a>
+      <a href="#gallery">Task gallery</a><a href="#motion">In motion</a><a href="#explore">3D lab</a><a href="#results">Results</a>
     </nav>
     <div class="tools">
-      <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="GitHub repository"><svg><use href="#git"/></svg></a>
+      <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="LLM2Bio on GitHub"><svg><use href="#git"/></svg></a>
       <button class="ic" id="theme" aria-label="Use light theme"><svg><use href="#sun"/></svg></button>
       <button class="ic" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-inner">
-      <div class="intro">
-        <div class="eyebrow"><span class="signal"></span> Code2Bioinformatics <span class="sep">/</span> Research</div>
-        <h1>Can a generalist<br>model read<br><em>spatial biology?</em></h1>
-        <p>We tested a multimodal model on <b>23 tasks</b>, from ordering single cells in time to reconstructing missing sections of a mouse brain.</p>
-        <div class="actions"><a class="btn accent" href="#results">Explore results <svg><use href="#arrow"/></svg></a><a class="btn" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md"><svg><use href="#paper"/></svg> Study methods</a></div>
+<section id="top" class="hero" aria-labelledby="paper-title">
+  <div class="wrap paper-cover">
+    <div class="paper-lockup">
+      <span class="paper-seal"><img src="assets/mark.svg" alt="" width="48" height="48"></span>
+      <span>LLM2Bio</span>
+      <span class="paper-badge"><b>Research project</b><span>23 tasks</span></span>
+    </div>
+    <h1 id="paper-title">Can a Generalist Model Read<br> <em>Spatial and Single-Cell Biology?</em></h1>
+    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal model on <b>23 tasks</b>, from ordering cells in time and mapping tissue layers to reconstructing missing sections of a mouse brain.</p>
+    <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
+    <div class="paper-links">
+      <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
+      <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>In motion</a>
+      <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
+      <a href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+      <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md"><svg><use href="#paper"/></svg>Methods <svg><use href="#ext"/></svg></a>
+    </div>
+    <figure class="paper-sequence" aria-label="Axolotl brain regeneration after injury. Select a day to inspect the measured section.">
+      <a href="#motion"><img src="assets/gallery/day-2.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 2</a>
+      <a href="#motion"><img src="assets/gallery/day-5.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 5</a>
+      <a href="#motion"><img src="assets/gallery/day-10.webp" width="1080" height="880" alt="Axolotl brain after injury" fetchpriority="high">Day 10</a>
+      <a href="#motion"><img src="assets/gallery/day-15.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 15</a>
+      <a href="#motion"><img src="assets/gallery/day-20.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 20</a>
+      <figcaption>Axolotl brain regeneration after injury <span>ARTISTA</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+  <section class="wrap part" id="gallery">
+    <div class="kicker">01 &nbsp; / &nbsp; Visual atlas</div>
+    <div class="rowhead">
+      <h2>23 tasks, <em>up close.</em></h2>
+      <div class="tools-board">
+        <button class="line-button" id="open-board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Task board</button>
+        <a class="line-button" href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       </div>
-      <figure class="hero-fig">
+    </div>
+    <div id="lens" role="group" aria-label="Choose a collection"></div>
+    <div id="plates"></div>
+    <div class="gallery-tail">
+      <button id="show-all" class="inline">View all 23 tasks <svg><use href="#arrow"/></svg></button>
+      <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Data credits <svg><use href="#ext"/></svg></a>
+    </div>
+    <dialog id="viewer" aria-labelledby="view-name">
+      <div class="view-top"><div class="view-meta" id="folio"></div><button class="ic" id="view-close" aria-label="Close figure"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+      <div id="view-figure">
+        <div class="plate-main"><img id="view-img" alt=""></div>
+        <div class="plate-text">
+          <h3 id="view-name"></h3>
+          <p id="view-caption"></p>
+          <div id="view-result"></div>
+          <div class="vlinks"><a class="inline" id="view-data" href="#">Source <svg><use href="#ext"/></svg></a><a class="inline" href="#" id="view-study">Study details <svg><use href="#arrow"/></svg></a></div>
+        </div>
+      </div>
+      <div class="view-controls"><button class="ic" id="view-prev" aria-label="Previous task"><svg class="back"><use href="#arrow"/></svg></button>
+      <div id="current-view"></div><button class="ic" id="view-next" aria-label="Next task"><svg><use href="#arrow"/></svg></button></div>
+    </dialog>
+    <dialog id="board" aria-label="All 23 tasks at a glance">
+      <div class="view-top"><a class="inline" href="assets/LLM2Bio-23-tasks.png" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+      <a href="assets/LLM2Bio-23-tasks.png" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="All 23 LLM2Bio task illustrations and titles. Open the full size image."></a>
+    </dialog>
+  </section>
+  <section class="part band" id="motion">
+    <div class="wrap">
+      <div class="kicker">02 &nbsp; / &nbsp; In motion</div>
+      <div class="rowhead">
+        <h2>A regenerating brain <em>over time.</em></h2>
+        <div class="tools-board"><a href="assets/gallery-motion.gif" download class="line-button">GIF <svg><use href="#ext"/></svg></a><a href="assets/gallery-motion.mp4" download class="line-button">MP4 <svg><use href="#ext"/></svg></a></div>
+      </div>
+      <p class="motion-copy">Five axolotl brain sections, collected between days 2 and 20. The model saw the first and last maps. Can it fill in the three missing days?</p>
+      <article id="story">
+        <div class="film">
+          <div class="framehead"><div class="view-meta"><i></i> Measured tissue</div><span id="daycount"></span></div>
+          <div id="tissues" role="img" aria-label="Annotated axolotl forebrain cells by observation day"></div>
+          <div class="tissue-credit">Each point is a cell. Color marks the atlas cell annotation.</div>
+        </div>
+        <div class="signal-maps">
+          <div class="framehead">
+            <label class="view-meta" for="channel">Signal</label>
+            <select id="channel"><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option></select>
+          </div>
+          <div class="pair">
+            <figure><figcaption>Measured <span>16 × 8</span></figcaption><canvas id="signal-real" width="512" height="256" aria-label="Measured signal map"></canvas></figure>
+            <figure><figcaption id="signal-name">Model prediction</figcaption><canvas id="signal-est" width="512" height="256" aria-label="Model signal map"></canvas></figure>
+          </div>
+          <div class="colorline">Low <i></i> High</div>
+          <div id="channel-label"></div>
+        </div>
+        <div class="clock-control"><button id="auto" class="ic" aria-label="Pause animation"></button><div id="daystrip"></div></div>
+      </article>
+      <div class="motion-note"><p>Each day comes from a different tissue section. The frames show separate observations and estimates. They cannot trace individual cells.</p><a class="inline" href="#dynamics">Watch the 34-second study <svg><use href="#arrow"/></svg></a></div>
+      <div class="credit">T19 &nbsp; / &nbsp; ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics">Reproduce the four signal maps</a></div>
+    </div>
+  </section>
+
+  <section class="wrap part" id="explore">
+    <div class="kicker">03 &nbsp; / &nbsp; Interactive lab</div>
+    <div class="rowhead"><h2>Explore the <em>tissue.</em></h2></div>
+    <div class="tabs" role="tablist" aria-label="Experiments">
+      <button id="ctab" role="tab" aria-selected="true" aria-controls="volume">3D brain</button>
+      <button id="atab" role="tab" aria-selected="false" aria-controls="atlas">Cross sections</button>
+      <button id="btab" role="tab" aria-selected="false" aria-controls="stack">Serial sections</button>
+      <button id="mtab" role="tab" aria-selected="false" aria-controls="markers">Gene maps</button>
+      <button id="dtab" role="tab" aria-selected="false" aria-controls="dynamics">Tissue dynamics</button>
+      <button id="stab" role="tab" aria-selected="false" aria-controls="resolution">Super-resolution</button>
+    </div>
+    <div class="stage">
+      <article role="tabpanel" id="volume" aria-labelledby="ctab">
+        <div class="stage-head"><h3>A brain from 17 known planes</h3><span class="tag">T18 &nbsp; / &nbsp; Allen CCFv3</span></div>
+        <p>Drag the reconstructed volume to inspect the five internal regions. The reader estimated the 112 missing planes in a known sequence.</p>
+        <figure class="hero-fig">
         <div class="orb"><canvas id="cloud" width="1200" height="940" tabindex="0" aria-label="Interactive 3D mouse brain. Drag to rotate, or use arrow keys. Press Home to reset."></canvas></div>
         <figcaption><span class="figure-id">T18</span> Mouse brain reconstruction <span class="dot"></span><span class="hint">Drag to rotate</span>
           <button id="reset" class="ic small" title="Reset orientation" aria-label="Reset 3D view"><svg><use href="#reset-icon"/></svg></button>
         </figcaption>
       </figure>
-    </div>
-  </section>
-  <section class="wrap part" id="explore">
-    <div class="kicker">01 &nbsp; / &nbsp; Experiments</div>
-    <div class="rowhead"><h2>Look inside the predictions.</h2></div>
-    <div class="tabs" role="tablist" aria-label="Experiments">
-      <button id="atab" role="tab" aria-selected="true" aria-controls="atlas">3D reconstruction</button>
-      <button id="dtab" role="tab" aria-selected="false" aria-controls="dynamics">Tissue dynamics</button>
-      <button id="stab" role="tab" aria-selected="false" aria-controls="resolution">Super-resolution</button>
-    </div>
-    <div class="stage">
-      <article role="tabpanel" id="atlas" aria-labelledby="atab">
+        <div class="figure-note"><p>The outer shell is translucent. Color separates the olfactory areas, striatum, hippocampal formation, thalamus and cerebellum.</p><a class="inline" href="#atlas">Inspect cross sections <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 annotation</a>. <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell</a>.</div>
+      </article>
+      <article hidden role="tabpanel" id="stack" aria-labelledby="btab">
+        <div class="stage-head"><h3>Five planes through a mouse brain</h3><span class="tag">T20 &nbsp; / &nbsp; MERFISH</span></div>
+        <p>Select a numbered section to isolate its measured cells. Cooler colors show lower local density. The gaps and viewing angle are schematic.</p>
+        <figure class="folio-specimen" aria-label="Mouse brain. Select a section number to isolate it. Select it again to show the stack.">
+      <div class="folio-plate">
+        <svg class="folio-lines" aria-hidden="true" viewBox="0 0 800 540" fill="none">
+          <g transform="rotate(-10 376 274)" stroke="currentColor" stroke-width=".8">
+            <ellipse cx="376" cy="274" rx="434" ry="138"/>
+            <ellipse cx="376" cy="274" rx="452" ry="149" stroke-dasharray="2 9"/>
+            <ellipse cx="376" cy="274" rx="390" ry="113" stroke-dasharray="1 7"/>
+          </g>
+          <g stroke="currentColor" stroke-dasharray="2 6" stroke-width="1">
+            <path d="M111 59 164 471 M328 39 381 451 M544 24 597 436 M660 75 713 487"/>
+          </g>
+        </svg>
+        <div class="folio-layers" aria-hidden="true">
+          <img class="folio-plane" src="assets/gallery/section-i.webp" width="1180" height="470" alt="" loading="lazy">
+          <img class="folio-plane" src="assets/gallery/section-ii.webp" width="1180" height="470" alt="">
+          <img class="folio-plane" src="assets/gallery/section-iii.webp" width="1180" height="470" alt="" loading="lazy">
+          <img class="folio-plane" src="assets/gallery/section-iv.webp" width="1180" height="470" alt="">
+          <img class="folio-plane" src="assets/gallery/section-v.webp" width="1180" height="470" alt="">
+        </div>
+        <div class="folio-keys" role="group" aria-label="Isolate a mouse brain section">
+          <button aria-label="Section 48" aria-pressed="false" data-cells="21,107">048</button>
+          <button aria-label="Section 65" aria-pressed="false" data-cells="19,805">065</button>
+          <button aria-label="Section 86" aria-pressed="false" data-cells="30,109">086</button>
+          <button aria-label="Section 104" aria-pressed="false" data-cells="30,012">104</button>
+          <button aria-label="Section 128" aria-pressed="false" data-cells="17,454">128</button>
+        </div>
+      </div>
+      <figcaption>
+        <span class="folio-caption"><b>Mouse brain</b><span>MERFISH</span></span>
+        <span class="folio-detail" aria-live="polite">5 measured sections</span>
+        <button type="button" class="folio-all" hidden>Show all</button>
+        <button type="button" class="folio-pause" aria-label="Pause section animation"><svg viewBox="0 0 20 20"><path d="M7 5v10M13 5v10"/></svg></button>
+      </figcaption>
+    </figure>
+        <div class="figure-note"><p>Here the order is shown. In a separate test the reader saw shuffled maps and had to recover the published sequence.</p><a class="inline" href="#t20">Study details <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Adapted from <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas, Zhuang-ABCA-1</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.1038/s41586-023-06808-9">Zhang et al., Nature</a>.</div>
+      </article>
+      <article hidden role="tabpanel" id="markers" aria-labelledby="mtab">
+        <div class="stage-head"><h3>Four genes in the same tissue</h3><span class="tag">T21 + T22 &nbsp; / &nbsp; osmFISH</span></div>
+        <p>Switch genes to see where the measured signal concentrates in mouse somatosensory cortex. Each map contains the same 4,363 distinct locations.</p>
+        <div id="marker-list" role="group" aria-label="Show a gene map"></div>
+        <div id="marker-panel"><img id="marker-image" width="1680" height="852" alt="Gene expression in mouse cortex"></div>
+        <div class="legend"><span><i style="background:#ff536a"></i>Gad2</span><span><i style="background:#55fdcd"></i>Aldoc</span><span><i style="background:#b078ff"></i>Plp1</span><span><i style="background:#2de4fa"></i>Tbr1</span></div>
+        <div class="credit">In the combined map, color shows the strongest count relative to each gene’s 95th percentile. In single-gene views, brighter points show higher counts. Data from <a href="https://doi.org/10.1038/s41592-018-0175-z">Codeluppi et al., Nature Methods</a>.</div>
+      </article>
+      <article hidden role="tabpanel" id="atlas" aria-labelledby="atab">
         <div class="stage-head"><h3>What belongs between two sections?</h3><span class="tag">T18 &nbsp; / &nbsp; Allen CCFv3</span></div>
         <p>The model knew the order of 17 sections. It estimated the other 112. Move through the stack to compare the masks on each plane.</p>
         <div class="triptych">
@@ -119,7 +266,7 @@
   </section>
   <section id="approach" class="part band">
     <div class="wrap">
-      <div class="kicker">02 &nbsp; / &nbsp; Method</div>
+      <div class="kicker">04 &nbsp; / &nbsp; Method</div>
       <h2>What did the model actually see?</h2>
       <div class="method">
         <div class="intro-method"><p>We turned measurements into maps, point clouds or compact tables. A general-purpose model read the inputs and returned a structured answer.</p><p>Code handled sampling, rendering and scoring. We used Codex sessions labeled <b>gpt-6.3-astra</b> without task-specific fine-tuning. Comparisons include fixed rules, trained methods and alternative inputs.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
@@ -133,8 +280,9 @@
     </div>
   </section>
   <section id="results" class="wrap part">
-    <div class="kicker">03 &nbsp; / &nbsp; Benchmark</div>
-    <div class="rowhead"><h2>Compare all 23 tasks.</h2><a class="inline" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div>
+    <div class="kicker">05 &nbsp; / &nbsp; Evidence</div>
+    <div class="rowhead"><h2>Scores and comparisons.</h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div></div>
+    <div id="score-list" hidden>
     <p class="lead">Read each row on its own scale. The arrow shows which way is better. Open a task for its input, comparison, scores to eight places and limits.</p>
     <div class="filters">
       <div id="groups" aria-label="Filter tasks"></div>
@@ -145,10 +293,11 @@
     <div id="table"></div>
     <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results.csv">download all results</a>.</p></noscript>
     <p class="footnote">One selected comparison per task. Some rows compare two input formats. A shared dataset, repeated prompt or nearby location does not add an independent biological sample.</p>
+    </div>
   </section>
   <section id="reproduce" class="band part">
     <div class="wrap">
-      <div class="kicker">04 &nbsp; / &nbsp; Reproduce</div>
+      <div class="kicker">06 &nbsp; / &nbsp; Reproduce</div>
       <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute the published scores offline from the released contributions. Try a synthetic case or add a new spatial or virtual-cell task.</p>
         <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
       </div>
@@ -163,7 +312,7 @@ llm2bio demo t14</code></pre>
     </div>
   </section>
   <section id="cite" class="wrap part twocol">
-    <div><div class="kicker">05 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>This is an exploratory software release. Please also cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div><div class="kicker">07 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>This is an exploratory software release. Please also cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
       <pre><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},
@@ -172,6 +321,10 @@ llm2bio demo t14</code></pre>
   version = {0.1.0},
   url     = {https://github.com/Code2Bioinformatics/LLM2Bio}
 }</code></pre></div>
+  </section>
+  <section id="credits" class="wrap" aria-label="Image credits">
+    <p class="credit">Mouse brain section maps adapted from the <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas</a>, Zhang et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Reconstruction derived from the Allen Institute for Brain Science <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 CCFv3 annotation</a>. Section gaps are schematic.</p>
+    <p class="credit">Breast tissue labels adapted from <a href="https://doi.org/10.5281/zenodo.18917100">van der Leij and Swarbrick</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Additional credits are in the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">dataset guide</a>.</p>
   </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="#top"><img width="32" height="32" alt="" src="assets/mark.svg">LLM2Bio</a><span>Code2Bioinformatics &nbsp; / &nbsp; Research software</span><a href="https://github.com/Code2Bioinformatics/LLM2Bio">GitHub <svg><use href="#ext"/></svg></a></div></footer>
