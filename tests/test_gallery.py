@@ -48,7 +48,7 @@ class PageAssets(HTMLParser):
             if url.scheme or url.netloc or not url.path:
                 continue
             path = Path(unquote(url.path))
-            if tag != "a" or path.suffix in {".csv", ".gif", ".mp4", ".png"}:
+            if tag != "a" or path.suffix in {".csv", ".gif", ".mp4", ".png", ".pdf"}:
                 self.paths.add(path)
 
 
@@ -109,6 +109,20 @@ class GalleryTests(unittest.TestCase):
             with self.subTest(asset=str(path)):
                 self.assertTrue((SITE / path).is_file())
                 self.assertGreater((SITE / path).stat().st_size, 0)
+
+    def test_paper_and_brief_survive_page_rebuilds(self):
+        page = PageAssets()
+        page.feed(read(SITE / "index.html"))
+        page.close()
+        for name in ("manuscript.pdf", "LLM2Bio-brief.pdf"):
+            with self.subTest(document=name):
+                self.assertIn(Path(name), page.paths)
+                self.assertIn("https://code2bioinformatics.github.io/LLM2Bio/" + name,
+                              read(ROOT / "README.md"))
+                with (SITE / name).open("rb") as stream:
+                    self.assertEqual(stream.read(5), b"%PDF-")
+                    stream.seek(-1024, 2)
+                    self.assertIn(b"%%EOF", stream.read())
 
     def test_illustrations_and_captions_follow_catalog_order(self):
         script = SITE / "gallery.js"
