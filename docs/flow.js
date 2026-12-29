@@ -16,6 +16,7 @@
   const layers = data.samples.map(packed=>{
     const s=atob(packed), n=s.length/9;
     const x=new Float32Array(n),y=new Float32Array(n),w=new Float32Array(n*12);
+    const codes=channels.map(()=>new Uint8Array(n));
     const classes=channels.map((_,m)=>Array.from({length:m?colors.length:groups.length},()=>[]));
     for(let i=0;i<n;i++){
       const c=k=>s.charCodeAt(i*9+k);
@@ -30,32 +31,62 @@
       }
       for(let k=0;k<12;k++)w[12*i+k]/=sum;
     }
-    return {x,y,w,n,classes,u:new Float32Array(n),v:new Float32Array(n)};
+    classes.forEach((ch,m)=>ch.forEach((list,k)=>{for(const i of list)codes[m][i]=k;}));
+    const radius=new Float32Array(n).fill(1);
+    return {x,y,w,n,classes,codes,u:x,v:y,radius};
   });
   function interval(t) {
     if(t===200)return 3;
     return ticks.findIndex(d=>d>t)-1;
   }
+  const plans=window.L2B_WHOLE.map((rows,j)=>{
+    const g=layers[j], h=layers[j+1], last=data.fields[j].at(-1);
+    const rx=new Float64Array(g.n),ry=new Float64Array(g.n);
+    for(let i=0;i<g.n;i++){
+      const dest=rows[i][0];if(dest<0)continue;
+      rx[i]=h.x[dest]-g.x[i];ry[i]=h.y[dest]-g.y[i];
+      for(let k=0;k<12;k++){
+        rx[i]-=g.w[12*i+k]*last[2+2*k]/10;
+        ry[i]-=g.w[12*i+k]*last[3+2*k]/10;
+      }
+    }
+    const layer={u:new Float64Array(2*g.n),v:new Float64Array(2*g.n),
+      radius:new Float64Array(2*g.n),classes:g.classes.map(c=>c.map(()=>[]))};
+    return {rows,rx,ry,layer};
+  });
   function sample(){
     const a=interval(tick), field=data.fields[a], row=field[tick-ticks[a]];
-    const last=field.at(-1), q=row[1]/1000;
-    parts=[];
-    for(let j=0;j<2;j++){
-      const alpha=j?q:1-q;
-      if(alpha===0)continue;
-      const offset=row.slice(2).map((value,i)=>(value-(j?last[i+2]:0))/10);
-      const g=layers[a+j];
-      for(let i=0;i<g.n;i++){
-        let u=g.x[i],v=g.y[i];
-        for(let k=0;k<12;k++){
-          u+=g.w[i*12+k]*offset[2*k];
-          v+=g.w[i*12+k]*offset[2*k+1];
-        }
-        g.u[i]=u;g.v[i]=v;
+    const fixed=ticks.indexOf(tick);
+    if(fixed!==-1){parts=[{g:layers[fixed],alpha:1}];return row;}
+    const {rows,rx,ry,layer}=plans[a],g=layers[a],h=layers[a+1],q=row[1]/1000;
+    const {u,v,radius,classes}=layer;
+    radius.fill(0);
+    for(const c of classes)for(const list of c)list.length=0;
+    for(let i=0;i<g.n;i++){
+      const [dst,child,when]=rows[i];
+      let x=g.x[i]+q*rx[i],y=g.y[i]+q*ry[i];
+      for(let k=0;k<12;k++){
+        x+=g.w[12*i+k]*row[2+2*k]/10;
+        y+=g.w[12*i+k]*row[3+2*k]/10;
       }
-      parts.push({g,alpha});
+      u[i]=x;v[i]=y;
+      radius[i]=dst<0?Math.sqrt(clamp((when-tick)/4,0,1)):1;
+      if(child>=0&&tick>=when){
+        const r=(tick-when)/(ticks[a+1]-when);
+        u[g.n+i]=x+r*(h.x[child]-h.x[dst]);v[g.n+i]=y+r*(h.y[child]-h.y[dst]);
+        radius[g.n+i]=Math.sqrt(Math.min(1,(tick-when)/5));
+      }
     }
-    return row;
+    window.L2B_LINEAGE.project(layer,g.n,a,tick);
+    for(let i=0;i<g.n;i++){
+      const [dst,child,,change]=rows[i];
+      const late=dst>=0&&tick>=change;
+      for(let m=0;m<channels.length;m++){
+        if(radius[i]>0)classes[m][late?h.codes[m][dst]:g.codes[m][i]].push(i);
+        if(radius[g.n+i]>0)classes[m][h.codes[m][child]].push(g.n+i);
+      }
+    }
+    parts=[{g:layer,alpha:1}];return row;
   }
   function size(el){
     const r=el.getBoundingClientRect(), d=Math.min(3,Math.max(1.65,devicePixelRatio),3480/Math.max(1,r.width));
@@ -82,7 +113,7 @@
           for(let j=a;j<Math.min(a+300,ids.length);j++){
             const i=ids[j],x=dx+g.u[i]*sz,y=dy+g.v[i]*sz;
             if(x < -rad || y < -rad || x>w+rad || y>h+rad)continue;
-            ctx.moveTo(x+rad,y);ctx.arc(x,y,rad,0,Math.PI*2);
+            const r=rad*g.radius[i];ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,Math.PI*2);
           }
           ctx.fill();
         }
@@ -101,10 +132,10 @@
   }
   function draw(){
     if(!geom || !geom.w)return;
-    if(local&&window.L2B_DETAIL){window.L2B_DETAIL.draw(tick,geom);return;}
+    if(local&&window.L2B_DETAIL){window.L2B_DETAIL.draw(tick,geom,parts);return;}
     const {w,h}=geom;
     const slim=w<700&&h>w*.49;
-    const scale=Math.min(w*(slim?.985:.563)/1030,h/832);
+    const scale=Math.min(w*(slim ? .985 : .563)/1030,h/832);
     const {dx,dy}=dots(context,geom,scale,[500,400]);
     lastPlot={scale,dx,dy};
     if(arrows){
@@ -191,7 +222,7 @@
     if(!running || !visible || document.hidden || document.querySelector("dialog[open]"))return;
     timer=setTimeout(()=>{
       tick=tick===200?20:tick+1;render();schedule();
-    },(tick===20||tick===200?610:1000/12)/speed);
+    },(tick===20||tick===200?610:1000/(local?8:12))/speed);
   }
   function go(t,stop=true){
     tick=clamp(t,20,200);
@@ -222,7 +253,7 @@
   }
   canvas.addEventListener("pointermove",e=>{if(!pinned&&e.pointerType==="mouse")aim(e);});
   canvas.addEventListener("click",e=>{
-    if(local){window.L2B_DETAIL?.pick(e,tick,geom);return;}
+    if(local){running=false;refresh();window.L2B_DETAIL?.pick(e,tick,geom);draw();return;}
     if(!magnify){magnify=true;pinned=false;}
     if(e.pointerType==="touch")pinned=false;
     pinned=!pinned;refresh();aim(e);draw();
@@ -262,5 +293,6 @@
     refresh();render();requestAnimationFrame(resize);
   });
   stage.addEventListener("seek-day",e=>go(Number(e.detail)));
+  stage.addEventListener("run-cells",()=>{running=!reduced.matches;refresh();});
   updateKey();refresh();render();resize();
 })();

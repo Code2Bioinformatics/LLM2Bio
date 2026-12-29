@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="viewer.css">
   <link rel="stylesheet" href="cortex.css">
   <link rel="stylesheet" href="flow.css">
+  <link rel="stylesheet" href="paths.css">
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
@@ -38,7 +39,12 @@
   <script defer src="life.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="cortex.js"></script>
-  <script defer src="flow.js"></script>
+  <script defer src="assets/paths-data.js"></script>
+  <script defer src="assets/branches.js"></script>
+  <script defer src="assets/whole-data.js"></script>
+  <script defer src="lineage.js"></script>
+  <script defer src="flow.js?v=branch1"></script>
+  <script defer src="paths.js"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -81,7 +87,7 @@
     <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
     <div class="paper-links">
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
-      <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell movie</a>
+      <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
       <a href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       <a href="LLM2Bio-brief.pdf"><svg><use href="#paper"/></svg>Brief <small>PDF</small></a>
@@ -137,15 +143,29 @@
       <div class="rowhead">
         <h2>A regenerating brain <em>in motion.</em></h2>
         <div class="tools-board flow-files" aria-label="Download the animation">
-          <a class="line-button" href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
-          <a class="line-button" href="assets/cell-flight-4k.mp4" download="LLM2Bio-4K.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>4K</span></a>
-          <a class="line-button" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">GIF <svg><use href="#ext"/></svg></a>
+          <a class="line-button paths-download" href="assets/cell-paths.mp4" download="LLM2Bio-cell-paths.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>1080p</span></a>
+          <a class="line-button paths-download" href="assets/cell-paths-4k.mp4" download="LLM2Bio-cell-paths-4K.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>4K</span></a>
+          <a class="line-button field-download" hidden href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
+          <a class="line-button field-download" hidden href="assets/cell-flight-4k.mp4" download="LLM2Bio-4K.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>4K</span></a>
+          <a class="line-button" title="Whole section GIF" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">Tissue GIF <svg><use href="#ext"/></svg></a>
         </div>
       </div>
-      <p class="motion-copy">Five sections of an axolotl forebrain show how the tissue changes after injury. The model read all five and estimated local motion every 0.1 days. Move the lens to inspect individual dots.</p>
+      <p class="motion-copy">Follow individual points through two regions of an axolotl forebrain, or zoom out to the whole section.</p>
       <article id="flow" aria-label="Interactive reconstruction of axolotl brain regeneration">
         <div class="flow-tools">
-          <span class="flow-source">ARTISTA <i></i> Axolotl forebrain</span>
+<div id="paths" class="paths-main">
+  <div class="mode-switch" role="group" aria-label="Motion view">
+    <button type="button" data-field="wall" aria-pressed="true">Medial wall</button>
+    <button type="button" data-field="rim" aria-pressed="false">Outer rim</button>
+    <button type="button" data-field="whole" aria-pressed="false">Whole section</button>
+  </div>
+  <div class="path-tools">
+    <button id="toggle-tails" aria-pressed="true" title="Show recent motion">Trails</button>
+    <button id="path-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+</div>
+
+
           <div class="flow-opts">
             <select id="flow-shade" aria-label="Color cells by">
               <option>Cell annotation</option><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option>
@@ -160,6 +180,14 @@
           <canvas id="flow-screen" tabindex="0" aria-label="Moving cell map. Point or tap to move the lens. Use the arrow keys to step through frames and the space bar to play."></canvas>
           <div class="flow-magnifier" id="lens-readout"><canvas id="flow-micro" aria-label="Three times magnification of the selected area"></canvas><span id="lens-text">3× detail</span></div>
           <div class="flow-key" id="flow-key"></div>
+<div class="path-locator">
+  <canvas id="path-locator-map" width="480" height="384" aria-label="Window within the forebrain"></canvas>
+</div>
+<div class="path-aside">
+  <div class="path-legend"><b>Linked</b><b>Branching</b><b>Leaving</b></div>
+  <div id="path-record" hidden><span id="path-number"></span><span id="path-pair"></span></div>
+</div>
+
         </div>
         <div class="flow-controls">
           <div class="transport">
@@ -176,7 +204,7 @@
           </div>
         </div>
       </article>
-      <div class="motion-note"><p>Each dot represents a cell from one of five separate sections. The 176 intervening frames show estimated motion. No cell was tracked across days.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/fields">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
+      <div class="motion-note"><p>LLM reconstruction from five measured sections, with 0.1-day steps.</p><a class="inline" id="path-output" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/paths">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
       <div class="credit">ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; Sampling days follow the <a href="https://github.com/QiangweiPeng/stVCR/blob/main/tutorial/03_ARTISTA_dynamics.ipynb">stVCR example</a>. LLM2Bio generated the fields independently.</div>
       <button class="grid-toggle" id="grid-toggle" aria-expanded="false" aria-controls="old-grid"><span>Compare with the two-endpoint experiment</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
       <div id="old-grid" hidden>
