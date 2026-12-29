@@ -52,6 +52,8 @@ from [Peng et al. (2026)](https://doi.org/10.1038/s41592-026-03010-3), retaining
 46,189 cells. The scored T19 replay uses aggregate maps. The separate
 [five-section film](pipelines/dynamics/fields/) uses quantized display
 coordinates, grouped labels and neighborhood colors from those cells.
+The two [moving windows](pipelines/dynamics/paths/) use 936 of these
+locations. Each window retains its original section row indices.
 The independent sections contain no tracking labels. LLM2Bio did not
 run stVCR or use its fitted trajectories.
 

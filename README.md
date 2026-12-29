@@ -30,9 +30,14 @@ In one experiment, we asked for the cortical layer of the same 192 spots twice. 
 
 ## A cell-level view of brain regeneration
 
-The [interactive movie](https://code2bioinformatics.github.io/LLM2Bio/#motion) starts with **46,189 measured cell locations** across five days. A multimodal model supplied local displacements and blending weights every 0.1 days. Inspect all 181 frames with the magnifier, highlight a cell group or switch to a marker map. The 176 reconstructed frames illustrate possible changes in tissue organization. They cannot establish the path of a living cell.
+Watch a new path separate from its moving parent in the [medial wall](https://code2bioinformatics.github.io/LLM2Bio/#motion) or [outer rim](https://code2bioinformatics.github.io/LLM2Bio/#rim). In these two windows, the multimodal model supplied the individual connections, parent choices and split times. Select a dot to inspect its path.
 
-[1080p MP4](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.mp4) · [4K MP4](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [Animated GIF](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.gif) · [Original model outputs and replay](pipelines/dynamics/fields/)
+Zoom out to the [whole section](https://code2bioinformatics.github.io/LLM2Bio/#whole) for **46,189 measured locations** across five sampling days. Outside the two windows, the renderer connects nearby points using model-supplied motion fields at 0.1-day intervals. Branches illustrate a continuity assumption. The separate tissue sections cannot establish lineage.
+
+| View | Films | Reproducible inputs |
+| --- | --- | --- |
+| Two moving windows | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths-4k.mp4) | [Paths and parent choices](pipelines/dynamics/paths/) |
+| Whole section | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [GIF](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.gif) | [Motion fields and rendering rules](pipelines/dynamics/fields/) |
 
 The separate T19 test hides three of these sections. Its score measures how well the reader reconstructed their spatial distributions from the two endpoints.
 
@@ -97,6 +102,8 @@ python pipelines/layers/replay.py
 python pipelines/atlas/replay.py
 python pipelines/dynamics/replay.py
 python pipelines/dynamics/particles.py
+python pipelines/dynamics/paths.py
+python pipelines/dynamics/whole.py
 ```
 
 For an end-to-end example, the following command downloads four filtered 10x archives (63.3 MB), checks their hashes, builds the original splits, writes 28 English input pages and compares the recorded predictions with local controls. Choose a fresh output folder outside the checkout.

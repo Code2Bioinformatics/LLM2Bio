@@ -33,13 +33,19 @@ def nearest_slots(advected, targets, free, pending):
     Final comparisons use distance, then the earlier and later integer indices.
     """
     old, later = np.flatnonzero(free), np.flatnonzero(pending)
+    primary = np.full(len(free), -1, int)
+    child = np.full(len(free), -1, int)
+    if not len(later):
+        return primary, child
+    if len(later) > 2*len(old):
+        raise ValueError("At most one continuation and one branch per source")
+    pending = pending.copy()
     tree = cKDTree(advected[old])
-    dist, idx = tree.query(targets[later], k=min(48, len(old)))
+    # Request a rank array to preserve the neighbor axis for a single source.
+    dist, idx = tree.query(targets[later], k=np.arange(1, min(48, len(old))+1))
     src = old[idx.ravel()]
     dst = np.repeat(later, idx.shape[1])
     order = np.lexsort((dst, src, dist.ravel()))
-    primary = np.full(len(free), -1, int)
-    child = np.full(len(free), -1, int)
     for i, j in zip(src[order], dst[order]):
         if primary[i] < 0 and pending[j]:
             primary[i] = j

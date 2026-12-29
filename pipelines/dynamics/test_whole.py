@@ -23,6 +23,18 @@ class WholeTests(unittest.TestCase):
         cls.renderer = whole.Renderer(cls.player)
         cls.windows = [(paths.records(name), paths.tree(name)) for name in ("wall", "rim")]
 
+    def test_small_and_fully_reserved_windows(self):
+        x = np.array([[0., 0.]])
+        y = np.array([[1., 0.], [2., 1.]])
+        free, pending = np.ones(1, bool), np.ones(2, bool)
+        p, c = whole.nearest_slots(x, y, free, pending)
+        self.assertEqual((p.tolist(), c.tolist()), ([0], [1]))
+        self.assertTrue(pending.all())
+        p, c = whole.nearest_slots(x, y, ~free, ~pending)
+        self.assertEqual((p.tolist(), c.tolist()), ([-1], [-1]))
+        with self.assertRaisesRegex(ValueError, "one branch"):
+            whole.nearest_slots(x, y, ~free, pending)
+
     def test_browser_rows_cover_each_source_and_target_once(self):
         asset = Path(__file__).resolve().parents[2] / "docs/assets/whole-data.js"
         name, text = asset.read_text(encoding="ascii").strip().split("=", 1)

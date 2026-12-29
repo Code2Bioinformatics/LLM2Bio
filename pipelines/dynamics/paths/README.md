@@ -55,13 +55,15 @@ r = (t - s) / (b - s)
 child(t) = (1 - r) * P(t) + r * Y + 4 * r * (1 - r) * bend * n
 ```
 
-The child starts at the parent's center with zero radius and grows linearly
-to full size over five ticks. The replay reproduces every measured endpoint
-exactly at the stored display precision.
+The child starts at the parent's center with zero radius. Its displayed area
+grows linearly over five ticks while its radius follows the square root of that
+fraction. The replay reproduces every measured endpoint at the stored display
+precision. The 24 fps film samples three frames per tick, including a final
+frame on day 20. These 541 frames use the same curves as the interactive view.
 
 Run the [replay and checks](../paths.py) from the repository root.
 
 ```sh
 python pipelines/dynamics/paths.py
-python -m unittest pipelines.dynamics.test_paths
+python -m unittest pipelines.dynamics.test_paths pipelines.dynamics.test_branches
 ```

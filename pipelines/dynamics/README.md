@@ -1,6 +1,7 @@
 # Replay T19 from aggregate spatial maps
 
-For the five-section movie, see the [0.1-day displacement fields](fields/).
+For the five-section movie, see the [local branching paths](paths/) and
+[whole-section displacement fields](fields/).
 The experiment below instead tests whether two endpoints suffice to
 reconstruct the three intermediate distributions.
 
