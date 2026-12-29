@@ -49,8 +49,11 @@ T01, T19 and the T21A grid experiment share five sections from
 at 2, 5, 10, 15 and 20 days after injury. Selection and spatial filtering followed
 the [Figure 3 notebook](https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/tutorial/03_ARTISTA_dynamics.ipynb)
 from [Peng et al. (2026)](https://doi.org/10.1038/s41592-026-03010-3), retaining
-46,189 cells. The project video illustrates these aggregated maps. LLM2Bio
-did not run stVCR or use its fitted trajectories.
+46,189 cells. The scored T19 replay uses aggregate maps. The separate
+[five-section film](pipelines/dynamics/fields/) uses quantized display
+coordinates, grouped labels and neighborhood colors from those cells.
+The independent sections contain no tracking labels. LLM2Bio did not
+run stVCR or use its fitted trajectories.
 
 ### Differentiation
 

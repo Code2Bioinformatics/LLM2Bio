@@ -1,0 +1,92 @@
+/* T04 uses the same seven colors on both sides of the divider in either theme. */
+#cortex .cx-figure{background:#060e1b;color:#f2f6ff;border:1px solid #243245;border-radius:12px;overflow:hidden}
+#cortex .cx-field{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:2.05;
+  background:radial-gradient(ellipse 64% 85% at 52% 57%,#142439,transparent),
+             radial-gradient(#8cbce420 .7px,transparent .9px) center/19px 19px;
+}
+#cortex .cx-map{position:absolute;inset:0;overflow:hidden}
+#cortex .cx-reference{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#cortex .cx-model{clip-path:inset(0 0 0 var(--split))}
+#cortex .cx-map svg{
+  position:absolute;top:50%;left:50%;height:auto;width:100%;aspect-ratio:1;
+  transform:translate(-50%,-50%);transition:width .55s cubic-bezier(.25,.78,.25,1)
+}
+#cortex .cx-field.cx-fit .cx-map svg{width:46.5%}
+#cortex .cx-common{transition:opacity .32s}
+#cortex .cx-field.cx-diff .cx-common{opacity:.105}
+#cortex .cx-field::before,#cortex .cx-field::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1
+}
+#cortex .cx-field::before{background:linear-gradient(180deg,#050d1d73,transparent 15%,transparent 90%,#050d1d45)}
+#cortex .cx-field::after{box-shadow:inset 0 0 30px #02091b40}
+#cortex .cx-labels{
+  position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;
+  padding:clamp(12px,2vw,24px);z-index:2;pointer-events:none
+}
+#cortex .cx-labels span{
+  padding:8px 13px;border:1px solid #c5e9ff48;border-radius:6px;
+  background:#061122eb;color:#f3f8ff;line-height:1.3;letter-spacing:.02em;
+  font-size:clamp(12px,1vw,15px);font-weight:700;transition:opacity .18s
+}
+#cortex .cx-divider{
+  position:absolute;left:var(--split);top:0;bottom:0;width:2px;transform:translateX(-50%);background:white;
+  pointer-events:none;z-index:3;box-shadow:0 0 0 1px #03122640,0 0 12px #020b1d90
+}
+#cortex .cx-divider svg{
+  position:absolute;width:46px;height:46px;top:50%;left:50%;transform:translate(-50%,-50%);
+  background:#f5fcff;box-shadow:0 2px 13px #00122360;border-radius:50%;
+  fill:none;stroke:#081629;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:box-shadow .2s
+}
+#cx-reveal[type=range]{
+  position:absolute;inset:0;width:100%;height:100%;z-index:4;opacity:0;
+  margin:0;outline:none;cursor:ew-resize;touch-action:pan-y
+}
+#cx-reveal::-webkit-slider-thumb{width:1px;height:100%;margin:0}
+#cx-reveal::-webkit-slider-runnable-track{height:100%}
+#cx-reveal::-moz-range-thumb{width:1px}
+#cx-reveal:focus-visible+.cx-divider svg,#cx-reveal:active+.cx-divider svg{box-shadow:0 0 0 3px #031831,0 0 0 6px #86fce3}
+#cortex .cx-figure figcaption,#cortex .cx-legend,#cortex .cx-legend span,#cortex .cx-actions,#cortex .cx-actions button{
+  display:flex;align-items:center;justify-content:center
+}
+#cortex .cx-figure figcaption{
+  justify-content:space-between;gap:15px 24px;flex-wrap:wrap;padding:14px clamp(12px,2vw,26px);
+  border-top:1px solid #adcbf32a;background:#091421
+}
+#cortex .cx-legend{gap:9px clamp(12px,1.4vw,23px);flex-wrap:wrap;font-size:13px;font-weight:630}
+#cortex .cx-legend span{gap:7px}
+#cortex .cx-legend i{border-radius:50%;width:10px;height:10px;box-shadow:0 0 9px color-mix(in srgb,currentColor 28%,transparent);background:currentColor}
+#cortex .cx-actions{gap:4px}
+#cortex .cx-actions button{
+  gap:7px;padding:10px 11px;font-size:13px;font-weight:670;line-height:1.25;
+  color:#cbd8eb;white-space:nowrap;border-radius:6px;min-height:40px
+}
+#cortex .cx-actions button[aria-pressed=true]{background:#82f3dc22;color:#86fce3}
+#cortex .cx-actions button:focus-visible{outline-color:#82f3dc;outline-offset:0}
+#cortex .cx-actions button:hover{background:#c1deff17;color:white}
+#cortex .cx-actions svg{height:17px;width:17px}
+@media(max-width:1050px){
+  #cortex .cx-field{aspect-ratio:1.6}
+  #cortex .cx-field.cx-fit .cx-map svg{width:59%}
+  #cortex .cx-figure figcaption{flex-direction:column;gap:8px;padding:18px 8px 10px}
+}
+@media(max-width:670px){
+  #cortex .cx-field{aspect-ratio:.94}
+  #cortex .cx-map svg{width:128%}
+  #cortex .cx-field.cx-fit .cx-map svg{width:95%}
+  #cortex .cx-divider svg{height:37px;width:37px}
+  #cortex .cx-labels span{padding:6px 9px;font-size:11.5px}
+  #cortex .cx-actions{width:100%;gap:2px;justify-content:space-around}
+  #cortex .cx-actions button{font-size:11.5px;padding:10px 5px;gap:5px}
+  #cortex .cx-actions svg{width:14px;height:14px}
+  #cortex .cx-legend{gap:8px 11px;font-size:11.5px}
+  #cortex .cx-legend i{width:8px;height:8px}
+  #cortex .cx-legend span{gap:4px}
+}
+@media(max-width:395px){
+  #cortex .cx-actions button{flex-direction:column;gap:6px;flex:1;padding-inline:1px}
+  #cortex .cx-figure figcaption{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #cortex .cx-map svg,#cortex .cx-common,#cortex .cx-labels span{transition:none}
+}

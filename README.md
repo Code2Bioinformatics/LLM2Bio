@@ -1,13 +1,13 @@
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/">
-    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read spatial biology? A point rendering of the mouse brain reconstructed in task T18.">
+    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read spatial and single-cell biology? Five measured sections of an axolotl brain.">
   </a>
 </p>
 
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/"><strong>Project page</strong></a>
   &nbsp; · &nbsp;
-  <a href="reports/METHODS.md"><strong>Study design</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf"><strong>Research brief</strong></a>
   &nbsp; · &nbsp;
   <a href="reports/RESULTS.md"><strong>23 results</strong></a>
   &nbsp; · &nbsp;
@@ -24,9 +24,23 @@ Can a multimodal language model read a tissue map, order cells in time or fill i
 
 In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
 
-[Rotate the mouse brain](https://code2bioinformatics.github.io/LLM2Bio/#top) · [Watch tissue dynamics](https://code2bioinformatics.github.io/LLM2Bio/#dynamics) · [Inspect the 217 spatial bins](https://code2bioinformatics.github.io/LLM2Bio/#resolution)
+[Rotate the mouse brain](https://code2bioinformatics.github.io/LLM2Bio/#volume) · [Watch tissue dynamics](https://code2bioinformatics.github.io/LLM2Bio/#motion) · [Inspect the 217 spatial bins](https://code2bioinformatics.github.io/LLM2Bio/#resolution)
 
-<sub>Cover derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, [2017 annotation](https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd). See [Wang et al.](https://doi.org/10.1016/j.cell.2020.04.007) and the [terms for research use](SOURCES.md#allen-mouse-brain-ccfv3).</sub>
+<sub>Cover and motion study derived from [ARTISTA](SOURCES.md#artista), [Wei et al., Science](https://doi.org/10.1126/science.abp9444). Each sampling day uses a different section.</sub>
+
+## A cell-level view of brain regeneration
+
+The [interactive movie](https://code2bioinformatics.github.io/LLM2Bio/#motion) starts with **46,189 measured cell locations** across five days. A multimodal model supplied local displacements and blending weights every 0.1 days. Inspect all 181 frames with the magnifier, highlight a cell group or switch to a marker map. The 176 reconstructed frames illustrate possible changes in tissue organization. They cannot establish the path of a living cell.
+
+[1080p MP4](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.mp4) · [4K MP4](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [Animated GIF](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.gif) · [Original model outputs and replay](pipelines/dynamics/fields/)
+
+The separate T19 test hides three of these sections. Its score measures how well the reader reconstructed their spatial distributions from the two endpoints.
+
+## The 23 tasks
+
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#all-tasks"><img src="docs/assets/LLM2Bio-23-tasks.png" width="100%" alt="All 23 illustrated tasks, from ordering sections and finding variable genes to reconstructing anatomy and estimating mixture fractions."></a>
+
+[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-23-tasks.png) · [Compare cortical layers](https://code2bioinformatics.github.io/LLM2Bio/#cortex) · [Image credits and data terms](SOURCES.md)
 
 ## Selected findings
 
@@ -36,8 +50,8 @@ In one experiment, we asked for the cortical layer of the same 192 spots twice. 
 | [T12](pipelines/temporal/) · Time-variable genes | Spearman ρ ↑ | 0.8437 | 0.8521 | Direct effect size on the second 96-gene panel |
 | [T14](pipelines/layers/) · Cortical layers | Macro F1 ↑ | 0.8043 | 0.6739 | Same reader with the table alone |
 | [T18](pipelines/atlas/) · Known-order 3D reconstruction | Internal Dice ↑ | 0.8583 | 0.8582 | Distance interpolation on 112 hidden planes |
-| [T19](benchmarks/t19/) · Intermediate tissue maps | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
-| [T21](benchmarks/t21/) · Expression super-resolution | Error reduction ↑ | 0.4902 | 0.5436 | Spatially blocked ridge regression |
+| [T19](pipelines/dynamics/) · Intermediate tissue maps | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
+| [T21](pipelines/osmfish/) · Expression super-resolution | Error reduction ↑ | 0.4902 | 0.5436 | Spatially blocked ridge regression |
 | [T23](pipelines/pbmc/) · Cell mixture fractions | RMSE ↓ | 0.0689 | 0.0852 | Fixed-size Poisson fit on 120 artificial mixtures |
 
 Arrows indicate the preferred direction. Each row uses the same evaluation cases for both columns. Supervision, assumptions and inputs vary by task. The [complete table](reports/RESULTS.md) includes ties and unfavorable results. The [CSV](docs/results.csv) retains unrounded scores.
@@ -64,19 +78,25 @@ After installation, these commands work offline without credentials.
 
 ## Replay a study
 
-The [methods](reports/METHODS.md) explain all 23 tasks. Four pipelines expose additional steps behind selected results.
+The [methods](reports/METHODS.md) explain all 23 tasks. Seven pipelines expose additional steps behind selected results.
 
 | Pipeline | What it reconstructs | Starting point |
 | :--- | :--- | :--- |
+| [Section ordering](pipelines/sections/) | T01, exact ordering and pairwise accuracy across six study cohorts | 145 reader responses and 39 diagnostic rule outputs |
 | [Temporal ordering and genes](pipelines/temporal/) | T02 and T12, paired comparisons and experiment resampling | Anonymous ranks and recorded resampling combinations |
 | [Cortical layers](pipelines/layers/) | T14, all spot transitions, boundary errors and section means | 192 paired label records |
 | [Atlas](pipelines/atlas/) | T18, volumetric Dice for each brain region | Three volumes of six binary masks |
+| [Tissue dynamics](pipelines/dynamics/) | T19, spatial errors and day assignment | Spatial grids and recorded predictions |
+| [Mouse cortex](pipelines/osmfish/) | T21 and T22, known-total allocation and masked detection | Public osmFISH file and recorded answers |
 | [Purified blood](pipelines/pbmc/) | T06B and T23, sample splits, predictions and fitted controls | Four public 10x archives and recorded answers |
 
 ```sh
+python pipelines/sections/replay.py
 python pipelines/temporal/run.py --check
 python pipelines/layers/replay.py
 python pipelines/atlas/replay.py
+python pipelines/dynamics/replay.py
+python pipelines/dynamics/particles.py
 ```
 
 For an end-to-end example, the following command downloads four filtered 10x archives (63.3 MB), checks their hashes, builds the original splits, writes 28 English input pages and compares the recorded predictions with local controls. Choose a fresh output folder outside the checkout.

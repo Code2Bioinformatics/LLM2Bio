@@ -8,8 +8,8 @@
   <meta name="description" content="Explore 23 spatial and single-cell biology tasks with a general-purpose multimodal model. Inspect the 3D reconstruction, compare inputs and verify the scores.">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LLM2Bio | Can a generalist model read spatial biology?">
-  <meta property="og:description" content="23 tasks, matched comparisons and a 3D reconstruction you can explore.">
+  <meta property="og:title" content="LLM2Bio | Can a Generalist Model Read Spatial and Single-Cell Biology?">
+  <meta property="og:description" content="Follow 181 frames of brain regeneration, compare cortical maps and explore 23 spatial and single-cell studies.">
   <meta property="og:url" content="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png">
   <meta property="og:image:width" content="1200">
@@ -21,6 +21,10 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="life.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="cortex.css">
+  <link rel="stylesheet" href="flow.css">
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
@@ -30,9 +34,15 @@
   <script defer src="app.js"></script>
   <script defer src="gallery.js"></script>
   <script defer src="hero.js"></script>
+  <script defer src="assets/particles.js"></script>
+  <script defer src="life.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="cortex.js"></script>
+  <script defer src="flow.js"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="save-movie" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
   <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h6"/></symbol>
@@ -49,7 +59,7 @@
   <div class="wrap head">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">LLM2Bio</a>
     <nav aria-label="Main" id="nav">
-      <a href="#gallery">Task gallery</a><a href="#motion">In motion</a><a href="#explore">3D lab</a><a href="#results">Results</a>
+      <a href="#gallery">Task gallery</a><a href="#motion">In motion</a><a href="#explore">Interactive lab</a><a href="#results">Results</a>
     </nav>
     <div class="tools">
       <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="LLM2Bio on GitHub"><svg><use href="#git"/></svg></a>
@@ -71,10 +81,10 @@
     <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
     <div class="paper-links">
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
-      <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>In motion</a>
+      <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell movie</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
       <a href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
-      <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md"><svg><use href="#paper"/></svg>Methods <svg><use href="#ext"/></svg></a>
+      <a href="LLM2Bio-brief.pdf"><svg><use href="#paper"/></svg>Brief <small>PDF</small></a>
     </div>
     <figure class="paper-sequence" aria-label="Axolotl brain regeneration after injury. Select a day to inspect the measured section.">
       <a href="#motion"><img src="assets/gallery/day-2.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 2</a>
@@ -125,11 +135,53 @@
     <div class="wrap">
       <div class="kicker">02 &nbsp; / &nbsp; In motion</div>
       <div class="rowhead">
-        <h2>A regenerating brain <em>over time.</em></h2>
-        <div class="tools-board"><a href="assets/gallery-motion.gif" download class="line-button">GIF <svg><use href="#ext"/></svg></a><a href="assets/gallery-motion.mp4" download class="line-button">MP4 <svg><use href="#ext"/></svg></a></div>
+        <h2>A regenerating brain <em>in motion.</em></h2>
+        <div class="tools-board flow-files" aria-label="Download the animation">
+          <a class="line-button" href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
+          <a class="line-button" href="assets/cell-flight-4k.mp4" download="LLM2Bio-4K.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>4K</span></a>
+          <a class="line-button" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">GIF <svg><use href="#ext"/></svg></a>
+        </div>
       </div>
-      <p class="motion-copy">Five axolotl brain sections, collected between days 2 and 20. The model saw the first and last maps. Can it fill in the three missing days?</p>
-      <article id="story">
+      <p class="motion-copy">Five sections of an axolotl forebrain show how the tissue changes after injury. The model read all five and estimated local motion every 0.1 days. Move the lens to inspect individual dots.</p>
+      <article id="flow" aria-label="Interactive reconstruction of axolotl brain regeneration">
+        <div class="flow-tools">
+          <span class="flow-source">ARTISTA <i></i> Axolotl forebrain</span>
+          <div class="flow-opts">
+            <select id="flow-shade" aria-label="Color cells by">
+              <option>Cell annotation</option><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option>
+            </select>
+            <button id="flow-magnify" aria-pressed="true" title="Toggle magnifier"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg>3× lens</button>
+            <button id="flow-arrows" aria-pressed="false" title="Show the 12 regional displacements from the start of the interval"><svg viewBox="0 0 24 24"><path d="M3 15C11 15 10 6 19 6M14 2l5 4-4 5M7 21c7 0 9-6 14-6"/></svg>Vectors</button>
+            <button id="flow-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+        <div class="field-window">
+          <div class="flow-lead"><span>Day after injury</span><strong id="flow-date">2.0</strong><b id="flow-origin">Measured section</b><small id="flow-caption">7,668 cells</small></div>
+          <canvas id="flow-screen" tabindex="0" aria-label="Moving cell map. Point or tap to move the lens. Use the arrow keys to step through frames and the space bar to play."></canvas>
+          <div class="flow-magnifier" id="lens-readout"><canvas id="flow-micro" aria-label="Three times magnification of the selected area"></canvas><span id="lens-text">3× detail</span></div>
+          <div class="flow-key" id="flow-key"></div>
+        </div>
+        <div class="flow-controls">
+          <div class="transport">
+            <button id="flow-back" aria-label="Previous frame" title="Previous 0.1 day"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14-9 7 9 7z"/></svg></button>
+            <button id="flow-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></svg></button>
+            <button id="flow-forward" aria-label="Next frame" title="Next 0.1 day"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+          </div>
+          <div class="scrub">
+            <input id="flow-seek" type="range" min="20" max="200" step="1" value="20" aria-label="Time after injury in 0.1-day increments">
+            <div id="flow-marks" aria-label="Measured sections"></div>
+          </div>
+          <div class="flow-pace"><output for="flow-seek" id="flow-number">001 / 181</output>
+            <select id="flow-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          </div>
+        </div>
+      </article>
+      <div class="motion-note"><p>Each dot represents a cell from one of five separate sections. The 176 intervening frames show estimated motion. No cell was tracked across days.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/fields">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
+      <div class="credit">ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; Sampling days follow the <a href="https://github.com/QiangweiPeng/stVCR/blob/main/tutorial/03_ARTISTA_dynamics.ipynb">stVCR example</a>. LLM2Bio generated the fields independently.</div>
+      <button class="grid-toggle" id="grid-toggle" aria-expanded="false" aria-controls="old-grid"><span>Compare with the two-endpoint experiment</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+      <div id="old-grid" hidden>
+        <p class="motion-copy">For this separate test, the model saw only days 2 and 20. Compare its estimates for days 5, 10 and 15 with the measured distributions at the original spatial resolution.</p>
+        <article id="story">
         <div class="film">
           <div class="framehead"><div class="view-meta"><i></i> Measured tissue</div><span id="daycount"></span></div>
           <div id="tissues" role="img" aria-label="Annotated axolotl forebrain cells by observation day"></div>
@@ -149,8 +201,9 @@
         </div>
         <div class="clock-control"><button id="auto" class="ic" aria-label="Pause animation"></button><div id="daystrip"></div></div>
       </article>
-      <div class="motion-note"><p>Each day comes from a different tissue section. The frames show separate observations and estimates. They cannot trace individual cells.</p><a class="inline" href="#dynamics">Watch the 34-second study <svg><use href="#arrow"/></svg></a></div>
+      <div class="motion-note"><p>Each day comes from a different tissue section. This comparison evaluates spatial distributions.</p><a class="inline" href="#dynamics">Watch the 34-second study <svg><use href="#arrow"/></svg></a></div>
       <div class="credit">T19 &nbsp; / &nbsp; ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics">Reproduce the four signal maps</a></div>
+    <div class="tools-board"><a href="assets/gallery-motion.gif" download class="line-button">Grid GIF</a><a href="assets/gallery-motion.mp4" download class="line-button">Grid MP4</a></div></div>
     </div>
   </section>
 
@@ -161,8 +214,9 @@
       <button id="ctab" role="tab" aria-selected="true" aria-controls="volume">3D brain</button>
       <button id="atab" role="tab" aria-selected="false" aria-controls="atlas">Cross sections</button>
       <button id="btab" role="tab" aria-selected="false" aria-controls="stack">Serial sections</button>
+      <button id="xtab" role="tab" aria-selected="false" aria-controls="cortex">Cortical layers</button>
       <button id="mtab" role="tab" aria-selected="false" aria-controls="markers">Gene maps</button>
-      <button id="dtab" role="tab" aria-selected="false" aria-controls="dynamics">Tissue dynamics</button>
+      <button id="dtab" role="tab" aria-selected="false" aria-controls="dynamics">Timing test</button>
       <button id="stab" role="tab" aria-selected="false" aria-controls="resolution">Super-resolution</button>
     </div>
     <div class="stage">
@@ -218,6 +272,37 @@
         <div class="figure-note"><p>Here the order is shown. In a separate test the reader saw shuffled maps and had to recover the published sequence.</p><a class="inline" href="#t20">Study details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Adapted from <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas, Zhuang-ABCA-1</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.1038/s41586-023-06808-9">Zhang et al., Nature</a>.</div>
       </article>
+      <article hidden role="tabpanel" id="cortex" aria-labelledby="xtab">
+  <div class="stage-head"><h3>Where do the cortical layers meet?</h3><span class="tag">T04 &nbsp; / &nbsp; Human DLPFC</span></div>
+  <p id="cx-guide">Drag the divider or use the arrow keys to compare the annotated layers with the model’s boundaries. Each dot marks the same spot on both maps.</p>
+  <figure class="cx-figure">
+    <div class="cx-field" style="--split:50%">
+      <div class="cx-map cx-reference" aria-hidden="true"></div>
+      <div class="cx-map cx-model" aria-hidden="true"></div>
+      <div class="cx-labels" aria-hidden="true"><span>Reference</span><span>Model</span></div>
+      <input id="cx-reveal" type="range" min="0" max="100" step="1" value="50" aria-label="Reveal the reference map from the left" aria-describedby="cx-guide">
+      <div class="cx-divider" aria-hidden="true">
+        <svg viewBox="0 0 36 36"><path d="M14 13l-5 5 5 5M22 13l5 5-5 5"/></svg>
+      </div>
+    </div>
+    <figcaption>
+      <div class="cx-legend" aria-label="Cortical layers and white matter"></div>
+      <div class="cx-actions">
+        <button type="button" id="cx-sweep" aria-controls="cx-reveal">
+          <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg><span>Sweep</span>
+        </button>
+        <button type="button" id="cx-fit" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>Full section
+        </button>
+        <button type="button" id="cx-diff" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="6.5"/><circle cx="15" cy="12" r="6.5"/></svg>Differences
+        </button>
+      </div>
+    </figcaption>
+  </figure>
+  <div class="figure-note"><p>The model drew one polygon per region from gene expression maps. On this section, its labels differed from the reference at <b>836 of 4,221 spots</b>. Select Differences to see where.</p><a class="inline" href="#t04">Study details <svg><use href="#arrow"/></svg></a></div>
+  <div class="credit">Human prefrontal cortex from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> Spot positions from <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a> and layer annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Five unlabeled spots are omitted.</div>
+</article>
       <article hidden role="tabpanel" id="markers" aria-labelledby="mtab">
         <div class="stage-head"><h3>Four genes in the same tissue</h3><span class="tag">T21 + T22 &nbsp; / &nbsp; osmFISH</span></div>
         <p>Switch genes to see where the measured signal concentrates in mouse somatosensory cortex. Each map contains the same 4,363 distinct locations.</p>
@@ -249,7 +334,7 @@
         <div class="stage-head"><h3>Can two days reveal the days between?</h3><span class="tag">T19 &nbsp; / &nbsp; ARTISTA</span></div>
         <p>Days 2 and 20 were visible. Days 5, 10 and 15 were hidden. Watch how the estimates change when measured cell density becomes available.</p>
         <video id="movie" preload="none" controls playsinline poster="assets/poster.jpg" aria-label="Animation comparing predicted and measured spatial distributions"><source src="assets/dynamics.mp4" type="video/mp4"><track src="assets/dynamics.vtt" kind="captions" label="English" srclang="en">Your browser cannot play this video.</video>
-        <div class="figure-note"><p>The endpoint mean matched the measured maps about as closely as the model. With measured density at intermediate times, the model recovered the correct order in all three repeats.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="figure-note"><p>The endpoint mean matched the measured maps about as closely as the model. In a separate test with measured intermediate cell counts, the correct order ranked first for expression rates in all three runs. Linear interpolation also ranked it first.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Axolotl telencephalon regeneration, <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a>. Separate tissue sections at each time point cannot trace individual cells.</div>
       </article>
       <article hidden role="tabpanel" id="resolution" aria-labelledby="stab">

@@ -1,5 +1,9 @@
 # Replay T19 from aggregate spatial maps
 
+For the five-section movie, see the [0.1-day displacement fields](fields/).
+The experiment below instead tests whether two endpoints suffice to
+reconstruct the three intermediate distributions.
+
 [Study methods](../../reports/METHODS.md#t19-spatial-dynamics) · [Source and attribution](../../SOURCES.md#artista) · [Published contributions](../../src/llm2bio/data/evidence/t19.json)
 
 The reader saw maps from days 2 and 20 and estimated three missing dates.
