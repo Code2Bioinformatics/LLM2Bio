@@ -19,7 +19,7 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hero.css">
+  <link rel="stylesheet" href="hero.css?v=paper1">
   <link rel="stylesheet" href="gallery.css">
   <link rel="stylesheet" href="life.css">
   <link rel="stylesheet" href="viewer.css">
@@ -86,6 +86,7 @@
     <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal model on <b>23 tasks</b>, from ordering cells in time and mapping tissue layers to reconstructing missing sections of a mouse brain.</p>
     <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
     <div class="paper-links">
+      <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the paper and supplementary information, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
@@ -425,7 +426,7 @@ llm2bio demo t14</code></pre>
     </div>
   </section>
   <section id="cite" class="wrap part twocol">
-    <div><div class="kicker">07 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>This is an exploratory software release. Please also cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div><div class="kicker">07 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>Read the manuscript <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a>. Please cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
       <pre><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},

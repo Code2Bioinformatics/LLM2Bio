@@ -35,6 +35,15 @@
 .paper-links svg{width:16px;height:16px}
 .paper-links svg+svg{width:13px;height:13px;color:var(--muted)}
 .paper-links small{font-size:10px;color:var(--dim);letter-spacing:.05em;text-transform:uppercase}
+.paper-links #manuscript-link small{color:inherit;letter-spacing:.035em;border-left:1px solid #ffffff66;padding-left:9px}
+@media(min-width:921px) and (max-width:1070px){
+ .paper-links{gap:9px}
+ .paper-links a{padding-inline:15px;gap:7px}
+}
+@media(min-width:761px) and (max-width:880px){
+ #top .paper-links a{padding-inline:12px}
+ #top .paper-links small{display:none}
+}
 .paper-sequence{display:grid;grid-template-columns:repeat(5,1fr);margin:23px auto 0;max-width:1020px}
 .paper-sequence a{display:block;min-width:0;position:relative;font:500 12px/1.3 var(--mono);color:var(--muted)}
 .paper-sequence img{display:block;margin:0 auto 14px;width:89%;height:auto;mix-blend-mode:screen;transition:transform .35s}
@@ -66,9 +75,8 @@
  .paper-badge span::before{margin-right:6px}
  #paper-title{font-size:clamp(31px,7.9vw,51px);margin:23px auto 16px;line-height:1.08}
  .paper-abstract{font-size:15px}
- .paper-links{margin:18px auto 0;max-width:467px}
- .paper-links a{min-height:41px;font-size:13px;padding:0 14px;gap:6px}
- .paper-links a:first-child,.paper-links a:nth-child(2){min-width:37%}
+ .paper-links{margin:18px auto 0;max-width:467px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .paper-links a{min-height:41px;font-size:13px;padding:0 5px;gap:6px;white-space:nowrap}
  .paper-links small{display:none}
  .paper-byline{margin-top:13px;font-size:14px}
  .paper-sequence{margin-top:28px}
@@ -80,11 +88,14 @@
 }
 @media(max-width:480px){
  #paper-title{font-size:7.55vw;line-height:1.14}
- .paper-links a{font-size:12px;padding-inline:11px}
+ .paper-links a{font-size:12px;padding-inline:3px;gap:4px}
+ .paper-links svg{width:14px;height:14px}
  .paper-abstract{font-size:14px;line-height:1.62}
  .paper-links svg+svg{display:none}
 }
 @media(max-width:365px){
+ #top .paper-links a{font-size:11.5px;padding-inline:2px;gap:3px}
+ #top .paper-links a:not(:first-child) svg{display:none}
  .paper-lockup{gap:8px;font-size:25px}
  .paper-seal{width:33px;height:33px;flex:none}
  .paper-seal img{width:26px;height:26px}

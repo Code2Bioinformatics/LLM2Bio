@@ -7,6 +7,8 @@
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/"><strong>Project page</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf"><strong>Paper · 71 pages</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf"><strong>Research brief</strong></a>
   &nbsp; · &nbsp;
   <a href="reports/RESULTS.md"><strong>23 results</strong></a>
@@ -21,6 +23,8 @@
 # LLM2Bio
 
 Can a multimodal language model read a tissue map, order cells in time or fill in missing anatomy? **LLM2Bio** tests these questions with small, inspectable experiments in spatial transcriptomics and single-cell biology.
+
+**[A general-purpose language model reads cells and maps tissues](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf)** is the current discussion manuscript. The 11-page article presents 20 analyses. Its [60-page supplement](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf#page=12) includes three additional experiments, bringing the project total to 23. [Download the combined PDF](https://github.com/Code2Bioinformatics/LLM2Bio/raw/refs/heads/main/docs/manuscript.pdf).
 
 In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
 
