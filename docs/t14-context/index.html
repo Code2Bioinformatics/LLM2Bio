@@ -16,7 +16,7 @@
 <header class="wrap mast">
   <a class="brand" href="../"><img src="../assets/mark.svg" width="34" height="34" alt="">LLM2Bio</a>
   <nav aria-label="On this page">
-    <a href="#scores">Inputs</a><a href="#compare">Compare</a><a href="#spots">Spots</a><a href="#methods">Methods</a>
+    <a href="#scores">Inputs</a><a href="#compare">Compare</a><a href="#markers">Markers</a><a href="#spots">Spots</a><a href="#methods">Methods</a>
   </nav>
   <button type="button" class="ic" id="theme" aria-label="Switch colour theme">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
@@ -133,10 +133,52 @@
           <p class="caption">The last two rows regroup the same spots. A boundary spot has at least one of its six nearest neighbours in another layer. D2 has a combined L2/3 annotation. WM denotes white matter.</p>
         </div>
       </section>
+      <section class="subblock" id="markers">
+        <div class="kicker">04 &nbsp; / &nbsp; Post hoc marker check</div>
+        <h2>Is the <em>top marker score</em> enough?</h2>
+        <p class="intro-text">The prompt linked seven marker modules to layers. Choosing the highest eligible score got <b>103/192</b> spots right from the table and <b>111/192</b> from the corresponding grid cells. The first module won ties. Only B and D received these grids.</p>
+        <div class="card">
+          <h3>Where did the correct layer rank first?</h3>
+          <p class="caption" id="marker-caption">The groups below use the reference label and include all tied maxima.</p>
+          <div id="marker-groups"></div>
+          <p class="caption" id="marker-note"></p>
+        </div>
+        <div class="insights">
+          <div>
+            <h3>More chances to correct an error</h3>
+            <p>Across all passes, 54 spots had the correct layer in neither set of maxima. Adding the aligned map corrected <b>34/75</b> table errors here and <b>32/67</b> elsewhere. Of the 24 net gains here, 21 came from donor 1 and three from donor 2.</p>
+          </div>
+          <div>
+            <h3>How far can a weighted average go?</h3>
+            <p>Even with the correct answers, choosing a weight separately for each spot covers at most <b>139/192</b>. B and D each got at least 159 right in every pass. This rules out that shortcut. The model also saw many other features. <a class="example-link" href="markers.pdf" download="T14-markers.pdf">See the full check (PDF)</a></p>
+          </div>
+        </div>
+        <div class="aside-note">
+          <span>Of those 54 spots, 18 improved with the map, five declined and 31 tied in the number of correct readings.</span>
+          <button type="button" id="neither" disabled>Inspect the 54 spots · I − A ↗</button>
+        </div>
+      </section>
       <section class="subblock" id="spots">
-        <div class="kicker">04 &nbsp; / &nbsp; Exploratory spot analysis</div>
+        <div class="kicker">05 &nbsp; / &nbsp; Exploratory spot analysis</div>
         <h2>Follow a <em>single spot.</em></h2>
         <p class="intro-text">Each symbol represents one spot. Shape shows the change in its number of correct readings. Two inputs can yield the same number of correct readings with different layer labels. Select a symbol or choose its code to see all 15 predictions.</p>
+        <div class="atlas-tools" id="atlas-tools" hidden>
+          <label>Reference at maximum · spot view only
+            <select id="peak-filter">
+              <option value="all">All spots</option>
+              <option value="both">Both table and grid</option>
+              <option value="table_only">Table only</option>
+              <option value="grid_only">Grid only</option>
+              <option value="neither">Neither</option>
+            </select>
+          </label>
+          <div class="shortcuts">
+            <span class="caption">Examples · reset to I − A, all passes</span>
+            <button type="button" data-case="T069">Gain · T069</button>
+            <button type="button" data-case="T172">Loss · T172</button>
+            <button type="button" data-case="T114">Blend · T114</button>
+          </div>
+        </div>
         <div id="spot-filter" role="group" aria-label="Filter by change in correct readings"></div>
         <div class="atlas">
           <div>
@@ -148,11 +190,26 @@
             <div id="detail" aria-live="polite"></div>
           </div>
         </div>
+        <div class="card" id="mix-card" hidden>
+          <div>
+            <p class="tag" id="mix-id"></p>
+            <h3>Mix the two marker scores</h3>
+            <p class="caption">Divide table scores by 100 and grid scores by 9, then apply one weight to all modules. The slider moves in 1% steps. The 139-spot limit considers every weight in between. Recorded predictions stay fixed.</p>
+            <label for="weight">Table weight</label>
+            <input id="weight" type="range" min="0" max="100" step="1" value="50">
+            <div class="between"><span id="grid-weight"></span><span id="table-weight"></span></div>
+            <p id="mix-result" role="status"></p>
+          </div>
+          <div>
+            <div id="mix-table"></div>
+            <p class="caption">★ marks all eligible maxima. The highlighted row is the reference. In donor 2 the L3 code stands for L2/3. L1 and separate L2 are excluded by the original rule.</p>
+          </div>
+        </div>
       </section>
     </div>
   </div>
   <section id="methods" class="wrap block">
-    <div class="kicker">05 &nbsp; / &nbsp; Scope and downloads</div>
+    <div class="kicker">06 &nbsp; / &nbsp; Scope and downloads</div>
     <h2>How to read <em>the evidence.</em></h2>
     <div class="insights">
       <div>
@@ -169,6 +226,7 @@
     <div class="actions">
       <a class="btn accent" href="figures.pdf" download="T14-context.pdf">Five figures <small>PDF</small></a>
       <a class="btn" href="spots.csv" download="T14-spots.csv">Paired predictions <small>CSV</small></a>
+      <a class="btn" href="markers.csv" download="T14-markers.csv">Marker scores <small>CSV</small></a>
       <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/layers/context">Study notes and code ↗</a>
     </div>
     <p class="caption attribution">Measurements from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a>. Reference layers adapted from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou, ADEPT</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Labels were abbreviated and sampled, and display coordinates were normalized and rounded. We used the reference data and saved predictions for scoring.</p>

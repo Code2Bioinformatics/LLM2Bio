@@ -116,6 +116,21 @@ tbody td { font-family: var(--mono); }
 #detail p { margin-top: 7px; }
 .dimmed { color: var(--muted); }
 #detail td, #detail th { padding-inline: 2px; white-space: nowrap; }
+#marker-groups { margin-block: 15px; }
+#marker-groups tr[data-stratum=neither] { background: var(--panel2); }
+.atlas-tools, .shortcuts { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.atlas-tools { justify-content: space-between; margin-bottom: 20px; }
+.shortcuts { gap: 8px; align-items: center; }
+.shortcuts button { font-size: 13px; font-weight: 720; padding: 8px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.shortcuts button:hover { border-color: var(--mint); }
+#mix-card { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); margin-top: 24px; }
+#mix-card h3 { margin-top: 8px; }
+#mix-card label { margin-top: 25px; }
+#weight { width: calc(100% - 14px); margin: 0 7px; }
+#mix-card .between, #mix-result { font-size: 14px; font-weight: 680; }
+#mix-result, #mix-table + p { margin-top: 15px; }
+#mix-table .current { font-weight: bold; color: var(--mint); }
+#mix-table th, #mix-table td { white-space: nowrap; padding-block: 6px; }
 @media (max-width: 1060px) {
   .opening { gap: 30px; }
   .score { grid-template-columns: 1.6fr 2fr repeat(4, 1fr); font-size: 13px; }
@@ -130,6 +145,7 @@ tbody td { font-family: var(--mono); }
 }
 @media (max-width: 880px) {
   .mast .ic { margin-left: 0; }
+  #mix-card { grid-template-columns: minmax(0, 1fr); }
   .opening, .duo, .atlas { grid-template-columns: minmax(0, 1fr); }
   .opening { text-align: center; }
   .opening > div > p { margin-inline: auto; }
@@ -186,6 +202,14 @@ tbody td { font-family: var(--mono); }
   #by-layer th:not(:first-child) { max-width: 44px; }
   #readings table, #detail table { font-size: clamp(10px, 2.85vw, 13px); }
   #readings td, #readings th { padding-inline: 1px; }
+  #marker-groups table, #mix-table table { font-size: clamp(10px, 2.85vw, 13px); }
+  #marker-groups :is(th, td), #mix-table :is(th, td) { padding-inline: 2px; }
+  #marker-groups :is(th, td):not(:first-child) { white-space: nowrap; }
+  #marker-groups tr > :first-child { max-width: 60px; }
+  #marker-groups thead th:not(:first-child) { white-space: normal; }
+  #marker-groups th { line-height: 1.35; }
+  .shortcuts .caption, .atlas-tools label { width: 100%; }
+  .shortcuts button { padding: 8px; font-size: 12px; }
   footer .wrap { flex-wrap: wrap; gap: 8px; }
 }
 @media (max-width: 375px) {

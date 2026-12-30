@@ -27,7 +27,10 @@ function parse(text) {
     if (values.length !== fields.length || !/^[A-Z0-9,]+$/.test(line)) throw Error("Invalid record");
     return Object.fromEntries(fields.map((k, i) => [k, values[i]]));
   });
-  if (new Set(rows.map(r => r.spot)).size !== 192) throw Error("Duplicate spots");
+  const ids = new Set(rows.map(r => r.spot));
+  for (let i = 1; i <= 192; i++) {
+    if (!ids.has("T" + String(i).padStart(3, "0"))) throw Error("Unexpected spot IDs");
+  }
   for (const section of sections) {
     const part = rows.filter(r => r.section === section);
     const allowed = ["L1", "L2", "L3", "L4", "L5", "L6", "WM"].slice(groups.D1.includes(section) ? 0 : 2);
@@ -174,6 +177,86 @@ function showLayers(subset, pair, readings) {
     }).join("") + "</tbody></table>";
 }
 
+const moduleNames = ["L4", "WM", "L1", "L5", "L2", "L6", "L3"];
+
+function attachMarkers(rows, csv) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  const fields = ["spot", ...["table", "grid"].flatMap(src => moduleNames.map((_, i) => src + "_M" + (i + 1)))];
+  if (header !== fields.join(",") || lines.length !== rows.length) throw Error("Incomplete markers");
+  const pending = new Map(rows.map(r => [r.spot, r]));
+  const result = lines.map(line => {
+    const [id, ...raw] = line.split(",");
+    const row = pending.get(id);
+    if (!pending.delete(id) || raw.length !== 14 ||
+        raw.some((v, i) => !/^\d+$/.test(v) || +v > (i < 7 ? 100 : 9))) throw Error("Invalid marker scores");
+    const modules = moduleNames.map((name, i) => ({
+      name, table: +raw[i], grid: +raw[i + 7],
+      allowed: groups.D1.includes(row.section) || !["L1", "L2"].includes(name),
+    }));
+    const eligible = modules.filter(m => m.allowed);
+    const top = src => Math.max(...eligible.map(m => m[src]));
+    const truth = eligible.find(m => m.name === row.reference);
+    const table = top("table"), grid = top("grid");
+    const stratum = truth.table === table ? (truth.grid === grid ? "both" : "table_only")
+      : (truth.grid === grid ? "grid_only" : "neither");
+    return [row, { modules, table, grid, stratum }];
+  });
+  // Attach only after validating the complete, one-to-one join.
+  for (const [row, data] of result) row.markers = data;
+}
+
+function showMarkerGroups(subset, pair, readings) {
+  const [a, , b] = pair;
+  el("marker-note").textContent = `${b} → ${a} · Gains are shown out of ${b} errors and losses out of correct ${b} calls. A dash means no eligible calls. This table follows the filters above.`;
+  const ratio = (x, n) => n ? x + "/" + n : "–";
+  const names = { both: "Both", table_only: "Table only", grid_only: "Grid only", neither: "Neither" };
+  el("marker-groups").innerHTML = `<table><thead><tr><th>Highest in</th><th>Spots</th>
+    <th>${b} correct</th><th>${a} correct</th><th class="up">Gained</th><th class="down">Lost</th><th>Net</th>
+    </tr></thead><tbody>` + Object.entries(names).map(([key, title]) => {
+    const rows = subset.filter(r => r.markers.stratum === key);
+    const t = transitions(rows, pair, readings);
+    const before = t.both + t.lost;
+    return `<tr data-stratum="${key}"><th>${title}</th><td>${rows.length}</td>
+      <td>${ratio(before, t.n)}</td><td>${ratio(t.both + t.gained, t.n)}</td>
+      <td class="up">${ratio(t.gained, t.n - before)}</td><td class="down">${ratio(t.lost, before)}</td>
+      <td class="${tone(t.net)}">${t.n ? signed(t.net, 0) : "–"}</td></tr>`;
+  }).join("") + "</tbody></table>";
+}
+
+function showMixture(row) {
+  el("mix-card").hidden = !row?.markers;
+  if (!row?.markers) return;
+  const data = row.markers;
+  const input = el("weight");
+  el("mix-id").textContent = `${row.spot} · ${row.section} · Reference ${label(row)}`;
+  function update() {
+    const w = +input.value;
+    input.style.setProperty("--value", w + "%");
+    el("table-weight").textContent = "Table " + w + "%";
+    el("grid-weight").textContent = "Grid " + (100 - w) + "%";
+    // Integer numerators preserve ties at every slider position.
+    const scores = data.modules.map(m => 9 * w * m.table + 100 * (100 - w) * m.grid);
+    const high = Math.max(...scores.filter((_, i) => data.modules[i].allowed));
+    const winners = data.modules.filter((m, i) => m.allowed && scores[i] === high);
+    const hit = winners.some(m => m.name === row.reference);
+    const display = m => groups.D2.includes(row.section) && m.name === "L3" ? "L2/3" : m.name;
+    const mark = (v, best) => (best ? "★ " : "") + v;
+    el("mix-result").textContent = winners.map(display).join(" · ") +
+      (hit ? " · Includes the reference" : " · Misses the reference");
+    el("mix-result").className = hit ? "up" : "down";
+    el("mix-table").innerHTML = `<table><thead><tr><th>Module</th><th>Layer</th>
+      <th>Table</th><th>Grid</th><th>Mix</th></tr></thead><tbody>` + data.modules.map((m, i) => {
+      const cls = !m.allowed ? "dimmed" : m.name === row.reference ? "current" : "";
+      return `<tr class="${cls}"><th>M${i + 1}</th><td>${display(m)}</td>
+        <td>${mark(m.table, m.allowed && m.table === data.table)}</td>
+        <td>${mark(m.grid, m.allowed && m.grid === data.grid)}</td>
+        <td>${m.allowed ? mark(pct(scores[i] / 90000), scores[i] === high) : "–"}</td></tr>`;
+    }).join("") + "</tbody></table>";
+  }
+  input.oninput = update;
+  update();
+}
+
 function showSpots(subset, pair, sample, readings) {
   const [a, , b] = pair;
   const change = r => hits(r, a, readings) - hits(r, b, readings);
@@ -188,6 +271,7 @@ function showSpots(subset, pair, sample, readings) {
     document.querySelectorAll("[data-spot]").forEach(node => {
       node.setAttribute("aria-pressed", node.dataset.spot === id);
     });
+    showMixture(row);
     if (!row) {
       el("detail").textContent = "No spots match this filter.";
       return;
@@ -253,9 +337,12 @@ function start(rows) {
     const subset = rows.filter(r => sample.includes(r.section));
     showComparison(subset, pair, sample, readings, f1);
     showLayers(subset, pair, readings);
-    showSpots(subset, pair, sample, readings);
+    if (rows[0].markers) showMarkerGroups(subset, pair, readings);
+    const filter = rows[0].markers ? el("peak-filter").value : "all";
+    const selected = filter === "all" ? subset : subset.filter(r => r.markers.stratum === filter);
+    showSpots(selected, pair, sample, readings);
   }
-  for (const id of ["pair", "scope", "pass"]) el(id).addEventListener("change", refresh);
+  for (const id of ["pair", "scope", "pass", "peak-filter"]) el(id).addEventListener("change", refresh);
   el("sections").onclick = event => {
     const row = event.target.closest("[data-group]");
     if (row) {
@@ -265,13 +352,34 @@ function start(rows) {
       document.querySelector(`[data-group="${group}"]`).focus({ preventScroll: true });
     }
   };
-  function reset(scope) {
+  function reset(scope, peak = "all", weight = 50) {
+    el("peak-filter").value = peak;
+    el("weight").value = weight;
     el("pair").value = "I-A";
     el("scope").value = scope;
     el("pass").value = "all";
     refresh();
   }
   el("reset").onclick = () => reset("All");
+  if (rows[0].markers) {
+    el("atlas-tools").hidden = false;
+    el("neither").disabled = false;
+    el("neither").onclick = () => {
+      reset("All", "neither");
+      el("peak-filter").focus({ preventScroll: true });
+      el("atlas-tools").scrollIntoView();
+    };
+    for (const button of document.querySelectorAll("[data-case]")) {
+      button.onclick = () => {
+        const blend = button.dataset.case === "T114";
+        reset("All", "neither", blend ? 88 : 50);
+        el("spot").value = button.dataset.case;
+        el("spot").dispatchEvent(new Event("change"));
+        (blend ? el("weight") : el("spot")).focus({ preventScroll: true });
+        (blend ? el("mix-card") : el("spot")).scrollIntoView();
+      };
+    }
+  }
   el("exception").onclick = () => {
     reset("R6");
     el("outcome").scrollIntoView();
@@ -331,9 +439,16 @@ async function load(file) {
   return response.text();
 }
 
-Promise.all([load("spots.csv"), load("m1-d.txt")]).then(([csv, grid]) => {
+Promise.all([load("spots.csv"), load("m1-d.txt"), load("markers.csv").catch(() => "")]).then(([csv, grid, markers]) => {
   inspectGrid(grid.trim());
-  start(parse(csv));
+  const rows = parse(csv);
+  try {
+    attachMarkers(rows, markers);
+  } catch {
+    el("marker-caption").textContent = "Marker data unavailable. The original spot analysis is still available.";
+    el("neither").hidden = true;
+  }
+  start(rows);
 }).catch(() => {
   el("load-status").hidden = false;
   el("load-status").innerHTML = 'Could not load the data. Use a local web server or <a href="figures.pdf">read the PDF</a>.';

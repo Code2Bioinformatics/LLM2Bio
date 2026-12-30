@@ -8,6 +8,7 @@ pass on average. Seven of the eight sections improved. R6 fell by 0.0401.
 [Five figures (PDF)](../../../docs/t14-context/figures.pdf) ·
 [Interactive explorer](https://code2bioinformatics.github.io/LLM2Bio/t14-context/) ·
 [Paired predictions (CSV)](../../../docs/t14-context/spots.csv) ·
+[Marker check (PDF)](../../../docs/t14-context/markers.pdf) ·
 [Frozen design](DESIGN.md) · [Original T14 records](../)
 
 This exploratory follow-up draws spots again from the same public DLPFC study.
@@ -56,6 +57,14 @@ submitted files, all 37,700 occupied cells and 3,260 blanks matched across 16
 page presentations. The two pages per section reuse grid values. Both grid
 inputs included extra instructions. Graphical location cues, input lengths and
 effective resolution can differ between formats.
+
+**Could the reader simply pick the highest marker score?** The
+[post hoc marker check](MARKERS.md) found 54 spots where even a tie in
+either the table or the grid could not give the correct layer. Across
+three passes on those spots, the table gave 87 correct calls and the
+aligned map gave 111 out of 162. Donor 1 accounted for 21 of the 24 net
+gains. The check uses additional [derived module scores](../../../docs/t14-context/markers.csv)
+and leaves the original five-input estimates unchanged.
 
 ## Figure guide
 
