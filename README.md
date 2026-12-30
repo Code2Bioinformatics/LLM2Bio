@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/">
-    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read cells and tissues? Five axolotl brain sections span 18 days of regeneration.">
+    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. How far can a generalist model go in spatiotemporal transcriptomics? Five axolotl brain sections span 18 days of regeneration.">
   </a>
 </p>
 
@@ -24,7 +24,7 @@
 
 # LLM2Bio
 
-Can a general-purpose multimodal language model read a tissue map, match RNA to proteins or fill in missing anatomy? **LLM2Bio** investigates these questions across [33 tasks in spatial and single-cell biology](docs/task-index.csv). The model reads prepared images and tables and returns its own prediction.
+How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** investigates this question across [33 tasks in spatial and single-cell biology](docs/task-index.csv). A multimodal language model reads prepared images and tables to reconstruct tissue maps over time, match RNA to proteins and fill in missing anatomy.
 
 The [71-page discussion manuscript](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf) documents the **original 23 benchmarks**. The article presents 20 analyses and the [supplement](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf#page=12) adds three. The project page also shows nine follow-up studies and lists one internal validation. [Download the combined PDF](https://github.com/Code2Bioinformatics/LLM2Bio/raw/refs/heads/main/docs/manuscript.pdf).
 
