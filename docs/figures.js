@@ -1,0 +1,85 @@
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll("#figures [data-plate]")];
+  const dialog = byId("plate-viewer"), frame = byId("plate-scroll");
+  const image = frame.querySelector("img");
+  const levels = [1, 1.5, 2, 3, 4, 6, 8];
+  let level = 0, ratio = 1, drag = null;
+  function select(button) {
+    for (const entry of buttons) {
+      const current = entry === button;
+      entry.setAttribute("aria-pressed", String(current));
+      byId(entry.getAttribute("aria-controls")).hidden = !current;
+    }
+  }
+  function resize(next, x = frame.clientWidth / 2, y = frame.clientHeight / 2) {
+    const bounds = image.getBoundingClientRect(), area = frame.getBoundingClientRect();
+    const u = bounds.width ? (area.left + x - bounds.left) / bounds.width : .5;
+    const v = bounds.height ? (area.top + y - bounds.top) / bounds.height : .5;
+    level = Math.max(0, Math.min(next, levels.length - 1));
+    const fit = Math.min(frame.offsetWidth, frame.offsetHeight * ratio);
+    const width = Math.floor(fit * levels[level]);
+    image.style.width = width + "px";
+    image.style.height = Math.floor(width / ratio) + "px";
+    frame.scrollLeft = u * width - x;
+    frame.scrollTop = v * width / ratio - y;
+    frame.classList.toggle("zoomed", level > 0);
+    byId("plate-fit").textContent = level ? Math.round(levels[level] * 100) + "%" : "Fit";
+    byId("plate-out").disabled = !level;
+    byId("plate-in").disabled = level === levels.length - 1;
+  }
+  for (const [i, button] of buttons.entries()) {
+    button.onclick = () => select(button);
+    button.onkeydown = event => {
+      const step = {ArrowRight:1, ArrowLeft:-1}[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const target = buttons[(i + step + buttons.length) % buttons.length];
+      select(target);
+      target.focus({preventScroll:true});
+    };
+    const panel = byId(button.getAttribute("aria-controls"));
+    panel.querySelector("button").onclick = () => {
+      const source = panel.querySelector("img");
+      byId("plate-name").textContent = button.querySelector("small").textContent;
+      ratio = Number(source.getAttribute("width")) / Number(source.getAttribute("height"));
+      image.alt = source.alt;
+      image.src = source.src;
+      dialog.showModal();
+      resize(0);
+    };
+  }
+  byId("plate-in").onclick = () => resize(level + 1);
+  byId("plate-out").onclick = () => resize(level - 1);
+  byId("plate-fit").onclick = () => resize(0);
+  byId("plate-close").onclick = () => dialog.close();
+  dialog.addEventListener("keydown", event => {
+    if (["+","=","-","0"].includes(event.key) && !event.ctrlKey && !event.metaKey) {
+      event.preventDefault();
+      resize(event.key === "0" ? 0 : level + (event.key === "-" ? -1 : 1));
+    }
+  });
+  window.addEventListener("resize", () => { if (dialog.open) resize(level); });
+  // Touch devices use native scroll and momentum inside the enlarged figure.
+  frame.onpointerdown = event => {
+    if (!level || event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = [event.clientX + frame.scrollLeft, event.clientY + frame.scrollTop];
+    frame.setPointerCapture(event.pointerId);
+    frame.classList.add("dragging");
+  };
+  frame.onpointermove = event => {
+    if (!drag) return;
+    frame.scrollLeft = drag[0] - event.clientX;
+    frame.scrollTop = drag[1] - event.clientY;
+  };
+  frame.onlostpointercapture = () => {
+    drag = null;
+    frame.classList.remove("dragging");
+  };
+  image.onclick = event => {
+    if (level) return;
+    const rect = frame.getBoundingClientRect();
+    resize(3, event.clientX - rect.left, event.clientY - rect.top);
+  };
+})();

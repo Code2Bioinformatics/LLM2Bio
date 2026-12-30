@@ -30,11 +30,13 @@ In one experiment, we asked for the cortical layer of the same 192 spots twice. 
 
 [Rotate the mouse brain](https://code2bioinformatics.github.io/LLM2Bio/#volume) · [Watch tissue dynamics](https://code2bioinformatics.github.io/LLM2Bio/#motion) · [Inspect the 217 spatial bins](https://code2bioinformatics.github.io/LLM2Bio/#resolution)
 
+[Explore five paper figures](https://code2bioinformatics.github.io/LLM2Bio/#figures) at full resolution, or [follow three experiments](https://code2bioinformatics.github.io/LLM2Bio/#workflow) from the maps and tables the model saw to the measurements used for scoring.
+
 <sub>Cover and motion study derived from [ARTISTA](SOURCES.md#artista), [Wei et al., Science](https://doi.org/10.1126/science.abp9444). Each sampling day uses a different section.</sub>
 
 ## A cell-level view of brain regeneration
 
-Watch a new path separate from its moving parent in the [medial wall](https://code2bioinformatics.github.io/LLM2Bio/#motion) or [outer rim](https://code2bioinformatics.github.io/LLM2Bio/#rim). In these two windows, the multimodal model supplied the individual connections, parent choices and split times. Select a dot to inspect its path.
+The tissue map and enlarged view share one timeline. Watch a new path separate from its moving parent in the [medial wall](https://code2bioinformatics.github.io/LLM2Bio/#motion) or [outer rim](https://code2bioinformatics.github.io/LLM2Bio/#rim). In these two windows, the multimodal model supplied the individual connections, parent choices and split times. Select a dot to inspect its path.
 
 Zoom out to the [whole section](https://code2bioinformatics.github.io/LLM2Bio/#whole) for **46,189 measured locations** across five sampling days. Outside the two windows, the renderer connects nearby points using model-supplied motion fields at 0.1-day intervals. Branches illustrate a continuity assumption. The separate tissue sections cannot establish lineage.
 

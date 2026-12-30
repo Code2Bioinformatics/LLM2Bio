@@ -132,7 +132,7 @@
   }
   function draw(){
     if(!geom || !geom.w)return;
-    if(local&&window.L2B_DETAIL){window.L2B_DETAIL.draw(tick,geom,parts);return;}
+    if(local&&window.L2B_DETAIL){window.L2B_DETAIL.draw(tick,geom,parts,running);return;}
     const {w,h}=geom;
     const slim=w<700&&h>w*.49;
     const scale=Math.min(w*(slim ? .985 : .563)/1030,h/832);
@@ -207,6 +207,7 @@
   }
   function resize(){geom=size(canvas);draw();}
   function refresh(){
+    if(local&&!running)window.L2B_DETAIL?.settle();
     const b=$("flow-play");
     b.setAttribute("aria-label",running?"Pause":"Play");b.title=running?"Pause":"Play";
     b.querySelector("path").setAttribute("d",running?"M6 5h4v14H6zM14 5h4v14h-4z":"M7 4l12 8-12 8z");
