@@ -1,0 +1,9 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying 2 images in the following order.
+01.png   First comparison
+02.png   Second comparison
+
+Judge two independent examples, one per image. The top left view maps PC1, PC2 and PC3 of a human prefrontal section to RGB. The top right view maps MBP, CUX2 and PCP4 to RGB. A and B below show alternative layer assignments on the same spots, with consistent label colors.
+
+For each image choose the assignment more consistent with the expression patterns and anatomy. Return only a JSON array of two strings, each A or B, in image order.

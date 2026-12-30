@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1b">
   <title>LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?</title>
-  <meta name="description" content="Explore 33 tasks in spatial and single-cell biology. Compare RNA and protein profiles, rotate a reconstructed mouse brain and follow cell paths during regeneration.">
+  <meta name="description" content="Explore 38 tasks in spatiotemporal transcriptomics and single-cell biology. Inspect real model inputs, download prompts and compare predictions with measurements.">
   <meta name="author" content="Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?">
-  <meta property="og:description" content="Explore 33 tasks in spatial and single-cell biology, from paired RNA and protein profiles to 3D brain reconstruction.">
+  <meta property="og:description" content="Explore 38 biology tasks with original input sheets, numerical tables, prompts and recorded predictions.">
   <meta property="og:url" content="https://code2bioinformatics.github.io/LLM2Bio/">
-  <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png?v=spacetime33">
+  <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png?v=inputs38">
   <meta property="og:image:alt" content="How far can a generalist model go in spatiotemporal transcriptomics? Five axolotl forebrain sections show regeneration from day 2 to day 20.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=atlas33">
   <link rel="stylesheet" href="hero.css?v=spacetime33">
-  <link rel="stylesheet" href="gallery.css?v=atlas33">
+  <link rel="stylesheet" href="gallery.css?v=inputs38">
   <link rel="stylesheet" href="life.css">
   <link rel="stylesheet" href="viewer.css?v=atlas33">
   <link rel="stylesheet" href="cortex.css">
@@ -37,9 +37,13 @@
   <script defer src="assets/results.js?v=scores33"></script>
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
-  <script defer src="app.js?v=scores33"></script>
-  <script defer src="followups.js?v=atlas33"></script>
-  <script defer src="gallery.js?v=scores33"></script>
+  <link rel="stylesheet" href="inputs.css?v=inputs38">
+  <script defer src="assets/inputs.js?v=inputs38"></script>
+  <script defer src="app.js?v=inputs38"></script>
+  <script defer src="followups.js?v=inputs38"></script>
+  <script defer src="gallery.js?v=inputs38"></script>
+  <script defer src="input-zip.js?v=inputs38"></script>
+  <script defer src="inputs.js?v=inputs38"></script>
   <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
@@ -129,14 +133,14 @@
         <li value="9"><span>School of Biomedical Engineering</span> Nanjing University</li>
       </ol>
     </details>
-    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal language model on <b>33 tasks</b> in spatial and <span>single-cell</span> biology, including matching RNA to proteins and reconstructing a mouse brain from tissue sections.</p>
+    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal language model on <b>38 tasks</b> in spatiotemporal transcriptomics and <span>single-cell</span> biology. Explore the maps, images and tables behind each prediction.</p>
     <div class="paper-links">
       <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the original 23 tasks in the paper and supplement, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript on the original 23 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
-      <a href="assets/LLM2Bio-33-tasks.png?v=scores33" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
-      <a id="handbook-link" href="LLM2Bio-33-Task-Handbook.pdf" title="33-task handbook, 54 pages" aria-label="Read the 33-task report, 54 pages, PDF"><svg><use href="#paper"/></svg>Report <small>PDF</small></a>
+      <a href="#inputs" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M10 9v12m3-8 3 2-3 2"/></svg>Task inputs</a>
+      <a id="guide-link" href="LLM2Bio-Task-Tokenization.pdf" target="_blank" rel="noopener" title="Task tokenization for all 38 tasks" aria-label="Read the 40-page input guide, PDF"><svg><use href="#paper"/></svg>Guide <small>PDF</small></a>
     </div>
     <figure class="paper-sequence" aria-label="Axolotl brain regeneration after injury. Select a day to inspect the measured section.">
       <a href="#motion"><img src="assets/gallery/day-2.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 2</a>
@@ -152,19 +156,19 @@
   <section class="wrap part" id="gallery">
     <div class="kicker">01 &nbsp; / &nbsp; Visual atlas</div>
     <div class="rowhead">
-      <h2>33 tasks, <em>up close.</em></h2>
+      <h2>38 tasks, <em>up close.</em></h2>
       <div class="tools-board">
+        <a id="open-inputs" class="line-button" href="#inputs" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M10 9v12m3-8 3 2-3 2"/></svg>Task tokenization</a>
         <button class="line-button" id="open-board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Task board</button>
-        <a class="line-button" href="assets/LLM2Bio-33-tasks.png?v=scores33" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+        <a class="line-button" href="assets/LLM2Bio-38-tasks.png?v=inputs38" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       </div>
     </div>
     <div id="lens" role="group" aria-label="Choose a collection"></div>
     <span id="gallery-count" class="sr-only" role="status"></span>
     <div id="plates"></div>
-    <a id="internal-validation" href="#t31"><span>T31</span> Cell division forecasting · LFCT U87 ↗</a>
     <div class="gallery-tail">
       <button id="show-all" class="inline">View highlights <svg><use href="#arrow"/></svg></button>
-      <a href="task-index.csv?v=scores33" download="LLM2Bio-33-tasks.csv">Task index <svg><use href="#save-movie"/></svg></a>
+      <a href="task-tokenization.csv?v=inputs38" download="LLM2Bio-38-inputs.csv">Input guide CSV <svg><use href="#save-movie"/></svg></a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Data credits <svg><use href="#ext"/></svg></a>
     </div>
     <dialog id="viewer" aria-labelledby="view-name">
@@ -175,15 +179,87 @@
           <h3 id="view-name"></h3>
           <p id="view-caption"></p>
           <div id="view-result"></div>
+          <a id="view-input" href="#inputs" aria-haspopup="dialog">See the model input <svg><use href="#arrow"/></svg></a>
           <div class="vlinks"><a class="inline" id="view-data" href="#">Source <svg><use href="#ext"/></svg></a><a class="inline" href="#" id="view-study">Study details <svg><use href="#arrow"/></svg></a></div>
         </div>
       </div>
       <div class="view-controls"><button class="ic" id="view-prev" aria-label="Previous task"><svg class="back"><use href="#arrow"/></svg></button>
       <div id="current-view"></div><button class="ic" id="view-next" aria-label="Next task"><svg><use href="#arrow"/></svg></button></div>
     </dialog>
-    <dialog id="board" aria-label="33 tasks at a glance">
-      <div class="view-top"><a class="inline" href="assets/LLM2Bio-33-tasks.png?v=scores33" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-      <a href="assets/LLM2Bio-33-tasks.png?v=scores33" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="32 illustrated tasks and the LFCT cell division study. Open the full-size poster."></a>
+    <dialog id="input-guide" aria-labelledby="input-title">
+      <div class="input-header">
+        <span class="input-eyebrow">Task tokenization</span>
+        <div class="input-switch">
+          <button type="button" class="ic" id="input-prev" aria-label="Previous input"><svg class="back"><use href="#arrow"/></svg></button>
+          <select id="input-choose" aria-label="Choose one of 38 tasks"></select>
+          <button type="button" class="ic" id="input-next" aria-label="Next input"><svg><use href="#arrow"/></svg></button>
+        </div>
+        <button type="button" class="ic" id="input-close" aria-label="Close task input" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+      </div>
+      <div class="input-page">
+        <div class="input-meta"><span id="input-id"></span><span id="input-sample"></span></div>
+        <h3 id="input-title"></h3>
+        <div class="input-body">
+          <div class="input-example">
+            <div class="input-views" role="group" aria-label="Inspect the example">
+              <button type="button" id="input-preview">Example input</button>
+              <button type="button" id="input-prompt">Prompt</button>
+              <button type="button" id="input-response">Response</button>
+            </div>
+            <div id="input-visual">
+              <div id="input-sheet">
+                <button type="button" id="input-inspect" aria-label="Enlarge the original input image"><img alt="" id="input-image"></button>
+                <div class="sheet-choices">
+                  <select id="input-sheets" aria-label="Choose input image"></select>
+                  <button type="button" id="input-zoom"><span id="input-dimensions"></span> ↗</button>
+                </div>
+              </div>
+              <div id="input-table"><div class="input-table-wrap" tabindex="0"><table></table></div>
+                <p>Query excerpt · Open Prompt for all columns and reference rows.</p>
+              </div>
+            </div>
+            <div id="input-text" hidden>
+              <div class="input-text-line"><span id="input-text-label"></span><button type="button" id="input-copy">Copy prompt</button></div>
+              <pre tabindex="0" id="input-raw"></pre>
+            </div>
+            <div id="input-spec"></div>
+            <div class="input-actions">
+              <button type="button" id="input-zip"><svg><use href="#save-movie"/></svg>Download input ZIP</button>
+              <a id="input-github" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs" target="_blank" rel="noopener">View files <svg><use href="#ext"/></svg></a>
+              <button type="button" id="input-link">Copy link</button>
+            </div>
+            <span id="input-status" role="status"></span>
+            <details class="input-notes"><summary>About this example</summary>
+              <p id="input-about"></p>
+              <p id="input-origin"></p>
+            </details>
+          </div>
+          <div class="input-method">
+            <h4 id="input-format"></h4>
+            <p id="input-unit"></p>
+            <ol>
+              <li><b>Prepare the data</b><p id="input-prepare"></p></li>
+              <li><b>Build the input</b><p id="input-display"></p></li>
+              <li><b>Request a prediction</b><p id="input-answer"></p></li>
+              <li><b>Score the output</b><p id="input-decode"></p></li>
+            </ol>
+          </div>
+        </div>
+        <div class="input-bottom">
+          <div><h4 id="input-metric"></h4><div class="input-scores"><span id="input-llm"></span><span id="input-control"></span></div></div>
+          <div><p id="input-limit"></p><p id="input-selection"></p></div>
+          <div class="input-links"><a id="input-study" href="#results">Score details ↗</a><a id="input-data" target="_blank" rel="noopener">Data source ↗</a></div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="input-large" aria-label="Full-size input image">
+      <div><span id="large-caption"></span><button type="button" id="large-scale">Actual size</button><a id="large-download" download>Save PNG</a><button type="button" aria-label="Close image" id="large-close" autofocus>×</button></div>
+      <div tabindex="0" id="large-scroll"><img alt="" id="large-image"></div>
+    </dialog>
+
+    <dialog id="board" aria-label="38 tasks at a glance">
+      <div class="view-top"><a class="inline" href="assets/LLM2Bio-38-tasks.png?v=inputs38" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+      <a href="assets/LLM2Bio-38-tasks.png?v=inputs38" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="All 38 tasks in the visual atlas. Open the full-size poster."></a>
     </dialog>
   </section>
   <section class="wrap part" id="method" aria-labelledby="method-title">
@@ -503,7 +579,7 @@
       </div>
       <div hidden role="tabpanel" id="resolution" aria-labelledby="stab">
         <div class="stage-head"><h3>One bin. Four cells. Who gets the signal?</h3><span class="tag">T21 &nbsp; / &nbsp; osmFISH</span></div>
-        <p>Each bin contains four distinct locations. Given the total for a gene and eight guide genes, predict how that total splits among the four cells.</p>
+        <p>This paper example uses eight guide genes and the bin total. The <a class="inline" href="#input-t21">selected input</a> uses 29 guides and a reference sheet.</p>
         <div class="select-line"><label>Target gene <select id="gene"><option>Gad2</option><option>Aldoc</option><option>Plp1</option><option>Tbr1</option></select></label><span id="case-note"></span></div>
         <div id="bars" aria-live="polite"></div>
         <div class="rangebar"><button class="ic" id="prev-bin" aria-label="Previous bin"><svg class="back"><use href="#arrow"/></svg></button><label class="sr-only" for="bin">Spatial bin</label><input id="bin" type="range" min="1" max="217" value="1"><button id="next-bin" class="ic" aria-label="Next bin"><svg><use href="#arrow"/></svg></button><output for="bin" id="bin-label"></output></div>
@@ -558,7 +634,7 @@
         </button>
         <figcaption>
           <div class="plate-info"><small>Fig. 2g &nbsp; / &nbsp; Mouse pancreas</small><h3>Which way does RNA expression change?</h3></div>
-          <div class="plate-reading"><p>The three close-ups show 145 pre-endocrine cells. With the same input table, scVelo and the LLM gave similar average scores. We compared directions across eight genes against a proxy for change.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-reading"><p>The three close-ups show 145 pre-endocrine cells. In the original paper, scVelo and the LLM scored similarly on the same input table. The <a class="inline" href="#input-t10">selected input</a> adds a population atlas. We compared directions across eight genes against a proxy for change.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
           <div class="plate-jumps"><a href="manuscript.pdf#page=6" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 6</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
@@ -651,10 +727,10 @@
 </section>
   <section id="results" class="wrap part">
     <div class="kicker">07 &nbsp; / &nbsp; Evidence</div>
-    <div class="rowhead"><h2>Scores for <em>all 33 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results-33.csv" download="LLM2Bio-results-33.csv">Download CSV <svg><use href="#ext"/></svg></a></div></div>
-    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/HANDBOOK.md">study methods</a> or <a href="results-33.csv">download all 33 scores</a>.</p></noscript>
+    <div class="rowhead"><h2>Scores for <em>all 38 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results-38.csv" download="LLM2Bio-results-38.csv">Download CSV <svg><use href="#ext"/></svg></a></div></div>
+    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs">study methods</a> or <a href="results-38.csv">download all 38 scores</a>.</p></noscript>
     <div id="score-list" hidden>
-    <p class="lead">Each row pairs two scores on the same cases. The arrow marks the preferred direction. See the <a class="inline" href="comparisons.csv" download="LLM2Bio-212-Comparisons.csv">212 additional comparisons</a> and the <a class="inline" id="velocity-report" href="LLM2Bio-Single-Cell-Velocity.pdf">RNA velocity report</a>.</p>
+    <p class="lead">The <a class="inline" href="LLM2Bio-38-Research-Report.pdf" target="_blank" rel="noopener">38-task report</a> presents one retrospectively selected input per task. Each row compares the same cases, sometimes with different reference data. The arrow marks the preferred direction. Earlier studies include <a class="inline" href="comparisons.csv" download="LLM2Bio-212-Comparisons.csv">212 additional comparisons</a> and the <a class="inline" id="velocity-report" href="LLM2Bio-Single-Cell-Velocity.pdf">RNA velocity report</a>.</p>
     <div class="filters">
       <div id="groups" role="group" aria-label="Filter tasks"></div>
       <label class="searchbox"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search tasks" placeholder="Find a task"></label>
@@ -663,20 +739,21 @@
     <div class="table-head" aria-hidden="true"><span>Task</span><span>Metric</span><span>Model</span><span>Comparison</span><span>Compared with</span><span></span></div>
     <div id="table"></div>
 
-    <p class="footnote">The handbook changes the comparator for T08, T10 and T14. The 23 original model scores are unchanged. <a class="inline" href="results.csv" download="LLM2Bio-results.csv">Paper scores (CSV)</a></p>
+    <p class="footnote">We updated 16 of the first 33 input designs and added five studies. Task IDs remain stable. Earlier editions include the <a class="inline" id="handbook-link" href="LLM2Bio-33-Task-Handbook.pdf">33-task handbook</a> and the <a class="inline" href="results.csv" download="LLM2Bio-results.csv">original paper scores (CSV)</a>.</p>
     </div>
   </section>
   <section id="reproduce" class="band part">
     <div class="wrap">
       <div class="kicker">08 &nbsp; / &nbsp; Reproduce</div>
-      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute both scores for all 33 tasks offline. The original 23 tasks also include synthetic examples.</p>
+      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute both scores for all 38 tasks offline. The original 23 tasks also include synthetic examples.</p>
         <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
       </div>
       <div class="codebox"><div class="codebar"><span>Terminal &nbsp; / &nbsp; Python 3.11+</span><button data-copy="command" aria-label="Copy commands"><svg><use href="#copy"/></svg> Copy</button></div>
         <pre tabindex="0"><code id="command">git clone https://github.com/<wbr>Code2Bioinformatics/<wbr>LLM2Bio.git
 cd LLM2Bio
 python -m pip install -e .
-llm2bio verify --edition handbook
+llm2bio verify --edition selected
+llm2bio inputs t12
 llm2bio demo t14</code></pre>
         <div class="after-code">No API key required. The demo uses a fixed example answer.</div></div>
       </div>
@@ -694,7 +771,7 @@ llm2bio demo t14</code></pre>
 }</code></pre></div>
   </section>
   <section id="credits" class="wrap" aria-label="Image credits">
-    <p class="credit">The nine follow-up illustrations include cropped and rearranged tonsil images from <a href="https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard">10x Genomics</a> and cropped, resized and pseudocolored microscopy from <a href="https://doi.org/10.5281/zenodo.14774038">Leger et al.</a>, adapted for a dark background (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <p class="credit">The follow-up illustrations include phase and fluorescence crops from <a href="https://doi.org/10.5281/zenodo.20186357">Gachloo et al.</a>, cropped and rearranged tonsil images from <a href="https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard">10x Genomics</a> and cropped, resized and pseudocolored microscopy from <a href="https://doi.org/10.5281/zenodo.14774038">Leger et al.</a>, adapted for a dark background (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     <p class="credit">Mouse brain section maps and stacks cropped, reordered and colored using data from the <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas</a>, Zhang et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Reconstruction derived from the Allen Institute for Brain Science <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 CCFv3 annotation</a>. Section gaps are schematic.</p>
     <p class="credit">Breast tissue labels adapted from <a href="https://doi.org/10.5281/zenodo.18917100">van der Leij and Swarbrick</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Cortical maps use <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and layer annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Additional credits are in the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">dataset guide</a>.</p>
   </section>

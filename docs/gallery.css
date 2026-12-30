@@ -28,10 +28,6 @@
 .plate-id{font:500 13px var(--mono);letter-spacing:.06em;color:var(--cat)}
 [data-theme=light] .plate-id{color:color-mix(in srgb,var(--cat),#0d2035 57%)}
 .card-name strong{font-size:clamp(15px,1.17vw,17px);font-weight:660;letter-spacing:-.02em;text-wrap:balance}
-#internal-validation{display:flex;align-items:center;gap:11px;color:var(--dim);font-size:13px;margin-top:32px}
-#internal-validation span{font:13px var(--mono);color:var(--muted)}
-#internal-validation::after{content:"";height:1px;flex:1;background:var(--line);margin-left:10px}
-#internal-validation:not([hidden])+.gallery-tail{margin-top:14px}
 .gallery-tail a:first-of-type{margin-left:auto}
 .gallery-tail a{display:flex;align-items:center;gap:6px}
 .gallery-tail,.view-top,.framehead,.motion-note{justify-content:space-between}

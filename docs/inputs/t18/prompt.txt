@@ -1,0 +1,12 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   Planes 2, 6 and 10
+
+Reconstruct missing coronal planes of a mouse reference brain. The ordering is known and spacing is uniform. Planes 2 and 10 are observed. The middle plane 6 was estimated earlier by a model. Predict planes 3, 4 and 5.
+
+Dorsal is up. Rows are numbered 0 to 19. Columns run from 0 at the midline to 56 laterally. Represent each occupied row with inclusive integer start and end pairs. A row can have multiple intervals. For example, [0,9,12,23] covers 0 through 9 and 12 through 23. Omit empty rows and structures. Brain is the outline. OLF, STR, HPF, TH and CB denote olfactory areas, striatum, hippocampal formation, thalamus and cerebellum. Keep internal regions inside the outline. Regions may shrink, appear or disappear between anchors.
+
+Return a JSON object keyed by target plane number as a string, without leading zeros. Each plane maps structure names to objects keyed by row number, with arrays of intervals in each row.
+
+{"2":{"Brain":{"8":[2,11],"9":[1,14],"10":[1,15],"11":[1,15],"12":[2,14],"13":[5,12],"14":[9,11]},"OLF":{"8":[2,11],"9":[1,14],"10":[1,14],"11":[1,12],"12":[2,10]}},"6":{"Brain":{"7":[2,13],"8":[0,17],"9":[0,18],"10":[0,19],"11":[0,18],"12":[0,17],"13":[1,16],"14":[2,14],"15":[5,10]},"OLF":{"7":[2,13],"8":[1,17],"9":[1,18],"10":[1,17],"11":[1,15],"12":[2,14],"13":[4,12]}},"10":{"Brain":{"6":[6,8],"7":[1,16],"8":[0,19],"9":[0,20],"10":[0,20],"11":[0,19],"12":[0,19],"13":[0,18],"14":[0,15],"15":[2,10]},"OLF":{"6":[6,8],"7":[2,16],"8":[0,19],"9":[1,19],"10":[1,18],"11":[1,16],"12":[2,15],"13":[3,15],"14":[4,12]}}}

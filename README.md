@@ -7,17 +7,17 @@
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/"><img src="docs/assets/icons/site.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Project page</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/icons/gallery.svg" width="17" height="17" alt="" align="absmiddle"> <strong>33 tasks</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/icons/gallery.svg" width="17" height="17" alt="" align="absmiddle"> <strong>38 tasks</strong></a>
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Paper · 71 pages</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Report · 54 pages</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Input guide · 40 pages</strong></a>
   <br>
-  <a href="reports/HANDBOOK.md"><img src="docs/assets/icons/results.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Results</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/#results"><img src="docs/assets/icons/results.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Results</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf"><img src="docs/assets/icons/velocity.svg" width="17" height="17" alt="" align="absmiddle"> <strong>RNA velocity</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf"><img src="docs/assets/icons/velocity.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Research report</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="benchmarks/README.md"><img src="docs/assets/icons/code.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Task recipes</strong></a>
+  <a href="docs/inputs/"><img src="docs/assets/icons/code.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Prompts &amp; images</strong></a>
   &nbsp; &nbsp; &nbsp;
   <a href="SOURCES.md"><img src="docs/assets/icons/source.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Data sources</strong></a>
 </p>
@@ -46,11 +46,25 @@
 
 # LLM2Bio
 
-How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** investigates this question across [33 tasks in spatial and single-cell biology](docs/task-index.csv). A multimodal language model reads prepared images and tables to reconstruct tissue maps over time, match RNA to proteins and fill in missing anatomy.
+How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** asks a multimodal language model to read images and tables directly across [38 biological tasks](docs/inputs/). It predicts a missing tissue plane, ranks genes by their time dependence, or forecasts a live cell’s fluorescence. We compare those answers with measured or annotated outcomes and local controls.
 
-The [54-page handbook](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf) gives each task a page with its inputs, evaluation target, baseline and scores. The [33 primary comparisons](reports/HANDBOOK.md) and [212 supplementary comparisons](docs/comparisons.csv) include ties, negative results and tests of different inputs. The [RNA velocity report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf) expands T10 with [87 paired comparisons](docs/velocity.csv).
+## Task tokenization
 
-The [71-page discussion manuscript](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf) and [research brief](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf) cover the [original 23 benchmarks](reports/RESULTS.md). The handbook retains their model scores, changes the selected comparison in T08, T10 and T14, and adds ten scored tasks.
+A model can read the same experiment in different ways. We call the choice of visible measurements, representation and answer format **task tokenization**. Each task has one selected format, one reusable English example and a separate recorded prediction.
+
+| Start with a question | What the model receives | What it returns |
+|:---|:---|:---|
+| [T02 · How far has each cell progressed?](docs/inputs/t02/) | Daily reference profiles and 48 cells on three sheets | A progress score per cell |
+| [T11 · Which gene follows a spatial pattern?](docs/inputs/t11/) | Two cortex sections, six anatomical markers and anonymous gene pairs | One gene per pair |
+| [T12 · Which genes vary with time?](docs/inputs/t12/) | Four-day expression and detection curves with exact values | A time-effect score per gene |
+| [T18 · What lies between two known planes?](docs/inputs/t18/) | Ordered brain sections and row intervals | Occupied intervals for missing planes |
+| [T37 · How will fluorescence change?](docs/inputs/t37/) | Four hourly readings of two reporters and four examples | Both levels one and two hours later |
+
+[**Explore all 38 inputs**](https://code2bioinformatics.github.io/LLM2Bio/#inputs) · [Browse example files](docs/inputs/) · [Download the input table](docs/task-tokenization.csv) · [Read the 40-page guide](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf)
+
+Open a task and choose **Download input ZIP** to get the prompt and any required images. There are 17 examples with images and tables, 12 with images, and nine with tables. All include written instructions. The original measurements and image pixels are preserved. The English instructions have been adapted for reuse.
+
+The [38-task research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) and [full-precision scores](docs/results-38.csv) cover the current evaluation. Task IDs remain stable across releases. T01–T37 and T39 are included.
 
 In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
 
@@ -81,28 +95,31 @@ Zoom out to the [whole section](https://code2bioinformatics.github.io/LLM2Bio/#w
 
 The separate T19 test hides three of these sections. Its score measures how well the reader reconstructed their spatial distributions from the two endpoints.
 
-## The 33 tasks
+## The 38 tasks
 
-<a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/LLM2Bio-33-tasks.png" width="100%" alt="Five topics spanning 32 illustrated studies and the LFCT U87 cell division forecasting experiment."></a>
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/LLM2Bio-38-tasks.png" width="100%" alt="38 illustrated tasks in five topics. Each has a separate example input."></a>
 
-[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-33-tasks.png) · [Browse the task index](docs/task-index.csv) · [Image credits and data terms](SOURCES.md)
+[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-38-tasks.png) · [Browse the task index](docs/task-index.csv) · [Image credits and data terms](SOURCES.md)
 
 ## Selected findings
 
-| Task | Evaluation | Model | Comparison | What the comparison tests |
+| Task | Evaluation | Model | Control | Comparison and scope |
 | :--- | :--- | ---: | ---: | :--- |
-| [T02](pipelines/temporal/) · Single-cell time | Kendall τ-b ↑ | 0.7671 | 0.7851 | First principal component on 384 held-out cells |
-| [T10](pipelines/velocity/) · RNA direction | Mean cosine ↑ | 0.1781 | 0.1776 | Deterministic scVelo on the displayed data for 145 pancreas cells |
-| [T12](pipelines/temporal/) · Time-variable genes | Spearman ρ ↑ | 0.8437 | 0.8521 | Direct effect size on the second 96-gene panel |
-| [T14](pipelines/layers/) · Cortical layers | Macro F1 ↑ | 0.8043 | 0.5522 | Local logistic classifier. The reader with the table alone scored 0.6739 |
-| [T18](pipelines/atlas/) · Known-order 3D reconstruction | Internal Dice ↑ | 0.8583 | 0.8582 | Distance interpolation on 112 hidden planes |
-| [T19](pipelines/dynamics/) · Intermediate tissue maps | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
-| [T21](pipelines/osmfish/) · Expression super-resolution | Error reduction ↑ | 0.4902 | 0.5436 | Spatially blocked ridge regression |
-| [T23](pipelines/pbmc/) · Cell mixture fractions | RMSE ↓ | 0.0689 | 0.0852 | Fixed-size Poisson fit on 120 artificial mixtures |
-| [T26](docs/LLM2Bio-33-Task-Handbook.pdf#page=30) · RNA from chromatin | Mean Spearman ρ ↑ | 0.5935 | 0.5453 | Normalized ridge on groups of 12 nuclei |
-| [T31](docs/LLM2Bio-33-Task-Handbook.pdf#page=35) · Cell division | Pair accuracy ↑ | 0.5833 | 0.6000 | Logistic regression with the query field held out |
+| [T02 · Single-cell time ordering](docs/inputs/t02/) | Kendall tau-b ↑ | 0.7841 | 0.7851 | First principal component on 384 held-out cells |
+| [T10 · RNA velocity direction](docs/inputs/t10/) | Mean cosine ↑ | 0.4470 | 0.1776 | The model saw a spliced RNA atlas. The scVelo control used the original on-page data |
+| [T12 · Temporally variable genes](docs/inputs/t12/) | Spearman rho ↑ | 0.8539 | 0.8521 | Cell-level time effect on the second 96-gene panel |
+| [T14 · Spot layer assignment](docs/inputs/t14/) | Section macro F1 ↑ | 0.8043 | 0.5522 | Local logistic classifier on 192 spots. The model also saw the section map |
+| [T18 · Known-order 3D reconstruction](docs/inputs/t18/) | Internal Dice ↑ | 0.8583 | 0.8582 | Distance interpolation on 112 hidden planes |
+| [T19 · Spatial dynamics](docs/inputs/t19/) | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
+| [T21 · Expression super-resolution](docs/inputs/t21/) | SSE reduction ↑ | 0.5760 | 0.5436 | Blocked ridge. The model received 29 guides and extra reference summaries |
+| [T31 · Cell division forecasting](docs/inputs/t31/) | Pair accuracy ↑ | 0.8500 | 0.6000 | The reader saw images and motion. The held-out-field logistic model used motion |
+| [T34 · Regional RNA change](docs/inputs/t34/) | Mean cosine ↑ | 0.3348 | 0.1831 | Unspliced RNA residual. The first map reading is shown. Two further readings averaged 0.2860 |
+| [T35 · Double-positive sort events](docs/inputs/t35/) | AUROC ↑ | 0.8932 | 0.7934 | Scrublet on replicate 4. The label is the sorting gate |
+| [T36 · Protein orientation across a boundary](docs/inputs/t36/) | Accuracy ↑ | 0.7812 | 0.7656 | Seurat anchor transfer. The two approaches got 100 and 98 orientations right out of 128 |
+| [T37 · Fluorescence forecasting](docs/inputs/t37/) | Scaled MAE ↓ | 94.7917 | 101.7356 | Linear trend on 32 complete tracks from acquisition 233. History-based sampling reversed the difference |
+| [T39 · Ion direction from spatial RNA](docs/inputs/t39/) | Macro balanced accuracy ↑ | 0.6481 | 0.6312 | Tangram transfer on the original three-peak panel. The model score averages two readings |
 
-Arrows indicate the preferred direction. Each row uses the same evaluation cases for both columns. In the [complete table](reports/HANDBOOK.md), 14 tasks favor the model numerically, 15 favor the comparison and four tie. Sample sizes, inputs and supervision differ. These counts are descriptive. The [CSV](docs/results-33.csv) retains unrounded scores.
+Arrows indicate the preferred direction. We reviewed 143 recorded conditions and retained one format per task. The [complete results](docs/results-38.csv) show 26 numerical differences favoring the model, six ties and six favoring the displayed control. Selection was retrospective. Samples overlap and access to references and supervision can differ. The counts summarize these evaluations only.
 
 **Three limits matter.** Time of collection is a proxy for cell state. The T18 difference is just 0.00011653 in one atlas, and whole-brain Dice favors interpolation. T21 starts with known positions and measured bin totals. These studies establish feasibility on specific inputs. They do not establish that one model can replace a full analysis pipeline.
 
@@ -114,11 +131,17 @@ Use Python 3.11 or newer in a fresh environment.
 git clone https://github.com/Code2Bioinformatics/LLM2Bio.git
 cd LLM2Bio
 python -m pip install -e .
-llm2bio verify --edition handbook
+llm2bio verify --edition selected
+llm2bio inputs t12
+python scripts/pack_input.py t12
 llm2bio demo t14
 ```
 
 After installation, these commands work offline without credentials.
+
+- `llm2bio verify --edition selected` recomputes **76 scores** across the 38 selected tasks. Some tasks use saved group-level contributions.
+- `llm2bio inputs` lists all formats. `llm2bio inputs t12` shows the selected design, reference method, limitations and example checksums.
+- `python scripts/pack_input.py t12` creates `LLM2Bio-T12-input.zip` in the current folder using only the prompt and numbered PNGs. Keep historical predictions out of the reader context.
 
 - `llm2bio verify --edition handbook` checks file hashes and recomputes **66 scores** across 33 tasks. The [released evidence](src/llm2bio/data/evidence/) contains predictions, ranks, errors or group-level contributions. Use `llm2bio results t31 --edition handbook` for a single entry.
 - `llm2bio verify` preserves the paper edition and its original 46 scores. The 23 portable examples use that edition.
@@ -126,9 +149,13 @@ After installation, these commands work offline without credentials.
 - `llm2bio demo t14` prepares a **synthetic** question and scores a fixed example answer and a small local baseline. It makes no model call.
 - `llm2bio results t14` prints the study population, metric, selected comparison, source and limitations.
 
+## Earlier editions
+
+The [71-page manuscript](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf) and [brief](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf) describe the [first 23 tasks](reports/RESULTS.md). The [54-page handbook](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf) covers [33 earlier comparisons](reports/HANDBOOK.md). The project also preserves [212 supplementary comparisons](docs/comparisons.csv) and a [velocity report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf) with [87 paired comparisons](docs/velocity.csv). The current release updates 16 of those 33 input designs and adds five new questions.
+
 ## Replay a study
 
-The [methods](reports/METHODS.md) explain the original 23 benchmarks. The following pipelines expose additional steps behind selected results.
+The [methods](reports/METHODS.md) explain the original 23 benchmarks. The pipelines below reconstruct experiments from earlier editions. Use the selected verifier above for the current scores.
 
 | Pipeline | What it reconstructs | Starting point |
 | :--- | :--- | :--- |
@@ -168,7 +195,7 @@ llm2bio score t14 runs/t14/reference.json runs/t14/example_answer.json
 llm2bio baseline t14 runs/t14/data.json
 ```
 
-Give the reader **only** `runs/t14/question.json`. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The original experiments used Codex reader sessions identified in host metadata as `gpt-6.3-astra` without task-specific fine-tuning. The English prompts are adaptations of the original Chinese instructions. A fresh run may differ.
+Give the reader **only** `runs/t14/question.json`. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The reader sessions ran in Codex without task-specific fine-tuning. Later sessions recorded GPT-6.3 Astra. The earliest records did not consistently identify a version. A fresh run may differ.
 
 ## Add a spatial or virtual-cell task
 
@@ -179,6 +206,7 @@ python -m pip install -e ".[test]"
 python examples/virtual_cell.py
 python -m pytest -q
 python scripts/sync_results.py --check
+python scripts/sync_inputs.py --check
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the package layout, evaluation checklist and data boundary.

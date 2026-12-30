@@ -1,0 +1,10 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   References and pairs
+
+Identify the later RNA sample within each of nine pairs from mouse adipose progenitors. On the left, 12 reference samples labeled E precede differentiation and 13 labeled L were collected on day 2. On the right each pair contains A and B, exactly one of which is later. Decide each pair independently, without a quota or an assumption of cell identity.
+
+Each row is one anonymous gene. The 48 genes were selected by reference-stage differences, then shuffled. Samples were library-normalized and log-transformed. Each row shares one scale using its reference mean and standard deviation. Zero is near the mean, blue is low and orange high. One step represents about half a standard deviation with displayed levels limited to -4 through +4.
+
+Return CSV with header id,late,confidence and nine rows in order. Record the two-digit pair number, A or B for the later sample, and integer confidence from 50 through 100.

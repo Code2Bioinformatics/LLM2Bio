@@ -1,0 +1,26 @@
+Read the accompanying 2 images in the following order.
+01.png   H&E
+02.png   RNA maps
+
+Rank 12 human tonsil tissue blocks A through L in region 1. For each protein independently, estimate the descending order of the mean isotype-normalized antibody signal in each block. Give the full order and check the top three carefully. Every block pools the same 36 spot locations across RNA and antibody measurements. Multiple cell types can contribute to a spot.
+
+Inspect both figures. The H&E locator shows the region on the whole section, then the outlined field and individual crops. RNA circles show spatial co-occurrence in that same orientation. Their CPM uses the total RNA at each spot. Colors are square-root scaled with a separate ceiling per gene. The precise table reports pooled block CPM to one decimal, plus RNA depth in thousands of UMI. The antibody targets are block means. Use the molecular and tissue evidence together. Consider whether a signal extends across a block or is confined to a corner. Local morphology, shared cell populations and RNA abundance may give different impressions.
+
+The coding RNA for CD20 is MS4A1, for CD3E it is CD3E, and for CD11c it is ITGAX. CD79A and CD19 provide B-cell context, CD3D and TRAC provide T-cell context, and LST1, FCER1G and C1QA provide myeloid context. These associations are imperfect. Different markers can reflect different populations in the same block. PTPRC and KRT5 give leukocyte and epithelial context. Use direct judgment.
+
+Write exactly two CSV lines. The header is page,CD20,CD3E,CD11c
+The next line starts with 1, followed by three comma-separated strings, one per protein. In each string use each uppercase letter A through L exactly once, highest first, without spaces. No other text.
+
+block,depth_k,MS4A1,CD79A,CD19,CD3E,CD3D,TRAC,ITGAX,LST1,FCER1G,C1QA,PTPRC,KRT5
+A,1014,1392.2,339.4,94.7,315.7,705.5,1406.0,81.9,57.2,68.1,61.2,326.6,46.4
+B,926,1308.3,285.2,68.1,289.5,714.1,1388.2,100.5,49.7,67.0,110.2,297.1,62.7
+C,995,1855.0,670.2,128.6,190.9,458.2,927.5,90.4,40.2,60.3,74.4,296.4,37.2
+D,1533,1297.6,537.6,101.1,59.4,113.5,261.0,88.1,51.5,69.8,108.3,111.6,1587.9
+E,1095,3801.2,1069.8,272.2,92.3,237.5,547.2,44.8,23.8,24.7,37.5,269.5,186.4
+F,1425,949.7,454.8,67.4,30.2,72.3,200.7,66.7,54.7,75.8,96.2,70.9,1549.1
+G,1389,1265.9,509.8,110.9,32.4,88.6,193.0,98.6,56.9,85.0,114.5,95.0,1563.2
+H,1142,2312.4,647.9,164.6,185.6,401.9,948.3,81.4,44.7,58.7,91.9,260.9,141.8
+I,1069,760.6,273.2,58.0,303.1,625.9,1334.1,94.5,62.7,102.9,140.3,265.7,50.5
+J,949,2402.7,602.8,160.2,79.0,201.3,396.2,65.3,51.6,37.9,60.1,187.6,783.0
+K,1265,1100.6,499.7,94.9,53.8,136.8,298.9,44.3,32.4,55.3,98.8,109.9,1015.2
+L,1522,1930.8,762.7,121.5,71.6,183.3,449.4,53.9,35.5,48.0,81.5,169.5,1101.7

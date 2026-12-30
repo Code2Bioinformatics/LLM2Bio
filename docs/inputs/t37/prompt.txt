@@ -1,0 +1,33 @@
+# Forecast two fluorescence signals in the same living cell
+
+Each row follows one cell. Each pair is A, B in that order. A is the nuclear Cdt1 reporter and B is the nuclear Geminin reporter. The columns give minutes relative to the latest observation. The two signals share a fixed measurement scale from 0 to 10000. Zero and the upper bound can occur. Values have no per-cell rescaling.
+
+Predict each level at +60 and +120 minutes. Aim to minimize the mean absolute error across the four numbers per cell. Give one finite value from 0 to 10000 per output, without thousands separators. Report the predicted levels. Use only these observations and examples. No code, calculators or external sources for prediction.
+
+## Four examples from a different experiment
+
+| ID | −180 | −120 | −60 | 0 | +60 | +120 |
+|---|---|---|---|---|---|---|
+| E1 | 1909.29, 35.58 | 2154.70, 33.55 | 2545.20, 39.12 | 2746.53, 26.53 | 2876.71, 43.62 | 3034.22, 39.77 |
+| E2 | 0.00, 1.78 | 3.43, 0.00 | 6.67, 2.35 | 14.79, 1.33 | 59.01, 0.57 | 112.10, 0.55 |
+| E3 | 2169.27, 178.92 | 1565.36, 381.67 | 885.38, 748.50 | 117.65, 1255.43 | 0.19, 1613.27 | 0.06, 2152.55 |
+| E4 | 0.00, 382.19 | 0.00, 444.53 | 0.19, 0.56 | 0.00, 0.00 | 0.11, 0.11 | 0.20, 0.20 |
+
+## Cells to forecast
+
+| ID | −180 | −120 | −60 | 0 |
+|---|---|---|---|---|
+| Q1 | 24.72, 18.12 | 33.84, 35.83 | 54.41, 797.81 | 75.36, 81.17 |
+| Q2 | 9685.73, 1094.15 | 9871.29, 1350.32 | 9497.57, 1351.23 | 9819.88, 1532.96 |
+| Q3 | 31.24, 0.73 | 39.47, 0.17 | 62.96, 0.67 | 85.80, 1.40 |
+| Q4 | 0.00, 0.10 | 0.09, 0.28 | 0.00, 0.00 | 0.00, 0.26 |
+| Q5 | 2244.35, 19.48 | 2359.85, 16.28 | 2264.71, 16.31 | 2387.23, 17.11 |
+| Q6 | 0.00, 776.04 | 0.00, 1020.83 | 0.18, 1304.60 | 0.06, 1768.97 |
+| Q7 | 0.00, 4450.81 | 0.00, 5171.27 | 0.00, 5785.47 | 0.00, 5645.43 |
+| Q8 | 126.62, 2.32 | 227.18, 3.63 | 479.18, 11.39 | 733.76, 27.87 |
+
+Return only CSV with the exact header below and eight rows in order Q1 through Q8.
+
+~~~csv
+id,A60,B60,A120,B120
+~~~

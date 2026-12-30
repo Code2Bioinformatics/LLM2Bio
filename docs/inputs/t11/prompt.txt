@@ -1,0 +1,12 @@
+Read the accompanying 3 images in the following order.
+01.png   Landmarks
+02.png   Pairs A–D
+03.png   Pairs E–H
+
+Read all three images in order. Use visual judgment.
+
+Image 1 is a reference sheet of anatomical markers and total capture from two adjacent human cerebral cortex sections. Blue 1 and orange 2 denote the same two sections throughout. Each marker has a separate expression scale. Look at tissue shape, laminar direction and recurring boundaries, allowing some curvature. These genes are broad anatomical clues. Their domains overlap and individual markers can be patchy. The total UMI panel indicates variation in RNA capture, which can reflect biology as well as technical effects. Watch for small islands, edge loss and broad effects common to many genes.
+
+Images 2 and 3 are eight independent questions A–H. Each row compares anonymous genes L and R. Choose the one whose expression is more likely to vary with cortical layer in other donors. Consider strong, spatially extended high or low regions that recur in both sections and make anatomical sense. A pattern can follow a compartment, oppose it, or span several. Do not require an exact match to any one marker.
+Columns show normalized expression spots, local smoothing at 1.5 spot spacings and broader smoothing at 3.5. Purple is low, yellow high and white is unsampled. Scales are shared across L/R and sections within each query column. The numbers below give percent of original spot SD retained with each smoothing width. Smoothing can create apparent blobs. Three curves per side show strip averages along the indicated directions from left to right, lower left to upper right and upper left to lower right. They use units of each section's raw spot SD with zero at its mean. Chart scales match across L/R within each question.
+Return only a JSON array of eight strings, one "L" or "R" per row in order A through H. Choose a side even if close. Do not generate answers by code.

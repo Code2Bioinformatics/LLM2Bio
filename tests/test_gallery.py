@@ -135,7 +135,8 @@ class GalleryTests(unittest.TestCase):
         page.feed(read(SITE / "index.html"))
         page.close()
         for name in ("manuscript.pdf", "LLM2Bio-brief.pdf", "LLM2Bio-33-Task-Handbook.pdf",
-                     "LLM2Bio-Single-Cell-Velocity.pdf"):
+                     "LLM2Bio-Single-Cell-Velocity.pdf", "LLM2Bio-Task-Tokenization.pdf",
+                     "LLM2Bio-38-Research-Report.pdf"):
             with self.subTest(document=name):
                 self.assertIn(Path(name), page.paths)
                 self.assertIn("https://code2bioinformatics.github.io/LLM2Bio/" + name,
@@ -150,7 +151,7 @@ class GalleryTests(unittest.TestCase):
         plates = js_data(script, "plates")
         additional = js_data(SITE / "followups.js", "L2B_FOLLOWUPS")
         self.assertEqual([row["id"] for row in additional],
-                         [f"t{i}" for i in range(24, 34) if i != 31])
+                         [f"t{i}" for i in (*range(24, 38), 39)])
         ids = [*self.tasks, *(row["id"] for row in additional)]
         self.assertCountEqual([p.stem for p in GALLERY.glob("t[0-9][0-9].webp")], ids)
         images = set()
@@ -178,26 +179,26 @@ class GalleryTests(unittest.TestCase):
     def test_public_index_and_filters_agree_with_the_task_board(self):
         with (SITE / "task-index.csv").open(encoding="utf-8", newline="") as stream:
             tasks = list(csv.DictReader(stream))
-        self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in range(1, 34)])
-        self.assertEqual([r["task"] for r in tasks if r["availability"] == "Illustration and benchmark"],
-                         [r["task"] for r in tasks if r["task"] != "T31"])
-        self.assertEqual(tasks[30]["availability"], "Benchmark")
+        self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in (*range(1, 38), 39)])
+        self.assertEqual({r["availability"] for r in tasks}, {"Example and benchmark"})
         self.assertEqual(tasks[30]["title"], "Cell division forecasting")
-        self.assertIn('href="#t31"', read(SITE / "index.html"))
+        self.assertNotIn("internal-validation", read(SITE / "index.html"))
         script = SITE / "gallery.js"
-        families = js_data(script, "families")
+        colors = js_data(script, "colors")
+        selected = js_data(SITE / "assets/inputs.js", "L2B_INPUTS")
         filters = js_data(script, "filters")
-        self.assertEqual(filters[:3], ["All 33", "Highlights", "Follow-ups"])
-        self.assertEqual(filters[3:], list(families))
-        self.assertEqual([len(group)-1 for group in families.values()], [5, 9, 7, 6, 6])
-        self.assertCountEqual([code for _, *codes in families.values() for code in codes],
-                              [r["task"].lower() for r in tasks])
-        for item in tasks:
+        self.assertEqual(filters[:3], ["All 38", "Highlights", "Follow-ups"])
+        self.assertEqual(filters[3:], list(colors))
+        self.assertEqual([sum(r["topic"] == k for r in selected) for k in colors], [6, 11, 8, 6, 7])
+        for item, entry in zip(tasks, selected, strict=True):
             code = item["task"].lower()
-            self.assertIn(code, families[item["topic"]][1:])
+            self.assertEqual(entry["id"], code)
+            self.assertEqual(item["topic"], entry["topic"])
+            self.assertIn(item["topic"], colors)
             self.assertTrue(item["link"].endswith("#" + code))
+            self.assertTrue(item["example"].endswith("#input-" + code))
             self.assertTrue(item["question"].endswith("?"))
-        for name in ("LLM2Bio-33-tasks.png", "LLM2Bio-method.png"):
+        for name in ("LLM2Bio-38-tasks.png", "LLM2Bio-33-tasks.png", "LLM2Bio-method.png"):
             with (SITE / "assets" / name).open("rb") as stream:
                 header = stream.read(24)
             self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")

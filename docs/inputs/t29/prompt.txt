@@ -1,0 +1,77 @@
+Read the accompanying 4 images in the following order.
+01.png   Core genes
+02.png   Core reference
+03.png   Extra genes
+04.png   Extra reference
+
+# Mean expression in day-6 relatives
+
+In an in-vitro mouse hematopoietic differentiation experiment, lineage barcodes link cells sampled on day 2 with other members of the same clone sampled on day 6. For each of the 12 query clones, estimate the day-6 mean expression of each target among all measured relatives of all cell types. These are different cells at the two times.
+
+Give your best estimate of the arithmetic mean under squared error. A single possible fate or a typical individual cell can differ from that mean. Allow for sparse early measurements, noisy small reference groups and variation across relatives. An early zero can reflect non-detection. The day-6 scale differs by gene.
+
+All expression numbers use 1,000 times the natural log of one plus normalized expression per cell, averaged after transformation. Round your estimates of absolute day-6 expression to the nearest integer. The number of early cells n2 is a count.
+
+## Reading the images
+
+The query heatmap shows each observed early cell separately. Lowercase letters label cells within a clone. The text below retains all measured nonzero values. The clone means use original measurements before rounding.
+
+The reference atlas shows other clones from the same assay. In each row, N counts development clones and the eight numbers are their mean day-6 outcomes in target order. Small bar charts show variation across those clones. Each group includes all clones with the stated early observation. Groups overlap and can share much of the same evidence. All 14 zero refers only to the first listed panel. The last six rows split the three most commonly detected markers at the median of their positive early clone means.
+
+The two query heatmaps have identical cell order. The two reference charts describe the same 664 other clones for different markers. Both panels measure RNA in the very same cells.
+
+## Development scale, 664 other clones, equal clone weight
+
+First panel    Csf1r Irf8 Klf4 Ly86 Fcgr1 Ctss Cx3cr1 Csf3r Gfi1 Elane Mpo Prtn3 Cebpe Ngp
+Day-2 mean    19 43 2 3 4 44 13 46 58 286 197 392 8 1
+Second panel   Ctsg Ms4a3 Camp Ltf Lyz2 Cst3 Fcer1g Ifitm3 Cd74 Car1 Hba-a1 Gata1 Itga2b Cpa3 Kit Cd34 Ly6a Flt3
+Day-2 mean    355 267 0 2 38 541 511 1352 99 16 0 47 81 144 109 742 458 86
+
+Targets        Csf1r Ctss Elane Gfi1 Klf4 Mpo Ngp Prtn3
+Day-6 mean     175 414 711 200 121 448 763 606
+Day-6 SD       253 710 897 280 205 630 1411 691
+Day-6 90th pct 540 1513 2263 614 434 1527 3286 1693
+
+## Day-2 queries
+
+Each unlisted marker in the named panels is zero. For a single cell the mean equals its observed expression.
+
+01  n2=3  mean  Gfi1=214 Elane=355 Prtn3=634 Ctsg=568 Ms4a3=969 Cst3=353 Fcer1g=222 Ifitm3=1121 Cd74=222 Cd34=581
+    cell a  Ctsg=1704 Ifitm3=2302
+    cell b  Ms4a3=1846
+    cell c  Gfi1=642 Elane=1065 Prtn3=1902 Ms4a3=1060 Cst3=1060 Fcer1g=665 Ifitm3=1060 Cd74=665 Cd34=1744
+02  n2=2  mean  Csf3r=265 Prtn3=549 Ctsg=1316 Ms4a3=647 Lyz2=211 Cst3=508 Fcer1g=149 Ifitm3=1396 Kit=149 Cd34=715 Ly6a=149
+    cell a  Prtn3=405 Ctsg=1132 Ms4a3=422 Lyz2=422 Cst3=719 Ifitm3=719 Cd34=422
+    cell b  Csf3r=531 Prtn3=693 Ctsg=1499 Ms4a3=872 Cst3=298 Fcer1g=298 Ifitm3=2074 Kit=298 Cd34=1007 Ly6a=298
+03  n2=2  mean  Ctsg=529 Fcer1g=1648 Ifitm3=780 Cd74=823 Cd34=529 Ly6a=823
+    cell a  Fcer1g=2237 Cd74=1646 Ly6a=1646
+    cell b  Ctsg=1058 Fcer1g=1058 Ifitm3=1560 Cd34=1058
+04  n2=2  mean  Irf8=458 Cst3=450 Fcer1g=1458 Ifitm3=450 Ly6a=1741
+    cell a  Irf8=916 Cst3=900 Fcer1g=1683 Ifitm3=900 Ly6a=1366
+    cell b  Fcer1g=1232 Ly6a=2115
+05  n2=2  mean  Csf1r=168 Elane=1529 Mpo=849 Prtn3=1830 Ctsg=1750 Ms4a3=467 Ltf=168 Cst3=548 Fcer1g=732 Ifitm3=1747 Cd34=1194
+    cell a  Elane=1723 Mpo=1361 Prtn3=1902 Ctsg=2166 Ms4a3=934 Cst3=508 Fcer1g=365 Ifitm3=2059 Cd34=1165
+    cell b  Csf1r=336 Elane=1335 Mpo=336 Prtn3=1758 Ctsg=1335 Ltf=337 Cst3=588 Fcer1g=1099 Ifitm3=1435 Cd34=1224
+06  n2=1  mean  Gfi1=531 Ctsg=720 Cst3=301 Fcer1g=1338 Ifitm3=720 Gata1=301 Cpa3=2735 Kit=1426 Cd34=720
+07  n2=2  mean  Ctss=549 Fcer1g=1230 Ifitm3=555 Cd74=674 Cd34=812 Ly6a=1941
+    cell a  Ctss=1099 Fcer1g=1111 Ifitm3=1111 Cd34=1624 Ly6a=1624
+    cell b  Fcer1g=1349 Cd74=1349 Ly6a=2258
+08  n2=3  mean  Gfi1=135 Elane=278 Prtn3=884 Ctsg=353 Ms4a3=375 Cst3=510 Fcer1g=480 Ifitm3=833 Itga2b=134 Cpa3=387 Cd34=366
+    cell a  Gfi1=405 Prtn3=1253 Ms4a3=689 Cst3=1093 Ifitm3=1498 Itga2b=403
+    cell b  Prtn3=405 Ctsg=437 Ms4a3=437 Cst3=437 Fcer1g=437 Cpa3=1161 Cd34=740
+    cell c  Elane=833 Prtn3=993 Ctsg=622 Fcer1g=1002 Ifitm3=1002 Cd34=358
+09  n2=2  mean  Ctss=566 Cst3=1168 Ifitm3=1338 Cd74=908 Cd34=539 Ly6a=339 Flt3=339
+    cell a  Cst3=678 Ifitm3=678 Cd74=678 Cd34=1078 Ly6a=678 Flt3=678
+    cell b  Ctss=1131 Cst3=1658 Ifitm3=1998 Cd74=1139
+10  n2=1  mean  Cst3=1331 Fcer1g=656 Ifitm3=1882 Cd34=1049 Ly6a=1331
+11  n2=1  mean  Cst3=545 Fcer1g=1155 Gata1=545 Itga2b=545
+12  n2=1  mean  Cd74=1542 Ly6a=2122
+
+## Answer
+
+Use direct biological and visual judgment only. View all assigned images, read this prompt and write only your own literal answers. Do not run calculations, code predictions, fit a method, consult any other source or talk to another reader.
+
+Write a CSV of exactly 12 lines in the given row order. Each line must contain eight nonnegative integers separated by commas. Omit all row IDs, headers, explanations and blank lines.
+
+Use this column order for every line.
+Csf1r, Ctss, Elane, Gfi1, Klf4, Mpo, Ngp, Prtn3

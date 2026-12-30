@@ -4,7 +4,7 @@
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const root = document.documentElement;
   const repo = "https://github.com/Code2Bioinformatics/LLM2Bio";
-  const rows = window.L2B_HANDBOOK;
+  const rows = window.L2B_INPUTS;
   const paperIds = new Set(window.L2B_RESULTS.map(row => row.id));
   const svgNS = "http://www.w3.org/2000/svg";
   const make = (tag, text = "", className = "") => {
@@ -196,22 +196,25 @@
     const metric = make("span", row.metric, "metric");
     const arrow = make("b", row.direction === "higher" ? "↑" : "↓");
     arrow.title = row.direction + " is better"; metric.append(arrow);
-    const model = make("span",row.model.toFixed(4),"num mscore");
-    const score = make("span",row.comparison.toFixed(4),"num cscore");
+    const model = make("span",row.model_display,"num mscore");
+    const score = make("span",row.comparison_display,"num cscore");
     const label = make("span",row.comparison_name,"against");
     head.setAttribute("aria-label", [row.id.toUpperCase(),row.title,row.metric,arrow.title,
       "Model " + model.textContent,row.comparison_name + " " + score.textContent].join(", "));
     head.append(title,metric,model,score,label,make("span","","chevron"));
     const body = make("div","","details-body");
     const left = make("div"), right = make("div");
-    left.append(make("h4",row.sample),make("p",row.description));
+    left.append(make("h4",row.sample),make("p",row.description),make("p", "Related work · " + row.reference_method + " (" + row.reference_status + "). " + row.reference_gap));
     right.append(make("h4",row.comparison_name + " · " + row.comparison_type),
-      make("p", row.limit),make("div","Model " + row.model.toFixed(8) + " / Comparison " + row.comparison.toFixed(8),"exact"));
+      make("p",row.control),make("p",row.limit),make("div","Model " + row.model.toFixed(8) + " / Comparison " + row.comparison.toFixed(8),"exact"));
     const links = make("div","","detail-links");
-    links.append(link("Handbook", $("handbook-link").href + "#page=" + row.handbook_page),
+    links.append(link("Model input", "#input-" + row.id),
+      link("Guide", $("guide-link").href + "#page=" + row.guide_page),
       link("Evidence",repo + "/blob/main/src/llm2bio/data/evidence/" + row.evidence_file),
       link("Source",row.source));
-    if (paperIds.has(row.id)) links.append(link("Example",repo + "/tree/main/benchmarks/" + row.id));
+    if (row.comparison_file) links.append(link("Control",repo + "/blob/main/src/llm2bio/data/evidence/" + row.comparison_file));
+    if (row.paper) links.append(link("Related work",row.paper));
+    if (paperIds.has(row.id)) links.append(link("Synthetic example",repo + "/tree/main/benchmarks/" + row.id));
     if (row.id === "t10") links.append(link("Velocity report", $("velocity-report").href));
     const extra = {t18:"atlas", t19:"dynamics", t21:"resolution"}[row.id];
     if (extra) links.append(link("Explore", "#" + extra));
@@ -235,7 +238,7 @@
     let n = 0;
     for (const {element,row} of tasks) {
       const index = [row.id,row.title,row.family,row.sample,row.model_input,row.comparison_name,
-        row.metric,row.description,row.limit,row.comparison_type,
+        row.metric,row.description,row.limit,row.comparison_type,row.question,row.mode,row.prepare,row.decode,
         {t11:"SVG",t12:"TVG",t08:"TLS",t10:"velocity",t02:"pseudotime",t23:"deconvolution"}[row.id]]
         .join(" ").toLowerCase();
       const match = (selected === "All" || row.family === selected) && words.every(v => index.includes(v));

@@ -1,0 +1,14 @@
+{
+  "task": "t01",
+  "aggregation": "mean",
+  "groups": [
+    {
+      "model": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "comparison_file": "t01.json"
+}

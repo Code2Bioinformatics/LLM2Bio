@@ -1,0 +1,29 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   Observed days
+
+Reconstruct spatial signal distributions in regenerating axolotl forebrain. These are different tissue sections. Dorsal is up and the injured side is on the right. The supplied frames show days 2 and 20 after injury. The signal is the spatial sum of mean log1p counts of ATF3, TNC and S100A10, including the influence of local cell density.
+
+Estimate the missing frames on days 5, 10 and 15. Account for structure, signal magnitude and unequal time gaps. Each frame has eight rows of sixteen nonnegative integers from top left to bottom right. Use zero for empty regions and roughly 10,000 total units per frame. Each frame will be normalized separately.
+
+Return a JSON object keyed by "5", "10" and "15", with an 8 by 16 array per day. Return only missing frames.
+
+Day 2
+0 8 0 18 25 54 6 19 31 22 220 0 777 316 72 0
+0 6 20 45 137 192 41 3 42 38 285 0 452 108 30 44
+32 38 85 127 73 151 39 0 12 44 180 230 195 155 40 55
+17 22 65 110 197 30 30 0 14 82 98 389 141 60 19 29
+8 17 44 125 200 44 29 12 9 35 76 350 111 71 2 45
+14 0 67 89 215 146 39 7 3 38 249 276 110 59 28 11
+11 16 65 85 181 200 51 13 23 63 277 212 81 28 12 0
+0 0 23 34 59 64 13 4 26 22 32 49 38 19 0 0
+Day 20
+0 0 0 0 9 0 0 0 8 22 60 144 194 293 65 11
+0 1 33 57 64 23 7 4 12 86 360 164 290 278 147 35
+15 63 107 90 167 74 24 10 53 105 325 29 71 256 139 71
+58 99 53 0 179 70 42 27 39 75 239 214 85 127 123 56
+59 140 96 14 221 89 27 7 35 69 136 136 136 129 86 10
+39 95 160 39 112 172 118 34 37 99 107 192 195 103 34 3
+34 22 124 205 204 128 64 52 34 26 43 95 69 28 0 0
+1 4 37 78 181 103 27 31 0 12 9 5 3 0 0 0

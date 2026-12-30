@@ -1,0 +1,72 @@
+Read the accompanying 10 images in the following order.
+01.png   lola
+02.png   mtd
+03.png   Obp99a
+04.png   HmgD
+05.png   Jupiter
+06.png   Bsg
+07.png   Rbfox1
+08.png   ed
+09.png   pum
+10.png   Cys
+
+# T34F · F01
+
+Forecast regional spliced RNA changes during the next developmental interval of a Drosophila embryo. Read this page and view all ten linked PNG files in order. Use only these materials, numerical reasoning and your biological knowledge. Do not run calculations in code, use other files, consult models or look up data.
+
+All numbers are early observations. Each named tissue is divided into four bands by increasing 3D ellipsoidal radius from the whole-embryo center. Band 1 is the innermost quarter of that tissue and band 4 the outermost. These are ranks within that tissue. Each later observation will use the same tissue and relative rank in another embryo. The task concerns a change in population expression. No single cell is tracked.
+
+For each scored row and gene, predict the signed change in A over the next interval. A = log2(1 + 10000 × S / S_library). S and U are the measured spliced and unspliced counts. The first line pools all early display cells. Other rows include the count of cells n and median ellipsoidal radius r. The full library totals include other genes. Each gene entry is S/U/A with slashes separating three numbers. A is rounded to two decimals. A high U relative to the typical level for that gene can suggest increasing S, but U can be sparse and kinetic rates vary. Use the other bands as context.
+
+Give an integer for each gene. Use +2 for a rise of at least 0.50 in A, +1 for a rise of 0.10 to below 0.50, 0 for an absolute change below 0.10, −1 for a fall of 0.10 to below 0.50 and −2 for a fall of at least 0.50. The signed vector will be compared with the direction of the measured change. Zeros express a prediction of little change.
+
+Gene order is fixed across all rows.
+
+    lola  mtd  Obp99a  HmgD  Jupiter  Bsg  Rbfox1  ed  pum  Cys
+
+    id band n r S_library U_library  lola  mtd  Obp99a  HmgD  Jupiter  Bsg  Rbfox1  ed  pum  Cys
+    whole - 12967 - 4990462 56140  2453/1321/2.56  936/114/1.52  48289/148/6.61  10460/238/4.46  3776/81/3.10  1205/157/1.77  1144/170/1.72  1755/243/2.18  813/148/1.39  22211/55/5.51
+
+## CNS
+
+    F01Q1 1 652 1.536 236538 3009  292/238/3.74  13/0/0.63  864/4/5.23  1217/30/5.71  320/4/3.86  28/2/1.13  83/18/2.17  46/12/1.56  51/10/1.66  418/0/4.22
+    context 2 652 1.746 253604 2961  330/235/3.81  12/0/0.56  1237/1/5.64  1395/23/5.81  211/6/3.22  33/10/1.20  84/10/2.11  53/16/1.63  54/4/1.65  469/2/4.28
+    F01Q2 3 652 1.916 270589 3189  294/171/3.57  25/1/0.94  1488/6/5.81  1523/44/5.84  216/4/3.17  47/6/1.45  91/7/2.13  81/16/2.00  45/9/1.41  531/0/4.37
+    context 4 652 2.154 256939 2842  307/128/3.69  15/2/0.66  1794/4/6.15  1399/34/5.79  180/4/3.00  35/2/1.24  47/6/1.50  82/7/2.07  39/11/1.33  433/0/4.16
+
+## amnioserosa
+
+    F01Q3 1 107 1.520 36510 328  3/4/0.87  9/0/1.79  213/1/5.89  23/5/2.87  66/0/4.25  11/1/2.00  7/0/1.54  4/4/1.07  1/1/0.35  408/1/6.82
+    context 2 107 1.825 43860 397  3/2/0.75  27/4/2.84  331/1/6.26  17/1/2.29  97/3/4.53  9/0/1.61  16/3/2.22  3/0/0.75  9/2/1.61  551/0/6.98
+    F01Q4 3 107 1.967 40258 349  13/2/2.08  17/4/2.38  318/0/6.32  32/0/3.16  72/4/4.24  8/2/1.58  12/2/1.99  14/0/2.16  21/0/2.64  473/3/6.89
+    context 4 107 2.181 34290 343  6/6/1.46  0/0/0.00  372/1/6.77  19/3/2.71  55/0/4.09  4/1/1.12  19/0/2.71  12/0/2.17  5/0/1.30  352/0/6.70
+
+## epidermis
+
+    F01Q5 1 824 1.585 312819 3312  103/35/2.10  21/1/0.74  6139/25/7.62  483/4/4.04  174/1/2.71  76/5/1.78  34/10/1.06  182/31/2.77  56/11/1.48  1704/4/5.79
+    context 2 824 1.846 353150 3853  106/34/2.00  21/1/0.67  8339/33/7.89  506/10/3.94  194/2/2.70  55/15/1.35  41/9/1.11  300/44/3.25  39/6/1.07  2210/4/5.99
+    F01Q6 3 823 2.013 328102 3473  113/50/2.15  27/1/0.87  8532/19/8.03  542/16/4.13  162/7/2.57  82/7/1.81  33/8/1.00  271/27/3.21  30/5/0.94  2307/11/6.16
+    context 4 823 2.259 320266 3237  116/63/2.21  38/3/1.13  8536/40/8.06  542/15/4.16  151/1/2.51  59/8/1.51  20/6/0.70  212/27/2.93  21/8/0.73  2125/9/6.07
+
+## Early single-gene maps
+
+Each image shows one gene. The top pair of panels includes all 12,967 early display cells. Each labeled pair below it contains only the cells of the indicated scored row. S is on the left and U on the right. A row is defined in three dimensions, so different bands can overlap when projected onto the XY plane.
+
+One mark is one registered cell center. Color encodes the measured count of that gene in that cell and layer, before library normalization. The color key and coordinate limits are shared across genes, layers and regions. Gray means zero counts for the gene with a nonempty layer library. A hollow circle means no counts for any gene in that layer. Blank space has no plotted center. Dense points can overlap and larger counts are drawn last. Use the table for exact totals.
+
+![lola in early cells](01.png)
+![mtd in early cells](02.png)
+![Obp99a in early cells](03.png)
+![HmgD in early cells](04.png)
+![Jupiter in early cells](05.png)
+![Bsg in early cells](06.png)
+![Rbfox1 in early cells](07.png)
+![ed in early cells](08.png)
+![pum in early cells](09.png)
+![Cys in early cells](10.png)
+
+## Return a single JSON object
+
+Include the six scored rows only. Preserve the gene order. Replace every placeholder with a list of ten signed integers. JSON uses plain positive integers without a plus sign. Do not add notes, comments or code fences.
+
+    {"page": "F01", "predictions": {"F01Q1": "[ten integers]", "F01Q2": "[ten integers]", "F01Q3": "[ten integers]", "F01Q4": "[ten integers]", "F01Q5": "[ten integers]", "F01Q6": "[ten integers]"}}

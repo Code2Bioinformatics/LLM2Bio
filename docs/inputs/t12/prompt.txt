@@ -1,0 +1,51 @@
+Read the accompanying 3 images in the following order.
+01.png   Page X
+02.png   Page Y
+03.png   Page Z
+
+# Reproducible change across four sampling days
+
+Estimate the strength of the time effect for each anonymous gene in a different group of donors. The target is the percentage of variation explained by day after pooling 12 cells per donor per day, normalizing to 10,000 total counts, taking log1p and subtracting each donor's four-day mean. A reproducible peak, dip, increase or decrease can all indicate strong time dependence. Judge strength on a common scale across pages. Consider both the change across days and variation among observations. Allow for uncertain replication.
+
+The discovery data consist of the same 32 donors on days t0 through t3. Each row is a different gene. In the table C gives the mean / sample SD / detection percentage over 384 individual cells per day after per-cell log1p normalization to 10,000. The green trace shows those daily means relative to their four-day average in units of the root mean square within-day SD. The purple trace shows detection percentages. Scales are shared across genes.
+
+Use a score of 0 to 100 with one decimal place for each gene, higher for a stronger expected time effect in new donors. Scores below 1 and ties are allowed. Do not rank within each page separately. Return exactly one JSON object with keys "X", "Y", "Z" for the pages. Each value is an array of eight numbers ordered A through H. Give no explanation.
+
+## Page X
+
+ID   type       t0                 t1                 t2                 t3
+
+A    C    0.0443/0.0963/69.8   0.0356/0.0610/66.4   0.0273/0.0514/58.6   0.0410/0.0898/65.6
+B    C    0.5785/0.2889/98.4   0.4736/0.2747/97.9   0.5539/0.3311/96.6   0.7182/0.4091/96.9
+C    C    0.3746/0.2669/91.1   0.2638/0.2197/84.1   0.2750/0.2627/77.6   0.1977/0.2421/65.9
+D    C    0.1158/0.1437/90.1   0.1079/0.1354/89.3   0.0926/0.1340/83.1   0.1454/0.1902/88.3
+E    C    0.0315/0.0484/77.1   0.0325/0.0642/71.6   0.0538/0.0874/78.9   0.0789/0.1140/82.3
+F    C    0.1829/0.1682/91.1   0.1535/0.1485/83.9   0.1550/0.1821/77.1   0.1409/0.1842/74.2
+G    C    0.0564/0.1194/33.9   0.1098/0.1644/54.9   0.0852/0.1426/41.1   0.0779/0.1530/36.5
+H    C    0.0645/0.0959/64.8   0.0626/0.0785/65.9   0.0588/0.0846/56.5   0.0563/0.0930/51.3
+
+## Page Y
+
+ID   type       t0                 t1                 t2                 t3
+
+A    C    0.0183/0.0316/51.6   0.0283/0.0436/60.9   0.0254/0.0430/51.6   0.0338/0.0561/54.9
+B    C    0.2002/0.1746/80.7   0.2485/0.2027/83.3   0.1009/0.1444/49.2   0.0840/0.1415/38.8
+C    C    0.7279/0.3250/99.7   0.6263/0.3226/99.5   0.7905/0.3252/100.0   0.7639/0.3862/99.7
+D    C    0.0082/0.0204/63.3   0.0188/0.0384/69.8   0.0698/0.1052/81.5   0.0603/0.1051/83.6
+E    C    0.1003/0.1112/76.8   0.1044/0.1273/75.0   0.0754/0.1136/62.2   0.0790/0.1241/60.4
+F    C    0.1250/0.1338/99.5   0.1261/0.1151/99.7   0.1601/0.1400/99.7   0.1622/0.1582/99.0
+G    C    0.0963/0.1835/75.3   0.0707/0.1015/77.3   0.0483/0.0897/54.4   0.0777/0.1362/59.6
+H    C    0.0513/0.0780/65.4   0.0480/0.0794/60.7   0.0502/0.1131/47.9   0.0496/0.1003/52.3
+
+## Page Z
+
+ID   type       t0                 t1                 t2                 t3
+
+A    C    0.0777/0.1070/53.9   0.0915/0.1133/60.4   0.0894/0.1198/53.4   0.0595/0.1069/36.2
+B    C    0.1027/0.1217/83.1   0.1546/0.1704/88.3   0.1761/0.1769/85.7   0.1156/0.1685/76.8
+C    C    0.2085/0.2073/86.5   0.1632/0.1950/76.6   0.0975/0.1660/62.8   0.0747/0.1414/55.5
+D    C    0.3682/0.2357/97.9   0.2417/0.1868/96.6   0.2228/0.2212/87.2   0.2428/0.2312/84.6
+E    C    0.1854/0.1755/90.6   0.1744/0.1573/89.3   0.2407/0.2121/88.8   0.2424/0.2169/87.8
+F    C    0.0262/0.0487/70.6   0.0235/0.0426/60.7   0.0273/0.0494/61.7   0.0256/0.0476/57.3
+G    C    0.4185/0.2768/99.5   0.4367/0.2697/98.7   0.5745/0.3522/97.9   0.6259/0.3541/99.0
+H    C    0.0426/0.1758/50.8   0.0298/0.0706/47.1   0.0639/0.1166/59.1   0.0590/0.1076/57.8

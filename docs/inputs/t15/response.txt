@@ -1,0 +1,1 @@
+{"pairs":["AB","CD"],"order":"ABDC"}

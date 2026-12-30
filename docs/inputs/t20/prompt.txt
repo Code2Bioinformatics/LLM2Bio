@@ -1,0 +1,17 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying 10 images in the following order.
+01.png   Sheet 1
+02.png   Sheet 2
+03.png   Sheet 3
+04.png   Sheet 4
+05.png   Sheet 5
+06.png   Sheet 6
+07.png   Sheet 7
+08.png   Sheet 8
+09.png   Sheet 9
+10.png   Sheet 10
+
+Order all 147 coronal half-brain MERFISH sections from one adult mouse, anterior to posterior. Each sheet uses fixed orientation and display scale. Dorsal is up and the midline is on the right. Cyan to orange indicates increasing density.
+
+IDs and sheet order are unrelated to anatomy. Work across all ten sheets. Return one JSON array containing every integer from 1 through 147 exactly once, without leading zeros.

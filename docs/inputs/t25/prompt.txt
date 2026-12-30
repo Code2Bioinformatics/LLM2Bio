@@ -1,0 +1,79 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Match RNA rows 1 to 4 with antibody-derived tag (ADT) candidates A to D from the same cells. Each quartet is independent. RNA values are rounded 10 × ln(1 + counts per 10,000 RNA UMI). UMI is the full RNA library size. A zero can indicate dropout.
+
+ADT values use log1p counts centered on the mean across 29 non-control antibodies in the cell, standardized against an independent library and multiplied by ten. Values are rounded. Zero is the reference mean. The eight proteins in order are CD3, CD4, CD8a, CD14, CD16, CD19, CD20 and CD56. Related transcripts include CD3D/E/G, CD4, CD8A, CD14, FCGR3A, CD19, MS4A1 and NCAM1. The two assays can disagree.
+
+Return CSV with header id,order and four rows. For each group, write a permutation of ABCD. Position i names the candidate matching RNA row i.
+
+### G01
+
+~~~csv
+row,UMI,CD3D,CD3E,CD3G,CD4,CD8A,CD14,FCGR3A,CD19,MS4A1,NCAM1,TRAC,CD2,TRBC1,TRBC2,LCK,GNLY,NKG7,PRF1,KLRD1,GZMB,CD79A,CD79B,BANK1,CD22,BLK,LYZ,S100A8,S100A9,LST1,FCN1,IL7R,CCR7,CD8B,GZMK,IGHD,MS4A7
+1,4976,27,11,20,0,0,0,0,0,0,0,20,11,0,27,11,0,40,24,22,11,0,0,0,0,0,0,0,11,0,0,16,0,11,0,0,0
+2,12268,14,19,12,0,0,0,6,0,0,0,10,0,24,12,6,34,34,20,12,20,0,0,0,0,0,6,0,0,6,0,18,10,0,6,0,0
+3,4556,0,0,0,0,0,0,20,0,0,12,0,0,20,12,0,48,46,29,23,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+4,3692,0,0,0,0,0,0,33,0,0,0,13,0,28,19,27,50,50,32,22,35,0,0,0,0,0,13,0,13,0,0,0,0,0,0,0,0
+~~~
+
+~~~csv
+choice,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
+A,12,-17,9,-3,-1,1,-5,17
+B,-12,-11,-2,-3,34,-6,-4,27
+C,8,6,-11,-11,10,-1,-8,21
+D,-10,-15,-8,-4,14,-4,1,34
+~~~
+
+### G02
+
+~~~csv
+row,UMI,CD3D,CD3E,CD3G,CD4,CD8A,CD14,FCGR3A,CD19,MS4A1,NCAM1,TRAC,CD2,TRBC1,TRBC2,LCK,GNLY,NKG7,PRF1,KLRD1,GZMB,CD79A,CD79B,BANK1,CD22,BLK,LYZ,S100A8,S100A9,LST1,FCN1,IL7R,CCR7,CD8B,GZMK,IGHD,MS4A7
+1,6638,26,14,14,0,0,0,0,0,0,0,31,17,0,32,17,0,29,0,0,0,0,0,0,9,0,9,0,0,0,0,21,0,0,24,0,0
+2,4825,0,0,0,0,0,0,0,0,27,0,11,0,0,11,0,0,0,0,0,0,36,35,20,0,11,0,0,0,0,0,0,0,0,0,24,0
+3,9713,0,0,0,20,0,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,53,34,44,22,35,0,0,0,0,0,27
+4,5644,0,0,0,0,0,0,26,0,0,10,0,0,15,18,0,50,46,27,27,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+~~~
+
+~~~csv
+choice,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
+A,10,12,-6,-10,-11,-2,9,-4
+B,-10,3,-10,17,-9,-3,-2,-4
+C,-13,-14,-5,-4,-3,33,35,-5
+D,-13,-14,-5,-1,34,-7,1,34
+~~~
+
+### G03
+
+~~~csv
+row,UMI,CD3D,CD3E,CD3G,CD4,CD8A,CD14,FCGR3A,CD19,MS4A1,NCAM1,TRAC,CD2,TRBC1,TRBC2,LCK,GNLY,NKG7,PRF1,KLRD1,GZMB,CD79A,CD79B,BANK1,CD22,BLK,LYZ,S100A8,S100A9,LST1,FCN1,IL7R,CCR7,CD8B,GZMK,IGHD,MS4A7
+1,4802,0,0,0,0,0,0,0,0,22,0,0,0,0,11,0,0,0,0,0,0,32,20,27,16,0,0,0,0,0,0,0,11,0,0,0,0
+2,5469,0,0,0,0,0,10,0,0,31,0,0,0,0,0,0,0,0,0,0,0,23,15,23,19,15,10,0,0,0,0,0,10,0,0,21,0
+3,5549,0,0,0,0,0,0,0,0,26,0,0,0,0,10,0,0,0,0,0,0,28,21,0,15,0,15,0,0,0,10,0,0,0,0,15,0
+4,5670,0,0,0,0,0,0,0,0,26,0,0,0,0,10,0,0,0,0,0,0,29,26,23,21,0,15,0,0,0,0,0,0,0,0,24,0
+~~~
+
+~~~csv
+choice,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
+A,-8,-16,-5,-5,-7,30,22,-7
+B,-12,-15,-1,-5,1,36,30,-3
+C,-10,-13,-3,-4,-2,35,30,1
+D,-13,-14,0,-8,3,31,34,-3
+~~~
+
+### G04
+
+~~~csv
+row,UMI,CD3D,CD3E,CD3G,CD4,CD8A,CD14,FCGR3A,CD19,MS4A1,NCAM1,TRAC,CD2,TRBC1,TRBC2,LCK,GNLY,NKG7,PRF1,KLRD1,GZMB,CD79A,CD79B,BANK1,CD22,BLK,LYZ,S100A8,S100A9,LST1,FCN1,IL7R,CCR7,CD8B,GZMK,IGHD,MS4A7
+1,13362,0,0,0,0,0,0,0,12,28,0,0,0,0,6,0,0,0,0,0,0,33,24,21,21,19,9,0,0,9,0,0,9,0,0,0,0
+2,4682,17,17,25,0,0,0,0,0,0,0,17,0,29,11,17,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,20,0,0,0,0
+3,5230,28,22,24,0,0,0,0,0,0,0,19,11,19,11,11,0,38,19,29,11,0,0,0,0,0,0,0,0,0,0,22,0,0,0,0,0
+4,7471,0,0,0,8,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,51,40,50,23,37,0,0,0,0,0,13
+~~~
+
+~~~csv
+choice,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
+A,-12,-16,-6,-7,1,36,33,-4
+B,-4,0,0,15,-6,-5,-7,-1
+C,16,-15,-2,-6,5,-10,-1,13
+D,8,10,-3,-9,-10,-2,-2,-4
+~~~

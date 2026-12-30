@@ -1,10 +1,19 @@
 # Data sources and attribution
 
 LLM2Bio scored the model and its comparison on the same cases for each of
-the [33 handbook results](reports/HANDBOOK.md). **All comparison
+the [38 selected results](docs/results-38.csv). **All comparison
 scores were calculated locally.** The cited studies supplied data, annotations
 or methodological context. The [portable recipes](benchmarks/README.md)
 use synthetic examples and sometimes implement simpler controls.
+
+## Current study inputs
+
+The [input index](docs/inputs/) links one example per task. Open an entry to see
+its transformations, reference data and related method paper. The [input table](docs/task-tokenization.csv)
+also records whether each published method was run locally, adapted or included
+only as context. Evidence in the [current catalog](src/llm2bio/data/selected.json)
+can differ from the original figures and controls below. The historical examples
+preserve the study images and measured values with reusable English instructions.
 
 ## Which comparison was run in the paper?
 
@@ -290,7 +299,9 @@ paired tracks within a field and time. Nine observations spanning two hours
 preceded each query. We anonymized and reordered the pairs. A recorded branch
 within the next hour defined the target. The [60 paired outcomes](src/llm2bio/data/evidence/handbook-t31.json)
 include 48 distinct positive lineages. A logistic classifier trained on the
-other three fields supplied a prediction for each held-out field.
+other three fields supplied a prediction for each held-out field. The selected
+input adds phase-contrast and nuclear fluorescence images from the same
+LFCT U87 release. The gallery combines channels in color and crops two tracks.
 
 ### T32 · Cell cycle in microscopy
 
@@ -308,6 +319,46 @@ and [Live-seq metadata](https://github.com/DeplanckeLab/Live-seq/blob/6633d4d468
 We ordered two records per complete pair ID in batch 9_4. The public tables
 give nine such IDs. The paper reports eight barcode-confirmed pairs, without
 a unique mapping to the nine IDs used here.
+
+### T34 · Regional RNA change
+
+The [Spateo viewer release](https://github.com/aristoteleo/spateo-viewer/tree/4b9552b7f1e67df5532104ab538a2a6a553ff83c/stviewer/assets/dataset)
+contains two fly embryo volumes at 7–8 and 8–9 hours. We grouped each tissue
+by relative radius and mapped spliced and unspliced RNA. The gallery crops
+the two early lola maps. The primary control is a regional U/S residual.
+[scVelo](https://doi.org/10.1038/s41587-020-0591-3) fits use separate settings.
+
+### T35 · PIC-seq sorting events
+
+[GSE135382](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135382) supplies
+the mouse lymph node gate labels. We equalized depth, retained 12 markers and
+showed labeled means from replicate 1. The illustration plots counts from
+12 events. The control used [Scrublet](https://doi.org/10.1016/j.cels.2018.11.005).
+
+### T36 · Antibody orientation
+
+The 10x Genomics [human tonsil sections](#t30--spatial-proteins-in-human-tonsil)
+supplied paired RNA, H&E and antibody measurements under [CC BY 4.0].
+We extracted eight-spot strips, registered the crops to a shared orientation,
+and rendered gene maps with zoomed fields. The gallery crops and recolors
+the CD274 overview beside four H&E fields. The control uses
+[Seurat anchor transfer](https://doi.org/10.1016/j.cell.2019.05.031).
+
+### T37 · Reporter forecasting
+
+The [MCF7 recording](https://doi.org/10.5281/zenodo.8143826) supplies complete
+tracks for acquisition 233. The [development recording](https://doi.org/10.5281/zenodo.8143692)
+supplies separate examples. The illustration displays the four pre-forecast
+levels on a log scale. The table retains both reporters on their measured scale
+multiplied by 10,000. The primary comparison extrapolates a linear trend.
+
+### T39 · Spatial ion gradients
+
+[Causer, paired mouse brain Visium and MALDI](https://doi.org/10.5281/zenodo.17246900)
+supplied registered measurements for the RNA and mass-spectrometry contrasts.
+We computed neighboring block differences. The illustration shows signed,
+asinh-scaled RNA changes in the first 12 pairs. The model used a numerical
+table. [Tangram](https://doi.org/10.1038/s41592-021-01264-7) provided the transfer comparison.
 
 ## Reuse
 

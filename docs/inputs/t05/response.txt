@@ -1,0 +1,1 @@
+{"01":["DCAB","DABC","BDCA","ACDB","BADC","CADB","BDCA","BDCA"]}

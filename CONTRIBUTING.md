@@ -8,7 +8,7 @@ uses a synthetic signal forecast to demonstrate the contract. Run it with
    Describe how an outcome was measured, whether it is a proxy and what a reader may see.
 2. Make a new package under `benchmarks/tNN/`. Include `__init__.py`, `recipe.py`,
    `example.json`, `README.md` and `test_recipe.py`. Check the [task index](docs/task-index.csv)
-   before assigning a number. T24 through T33 already have handbook results.
+   before assigning a number. T01–T37 and T39 already have scored studies. T38 is retired.
    A recipe implementing an existing task should use that task's ID.
    Built-in tasks are discovered automatically. Local prototypes can use a separate
    `Registry` without editing installed files.
@@ -44,3 +44,19 @@ and names a separate evidence file for each new or revised comparison. Keep arch
 evidence intact. After editing the catalog, run `llm2bio verify` and
 `llm2bio verify --edition handbook`, then use `python scripts/sync_results.py`
 to refresh the public tables and web data.
+
+## Add a selected task input
+
+1. Place an English prompt, optional numbered PNGs and a separate historical response
+   in `docs/inputs/tNN/`. Remove local paths and any labels that disclose an answer.
+2. Append one entry to [the selected catalog](src/llm2bio/data/selected.json). Record
+   the sample, question, preparation, display, answer schema, scoring rule, comparison,
+   information differences and source. Keep image sizes, file hashes and text counts
+   in the packet. Use `o200k_base` for the prompt alone.
+3. Save de-identified paired evidence under `src/llm2bio/data/evidence/`. Preserve older
+   editions. If adding a metric, test its direction, ties, aggregation and invalid inputs.
+4. Add a 1440 × 960 illustration and caption to the gallery. Distinguish an illustration
+   from the input the model saw. Update source credits, task counts, PDFs and the poster.
+5. Run `python scripts/sync_inputs.py` to regenerate the example pages, browser data
+   and CSV tables. Check `python scripts/sync_inputs.py --check`,
+   `llm2bio verify --edition selected` and `python -m pytest -q`.

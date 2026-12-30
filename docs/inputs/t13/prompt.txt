@@ -1,0 +1,18 @@
+Read the accompanying 3 images in the following order.
+01.png   Schematic key
+02.png   Queries 1–10
+03.png   Queries 11–20
+
+Read all three images in order. Use visual judgment.
+
+Image 1 is an invented schematic legend. It illustrates the five terms with artificial points at different densities and has no cases to answer. Images 2 and 3 are the real queries. Each has ten separate cell-gene examples A through J, left to right then down. Red dots show RNA positions. Some dots can overlap. The dark outer contour is the cell membrane and the light blue interior is the nucleus.
+Judge the entire distribution as seen by a human annotator. Consider cell shape, available space, density and whether an apparent concentration persists beyond a few incidental contacts. A sparse pattern may still be meaningful. The drawings illustrate possible appearances only. Real contours, cell sizes, positions, counts and mixtures vary.
+
+Give five independent 0–100 integer confidence scores in this exact order:
+1. Cell edge, preferential concentration along the outer cell boundary.
+2. Cytoplasmic, distributed through the cytoplasm with relative avoidance of the nuclear interior.
+3. No clear preference, scattered roughly randomly across the cell.
+4. Nuclear, concentrated in the nuclear interior.
+5. Nuclear edge, concentrated just inside or just outside the nuclear envelope.
+A score of 50 or above selects that pattern. Multiple patterns or none may be selected. Do not normalize the five scores or impose class counts.
+Return one JSON array of 20 rows of five integers. The first ten rows correspond to the first real page A–J, the next ten to the second real page A–J. Use direct judgments only.

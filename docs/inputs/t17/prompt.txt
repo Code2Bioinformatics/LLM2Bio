@@ -1,0 +1,11 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   Windows A–H
+
+Estimate the relative mean RNA expression of each listed gene from the eight breast tumor H&E windows on page 01. Use a single 0 to 100 scale per gene across images, low to high within this tissue. Score each window independently. The scores have no fixed total.
+
+Use this column order for each window.
+EPCAM, KRT19, COL1A1, DCN, PTPRC, CD3D, ADIPOQ, PLIN1
+
+Return one JSON object with key "01" and eight rows of eight scores in the displayed order.

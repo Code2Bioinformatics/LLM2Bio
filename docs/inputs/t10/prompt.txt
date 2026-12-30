@@ -1,0 +1,45 @@
+Read the accompanying 2 images in the following order.
+01.png   Spliced RNA
+02.png   Coexpression atlas
+
+# Independent RNA judgment
+
+Each row is a cell in the developing mouse pancreas transitioning toward an endocrine state. Estimate the short-term change in its spliced RNA for the eight target genes. Judge the direction and relative strength of that change, allowing the genes to behave differently in each cell.
+
+Read 01.png for the whole pattern in each cell and the corresponding population distributions. In 02.png, compare coexpression among the same genes across the library. The background covers diverse states sampled at one age. The orange dots show the current queries. These plots contain no time ordering.
+
+Use your knowledge of development to interpret the patterns. Consider early markers Sox9 and Hes1, endocrine signals Neurod1 and Chgb, and the different lineage clues in Arx and Ttr versus Nkx6-1 and Iapp. Examine how secretory machinery, regulators and hormones vary together. A distant population rich in a hormone need not describe the immediate next step. Distinguish emerging, sustained and transient expression. Think about the size of a plausible change relative to how much that particular gene varies. Avoid assuming a fixed balance of signs.
+
+S is spliced RNA. Values are locally averaged, with the original library mean of each gene set to 100. The background averages use only other cells. The exact query readings appear below.
+
+Each entry gives S alone.
+
+Give -2 for a pronounced decrease, -1 for a smaller decrease, 0 for stable or unclear, 1 for a smaller increase and 2 for a pronounced increase. Use weaker grades when uncertain.
+Return exactly 25 CSV rows, Q01 through Q25, without a header. Each row must contain its query ID followed by eight integers in target order. The eight columns after the divider are for context only.
+
+ID    Gcg   Ins2   Chga   Pcsk2   Pax6   Abcc8   Cpe   Syt13   ||   Sox9   Hes1   Neurod1   Chgb   Arx   Ttr   Nkx6-1   Iapp
+Q01   36   42   196   120   222   173   197   133   ||   56   16   230   158   66   110   62   76
+Q02   11   20   248   145   198   111   186   182   ||   42   15   202   258   91   116   142   29
+Q03   36   44   183   24   276   79   171   98   ||   26   16   268   122   45   60   64   43
+Q04   11   0   260   213   216   202   192   196   ||   80   0   129   289   81   123   138   49
+Q05   11   20   239   189   211   187   190   175   ||   21   0   268   263   54   104   131   73
+Q06   13   0   201   84   280   133   196   140   ||   43   32   428   274   338   107   101   27
+Q07   57   0   160   162   220   193   194   99   ||   27   0   208   91   414   134   60   84
+Q08   25   36   234   224   217   103   198   238   ||   32   16   163   269   43   126   164   37
+Q09   12   36   251   170   233   202   198   196   ||   19   16   135   296   51   122   139   110
+Q10   23   77   248   176   236   163   196   173   ||   48   0   108   286   150   115   143   100
+Q11   23   0   252   234   189   143   205   206   ||   70   15   176   287   56   121   170   38
+Q12   24   0   153   136   219   154   180   95   ||   35   0   109   107   307   127   91   102
+Q13   36   0   270   173   212   142   192   155   ||   77   15   410   307   71   108   163   25
+Q14   12   36   238   180   267   94   203   159   ||   41   33   290   271   99   113   144   39
+Q15   14   76   219   169   251   119   172   184   ||   10   19   372   279   22   94   171   53
+Q16   0   0   232   141   246   136   209   194   ||   0   0   317   291   70   111   132   80
+Q17   39   18   254   62   267   94   199   116   ||   33   36   134   286   284   81   146   27
+Q18   14   58   215   180   242   140   168   186   ||   30   0   431   274   22   107   173   53
+Q19   22   18   173   91   263   130   193   124   ||   9   16   267   137   361   110   79   75
+Q20   11   18   244   194   233   157   194   199   ||   80   15   176   292   56   134   164   27
+Q21   26   18   200   44   289   90   168   100   ||   30   16   315   134   137   67   124   15
+Q22   13   20   206   54   306   170   207   106   ||   41   0   357   272   483   121   92   41
+Q23   37   0   213   49   288   99   220   94   ||   51   0   116   272   371   103   131   52
+Q24   11   18   249   215   214   140   186   226   ||   39   0   136   315   122   107   165   80
+Q25   24   68   195   36   260   130   186   141   ||   24   16   310   140   42   85   42   72

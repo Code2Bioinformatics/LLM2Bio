@@ -1,0 +1,44 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   Section and targets
+
+Assign a layer to each of 14 numbered spots in human dorsolateral prefrontal cortex. The allowed labels are L1, L2, L3, L4, L5, L6 and WM for white matter. Classify independently. Labels may repeat. The x axis points right and y down. The tissue orientation is unknown. A typical progression from surface to interior is L1 through L6 followed by WM.
+
+Module scores average standardized smoothed gene values, then use module-specific quantiles to scale between 0 and 100. Avoid comparing absolute levels across modules.
+M1 RORB / IL1RAPL2 / SCN4B, M2 MBP / MOBP / PLP1, M3 RELN / LAMP5 / AQP4, M4 PCP4 / BCL11B / FEZF2, M5 CUX2 / CARTPT / HPCAL1, M6 TLE4 / FOXP2 / SYT6, M7 FREM3 / NEFH / CUX1.
+Return a JSON array of 14 labels in order from 01 through 14.
+
+ID   x   y   M1  M2  M3  M4  M5  M6  M7
+01    81 455  51  34  37  54  12  12  68
+02   525 382  49   9  30   9  77   0  63
+03   831 818  41  18  23  35  24   4  22
+04   903 470  45   6  52  18  29  14  53
+05   789 345  18  11  70  22  27   2  34
+06   516 793  18  30  10  74  20  47  33
+07   425 232  19   8  38  22  97  29  27
+08   289 369  63  21  26  18  28  18  37
+09   925 483 100   9  56  27  45   1 100
+10   360 518  67  33  15  15  26  51  39
+11   211  82  15   6  48  14  54   3  12
+12   568 332  42   1  42   6  92   0  69
+13   301 891  43 100   9   4  24  47  11
+14   710 606  17  14  12   3  43  16 100
+
+
+Each row below gives the target spot's expression followed by the mean expression of its six nearest neighbors. Normalize each spot to 10,000 UMI and take log1p first.
+ID   MBP AQP4 RORB HPCAL1 PCP4 TLE4 FREM3 CUX2  |  MBP AQP4 RORB HPCAL1 PCP4 TLE4 FREM3 CUX2
+01  3.222 1.612 0.000 1.612 1.612 0.000 0.000 0.000   |   2.728 1.453 0.000 0.307 1.663 0.000 0.000 0.000
+02  1.982 0.000 0.000 1.418 0.000 0.000 0.000 0.000   |   1.231 1.051 0.477 1.050 0.304 0.000 0.251 0.224
+03  2.017 1.448 0.000 1.448 1.448 0.000 0.000 0.000   |   2.412 0.000 0.299 0.000 1.260 0.000 0.000 0.193
+04  0.000 2.322 0.000 0.000 0.000 0.000 0.000 0.000   |   1.795 0.306 0.327 1.160 0.950 0.000 0.306 0.000
+05  2.722 2.093 0.000 0.000 0.000 0.000 0.000 0.000   |   1.596 1.825 0.000 0.759 0.000 0.000 0.000 0.000
+06  0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000   |   2.975 0.190 0.000 0.724 1.507 0.000 0.000 0.278
+07  0.000 0.000 0.000 2.897 0.000 0.000 0.000 0.000   |   1.457 0.261 0.000 1.618 0.000 0.000 0.000 0.000
+08  2.538 1.586 0.000 0.000 0.000 0.000 0.000 0.000   |   2.062 0.286 0.550 0.550 0.540 0.311 0.000 0.000
+09  1.734 0.000 0.000 2.708 0.000 0.000 1.734 0.000   |   1.412 0.976 0.327 1.309 1.250 0.000 0.306 0.284
+10  2.547 0.000 0.000 1.372 0.000 0.000 0.000 1.372   |   2.807 0.790 0.313 0.775 0.461 0.000 0.000 0.000
+11  0.000 1.999 0.000 1.999 0.000 0.000 0.000 0.000   |   1.673 0.349 0.268 2.087 0.782 0.000 0.000 0.298
+12  0.000 0.000 0.000 2.700 0.000 0.000 0.000 0.000   |   0.500 0.406 0.289 1.571 0.000 0.000 0.241 0.461
+13  5.061 0.000 2.225 2.225 0.000 0.000 0.000 0.000   |   4.969 0.309 0.000 0.309 0.000 0.000 0.000 0.411
+14  2.308 1.710 0.000 0.000 0.000 0.000 1.710 0.000   |   1.615 0.000 0.000 1.758 0.000 0.276 0.261 0.000

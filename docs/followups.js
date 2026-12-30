@@ -1,4 +1,4 @@
-// Illustrations from the follow-up studies. The original score table stays separate.
+// Gallery illustrations. The selected inputs are stored separately.
 window.L2B_FOLLOWUPS = [
   {
     "id": "t24",
@@ -6,7 +6,7 @@ window.L2B_FOLLOWUPS = [
     "plate": [
       "Surface proteins from RNA",
       "CITE-seq · Human blood",
-      "Each filled dot represents one of 96 blood cells. Lines connect measured antibody profiles to model estimates, shown as rings. Blue, green, purple and orange mark T-like, myeloid-like, NK-like and B-like RNA profiles.",
+      "In this earlier experiment, each filled dot represents one of 96 blood cells. Lines connect measured antibody profiles to model estimates, shown as rings. Blue, green, purple and orange mark T-like, myeloid-like, NK-like and B-like RNA profiles.",
       "How well do RNA profiles predict eight surface protein signals?"
     ]
   },
@@ -56,7 +56,7 @@ window.L2B_FOLLOWUPS = [
     "plate": [
       "Clonal RNA prediction",
       "LARRY · Mouse blood development",
-      "Each line connects measured day 6 Ngp expression in one clone (cyan) with the estimate from day 2 cells (orange). The 96 clones are sorted by the estimate. Small cyan dots mark zero expression.",
+      "In this earlier experiment, each line connects measured day 6 Ngp expression in one clone (cyan) with the estimate from day 2 cells (orange). The 96 clones are sorted by the estimate. Small cyan dots mark zero expression.",
       "What will relatives of the day 2 cells express on day 6?"
     ]
   },
@@ -71,13 +71,23 @@ window.L2B_FOLLOWUPS = [
     ]
   },
   {
+    "id": "t31",
+    "source": "https://doi.org/10.5281/zenodo.20186357",
+    "plate": [
+      "Cell division forecasting",
+      "LFCT · U87 microscopy",
+      "Two targets from the same field appear at three times before the cutoff. The wide views show observed motion and neighboring cell positions. The score uses only future branches from the curated lineage record.",
+      "Which of two cell tracks will branch in the next hour?"
+    ]
+  },
+  {
     "id": "t32",
     "source": "https://doi.org/10.5281/zenodo.14774038",
     "plate": [
       "Cell cycle from images",
       "Leger et al. · RPE1 microscopy",
       "Each row follows one RPE1 cell over two hours. Frames are one hour apart. The same intensity scale maps weaker H2B fluorescence to light teal and stronger fluorescence to deep blue.",
-      "How far through the cell cycle is a cell in a short image sequence?"
+      "What fraction of a cell’s cycle has elapsed at the last visible frame?"
     ]
   },
   {
@@ -88,6 +98,56 @@ window.L2B_FOLLOWUPS = [
       "Live-seq · Mouse cells",
       "Each group represents one gene. Lines connect earlier RNA readings in blue to day 2 readings in orange. Pink follows one pair across all four genes. The display uses nine pair IDs. The original study confirmed eight pairs by barcode.",
       "Which of two paired RNA records was collected later?"
+    ]
+  },
+  {
+    "id": "t34",
+    "source": "https://github.com/aristoteleo/spateo-viewer/tree/4b9552b7f1e67df5532104ab538a2a6a553ff83c/stviewer/assets/dataset",
+    "plate": [
+      "Regional RNA change",
+      "Drosophila · Early embryo",
+      "Each dot represents an early observation. The upper map shows spliced lola RNA and the lower map shows unspliced lola RNA. The model predicts change across tissue bands in a different embryo.",
+      "How will spliced RNA levels change in each tissue band at the next stage?"
+    ]
+  },
+  {
+    "id": "t35",
+    "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135382",
+    "plate": [
+      "Double-positive events",
+      "PIC-seq · Mouse lymph node",
+      "Each row shows one of twelve sorting events. Circle size encodes observed marker counts. Mint and coral distinguish the two marker groups. The model received these values in a numerical table.",
+      "Which measured events came from the double-positive sorting gate?"
+    ]
+  },
+  {
+    "id": "t36",
+    "source": "https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard",
+    "plate": [
+      "Boundary orientation",
+      "Visium · Human tonsil",
+      "The full field shows CD274 RNA across the tissue. The registered H&E crops show the first four test boundaries. The middle seam separates the two inner strips used for scoring.",
+      "Which side of the tissue boundary has the stronger PD-L1 × PD-1 orientation?"
+    ]
+  },
+  {
+    "id": "t37",
+    "source": "https://doi.org/10.5281/zenodo.8143826",
+    "plate": [
+      "Fluorescence forecasting",
+      "MCF7 · Live imaging",
+      "Each pair of traces follows Cdt1 in mint and Geminin in coral over four hourly observations for one cell. The display compresses the intensity range. The input table preserves the original values.",
+      "What will two fluorescence reporters read one and two hours later?"
+    ]
+  },
+  {
+    "id": "t39",
+    "source": "https://doi.org/10.5281/zenodo.17246900",
+    "plate": [
+      "Spatial ion direction",
+      "MALDI · Mouse brain",
+      "Each row represents one directed pair of neighboring blocks. Color and length encode the sign and size of RNA panel changes, with increases in mint and decreases in violet. The model received the numbers in a table.",
+      "Which mass peaks rise or fall between neighboring brain regions?"
     ]
   }
 ];

@@ -1,0 +1,13 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying 4 images in the following order.
+01.png   Pair 1 · A
+02.png   Pair 1 · B
+03.png   Pair 2 · A
+04.png   Pair 2 · B
+
+This page contains two independent human cortical registration problems. Images 1 and 2 show sections A and B in the first problem. Images 3 and 4 show A and B in the second. Use the four corresponding gene maps in each section.
+
+For each pair, estimate the transform that maps B onto A. Both axes run from 0 to 1000, x rightward and y downward. Rotate clockwise by angle degrees around (500,500), scale uniformly by a positive factor around the same center, then translate by dx to the right and dy downward. Angles and offsets may be negative. Work in the labeled coordinate system, independent of pixel size.
+
+Return a two-element JSON array in problem order. Each object has four numeric fields named angle, scale, dx and dy.

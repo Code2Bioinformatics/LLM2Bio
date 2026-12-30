@@ -1,0 +1,12 @@
+Read the accompanying 3 images in the following order.
+01.png   Six references
+02.png   Cells 01–06
+03.png   Cells 07–12
+
+Estimate the percentage of each centered human RPE1 cell's own division-to-division cycle that has elapsed at the query. The endpoints 0% and 100% are distinct. Errors are absolute percentage points on this linear scale. Give your best conditional median for each cell. The 12 targets are unordered, with no quotas. 01.png gives six different cells' known percentages.
+
+Each row follows one nucleus. H2B fluorescence is above brightfield (BF). The five 64-pixel crops run from two hours ago to now. The sixth column magnifies the central 36 pixels now. Ignore neighboring cells as targets. Each frame was recentered and standardized, so brightness is relative within the frame. Consider morphology, texture, surrounding context and how these change together. Cell sizes and cycle durations differ.
+
+The two radial strips condense all 25 observed frames, left to right at 5-minute intervals ending now. Downward is radius 0 to 23 pixels from the center. Light means a higher median H2B signal (top) or more high-frequency BF detail (bottom) on that ring. These are views of the same pixels. The three numerical columns show medians over the first and last 25-minute sampling blocks (five frames each) and the last frame alone. A counts pixels above 0.25 standardized H2B units within radius 18. P is the H2B 95th percentile within radius 11. T is RMS fine BF detail within radius 13, using residuals from smoothing at 1.4 pixels. A is an aperture measurement and may include a neighbor.
+
+Use only the specified images for direct visual judgment. No other files, programs for analysis, calculators, outside sources or delegation. Return just a JSON array with 12 integers from 0 to 100 in order 01 through 12, no keys or prose.

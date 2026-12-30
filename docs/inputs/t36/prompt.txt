@@ -1,0 +1,67 @@
+Read the accompanying 13 images in the following order.
+01.png   CD274
+02.png   PDCD1
+03.png   CD3D
+04.png   CD4
+05.png   TRAC
+06.png   CXCL13
+07.png   MS4A1
+08.png   CD79A
+09.png   CD68
+10.png   CD14
+11.png   CD163
+12.png   KRT5
+13.png   H&E
+
+# Spatial RNA · O01
+
+Use images 01.png through 12.png for RNA and 13.png for histology. Each PNG shows one RNA gene over the same human tonsil, then the same measured spots enlarged for Q1 through Q8. Use the magnified views for orientation. Every zoom runs Ao, Ai, Bi, Bo from left to right, even when the full array runs the other way. Each strip contains eight spots. Ai and Bi meet, and Ao and Bo are outer flanks. Gray is a measured zero. Within each gene a single log color scale applies to every spot. The range varies by gene. No values were smoothed.
+
+Read the supplied H&E sheet too. It is registered to the magnified strips, in the same orientation. The RNA table gives pooled and rounded counts per million for these same strips.
+
+Estimate two probabilities for the hidden antibody measurements. L is the strip mean of PD-L1 (CD274) and R is the strip mean of PD-1 (PDCD1).
+
+- pA is the probability that L(Ai) × R(Bi) exceeds L(Bi) × R(Ai).
+- pInner is the probability that the sum of those two products exceeds L(Ao) × R(Bo) + L(Bo) × R(Ao).
+
+Give each probability independently as an integer from 0 to 100. Use 50 for an even chance. Return CSV only with header `id,pA,pInner` and eight rows Q1 through Q8 in order.
+
+Use only the files supplied with this sheet. No calculators, code for inference, other files, searches or outside sources.
+
+RNA
+
+```text
+id strip CD274 PDCD1 CD3D CD4 TRAC CXCL13 MS4A1 CD79A CD68 CD14 CD163 KRT5
+Q1 Ao 11 11 173 57 445 375 1640 1066 46 27 3 553
+Q1 Ai 24 39 330 153 836 659 1675 683 71 31 39 71
+Q1 Bi 5 15 313 225 811 83 1501 572 64 64 29 34
+Q1 Bo 17 8 406 167 1042 100 1452 494 63 38 100 50
+Q2 Ao 47 6 107 82 205 287 2930 722 101 60 0 1710
+Q2 Ai 11 22 188 94 471 923 3750 1169 72 33 0 221
+Q2 Bi 23 46 517 224 1073 924 2257 634 101 39 3 26
+Q2 Bo 44 34 721 320 1381 34 620 182 84 44 24 27
+Q3 Ao 41 10 190 114 541 72 1048 431 103 52 3 1327
+Q3 Ai 17 38 196 113 597 467 1747 587 51 24 21 1236
+Q3 Bi 25 62 352 142 960 994 2546 639 130 43 12 59
+Q3 Bo 20 63 614 240 1367 1127 1991 447 97 27 0 13
+Q4 Ao 21 10 306 107 871 52 1738 644 117 65 41 31
+Q4 Ai 7 25 339 156 855 293 2025 636 81 21 28 18
+Q4 Bi 15 15 265 154 617 185 2091 756 68 28 40 31
+Q4 Bo 18 11 337 226 809 61 1393 408 90 47 32 36
+Q5 Ao 38 3 73 54 152 44 1018 651 66 51 13 1454
+Q5 Ai 21 3 85 32 205 424 1516 914 24 21 5 900
+Q5 Bi 14 11 139 82 295 502 2043 919 54 20 6 1095
+Q5 Bo 27 11 86 97 319 184 1267 813 49 30 5 1505
+Q6 Ao 46 12 133 90 504 136 1484 714 93 65 9 964
+Q6 Ai 16 6 218 133 465 95 1456 693 70 47 32 718
+Q6 Bi 16 24 283 170 902 1157 2727 777 93 57 24 36
+Q6 Bo 11 50 508 252 1417 642 1845 412 73 34 11 46
+Q7 Ao 19 41 559 189 1086 678 2275 667 70 70 11 26
+Q7 Ai 14 18 198 67 502 1788 4250 1113 64 32 4 67
+Q7 Bi 34 20 95 84 240 307 1781 653 59 39 0 1382
+Q7 Bo 30 14 46 62 205 508 2443 765 78 68 0 1676
+Q8 Ao 22 17 367 160 830 48 1712 506 69 99 104 35
+Q8 Ai 9 18 247 114 626 50 1215 539 50 37 96 14
+Q8 Bi 22 22 138 138 474 311 2214 910 83 29 19 29
+Q8 Bo 29 29 213 98 619 733 2813 1032 98 35 3 38
+```

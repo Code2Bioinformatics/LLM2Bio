@@ -1,0 +1,28 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Estimate cell proportions in each artificial human blood pool. The four sources in order are B (CD19+ B cells), M (CD14+ monocytes), T (CD4+ helper T cells) and N (CD56+ NK cells). The columns give raw UMI totals over the n cells in a pool. Zeros indicate no detection. Account for differences in abundance, detection and cross-expression. A source may be absent.
+
+Return a JSON array of 12 rows and 4 nonnegative amounts in B, M, T, N order. The amounts may sum to one, 100 or the indicated pool size.
+
+Markers grouped by B | M | T | N
+CD79A MS4A1 CD79B CD74 CD37 HLA-DRA | LYZ S100A8 S100A9 CTSS FCN1 LST1 | CD3D CD3E IL7R LTB CD2 | NKG7 GNLY PRF1 KLRD1 GZMB CST7
+
+Mean single-cell UMI from 512 separate reference cells per source, in the same order
+B    3.645 1.455 3.066 21.984 4.578 9.656 | 0.000 0.000 0.002 0.426 0.000 0.074 | 0.000 0.000 0.000 5.748 0.000 | 0.000 0.000 0.000 0.000 0.000 0.000
+M    0.062 0.000 0.025 10.109 0.594 6.812 | 6.318 7.523 7.982 0.992 1.857 2.176 | 0.004 0.031 0.002 0.121 0.006 | 0.035 0.072 0.000 0.000 0.000 0.004
+T    0.006 0.002 0.057 0.564 1.225 0.049 | 0.004 0.000 0.006 0.174 0.000 0.076 | 1.494 1.533 0.580 5.340 0.455 | 0.016 0.029 0.012 0.000 0.000 0.035
+N    0.008 0.002 0.107 0.820 0.836 0.006 | 0.000 0.000 0.002 0.195 0.000 0.049 | 0.025 0.084 0.027 0.299 0.461 | 15.301 24.740 1.658 0.730 3.912 3.049
+
+ID  n  Total UMI per marker
+01  20  8 0 3 60 19 25 | 0 0 0 6 0 1 | 22 11 5 74 6 | 38 67 4 1 6 13
+02   8  11 1 2 54 9 21 | 15 34 27 2 4 10 | 3 0 2 12 1 | 45 38 8 3 11 10
+03  20  15 8 14 154 25 73 | 16 43 48 8 12 11 | 0 2 0 55 4 | 87 123 14 2 20 15
+04   8  2 0 4 45 11 17 | 23 49 38 8 9 6 | 5 3 4 33 6 | 11 29 0 0 0 1
+05   8  0 0 1 108 9 59 | 53 42 21 3 10 5 | 4 6 1 7 0 | 23 30 1 2 5 5
+06  20  40 15 29 195 41 75 | 9 28 19 6 4 7 | 13 12 3 128 7 | 46 34 5 2 9 10
+07   8  3 0 2 51 7 24 | 23 42 51 5 9 11 | 0 0 0 4 0 | 0 0 0 0 0 0
+08  20  6 3 6 96 17 44 | 75 121 147 10 32 18 | 9 7 3 30 5 | 5 8 0 0 2 0
+09   8  3 1 2 38 10 18 | 15 38 41 7 11 13 | 1 0 1 9 3 | 10 7 1 0 2 3
+10   8  10 5 12 181 25 114 | 90 27 22 4 1 4 | 0 0 0 30 0 | 0 0 0 0 0 0
+11   8  13 5 17 114 23 51 | 1 6 8 5 0 1 | 4 1 1 38 1 | 33 57 3 2 6 6
+12   8  29 7 18 136 30 46 | 3 31 33 4 5 2 | 1 1 0 32 0 | 0 0 0 0 0 1

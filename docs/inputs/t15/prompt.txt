@@ -1,0 +1,11 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying 4 images in the following order.
+01.png   Section A
+02.png   Section B
+03.png   Section C
+04.png   Section D
+
+Four human prefrontal sections from the same donor are shown in A, B, C, D order. Each shows the same four markers. Two pairs of consecutive sections are separated by a larger gap.
+
+Use shape and expression to identify the two adjacent pairs and estimate a plausible physical order. The entire order may be reversed. Return a JSON object. The "pairs" value is an array of two two-letter strings. The "order" value is a four-letter string. Each answer must use A through D exactly once.

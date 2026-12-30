@@ -11,7 +11,11 @@ _DATA = files("llm2bio").joinpath("data")
 
 
 def catalog(*, edition: str = "paper") -> list[dict]:
-    """Read the original paper catalog or the expanded handbook edition."""
+    """Read a paper, handbook or selected-input catalog."""
+    if edition == "selected":
+        from .selected import selected_catalog
+
+        return selected_catalog()
     rows = json.loads(_DATA.joinpath("results.json").read_text(encoding="utf-8"))
     if edition == "paper":
         return rows
@@ -63,6 +67,19 @@ def verify(key: str | None = None, *, edition: str = "paper") -> list[dict]:
     if len({r["id"] for r in records}) != len(records):
         raise ValueError("Repeated catalog IDs")
     out = []
+    if edition == "selected":
+        from .selected import verify_selected
+
+        old_ids = {row["id"] for row in catalog(edition="handbook")}
+        archive = {}
+        if not key or key.lower() in old_ids:
+            archive = {r["id"]: r for r in verify(key, edition="handbook")}
+        for row in records:
+            if not key or row["id"] == key.lower():
+                out.append(verify_selected(row, archive.get(row["id"])))
+        if not out:
+            raise ValueError(f"No selected input for {key}")
+        return out
     for row in records:
         code = row["id"]
         if key and code != key.lower():

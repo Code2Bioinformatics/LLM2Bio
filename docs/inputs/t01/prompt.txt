@@ -1,0 +1,10 @@
+Use only the supplied material and your own judgment. Do not use code, external sources or other models. Give only the requested answer.
+
+Read the accompanying image in the following order.
+01.png   Sections A–E
+
+Five sections of regenerating axolotl forebrain represent five different stages after injury. Each stage has one section. Animals and section planes may differ. The letters are random IDs.
+
+The five panels run left to right. Each point is one cell. Dot size and coordinate scale are fixed. Each section is centered separately, dorsal side up, injured side on the right. Density is visible. No expression or cell labels are shown.
+
+Order A through E from earliest to latest. Return only a JSON object with the key "order" containing a five-letter uppercase string. Use each letter exactly once, with no spaces.
