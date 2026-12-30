@@ -81,6 +81,13 @@ In one experiment, we asked for the cortical layer of the same 192 spots twice. 
 
 ## Who makes the prediction?
 
+We used **GPT-6.3-Astra** as our multimodal language model. The [experiment rules](https://code2bioinformatics.github.io/LLM2Bio/#protocol) required the model to reason over supplied figures and tables and generate its own predictions offline.
+
+- **Allowed.** Preprocessing, statistical analysis and visualization could prepare and summarize the evidence.
+- **Prohibited during prediction.** Web searches and external lookups were forbidden to prevent answer leakage. The model could not call other models, use specialist tools or run existing open-source methods or code to solve a task.
+
+We ran the comparison methods separately and withheld their outputs from the model.
+
 <a href="https://code2bioinformatics.github.io/LLM2Bio/#method"><img src="docs/assets/LLM2Bio-method.png" width="100%" alt="Four approaches to assigning a cortical layer. A traditional classifier uses features, a biological foundation model encodes expression, a bioinformatics agent runs tools and LLM2Bio gives a direct answer from the supplied maps and table."></a>
 
 In T14, code prepared the maps and spot table and scored the answers. The generalist model could process those inputs directly, with no task-specific fine-tuning, web searches, source dataset access or specialist bioinformatics software. The first three workflows illustrate common approaches. The paper compares the same model with and without maps. The handbook also compares it with a local logistic classifier.
@@ -200,7 +207,7 @@ llm2bio score t14 runs/t14/reference.json runs/t14/example_answer.json
 llm2bio baseline t14 runs/t14/data.json
 ```
 
-Give the reader **only** `runs/t14/question.json`. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The reader sessions ran in Codex without task-specific fine-tuning. Later sessions recorded GPT-6.3 Astra. The earliest records did not consistently identify a version. A fresh run may differ.
+Give the reader **only** `runs/t14/question.json`. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The reader sessions ran in Codex without task-specific fine-tuning. Later runs identify GPT-6.3-Astra. Some early runs and the latest RNA velocity experiments lack an exact model version. A fresh run may differ.
 
 ## Add a spatial or virtual-cell task
 

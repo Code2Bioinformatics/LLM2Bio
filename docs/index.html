@@ -57,7 +57,7 @@
   <script defer src="paths.js?v=atlas33"></script>
   <script defer src="figures.js?v=r31"></script>
   <script defer src="workflow.js?v=atlas33"></script>
-  <link rel="stylesheet" href="method.css?v=atlas33">
+  <link rel="stylesheet" href="method.css?v=protocol38">
   <script defer src="method.js?v=atlas33"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
 </head>
@@ -141,7 +141,8 @@
         <a href="mailto:zhangw@fau.edu">Wen Zhang · zhangw@fau.edu</a>
       </div>
     </details>
-    <p class="paper-abstract">A thin band of cells can reveal where a brain section belongs in a stack. Can a model read that clue as readily as it reads text? <b>LLM2Bio</b> asks this question across <b>38 tasks</b> in single-cell, spatial and spatiotemporal biology.</p>
+    <p class="paper-abstract">A thin band of cells can reveal where a brain section belongs in a stack. Can a model read that clue as readily as it reads text? <b>LLM2Bio</b> explores <b>38 tasks</b> in single-cell, spatial and spatiotemporal biology.</p>
+    <a class="protocol-link" href="#protocol"><strong>GPT-6.3-Astra</strong> <span>Multimodal LLM</span> <span>Experiment rules ↘</span></a>
     <div class="paper-links">
       <a id="manuscript-link" href="manuscript.pdf?v=r31" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the full paper and both appendices, 38 tasks, 144 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 144 pages · 38 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>144 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
@@ -296,7 +297,21 @@
       <h2 id="method-title">Who makes the <em>prediction?</em></h2>
       <a class="line-button method-export" href="assets/LLM2Bio-method.png" download><svg aria-hidden="true"><use href="#save-movie"/></svg>Download diagram</a>
     </div>
-    <p class="method-lead">Working offline from figures and tables, one general-purpose multimodal language model refined its own prompts and answered directly. We used code to prepare the data, draw the figures and score the answers. The model needed no further training, specialist bioinformatics model, dedicated agent or expert-written prompts.</p>
+    <div id="protocol" aria-labelledby="protocol-title" role="region">
+      <h3 id="protocol-title">Experiment rules</h3>
+      <p class="method-lead">We used <strong>GPT-6.3-Astra</strong> as our multimodal language model. Working offline, the model refined its own prompts, reasoned over the supplied figures and tables, and generated each prediction directly.</p>
+      <dl class="protocol-rules">
+        <div>
+          <dt>Allowed</dt>
+          <dd>Data preprocessing, statistical analysis and visualization to prepare and summarize the evidence. The model had to use its own reasoning and generation capabilities to solve the task.</dd>
+        </div>
+        <div>
+          <dt>Prohibited during prediction</dt>
+          <dd>We prohibited web searches and external lookups to prevent answer leakage. The model could not call other models, use specialist tools or run existing open-source methods or code to solve the task.</dd>
+        </div>
+      </dl>
+      <p class="protocol-note">We ran comparison methods separately and withheld their outputs from the model. No task-specific training or dedicated bioinformatics agent was involved.</p>
+    </div>
     <div class="routes">
       <div class="route-sample">
         <div class="route-heading">
@@ -375,6 +390,7 @@
       <p>The first three workflows are examples. In T14, code prepared the inputs and scored the answers. We compared the same model with and without tissue maps.</p>
       <a class="inline" href="#workflow" id="route-study">See the T14 experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
+    <p class="credit">Model records &nbsp; Later runs identify GPT-6.3-Astra. Some early runs and the latest RNA velocity experiments lack an exact model version. <a href="LLM2Bio-38-Main.pdf#page=12" target="_blank" rel="noopener">Methods, p. 12 ↗</a></p>
     <p class="credit">Related work &nbsp; <a href="https://doi.org/10.1038/s41587-021-00935-2">BayesSpace</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-026-03029-6">CellVoyager</a> &nbsp; &nbsp; Map adapted from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> with annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </section>
   <section class="part band" id="motion">

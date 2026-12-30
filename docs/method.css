@@ -7,6 +7,21 @@
 [data-theme=light] #method{--ice:#165e9b;--orchid:#7447a4;--gold:#a34d12}
 #method .kicker{margin-bottom:10px}
 .method-lead{font-size:clamp(15px,1.32cqw,18px);max-width:840px;margin-top:17px;line-height:1.62;text-wrap:pretty}
+.protocol-link{display:inline-flex;align-items:center;gap:9px;margin-top:15px;font-size:13px;line-height:1.4;font-weight:600;color:var(--muted)}
+.protocol-link strong,#protocol strong{color:var(--ink);white-space:nowrap}
+.protocol-link span:last-child{color:var(--mint);padding-left:12px;margin-left:3px;border-left:1px solid var(--line)}
+.protocol-link:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+#protocol{margin-top:25px;padding:22px clamp(18px,2.2cqw,32px);scroll-margin-top:90px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+#protocol-title{color:var(--mint);font:550 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+#protocol .method-lead{max-width:1060px;margin-top:9px;color:var(--ink)}
+.protocol-rules{display:grid;grid-template-columns:1fr 1.12fr;gap:clamp(20px,4cqw,58px);margin:19px 0 14px;padding-top:17px;border-top:1px solid var(--line)}
+.protocol-rules dt{font-weight:700;color:var(--mint);font-size:16px}
+.protocol-rules div+div dt{color:var(--peach)}
+.protocol-rules dd,.protocol-note{font-size:clamp(14px,1.13cqw,16px);color:var(--muted);line-height:1.58;margin:5px 0 0;text-wrap:pretty}
+.protocol-note{font-size:13px}
+@container(max-width:730px){.protocol-rules{grid-template-columns:1fr;gap:13px}}
+@media(max-width:480px){.protocol-link{font-size:12px;gap:7px;flex-wrap:wrap;justify-content:center}.protocol-link span:last-child{padding-left:8px;margin-left:0}}
+@media(max-width:365px){.protocol-link span:first-of-type{display:none}}
 .routes{display:grid;grid-template-columns:27% 1fr;margin-top:32px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--route-paper)}
 .route-sample{display:grid;grid-template-rows:auto auto auto auto;align-content:center;gap:14px;min-width:0;padding:2.1cqw 2.25cqw;background:radial-gradient(ellipse at 50% 47%,color-mix(in srgb,var(--iris) 10%,transparent),transparent 72%),color-mix(in srgb,var(--panel2) 58%,var(--panel));border-right:1px solid var(--line)}
 .route-heading span{font:12px/1.5 var(--mono);color:var(--mint)}
