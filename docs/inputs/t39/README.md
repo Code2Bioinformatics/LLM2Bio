@@ -1,4 +1,6 @@
-# T39 · Ion direction from spatial RNA
+# T38 · Ion direction from spatial RNA
+
+Gallery T38 corresponds to study T39 in the manuscript and data files.
 
 [All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t39) · [Data source](https://doi.org/10.5281/zenodo.17246900) · [Attribution](../../../SOURCES.md)
 

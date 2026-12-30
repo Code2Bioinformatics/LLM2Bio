@@ -114,9 +114,13 @@ class GalleryTests(unittest.TestCase):
         page = read(SITE / "index.html")
         readme = read(ROOT / "README.md").split("# LLM2Bio", 1)[0]
         block = page.split('<details id="authors"', 1)[1].split("</details>", 1)[0]
-        pattern = r"([A-Za-z -]+)<sup>([\d,]+)</sup>"
+        pattern = r"([A-Za-z -]+)<sup>(\d+(?:,\d+)*)(?:,[*])?</sup>"
         names = re.findall(pattern, block)
-        self.assertEqual(len(names), 9)
+        self.assertEqual(len(names), 10)
+        self.assertEqual(names[-1], ("Wen Zhang", "10,11"))
+        for source in (block, readme):
+            self.assertIn("Wen Zhang<sup>10,11,*</sup>", source)
+            self.assertIn("mailto:zhangw@fau.edu", source)
         self.assertEqual(names, [(n.strip(), i) for n, i in re.findall(pattern, readme)])
         self.assertIn('<meta name="author" content="' + ", ".join(n for n, _ in names) + '">', page)
         assigned = {ref for _, refs in names for ref in refs.split(",")}
@@ -134,7 +138,8 @@ class GalleryTests(unittest.TestCase):
         page = PageAssets()
         page.feed(read(SITE / "index.html"))
         page.close()
-        for name in ("manuscript.pdf", "LLM2Bio-brief.pdf", "LLM2Bio-33-Task-Handbook.pdf",
+        for name in ("manuscript.pdf", "LLM2Bio-38-Main.pdf", "LLM2Bio-38-Highlights.pdf",
+                     "LLM2Bio-23-Manuscript.pdf", "LLM2Bio-brief.pdf", "LLM2Bio-33-Task-Handbook.pdf",
                      "LLM2Bio-Single-Cell-Velocity.pdf", "LLM2Bio-Task-Tokenization.pdf",
                      "LLM2Bio-38-Research-Report.pdf"):
             with self.subTest(document=name):

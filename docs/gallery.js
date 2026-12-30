@@ -181,7 +181,7 @@
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=inputs38";board.showModal();
+      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=paper38";board.showModal();
     }
   }
   $("open-board").onclick=showBoard;

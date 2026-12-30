@@ -52,11 +52,11 @@ python scripts/pack_input.py all
 | [T35](t35/) | Which measured events came from the double-positive sorting gate? | [Depth-matched marker counts](https://code2bioinformatics.github.io/LLM2Bio/#input-t35) | 0 | 796 |
 | [T36](t36/) | Which side of the tissue boundary has the stronger PD-L1 × PD-1 orientation? | [Twelve RNA maps and aligned histology](https://code2bioinformatics.github.io/LLM2Bio/#input-t36) | 13 | 1,423 |
 | [T37](t37/) | What will two fluorescence reporters read one and two hours later? | [Two-reporter time series](https://code2bioinformatics.github.io/LLM2Bio/#input-t37) | 0 | 898 |
-| [T39](t39/) | Which mass peaks rise or fall between neighboring brain regions? | [RNA differences and paired ion examples](https://code2bioinformatics.github.io/LLM2Bio/#input-t39) | 0 | 6,461 |
+| [T38](t39/) | Which mass peaks rise or fall between neighboring brain regions? | [RNA differences and paired ion examples](https://code2bioinformatics.github.io/LLM2Bio/#input-t38) | 0 | 6,461 |
 
 ## What the selection means
 
-The original task IDs are stable. T01–T37 and T39 are included. We reviewed 143 recorded conditions for 38 endpoints. For T01–T33, we selected the best recorded value on each original endpoint across 126 eligible conditions in total. Seventeen designs were retained and sixteen were updated. The five additional studies use one defined evaluation per question. Repeated readings of the original T39 panel are averaged. T34 shows the first complete map reading, with the two later readings reported separately. A tie in T36 favors fewer assays.
+Tasks follow gallery order. The last task, T38, uses study ID T39 in the manuscript and evidence files. We reviewed 143 recorded conditions for 38 endpoints. For T01–T33, we selected the best recorded value on each original endpoint across 126 eligible conditions in total. Seventeen designs were retained and sixteen were updated. The five additional studies use one defined evaluation per question. Repeated readings of the original T39 panel are averaged. T34 shows the first complete map reading, with the two later readings reported separately. A tie in T36 favors fewer assays.
 
 These choices are retrospective. Different samples, targets, access to reference data and training procedures limit comparisons. A selected format can still lose to its control. A score describes the full evaluation for that task. It does not estimate the accuracy of one new prompt.
 

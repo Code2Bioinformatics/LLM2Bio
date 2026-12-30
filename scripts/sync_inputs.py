@@ -50,7 +50,7 @@ def table_text(lines):
 def folder_page(row, response):
     r, p = row, row["packet"]
     code = r["id"]
-    title = code.upper()
+    title = f"T{r['guide_page'] - 2:02}"
     n = len(p["images"])
     arrow = "↑" if r["direction"] == "higher" else "↓"
     proof = "../../../src/llm2bio/data/evidence/"
@@ -67,6 +67,8 @@ def folder_page(row, response):
         f"4. **Score the output.** {r['decode']}", "",
         "## Try the example", "",
     ]
+    if code.upper() != title:
+        head[1:1] = ["", f"Gallery {title} corresponds to study {code.upper()} in the manuscript and data files."]
     send = " and the numbered images below in file order" if n else ""
     head += [
         f"Send [prompt.txt](prompt.txt){send}. Keep the recorded answer and "
@@ -139,11 +141,12 @@ def guide_index(rows):
     ]
     for r in rows:
         k, p = r["id"], r["packet"]
-        lines.append(f"| [{k.upper()}]({k}/) | {r['question']} | "
-                     f"[{r['model_input']}]({SITE}#input-{k}) | {len(p['images'])} | {p['english_tokens']:,} |")
+        display = f"T{r['guide_page'] - 2:02}"
+        lines.append(f"| [{display}]({k}/) | {r['question']} | "
+                     f"[{r['model_input']}]({SITE}#input-{display.lower()}) | {len(p['images'])} | {p['english_tokens']:,} |")
     lines += [
         "", "## What the selection means", "",
-        "The original task IDs are stable. T01–T37 and T39 are included. We reviewed "
+        "Tasks follow gallery order. The last task, T38, uses study ID T39 in the manuscript and evidence files. We reviewed "
         "143 recorded conditions for 38 endpoints. For T01–T33, "
         "we selected the best recorded value on each original endpoint across 126 eligible "
         "conditions in total. Seventeen designs were retained and sixteen were updated. "
