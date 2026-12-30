@@ -12,11 +12,11 @@
     if (className) el.className = className;
     return el;
   };
-  // Gallery topics follow the 33-task poster. The 23 original comparisons
-  // retain their benchmark families in the independently versioned score table.
+  // The board has 32 illustrated entries and a separate line for T31.
+  // Results include all 33 tasks, with the original paper kept as an archive.
   const families = {
     "Space and time":["#76d2ff","t01","t15","t18","t19","t20"],
-    "Cell states and fates":["#86eddb","t02","t06","t07","t09","t10","t29","t32","t33"],
+    "Cell states and fates":["#86eddb","t02","t06","t07","t09","t10","t29","t31","t32","t33"],
     "Tissue structure":["#bfacff","t03","t04","t08","t14","t16","t21","t23"],
     "Gene expression":["#ffb691","t05","t11","t12","t13","t17","t22"],
     "Linked assays":["#f5aaca","t24","t25","t26","t27","t28","t30"]
@@ -128,9 +128,9 @@
       : name === recent ? i >= benchmarks.length : topics.get(data[i].id) === name);
     for (const btn of $("lens").children) btn.setAttribute("aria-pressed",btn.dataset.filter === name);
     $("plates").replaceChildren(...active.map(i => pool[i]));
-    const internal = name === all || name === recent;
-    $("internal-validation").hidden = !internal;
-    $("gallery-count").textContent = active.length + " illustrations" + (internal ? " and one internal validation" : "");
+    const showDivision = name === all || name === recent || name === topics.get("t31");
+    $("internal-validation").hidden = !showDivision;
+    $("gallery-count").textContent = active.length + " illustrations" + (showDivision ? " and the cell division study" : "");
     for (const i of active) {
       const pic = pool[i].querySelector("img");
       if (!pic.getAttribute("src")) pic.src = pic.dataset.file;
@@ -164,9 +164,7 @@
     $("view-data").href=row.source;
     $("view-img").src=base+row.id+".webp";
     $("view-img").alt=caption;
-    $("view-study").hidden=extra;
-    if (extra) $("view-study").removeAttribute("href");
-    else $("view-study").href="#"+row.id;
+    $("view-study").href="#"+row.id;
     $("view-study").onclick=()=>{ overlay.close(); reveal(); };
     $("current-view").textContent=String(position+1).padStart(2,"0")+"  /  "+active.length;
     if (!overlay.open) overlay.showModal();
@@ -185,7 +183,7 @@
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-33-tasks.png";board.showModal();
+      $("poster-pic").src="assets/LLM2Bio-33-tasks.png?v=scores33";board.showModal();
     }
   }
   $("open-board").onclick=showBoard;
@@ -273,22 +271,17 @@
     if ($("score-list").hidden) reveal();
     else {$("score-list").hidden=true;$("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="View all scores";}
   };
+  const resultLinks = new Set(window.L2B_HANDBOOK.map(row => "#" + row.id));
   function linkTarget(){
     const h=location.hash.toLowerCase();
-    if (benchmarks.some(row => "#"+row.id === h)) reveal();
-    const index=data.findIndex(row => "#"+row.id === h);
-    if(index>=benchmarks.length) {
-      if (!active.includes(index)) choose(all);
-      pool[index].scrollIntoView({block:"center",behavior:"instant"});
-      openPlate(index);
-    }
+    if (resultLinks.has(h)) reveal();
     if(h==="#all-tasks") choose(all,true);
     if(h==="#follow-ups") choose(recent,true);
     if(h==="#board") showBoard();
   }
   document.addEventListener("click",e=>{
     const link=e.target.closest('a[href^="#"]');
-    if(link && benchmarks.some(row => "#"+row.id === link.hash.toLowerCase())) reveal();
+    if(link && resultLinks.has(link.hash.toLowerCase())) reveal();
   });
   window.addEventListener("hashchange",linkTarget);
   linkTarget();

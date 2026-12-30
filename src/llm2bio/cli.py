@@ -37,6 +37,8 @@ def main(argv=None):
         p = sub.add_parser(name, help="Read the catalog" if name == "results"
                            else "Recompute paired headline scores")
         p.add_argument("task", nargs="?")
+        p.add_argument("--edition", choices=("paper", "handbook"), default="paper",
+                       help="Select the 23 original comparisons or the 33-task handbook")
     for name, help_text in (
         ("example", "Print a synthetic case including the held-out key"),
         ("demo", "Run the example and baseline with no model calls"),
@@ -59,11 +61,12 @@ def main(argv=None):
                 print(f"{key.upper()}  {names.get(key, 'Local task')}")
             return 0
         if args.cmd == "results":
-            result = [r for r in catalog() if not args.task or r["id"] == args.task.lower()]
+            result = [r for r in catalog(edition=args.edition)
+                      if not args.task or r["id"] == args.task.lower()]
             if not result:
-                raise ValueError("Unknown task in results")
+                raise ValueError("No result in this edition. Use --edition handbook for T24 to T33.")
         elif args.cmd == "verify":
-            result = verify(args.task)
+            result = verify(args.task, edition=args.edition)
             for row in result:
                 print(f"{row['id'].upper()}  OK  model {row['model']:.8f}  "
                       f"comparison {row['comparison']:.8f}")

@@ -1,6 +1,6 @@
-# Results by task
+# Original 23 paper comparisons
 
-[Interactive explorer](https://code2bioinformatics.github.io/LLM2Bio/#results) · [Full precision CSV](../docs/results.csv) · [Methods](METHODS.md) · [Sources](../SOURCES.md)
+[Expanded handbook](HANDBOOK.md) · [Full precision CSV](../docs/results.csv) · [Methods](METHODS.md) · [Sources](../SOURCES.md)
 
 Each row shows one selected evaluation and a comparison on the same cases. The arrow marks the preferred direction. Metrics, supervision and sampling units differ across rows. An input ablation compares two versions of the same reader.
 

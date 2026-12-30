@@ -7,7 +7,9 @@ uses a synthetic signal forecast to demonstrate the contract. Run it with
 1. Choose a biological question, the unit of evaluation and a primary endpoint.
    Describe how an outcome was measured, whether it is a proxy and what a reader may see.
 2. Make a new package under `benchmarks/tNN/`. Include `__init__.py`, `recipe.py`,
-   `example.json`, `README.md` and `test_recipe.py`. Use the next unused number.
+   `example.json`, `README.md` and `test_recipe.py`. Check the [task index](docs/task-index.csv)
+   before assigning a number. T24 through T33 already have handbook results.
+   A recipe implementing an existing task should use that task's ID.
    Built-in tasks are discovered automatically. Local prototypes can use a separate
    `Registry` without editing installed files.
 3. Implement `prepare(data)` to return only `prompt` and `inputs`. Build the output
@@ -35,3 +37,10 @@ individual donor identifiers, original controlled-access data or chat histories.
 Use English throughout the repository. Include links to the original data, the
 task definition and the reference method. Document any mismatch with published
 experiments instead of importing an incompatible score.
+
+The [paper catalog](src/llm2bio/data/results.json) preserves the original comparisons.
+The [handbook](src/llm2bio/data/handbook.json) reuses those records where possible
+and names a separate evidence file for each new or revised comparison. Keep archived
+evidence intact. After editing the catalog, run `llm2bio verify` and
+`llm2bio verify --edition handbook`, then use `python scripts/sync_results.py`
+to refresh the public tables and web data.

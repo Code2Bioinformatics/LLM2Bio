@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#080f1b">
   <title>LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?</title>
   <meta name="description" content="Explore 33 tasks in spatial and single-cell biology. Compare RNA and protein profiles, rotate a reconstructed mouse brain and follow cell paths during regeneration.">
+  <meta name="author" content="Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?">
@@ -33,12 +34,12 @@
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
-  <script defer src="assets/results.js"></script>
+  <script defer src="assets/results.js?v=scores33"></script>
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
-  <script defer src="app.js?v=atlas33"></script>
+  <script defer src="app.js?v=scores33"></script>
   <script defer src="followups.js?v=atlas33"></script>
-  <script defer src="gallery.js?v=atlas33"></script>
+  <script defer src="gallery.js?v=scores33"></script>
   <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
@@ -54,6 +55,7 @@
   <script defer src="workflow.js?v=atlas33"></script>
   <link rel="stylesheet" href="method.css?v=atlas33">
   <script defer src="method.js?v=atlas33"></script>
+  <link rel="stylesheet" href="authors.css?v=byline1">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -100,14 +102,41 @@
       <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
     </div>
     <h1 id="paper-title">How far can a generalist model go in<br> <em>spatiotemporal transcriptomics?</em></h1>
+    <details id="authors" class="paper-authors">
+      <summary>
+        <span class="author-names">
+          <span>Yinbo Liu<sup>1</sup></span>
+          <span>Handi Gao<sup>2,3</sup></span>
+          <span>Shun Chen<sup>4</sup></span>
+          <span>Xiaodi Yan<sup>5</sup></span>
+          <span>Peiting Shi<sup>6</sup></span>
+          <span>Ningfeng Que<sup>6</sup></span>
+          <span>Kun Qian<sup>7</sup></span>
+          <span>Shigui Li<sup>8</sup></span>
+          <span>Hong Wang<sup>9</sup></span>
+        </span>
+        <span class="affiliation-toggle">Affiliations <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
+      </summary>
+      <ol aria-label="Author affiliations">
+        <li value="1"><span>School of Computer Science</span> Wuhan University</li>
+        <li value="2"><span>School of Mathematics and Statistics</span> Wuhan University</li>
+        <li value="3"><span>School of Materials Science and Engineering</span> Shanghai Jiao Tong University</li>
+        <li value="4"><span>School of Artificial Intelligence</span> Wuhan University</li>
+        <li value="5"><span>Institute of Zoology, Chinese Academy of Sciences</span> University of Chinese Academy of Sciences</li>
+        <li value="6"><span>College of Future Technology</span> Peking University</li>
+        <li value="7"><span>School of Mathematical Sciences</span> Peking University</li>
+        <li value="8"><span>School of Mathematics</span> South China University of Technology</li>
+        <li value="9"><span>School of Biomedical Engineering</span> Nanjing University</li>
+      </ol>
+    </details>
     <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal language model on <b>33 tasks</b> in spatial and <span>single-cell</span> biology, including matching RNA to proteins and reconstructing a mouse brain from tissue sections.</p>
     <div class="paper-links">
       <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the original 23 tasks in the paper and supplement, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript on the original 23 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
-      <a href="assets/LLM2Bio-33-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
-      <a href="LLM2Bio-brief.pdf"><svg><use href="#paper"/></svg>Brief <small>PDF</small></a>
+      <a href="assets/LLM2Bio-33-tasks.png?v=scores33" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+      <a id="handbook-link" href="LLM2Bio-33-Task-Handbook.pdf" title="33-task handbook, 54 pages" aria-label="Read the 33-task report, 54 pages, PDF"><svg><use href="#paper"/></svg>Report <small>PDF</small></a>
     </div>
     <figure class="paper-sequence" aria-label="Axolotl brain regeneration after injury. Select a day to inspect the measured section.">
       <a href="#motion"><img src="assets/gallery/day-2.webp" width="1080" height="880" alt="Axolotl brain after injury">Day 2</a>
@@ -126,16 +155,16 @@
       <h2>33 tasks, <em>up close.</em></h2>
       <div class="tools-board">
         <button class="line-button" id="open-board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Task board</button>
-        <a class="line-button" href="assets/LLM2Bio-33-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+        <a class="line-button" href="assets/LLM2Bio-33-tasks.png?v=scores33" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       </div>
     </div>
     <div id="lens" role="group" aria-label="Choose a collection"></div>
     <span id="gallery-count" class="sr-only" role="status"></span>
     <div id="plates"></div>
-    <div id="internal-validation"><span>T31</span> Internal validation</div>
+    <a id="internal-validation" href="#t31"><span>T31</span> Cell division forecasting · LFCT U87 ↗</a>
     <div class="gallery-tail">
       <button id="show-all" class="inline">View highlights <svg><use href="#arrow"/></svg></button>
-      <a href="task-index.csv" download="LLM2Bio-33-tasks.csv">Task index <svg><use href="#save-movie"/></svg></a>
+      <a href="task-index.csv?v=scores33" download="LLM2Bio-33-tasks.csv">Task index <svg><use href="#save-movie"/></svg></a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Data credits <svg><use href="#ext"/></svg></a>
     </div>
     <dialog id="viewer" aria-labelledby="view-name">
@@ -153,8 +182,8 @@
       <div id="current-view"></div><button class="ic" id="view-next" aria-label="Next task"><svg><use href="#arrow"/></svg></button></div>
     </dialog>
     <dialog id="board" aria-label="33 tasks at a glance">
-      <div class="view-top"><a class="inline" href="assets/LLM2Bio-33-tasks.png" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-      <a href="assets/LLM2Bio-33-tasks.png" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="32 illustrated tasks and one internal validation. Open the full-size poster."></a>
+      <div class="view-top"><a class="inline" href="assets/LLM2Bio-33-tasks.png?v=scores33" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+      <a href="assets/LLM2Bio-33-tasks.png?v=scores33" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="32 illustrated tasks and the LFCT cell division study. Open the full-size poster."></a>
     </dialog>
   </section>
   <section class="wrap part" id="method" aria-labelledby="method-title">
@@ -622,10 +651,10 @@
 </section>
   <section id="results" class="wrap part">
     <div class="kicker">07 &nbsp; / &nbsp; Evidence</div>
-    <div class="rowhead"><h2>Scores for the <em>original 23 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div></div>
-    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results.csv">download the 23 benchmark scores</a>.</p></noscript>
+    <div class="rowhead"><h2>Scores for <em>all 33 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results-33.csv" download="LLM2Bio-results-33.csv">Download CSV <svg><use href="#ext"/></svg></a></div></div>
+    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/HANDBOOK.md">study methods</a> or <a href="results-33.csv">download all 33 scores</a>.</p></noscript>
     <div id="score-list" hidden>
-    <p class="lead">Read each row on its own scale. The arrow shows which way is better. Open a task for its input, comparison, scores to eight places and limits.</p>
+    <p class="lead">Each row pairs two scores on the same cases. The arrow marks the preferred direction. See the <a class="inline" href="comparisons.csv" download="LLM2Bio-212-Comparisons.csv">212 additional comparisons</a> and the <a class="inline" id="velocity-report" href="LLM2Bio-Single-Cell-Velocity.pdf">RNA velocity report</a>.</p>
     <div class="filters">
       <div id="groups" role="group" aria-label="Filter tasks"></div>
       <label class="searchbox"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search tasks" placeholder="Find a task"></label>
@@ -634,27 +663,27 @@
     <div class="table-head" aria-hidden="true"><span>Task</span><span>Metric</span><span>Model</span><span>Comparison</span><span>Compared with</span><span></span></div>
     <div id="table"></div>
 
-    <p class="footnote">One selected comparison per task. Some rows compare two input formats. A shared dataset, repeated prompt or nearby location does not add an independent biological sample.</p>
+    <p class="footnote">The handbook changes the comparator for T08, T10 and T14. The 23 original model scores are unchanged. <a class="inline" href="results.csv" download="LLM2Bio-results.csv">Paper scores (CSV)</a></p>
     </div>
   </section>
   <section id="reproduce" class="band part">
     <div class="wrap">
       <div class="kicker">08 &nbsp; / &nbsp; Reproduce</div>
-      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute the 23 benchmark scores offline from the released data. Try a synthetic case or add a new spatial or virtual-cell task.</p>
+      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute both scores for all 33 tasks offline. The original 23 tasks also include synthetic examples.</p>
         <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
       </div>
       <div class="codebox"><div class="codebar"><span>Terminal &nbsp; / &nbsp; Python 3.11+</span><button data-copy="command" aria-label="Copy commands"><svg><use href="#copy"/></svg> Copy</button></div>
         <pre tabindex="0"><code id="command">git clone https://github.com/<wbr>Code2Bioinformatics/<wbr>LLM2Bio.git
 cd LLM2Bio
 python -m pip install -e .
-llm2bio verify
+llm2bio verify --edition handbook
 llm2bio demo t14</code></pre>
         <div class="after-code">No API key required. The demo uses a fixed example answer.</div></div>
       </div>
     </div>
   </section>
   <section id="cite" class="wrap part twocol">
-    <div><div class="kicker">09 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>The original 23 tasks appear in <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a>. Please cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div><div class="kicker">09 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>The original 23 tasks appear in <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a> and the <a href="LLM2Bio-brief.pdf">original brief</a>. Please cite the datasets and methods you use.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
       <pre tabindex="0"><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},

@@ -1,0 +1,721 @@
+study,method_key,cell_or_row_id,packet,packet_row,v1,v2,v3,v4,v5,v6,v7,v8
+"Human RPE1, named",LLM.N,Q003,P01,Q01,3,-2,2,2,-2,-2,1,3
+"Human RPE1, named",LLM.N,Q008,P01,Q02,3,1,2,2,-1,2,1,2
+"Human RPE1, named",LLM.N,Q005,P01,Q03,3,-1,2,2,-1,-1,1,4
+"Human RPE1, named",LLM.N,Q001,P01,Q04,2,1,2,2,1,-1,1,2
+"Human RPE1, named",LLM.N,Q009,P01,Q05,3,-1,2,1,2,0,1,3
+"Human RPE1, named",LLM.N,Q007,P01,Q06,2,0,3,1,-1,-1,2,1
+"Human RPE1, named",LLM.N,Q006,P01,Q07,2,3,1,1,3,-1,0,2
+"Human RPE1, named",LLM.N,Q004,P01,Q08,1,-1,2,4,0,-1,2,1
+"Human RPE1, named",LLM.N,Q010,P01,Q09,4,-2,3,3,-2,-1,2,1
+"Human RPE1, named",LLM.N,Q011,P01,Q10,1,1,1,0,2,2,0,-1
+"Human RPE1, named",LLM.N,Q012,P01,Q11,0,-1,1,2,-3,-3,2,-3
+"Human RPE1, named",LLM.N,Q002,P01,Q12,2,-3,1,1,3,2,0,2
+"Human RPE1, named",LLM.N,Q021,P02,Q01,0,1,0,0,1,1,-1,1
+"Human RPE1, named",LLM.N,Q024,P02,Q02,2,2,1,1,4,3,0,2
+"Human RPE1, named",LLM.N,Q020,P02,Q03,3,-2,1,1,3,0,1,3
+"Human RPE1, named",LLM.N,Q023,P02,Q04,0,0,0,-2,-1,0,0,-2
+"Human RPE1, named",LLM.N,Q016,P02,Q05,0,-1,2,2,-1,-1,2,1
+"Human RPE1, named",LLM.N,Q022,P02,Q06,2,4,2,1,2,2,0,3
+"Human RPE1, named",LLM.N,Q019,P02,Q07,0,-3,2,2,-1,-1,2,-2
+"Human RPE1, named",LLM.N,Q014,P02,Q08,2,0,1,4,-2,2,0,2
+"Human RPE1, named",LLM.N,Q017,P02,Q09,2,-2,2,1,0,-3,2,0
+"Human RPE1, named",LLM.N,Q015,P02,Q10,2,-1,3,3,-2,1,1,-3
+"Human RPE1, named",LLM.N,Q013,P02,Q11,-1,-1,2,1,-1,1,1,-1
+"Human RPE1, named",LLM.N,Q018,P02,Q12,1,2,0,0,3,2,0,0
+"Human RPE1, named",LLM.N,Q034,P03,Q01,3,-1,1,2,0,0,1,1
+"Human RPE1, named",LLM.N,Q030,P03,Q02,4,-2,2,3,-2,-2,2,-1
+"Human RPE1, named",LLM.N,Q029,P03,Q03,-1,1,0,-2,0,1,-1,0
+"Human RPE1, named",LLM.N,Q027,P03,Q04,1,-2,3,2,-2,0,2,-1
+"Human RPE1, named",LLM.N,Q028,P03,Q05,-3,0,-1,-1,0,0,-1,0
+"Human RPE1, named",LLM.N,Q036,P03,Q06,2,2,2,2,2,-2,1,4
+"Human RPE1, named",LLM.N,Q026,P03,Q07,0,-1,1,1,0,-1,3,-1
+"Human RPE1, named",LLM.N,Q033,P03,Q08,1,3,2,1,3,1,1,3
+"Human RPE1, named",LLM.N,Q031,P03,Q09,3,2,2,3,1,1,3,3
+"Human RPE1, named",LLM.N,Q035,P03,Q10,2,3,2,2,2,2,1,4
+"Human RPE1, named",LLM.N,Q025,P03,Q11,3,1,3,1,-2,-3,1,0
+"Human RPE1, named",LLM.N,Q032,P03,Q12,1,-1,1,2,-3,-1,1,-1
+"Human RPE1, named",LLM.N,Q039,P04,Q01,0,1,-2,0,1,1,0,0
+"Human RPE1, named",LLM.N,Q043,P04,Q02,2,-1,-1,1,-2,-1,0,-1
+"Human RPE1, named",LLM.N,Q046,P04,Q03,0,2,2,4,-2,0,2,-2
+"Human RPE1, named",LLM.N,Q041,P04,Q04,2,-2,2,2,-1,-1,2,2
+"Human RPE1, named",LLM.N,Q044,P04,Q05,3,0,3,2,3,1,1,3
+"Human RPE1, named",LLM.N,Q040,P04,Q06,2,1,2,0,3,2,0,2
+"Human RPE1, named",LLM.N,Q037,P04,Q07,-2,-1,1,1,-2,-1,3,-1
+"Human RPE1, named",LLM.N,Q047,P04,Q08,2,-3,1,2,-2,-2,3,-1
+"Human RPE1, named",LLM.N,Q042,P04,Q09,4,-2,4,1,-1,-3,2,-1
+"Human RPE1, named",LLM.N,Q048,P04,Q10,1,-2,1,1,-2,-2,0,-1
+"Human RPE1, named",LLM.N,Q038,P04,Q11,2,-1,0,1,0,1,-2,0
+"Human RPE1, named",LLM.N,Q045,P04,Q12,2,4,2,1,1,-1,0,3
+"Human RPE1, named",LLM.N,Q052,P05,Q01,2,-2,0,2,-2,-2,0,1
+"Human RPE1, named",LLM.N,Q058,P05,Q02,0,2,-1,0,2,1,-1,1
+"Human RPE1, named",LLM.N,Q050,P05,Q03,4,2,2,2,0,2,1,4
+"Human RPE1, named",LLM.N,Q049,P05,Q04,4,1,1,1,3,2,0,3
+"Human RPE1, named",LLM.N,Q059,P05,Q05,-2,0,2,0,-2,0,2,-2
+"Human RPE1, named",LLM.N,Q054,P05,Q06,0,1,0,0,2,2,0,1
+"Human RPE1, named",LLM.N,Q056,P05,Q07,3,-2,3,2,-2,-3,1,1
+"Human RPE1, named",LLM.N,Q057,P05,Q08,0,1,-2,0,0,1,-2,0
+"Human RPE1, named",LLM.N,Q055,P05,Q09,0,-1,3,1,-1,-1,3,1
+"Human RPE1, named",LLM.N,Q053,P05,Q10,-2,0,0,-1,-1,0,0,-1
+"Human RPE1, named",LLM.N,Q060,P05,Q11,3,-1,2,2,-1,-3,0,2
+"Human RPE1, named",LLM.N,Q051,P05,Q12,1,2,1,0,2,3,0,2
+"Human RPE1, named",LLM.N,Q071,P06,Q01,3,3,2,0,2,1,0,3
+"Human RPE1, named",LLM.N,Q064,P06,Q02,1,-1,2,4,1,-1,3,-2
+"Human RPE1, named",LLM.N,Q061,P06,Q03,0,-2,0,1,-2,-3,2,-2
+"Human RPE1, named",LLM.N,Q067,P06,Q04,2,-2,-1,0,-2,-1,1,-1
+"Human RPE1, named",LLM.N,Q070,P06,Q05,3,-3,4,1,0,-2,2,1
+"Human RPE1, named",LLM.N,Q068,P06,Q06,1,2,1,0,2,2,0,3
+"Human RPE1, named",LLM.N,Q062,P06,Q07,2,3,1,0,3,1,0,4
+"Human RPE1, named",LLM.N,Q065,P06,Q08,-1,-3,-1,-1,0,0,-2,-2
+"Human RPE1, named",LLM.N,Q063,P06,Q09,2,-2,3,2,-2,-2,1,3
+"Human RPE1, named",LLM.N,Q066,P06,Q10,2,2,1,1,2,4,0,1
+"Human RPE1, named",LLM.N,Q069,P06,Q11,-2,-1,-1,2,-1,0,1,-1
+"Human RPE1, named",LLM.N,Q072,P06,Q12,2,-1,2,2,1,-1,2,-1
+"Human RPE1, named",LLM.N,Q073,P07,Q01,-1,-2,1,1,-1,-2,1,-3
+"Human RPE1, named",LLM.N,Q083,P07,Q02,2,-2,1,2,-1,0,0,-2
+"Human RPE1, named",LLM.N,Q079,P07,Q03,2,-1,3,3,-3,-2,2,-1
+"Human RPE1, named",LLM.N,Q082,P07,Q04,1,-1,2,0,-2,-3,2,-3
+"Human RPE1, named",LLM.N,Q076,P07,Q05,3,-1,2,2,2,2,1,3
+"Human RPE1, named",LLM.N,Q080,P07,Q06,4,-1,2,2,4,-1,1,3
+"Human RPE1, named",LLM.N,Q078,P07,Q07,1,0,1,3,-2,1,2,-1
+"Human RPE1, named",LLM.N,Q084,P07,Q08,1,-2,4,2,-2,0,3,-1
+"Human RPE1, named",LLM.N,Q077,P07,Q09,1,-1,1,0,2,2,-1,1
+"Human RPE1, named",LLM.N,Q075,P07,Q10,4,-1,2,3,2,-2,1,3
+"Human RPE1, named",LLM.N,Q074,P07,Q11,2,-1,1,2,-2,2,1,2
+"Human RPE1, named",LLM.N,Q081,P07,Q12,-1,-2,1,0,-3,0,2,2
+"Human RPE1, named",LLM.N,Q089,P08,Q01,-1,0,-3,-4,0,0,-1,0
+"Human RPE1, named",LLM.N,Q091,P08,Q02,1,-3,2,3,-3,-1,2,-3
+"Human RPE1, named",LLM.N,Q087,P08,Q03,3,0,2,1,1,0,2,1
+"Human RPE1, named",LLM.N,Q094,P08,Q04,2,1,1,0,2,3,1,3
+"Human RPE1, named",LLM.N,Q088,P08,Q05,2,-2,2,2,2,0,1,0
+"Human RPE1, named",LLM.N,Q096,P08,Q06,2,1,1,0,2,3,0,3
+"Human RPE1, named",LLM.N,Q090,P08,Q07,1,-1,3,3,-1,-1,0,-2
+"Human RPE1, named",LLM.N,Q086,P08,Q08,4,0,3,1,1,0,2,3
+"Human RPE1, named",LLM.N,Q095,P08,Q09,1,-2,2,3,0,-2,1,2
+"Human RPE1, named",LLM.N,Q093,P08,Q10,1,-1,2,1,4,1,-1,4
+"Human RPE1, named",LLM.N,Q092,P08,Q11,3,1,1,1,2,2,1,2
+"Human RPE1, named",LLM.N,Q085,P08,Q12,1,-2,2,3,-1,-2,1,0
+"Human RPE1, named",LLM.R,Q004,P09,Q01,0,-2,1,4,-1,-2,0,-2
+"Human RPE1, named",LLM.R,Q010,P09,Q02,3,0,4,1,-1,-1,3,1
+"Human RPE1, named",LLM.R,Q003,P09,Q03,1,-1,3,2,-1,-1,2,1
+"Human RPE1, named",LLM.R,Q012,P09,Q04,1,-4,0,1,-2,-2,1,-2
+"Human RPE1, named",LLM.R,Q006,P09,Q05,0,2,0,0,2,1,1,1
+"Human RPE1, named",LLM.R,Q009,P09,Q06,2,2,3,2,3,2,2,3
+"Human RPE1, named",LLM.R,Q001,P09,Q07,1,1,2,0,1,0,3,1
+"Human RPE1, named",LLM.R,Q005,P09,Q08,2,1,2,1,0,0,3,3
+"Human RPE1, named",LLM.R,Q011,P09,Q09,0,1,0,0,1,1,1,0
+"Human RPE1, named",LLM.R,Q008,P09,Q10,1,3,1,1,2,4,2,2
+"Human RPE1, named",LLM.R,Q002,P09,Q11,2,1,2,2,3,3,2,2
+"Human RPE1, named",LLM.R,Q007,P09,Q12,-3,1,-1,-4,1,1,-1,0
+"Human RPE1, named",LLM.R,Q013,P10,Q01,-1,-1,-3,1,-2,0,-3,-1
+"Human RPE1, named",LLM.R,Q015,P10,Q02,1,-1,1,3,-2,-1,-2,-3
+"Human RPE1, named",LLM.R,Q021,P10,Q03,-1,1,0,-1,1,1,-1,0
+"Human RPE1, named",LLM.R,Q017,P10,Q04,-3,1,-2,-4,1,0,-3,-1
+"Human RPE1, named",LLM.R,Q016,P10,Q05,-4,1,-2,-3,1,1,-3,0
+"Human RPE1, named",LLM.R,Q019,P10,Q06,-4,0,-3,-4,1,1,-4,-1
+"Human RPE1, named",LLM.R,Q024,P10,Q07,2,3,2,2,4,4,2,2
+"Human RPE1, named",LLM.R,Q022,P10,Q08,2,4,2,2,3,4,2,2
+"Human RPE1, named",LLM.R,Q023,P10,Q09,-3,1,-2,-4,1,1,-3,-1
+"Human RPE1, named",LLM.R,Q018,P10,Q10,1,2,1,1,3,2,1,1
+"Human RPE1, named",LLM.R,Q020,P10,Q11,2,-1,3,2,1,-1,2,1
+"Human RPE1, named",LLM.R,Q014,P10,Q12,1,-2,2,3,-2,-1,0,-1
+"Human RPE1, named",LLM.R,Q033,P11,Q01,2,4,2,3,2,2,2,3
+"Human RPE1, named",LLM.R,Q036,P11,Q02,3,1,3,2,0,-2,2,2
+"Human RPE1, named",LLM.R,Q032,P11,Q03,1,-2,1,1,-3,-2,0,-1
+"Human RPE1, named",LLM.R,Q025,P11,Q04,2,-1,2,0,-1,-1,2,0
+"Human RPE1, named",LLM.R,Q035,P11,Q05,2,3,2,3,2,3,2,2
+"Human RPE1, named",LLM.R,Q031,P11,Q06,1,2,0,1,1,2,1,1
+"Human RPE1, named",LLM.R,Q026,P11,Q07,1,-2,1,2,-1,-1,0,-1
+"Human RPE1, named",LLM.R,Q034,P11,Q08,2,0,2,1,0,-1,3,1
+"Human RPE1, named",LLM.R,Q030,P11,Q09,2,0,3,2,-1,0,3,-1
+"Human RPE1, named",LLM.R,Q029,P11,Q10,-2,1,-1,-4,1,1,-1,-1
+"Human RPE1, named",LLM.R,Q027,P11,Q11,1,-1,3,1,1,1,2,0
+"Human RPE1, named",LLM.R,Q028,P11,Q12,-3,1,-1,-2,1,1,-1,0
+"Human RPE1, named",LLM.R,Q038,P12,Q01,2,-1,3,2,0,0,2,0
+"Human RPE1, named",LLM.R,Q043,P12,Q02,1,-1,-3,2,-2,-1,-2,-1
+"Human RPE1, named",LLM.R,Q045,P12,Q03,2,4,3,3,3,2,2,3
+"Human RPE1, named",LLM.R,Q041,P12,Q04,2,-1,3,2,-1,-1,2,1
+"Human RPE1, named",LLM.R,Q047,P12,Q05,1,-3,1,1,-1,-1,2,-1
+"Human RPE1, named",LLM.R,Q046,P12,Q06,1,0,2,3,-1,-1,-1,-3
+"Human RPE1, named",LLM.R,Q048,P12,Q07,2,-1,3,2,0,-1,2,0
+"Human RPE1, named",LLM.R,Q037,P12,Q08,-3,1,-3,-3,0,0,-4,0
+"Human RPE1, named",LLM.R,Q039,P12,Q09,0,2,0,0,2,2,1,1
+"Human RPE1, named",LLM.R,Q042,P12,Q10,3,0,4,2,0,-1,2,0
+"Human RPE1, named",LLM.R,Q040,P12,Q11,1,2,2,2,3,2,1,2
+"Human RPE1, named",LLM.R,Q044,P12,Q12,2,1,2,1,1,1,3,2
+"Human RPE1, named",LLM.R,Q058,P13,Q01,-2,1,-2,-3,1,0,-1,-1
+"Human RPE1, named",LLM.R,Q051,P13,Q02,2,3,2,2,3,3,2,2
+"Human RPE1, named",LLM.R,Q050,P13,Q03,2,1,2,1,-1,0,3,2
+"Human RPE1, named",LLM.R,Q053,P13,Q04,0,-1,-4,0,-2,-1,-3,-1
+"Human RPE1, named",LLM.R,Q056,P13,Q05,1,-2,2,2,-1,-2,0,-1
+"Human RPE1, named",LLM.R,Q054,P13,Q06,0,2,0,0,2,2,1,1
+"Human RPE1, named",LLM.R,Q055,P13,Q07,-2,0,-4,-2,0,0,-4,0
+"Human RPE1, named",LLM.R,Q052,P13,Q08,2,-3,1,1,-2,-1,2,-1
+"Human RPE1, named",LLM.R,Q057,P13,Q09,-3,1,-2,-3,1,0,-2,-1
+"Human RPE1, named",LLM.R,Q049,P13,Q10,3,0,3,2,0,0,2,1
+"Human RPE1, named",LLM.R,Q060,P13,Q11,2,0,2,1,-1,-1,3,1
+"Human RPE1, named",LLM.R,Q059,P13,Q12,1,-1,-1,2,-2,-1,-2,-1
+"Human RPE1, named",LLM.R,Q069,P14,Q01,-2,1,-4,-1,0,0,-4,0
+"Human RPE1, named",LLM.R,Q061,P14,Q02,1,-2,1,2,-2,-3,0,-2
+"Human RPE1, named",LLM.R,Q065,P14,Q03,2,0,3,1,0,-1,2,1
+"Human RPE1, named",LLM.R,Q066,P14,Q04,2,3,2,2,3,4,2,2
+"Human RPE1, named",LLM.R,Q070,P14,Q05,2,0,4,1,-1,-1,3,1
+"Human RPE1, named",LLM.R,Q072,P14,Q06,1,-3,1,1,-1,-1,1,-1
+"Human RPE1, named",LLM.R,Q068,P14,Q07,1,2,1,1,2,2,1,2
+"Human RPE1, named",LLM.R,Q063,P14,Q08,2,0,2,1,-1,-1,3,2
+"Human RPE1, named",LLM.R,Q062,P14,Q09,0,2,1,0,2,1,1,2
+"Human RPE1, named",LLM.R,Q071,P14,Q10,2,2,3,2,2,1,2,2
+"Human RPE1, named",LLM.R,Q067,P14,Q11,0,0,-4,0,-2,0,-3,-1
+"Human RPE1, named",LLM.R,Q064,P14,Q12,1,-1,0,3,-2,-1,-2,-2
+"Human RPE1, named",LLM.R,Q078,P15,Q01,1,-2,1,2,-1,-2,-1,-2
+"Human RPE1, named",LLM.R,Q081,P15,Q02,-1,-1,-4,0,-2,-1,-3,0
+"Human RPE1, named",LLM.R,Q082,P15,Q03,-3,1,-2,-4,1,0,-3,-1
+"Human RPE1, named",LLM.R,Q084,P15,Q04,1,-1,0,3,-2,-1,-2,-1
+"Human RPE1, named",LLM.R,Q079,P15,Q05,2,-4,2,1,-2,-1,2,-1
+"Human RPE1, named",LLM.R,Q077,P15,Q06,-1,2,0,-1,2,1,0,0
+"Human RPE1, named",LLM.R,Q073,P15,Q07,2,-3,2,1,-2,-1,2,-1
+"Human RPE1, named",LLM.R,Q075,P15,Q08,3,1,2,1,1,-1,3,2
+"Human RPE1, named",LLM.R,Q076,P15,Q09,2,2,2,1,1,1,3,3
+"Human RPE1, named",LLM.R,Q080,P15,Q10,2,0,3,2,0,-1,2,0
+"Human RPE1, named",LLM.R,Q083,P15,Q11,2,2,2,1,1,1,3,2
+"Human RPE1, named",LLM.R,Q074,P15,Q12,1,-2,0,2,-2,-1,-1,-1
+"Human RPE1, named",LLM.R,Q096,P16,Q01,0,2,1,0,2,2,0,3
+"Human RPE1, named",LLM.R,Q091,P16,Q02,1,-2,2,2,-1,-1,3,-1
+"Human RPE1, named",LLM.R,Q094,P16,Q03,0,2,1,0,2,2,1,3
+"Human RPE1, named",LLM.R,Q093,P16,Q04,1,1,3,2,3,2,1,2
+"Human RPE1, named",LLM.R,Q092,P16,Q05,-1,0,-3,-1,0,1,-2,0
+"Human RPE1, named",LLM.R,Q086,P16,Q06,-2,1,-1,-3,1,0,-1,1
+"Human RPE1, named",LLM.R,Q085,P16,Q07,2,-1,3,1,1,-1,2,1
+"Human RPE1, named",LLM.R,Q089,P16,Q08,-2,1,-4,-3,0,1,-2,0
+"Human RPE1, named",LLM.R,Q095,P16,Q09,1,-1,3,3,1,-1,2,1
+"Human RPE1, named",LLM.R,Q090,P16,Q10,2,-2,3,1,0,0,1,-1
+"Human RPE1, named",LLM.R,Q088,P16,Q11,1,-2,3,1,1,0,2,-1
+"Human RPE1, named",LLM.R,Q087,P16,Q12,2,1,3,2,0,0,4,1
+Mouse ESC,LLM.H,Q010,P17,Q01,-2,4,-1,-3,4,2,-2,1
+Mouse ESC,LLM.H,Q008,P17,Q02,-2,-3,-4,-2,-3,-2,-3,-2
+Mouse ESC,LLM.H,Q005,P17,Q03,3,0,3,3,0,0,4,2
+Mouse ESC,LLM.H,Q012,P17,Q04,-2,3,-1,-3,3,1,-3,2
+Mouse ESC,LLM.H,Q001,P17,Q05,-2,4,-2,-3,3,2,-2,2
+Mouse ESC,LLM.H,Q011,P17,Q06,3,-2,4,3,-2,-1,3,0
+Mouse ESC,LLM.H,Q004,P17,Q07,1,3,2,0,2,2,1,3
+Mouse ESC,LLM.H,Q009,P17,Q08,3,0,4,3,1,1,3,2
+Mouse ESC,LLM.H,Q002,P17,Q09,4,-1,4,3,0,0,3,1
+Mouse ESC,LLM.H,Q007,P17,Q10,-1,3,-1,-2,2,2,-1,0
+Mouse ESC,LLM.H,Q006,P17,Q11,-3,3,-2,-4,3,2,-2,1
+Mouse ESC,LLM.H,Q003,P17,Q12,-1,-3,-3,-2,-3,-2,-2,-2
+Mouse ESC,LLM.H,Q023,P18,Q01,-3,-1,-4,-3,-1,-2,-4,-2
+Mouse ESC,LLM.H,Q016,P18,Q02,-2,-2,-3,-1,-2,-1,-4,-3
+Mouse ESC,LLM.H,Q020,P18,Q03,-2,-2,-3,-2,-2,-1,-4,-2
+Mouse ESC,LLM.H,Q022,P18,Q04,-2,-2,-3,-1,-2,-1,-3,-2
+Mouse ESC,LLM.H,Q015,P18,Q05,-2,4,-1,-3,3,2,-1,2
+Mouse ESC,LLM.H,Q019,P18,Q06,3,-2,4,3,-1,-1,4,-1
+Mouse ESC,LLM.H,Q013,P18,Q07,2,1,3,2,1,0,3,1
+Mouse ESC,LLM.H,Q024,P18,Q08,1,2,2,1,2,1,2,2
+Mouse ESC,LLM.H,Q014,P18,Q09,-3,3,-3,-3,2,1,-3,1
+Mouse ESC,LLM.H,Q017,P18,Q10,-2,3,-2,-3,2,2,-2,2
+Mouse ESC,LLM.H,Q018,P18,Q11,-2,4,-2,-3,3,2,-2,2
+Mouse ESC,LLM.H,Q021,P18,Q12,2,1,3,2,1,0,3,1
+Mouse ESC,LLM.H,Q031,P19,Q01,-1,3,-1,-2,2,2,-1,2
+Mouse ESC,LLM.H,Q027,P19,Q02,3,-1,4,3,-1,0,4,2
+Mouse ESC,LLM.H,Q030,P19,Q03,-3,2,-2,-3,3,2,-2,1
+Mouse ESC,LLM.H,Q034,P19,Q04,3,-1,4,3,-1,0,4,1
+Mouse ESC,LLM.H,Q029,P19,Q05,-2,-3,-2,-1,-2,-2,-3,-2
+Mouse ESC,LLM.H,Q035,P19,Q06,-2,3,-1,-2,2,2,-1,2
+Mouse ESC,LLM.H,Q036,P19,Q07,2,2,3,2,1,1,3,2
+Mouse ESC,LLM.H,Q032,P19,Q08,3,-2,3,4,-1,-1,3,0
+Mouse ESC,LLM.H,Q028,P19,Q09,-2,2,-2,-2,3,3,-2,2
+Mouse ESC,LLM.H,Q025,P19,Q10,-1,2,0,-2,2,2,0,2
+Mouse ESC,LLM.H,Q026,P19,Q11,1,-3,1,3,-3,-2,1,-2
+Mouse ESC,LLM.H,Q033,P19,Q12,1,2,2,0,2,2,2,2
+Mouse ESC,LLM.H,Q041,P20,Q01,2,2,3,1,2,1,2,2
+Mouse ESC,LLM.H,Q038,P20,Q02,-1,3,-1,-3,3,2,-2,3
+Mouse ESC,LLM.H,Q044,P20,Q03,2,-3,1,3,-3,-2,1,-3
+Mouse ESC,LLM.H,Q043,P20,Q04,-3,0,-4,-2,-1,0,-3,-2
+Mouse ESC,LLM.H,Q047,P20,Q05,-3,2,-4,-3,2,1,-4,1
+Mouse ESC,LLM.H,Q040,P20,Q06,-1,3,-1,-4,3,2,-2,3
+Mouse ESC,LLM.H,Q045,P20,Q07,2,0,3,2,1,0,2,1
+Mouse ESC,LLM.H,Q046,P20,Q08,3,-1,4,3,0,-1,4,0
+Mouse ESC,LLM.H,Q042,P20,Q09,3,0,4,3,0,0,3,1
+Mouse ESC,LLM.H,Q039,P20,Q10,1,-3,2,3,-3,-2,0,-3
+Mouse ESC,LLM.H,Q048,P20,Q11,-3,2,-3,-3,1,1,-3,1
+Mouse ESC,LLM.H,Q037,P20,Q12,-2,-2,-4,-1,-2,-1,-4,-2
+Mouse ESC,LLM.H,Q055,P21,Q01,-1,-3,-2,-1,-3,-2,-2,-2
+Mouse ESC,LLM.H,Q049,P21,Q02,3,-1,4,4,1,0,3,1
+Mouse ESC,LLM.H,Q054,P21,Q03,-2,3,-2,-2,2,2,-2,2
+Mouse ESC,LLM.H,Q056,P21,Q04,1,2,2,2,2,1,2,2
+Mouse ESC,LLM.H,Q050,P21,Q05,3,-2,3,4,-1,-2,3,-1
+Mouse ESC,LLM.H,Q060,P21,Q06,3,-2,4,3,-1,-1,3,-1
+Mouse ESC,LLM.H,Q058,P21,Q07,-2,-3,-3,-2,-3,-2,-3,-2
+Mouse ESC,LLM.H,Q052,P21,Q08,-1,3,0,-1,3,2,0,2
+Mouse ESC,LLM.H,Q051,P21,Q09,-2,-3,-3,-2,-3,-2,-3,-2
+Mouse ESC,LLM.H,Q053,P21,Q10,-2,4,-2,-3,3,2,-2,3
+Mouse ESC,LLM.H,Q057,P21,Q11,-1,3,-1,-2,2,2,-1,2
+Mouse ESC,LLM.H,Q059,P21,Q12,2,-1,3,3,0,-1,2,1
+Mouse ESC,LLM.H,Q067,P22,Q01,2,0,3,2,1,0,3,2
+Mouse ESC,LLM.H,Q068,P22,Q02,-1,4,-2,-3,3,3,-1,3
+Mouse ESC,LLM.H,Q062,P22,Q03,-2,-2,-2,-1,-3,-2,-3,-3
+Mouse ESC,LLM.H,Q063,P22,Q04,-3,3,-4,-4,3,2,-3,2
+Mouse ESC,LLM.H,Q069,P22,Q05,4,-2,4,4,-2,-1,3,0
+Mouse ESC,LLM.H,Q064,P22,Q06,2,1,2,2,1,2,3,1
+Mouse ESC,LLM.H,Q061,P22,Q07,1,-3,2,2,-3,-2,1,-2
+Mouse ESC,LLM.H,Q070,P22,Q08,0,3,-1,-2,2,2,0,2
+Mouse ESC,LLM.H,Q071,P22,Q09,1,3,1,0,2,1,1,3
+Mouse ESC,LLM.H,Q072,P22,Q10,4,-1,4,4,0,0,4,1
+Mouse ESC,LLM.H,Q065,P22,Q11,-2,4,-2,-3,3,2,-2,3
+Mouse ESC,LLM.H,Q066,P22,Q12,-3,-2,-3,-2,-3,-2,-4,-3
+Mouse ESC,LLM.H,Q081,P23,Q01,3,-1,4,3,-2,-1,3,-1
+Mouse ESC,LLM.H,Q074,P23,Q02,-2,2,-2,-2,3,1,-2,3
+Mouse ESC,LLM.H,Q075,P23,Q03,-3,1,-4,-3,2,0,-3,1
+Mouse ESC,LLM.H,Q082,P23,Q04,4,-2,4,4,-3,-1,3,-3
+Mouse ESC,LLM.H,Q078,P23,Q05,-2,3,-2,-3,3,2,-2,3
+Mouse ESC,LLM.H,Q084,P23,Q06,-3,2,-3,-3,4,1,-2,2
+Mouse ESC,LLM.H,Q076,P23,Q07,2,-2,2,3,-3,-1,2,-2
+Mouse ESC,LLM.H,Q077,P23,Q08,0,-1,-1,1,-1,-1,0,-2
+Mouse ESC,LLM.H,Q080,P23,Q09,3,-1,3,3,-2,-1,2,-2
+Mouse ESC,LLM.H,Q083,P23,Q10,2,-2,1,2,-2,-1,1,-2
+Mouse ESC,LLM.H,Q073,P23,Q11,-3,0,-4,-2,1,0,-2,0
+Mouse ESC,LLM.H,Q079,P23,Q12,-3,0,-4,-3,1,-1,-3,-1
+Mouse ESC,LLM.H,Q085,P24,Q01,2,-3,3,3,-3,-2,3,-1
+Mouse ESC,LLM.H,Q090,P24,Q02,0,3,-1,-3,4,2,-2,3
+Mouse ESC,LLM.H,Q094,P24,Q03,-2,0,-1,-1,-3,0,-2,-2
+Mouse ESC,LLM.H,Q086,P24,Q04,-3,1,-4,-3,-2,1,-3,-2
+Mouse ESC,LLM.H,Q095,P24,Q05,2,0,3,2,2,0,3,2
+Mouse ESC,LLM.H,Q092,P24,Q06,2,-1,3,3,1,-1,4,1
+Mouse ESC,LLM.H,Q091,P24,Q07,3,-3,4,4,-2,-2,4,-1
+Mouse ESC,LLM.H,Q093,P24,Q08,-2,0,-2,-1,-4,0,-2,-3
+Mouse ESC,LLM.H,Q089,P24,Q09,-1,3,-2,-3,4,2,-2,3
+Mouse ESC,LLM.H,Q087,P24,Q10,-3,0,-3,-2,-4,0,-3,-3
+Mouse ESC,LLM.H,Q096,P24,Q11,2,-1,3,3,1,-1,3,1
+Mouse ESC,LLM.H,Q088,P24,Q12,-2,3,-3,-4,3,2,-3,2
+Mouse ESC,LLM.M,Q001,P25,Q01,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q012,P25,Q02,2,-2,3,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q002,P25,Q03,2,-2,3,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q010,P25,Q04,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q003,P25,Q05,-1,1,-2,-2,1,-2,-2,0
+Mouse ESC,LLM.M,Q005,P25,Q06,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q011,P25,Q07,1,-1,2,2,0,-1,1,-1
+Mouse ESC,LLM.M,Q004,P25,Q08,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q006,P25,Q09,0,0,1,1,0,1,1,0
+Mouse ESC,LLM.M,Q008,P25,Q10,-1,1,-2,-2,1,-2,-2,0
+Mouse ESC,LLM.M,Q007,P25,Q11,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q009,P25,Q12,1,-1,2,2,-1,1,2,-1
+Mouse ESC,LLM.M,Q023,P26,Q01,0,0,-2,-2,1,-3,-2,0
+Mouse ESC,LLM.M,Q019,P26,Q02,-2,1,-2,-3,0,2,-1,1
+Mouse ESC,LLM.M,Q015,P26,Q03,-2,1,-1,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q016,P26,Q04,0,0,-2,-2,2,-2,-3,0
+Mouse ESC,LLM.M,Q024,P26,Q05,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q014,P26,Q06,1,-1,3,3,-1,-2,2,-1
+Mouse ESC,LLM.M,Q020,P26,Q07,0,0,-2,-1,1,-2,-2,0
+Mouse ESC,LLM.M,Q017,P26,Q08,2,-1,3,4,-1,0,3,-1
+Mouse ESC,LLM.M,Q013,P26,Q09,-1,1,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q022,P26,Q10,1,-1,3,3,0,-1,2,-1
+Mouse ESC,LLM.M,Q018,P26,Q11,1,-1,2,2,-1,1,2,0
+Mouse ESC,LLM.M,Q021,P26,Q12,-1,1,0,-1,-1,2,1,0
+Mouse ESC,LLM.M,Q028,P27,Q01,-2,2,-1,-2,0,4,-1,1
+Mouse ESC,LLM.M,Q030,P27,Q02,-2,1,-2,-3,0,2,-1,1
+Mouse ESC,LLM.M,Q031,P27,Q03,-2,2,-2,-4,-1,3,-1,1
+Mouse ESC,LLM.M,Q033,P27,Q04,-2,2,-2,-4,-1,4,-1,1
+Mouse ESC,LLM.M,Q032,P27,Q05,-1,1,0,-1,-1,3,0,1
+Mouse ESC,LLM.M,Q026,P27,Q06,0,0,-2,-1,1,-3,-2,0
+Mouse ESC,LLM.M,Q035,P27,Q07,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q034,P27,Q08,2,-2,4,4,-1,0,3,-1
+Mouse ESC,LLM.M,Q027,P27,Q09,-1,1,-1,-2,-1,2,0,1
+Mouse ESC,LLM.M,Q036,P27,Q10,2,-1,3,4,-1,0,2,-1
+Mouse ESC,LLM.M,Q025,P27,Q11,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q029,P27,Q12,2,-1,3,4,0,-2,2,-1
+Mouse ESC,LLM.M,Q047,P28,Q01,-1,1,-3,-3,1,-1,-3,1
+Mouse ESC,LLM.M,Q039,P28,Q02,2,-2,4,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q038,P28,Q03,-2,2,-2,-3,0,2,-2,1
+Mouse ESC,LLM.M,Q042,P28,Q04,1,-1,3,2,-1,1,2,0
+Mouse ESC,LLM.M,Q043,P28,Q05,0,1,-3,-3,2,-3,-3,0
+Mouse ESC,LLM.M,Q037,P28,Q06,-1,1,-3,-3,2,-3,-3,0
+Mouse ESC,LLM.M,Q044,P28,Q07,-1,1,-3,-3,2,-3,-3,0
+Mouse ESC,LLM.M,Q041,P28,Q08,2,-1,3,4,-1,0,3,-1
+Mouse ESC,LLM.M,Q040,P28,Q09,-2,2,-1,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q046,P28,Q10,-2,2,-3,-4,-1,4,-1,1
+Mouse ESC,LLM.M,Q048,P28,Q11,0,1,-2,-3,2,-3,-3,0
+Mouse ESC,LLM.M,Q045,P28,Q12,-2,2,-2,-4,-1,4,-1,1
+Mouse ESC,LLM.M,Q053,P29,Q01,-1,1,-3,-3,2,-1,-2,1
+Mouse ESC,LLM.M,Q059,P29,Q02,1,0,2,2,0,-2,1,0
+Mouse ESC,LLM.M,Q049,P29,Q03,-1,1,0,-1,-1,3,0,0
+Mouse ESC,LLM.M,Q051,P29,Q04,0,0,-3,-2,1,-2,-3,0
+Mouse ESC,LLM.M,Q060,P29,Q05,2,-2,4,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q056,P29,Q06,-2,2,-1,-2,-1,3,-1,1
+Mouse ESC,LLM.M,Q057,P29,Q07,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q052,P29,Q08,-1,1,-1,-2,0,3,0,1
+Mouse ESC,LLM.M,Q058,P29,Q09,2,-1,2,3,0,-2,1,0
+Mouse ESC,LLM.M,Q055,P29,Q10,0,0,-2,-2,1,-2,-3,0
+Mouse ESC,LLM.M,Q054,P29,Q11,-1,1,-3,-3,1,-1,-2,0
+Mouse ESC,LLM.M,Q050,P29,Q12,2,-2,3,4,-1,-1,2,-1
+Mouse ESC,LLM.M,Q069,P30,Q01,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q065,P30,Q02,-2,1,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q068,P30,Q03,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q072,P30,Q04,1,-1,3,3,-1,1,2,0
+Mouse ESC,LLM.M,Q066,P30,Q05,0,0,-1,-1,1,-2,-1,0
+Mouse ESC,LLM.M,Q071,P30,Q06,2,-2,4,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q070,P30,Q07,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q067,P30,Q08,-1,1,-2,-2,1,-1,-2,0
+Mouse ESC,LLM.M,Q061,P30,Q09,-1,1,-3,-2,2,-2,-3,0
+Mouse ESC,LLM.M,Q064,P30,Q10,-1,1,-1,-2,-1,3,0,1
+Mouse ESC,LLM.M,Q062,P30,Q11,2,-2,4,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q063,P30,Q12,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q076,P31,Q01,2,-1,3,4,-1,-1,3,0
+Mouse ESC,LLM.M,Q078,P31,Q02,-2,1,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q074,P31,Q03,-1,1,-1,-1,-1,2,0,1
+Mouse ESC,LLM.M,Q084,P31,Q04,-2,1,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q083,P31,Q05,2,-2,3,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q077,P31,Q06,1,-1,3,3,0,-1,2,-1
+Mouse ESC,LLM.M,Q081,P31,Q07,-2,1,-1,-2,-1,3,-1,1
+Mouse ESC,LLM.M,Q079,P31,Q08,0,0,-2,-2,1,-2,-2,0
+Mouse ESC,LLM.M,Q082,P31,Q09,0,0,1,1,-1,1,1,0
+Mouse ESC,LLM.M,Q075,P31,Q10,0,0,-2,-2,1,-2,-2,0
+Mouse ESC,LLM.M,Q073,P31,Q11,0,0,-2,-2,1,-2,-2,0
+Mouse ESC,LLM.M,Q080,P31,Q12,1,-1,2,3,0,-2,2,-1
+Mouse ESC,LLM.M,Q088,P32,Q01,-2,2,-2,-4,-1,4,-1,1
+Mouse ESC,LLM.M,Q096,P32,Q02,2,-2,4,4,-1,-1,3,-1
+Mouse ESC,LLM.M,Q090,P32,Q03,2,-1,3,3,-1,1,3,-1
+Mouse ESC,LLM.M,Q087,P32,Q04,-1,1,-4,-3,2,-3,-4,0
+Mouse ESC,LLM.M,Q085,P32,Q05,-1,1,-3,-3,2,-2,-3,0
+Mouse ESC,LLM.M,Q086,P32,Q06,-1,1,-4,-3,2,-3,-4,0
+Mouse ESC,LLM.M,Q094,P32,Q07,1,-1,2,3,0,-2,1,-1
+Mouse ESC,LLM.M,Q091,P32,Q08,-1,1,-3,-3,2,-3,-3,0
+Mouse ESC,LLM.M,Q093,P32,Q09,1,-1,2,3,0,-2,1,-1
+Mouse ESC,LLM.M,Q092,P32,Q10,-2,2,-2,-3,-1,3,-1,1
+Mouse ESC,LLM.M,Q089,P32,Q11,-2,2,-2,-4,-1,4,-1,1
+Mouse ESC,LLM.M,Q095,P32,Q12,-1,1,-1,-2,-1,3,0,1
+Mouse ESC,LLM.N,Q004,P33,Q01,2,1,2,1,3,1,0,4
+Mouse ESC,LLM.N,Q006,P33,Q02,-3,1,-3,-4,1,2,-3,1
+Mouse ESC,LLM.N,Q005,P33,Q03,4,-2,3,4,1,-2,3,2
+Mouse ESC,LLM.N,Q007,P33,Q04,-2,3,-3,-3,2,3,-3,1
+Mouse ESC,LLM.N,Q003,P33,Q05,-3,-1,-3,-3,-3,-1,-2,-3
+Mouse ESC,LLM.N,Q001,P33,Q06,-1,4,-2,-3,3,3,-4,3
+Mouse ESC,LLM.N,Q002,P33,Q07,4,-1,4,4,2,-2,3,2
+Mouse ESC,LLM.N,Q012,P33,Q08,0,3,-1,-2,4,2,-3,3
+Mouse ESC,LLM.N,Q011,P33,Q09,3,-3,4,4,-2,-2,3,-1
+Mouse ESC,LLM.N,Q010,P33,Q10,-1,4,-2,-3,4,3,-3,3
+Mouse ESC,LLM.N,Q008,P33,Q11,-4,-1,-3,-3,-4,-2,-2,-3
+Mouse ESC,LLM.N,Q009,P33,Q12,3,0,3,3,3,0,2,3
+Mouse ESC,LLM.N,Q022,P34,Q01,-4,1,-3,-2,1,0,-1,-3
+Mouse ESC,LLM.N,Q016,P34,Q02,-3,2,-3,-3,2,1,-2,-3
+Mouse ESC,LLM.N,Q020,P34,Q03,-1,-2,1,2,-2,-1,1,-3
+Mouse ESC,LLM.N,Q024,P34,Q04,2,2,-2,-4,3,1,-3,2
+Mouse ESC,LLM.N,Q023,P34,Q05,-4,1,-3,-3,1,0,-2,-3
+Mouse ESC,LLM.N,Q015,P34,Q06,1,3,-3,-4,4,1,-3,1
+Mouse ESC,LLM.N,Q021,P34,Q07,3,1,0,-1,1,1,-1,3
+Mouse ESC,LLM.N,Q014,P34,Q08,-2,3,-4,-4,3,1,-3,-1
+Mouse ESC,LLM.N,Q019,P34,Q09,3,-2,3,3,-2,-1,2,2
+Mouse ESC,LLM.N,Q018,P34,Q10,1,3,-2,-3,3,1,-2,1
+Mouse ESC,LLM.N,Q013,P34,Q11,3,-2,4,4,-2,-1,3,2
+Mouse ESC,LLM.N,Q017,P34,Q12,-1,-2,2,3,-3,-1,2,-2
+Mouse ESC,LLM.N,Q034,P35,Q01,3,-3,4,4,-2,-2,3,-2
+Mouse ESC,LLM.N,Q029,P35,Q02,-3,1,-2,-1,-1,2,-2,-2
+Mouse ESC,LLM.N,Q036,P35,Q03,3,2,3,2,1,0,1,2
+Mouse ESC,LLM.N,Q027,P35,Q04,3,-2,4,3,-1,-2,3,1
+Mouse ESC,LLM.N,Q028,P35,Q05,-1,3,-2,-1,4,3,-3,3
+Mouse ESC,LLM.N,Q032,P35,Q06,2,-3,3,4,-1,-2,2,-2
+Mouse ESC,LLM.N,Q030,P35,Q07,-2,3,-3,-3,4,2,-3,3
+Mouse ESC,LLM.N,Q033,P35,Q08,1,1,-1,-1,3,1,-2,3
+Mouse ESC,LLM.N,Q026,P35,Q09,1,-2,3,4,-3,-1,2,-3
+Mouse ESC,LLM.N,Q031,P35,Q10,-1,2,-2,-2,3,2,-3,3
+Mouse ESC,LLM.N,Q035,P35,Q11,2,1,2,2,0,0,1,2
+Mouse ESC,LLM.N,Q025,P35,Q12,1,1,1,1,1,0,0,2
+Mouse ESC,LLM.N,Q045,P36,Q01,3,0,4,4,0,-1,4,1
+Mouse ESC,LLM.N,Q040,P36,Q02,2,2,2,0,2,1,1,3
+Mouse ESC,LLM.N,Q043,P36,Q03,-2,-1,-3,-3,-2,-1,-2,-2
+Mouse ESC,LLM.N,Q039,P36,Q04,1,-1,3,3,-2,0,2,-2
+Mouse ESC,LLM.N,Q046,P36,Q05,3,1,3,3,1,0,3,2
+Mouse ESC,LLM.N,Q041,P36,Q06,2,4,0,-1,3,2,-2,4
+Mouse ESC,LLM.N,Q044,P36,Q07,1,-2,2,2,-3,-2,3,-3
+Mouse ESC,LLM.N,Q047,P36,Q08,-2,2,-4,-3,1,1,-4,1
+Mouse ESC,LLM.N,Q037,P36,Q09,-3,-2,-3,-3,-2,-2,-2,-3
+Mouse ESC,LLM.N,Q038,P36,Q10,1,3,-1,-2,4,2,-3,3
+Mouse ESC,LLM.N,Q042,P36,Q11,3,-1,4,4,-1,-1,4,0
+Mouse ESC,LLM.N,Q048,P36,Q12,-3,0,-3,-4,-1,0,-3,-1
+Mouse ESC,LLM.N,Q053,P37,Q01,-2,4,-3,-3,4,2,-3,4
+Mouse ESC,LLM.N,Q052,P37,Q02,1,2,-2,-2,3,1,-3,2
+Mouse ESC,LLM.N,Q060,P37,Q03,4,-3,4,4,-2,-2,3,-1
+Mouse ESC,LLM.N,Q054,P37,Q04,2,-3,3,3,-3,-2,2,-2
+Mouse ESC,LLM.N,Q050,P37,Q05,3,-4,4,4,-3,-3,3,-2
+Mouse ESC,LLM.N,Q049,P37,Q06,3,-2,3,3,-1,-2,2,-1
+Mouse ESC,LLM.N,Q059,P37,Q07,-3,3,-4,-3,3,2,-3,2
+Mouse ESC,LLM.N,Q058,P37,Q08,-4,3,-3,-3,2,2,-2,1
+Mouse ESC,LLM.N,Q057,P37,Q09,1,2,-2,-2,2,1,-3,2
+Mouse ESC,LLM.N,Q051,P37,Q10,-3,3,-4,-3,3,2,-3,2
+Mouse ESC,LLM.N,Q055,P37,Q11,-4,2,-3,-2,-1,1,-2,-2
+Mouse ESC,LLM.N,Q056,P37,Q12,1,2,-2,-2,3,1,-3,3
+Mouse ESC,LLM.N,Q066,P38,Q01,-2,-2,1,-1,-3,-2,-1,-3
+Mouse ESC,LLM.N,Q071,P38,Q02,2,2,1,0,2,1,-2,4
+Mouse ESC,LLM.N,Q064,P38,Q03,3,-1,1,3,-1,1,4,-2
+Mouse ESC,LLM.N,Q065,P38,Q04,1,3,0,-2,4,2,-3,3
+Mouse ESC,LLM.N,Q069,P38,Q05,3,0,3,3,0,-1,1,1
+Mouse ESC,LLM.N,Q072,P38,Q06,3,2,4,3,2,-1,2,1
+Mouse ESC,LLM.N,Q061,P38,Q07,1,-2,1,2,-2,-1,2,-1
+Mouse ESC,LLM.N,Q062,P38,Q08,-2,-2,0,-1,-2,-2,-1,-3
+Mouse ESC,LLM.N,Q067,P38,Q09,2,-2,3,3,0,-2,4,-1
+Mouse ESC,LLM.N,Q063,P38,Q10,-1,3,-2,-3,3,2,-3,3
+Mouse ESC,LLM.N,Q070,P38,Q11,1,2,1,-1,2,2,-1,3
+Mouse ESC,LLM.N,Q068,P38,Q12,0,3,-1,-2,4,2,-2,4
+Mouse ESC,LLM.N,Q079,P39,Q01,-3,-1,-4,-3,-1,0,-2,-2
+Mouse ESC,LLM.N,Q078,P39,Q02,0,3,1,-1,3,1,-2,3
+Mouse ESC,LLM.N,Q083,P39,Q03,2,-2,3,2,-3,-1,2,-2
+Mouse ESC,LLM.N,Q077,P39,Q04,2,-1,3,2,-1,0,2,-1
+Mouse ESC,LLM.N,Q074,P39,Q05,-1,3,-1,-1,4,1,-2,4
+Mouse ESC,LLM.N,Q082,P39,Q06,3,-2,4,3,-2,-1,3,-2
+Mouse ESC,LLM.N,Q075,P39,Q07,-3,0,-4,-3,0,1,-3,-1
+Mouse ESC,LLM.N,Q073,P39,Q08,-3,-1,-4,-3,-1,0,-2,-2
+Mouse ESC,LLM.N,Q084,P39,Q09,-2,2,-2,-2,3,1,-2,2
+Mouse ESC,LLM.N,Q080,P39,Q10,1,-1,2,2,-3,-1,1,-2
+Mouse ESC,LLM.N,Q081,P39,Q11,2,-1,4,3,-1,0,2,-1
+Mouse ESC,LLM.N,Q076,P39,Q12,1,-2,2,2,-3,-1,2,-2
+Mouse ESC,LLM.N,Q094,P40,Q01,-2,0,-2,-1,-3,0,-2,-1
+Mouse ESC,LLM.N,Q089,P40,Q02,0,3,-2,-3,4,2,-3,3
+Mouse ESC,LLM.N,Q085,P40,Q03,2,-2,2,3,-3,-1,3,-2
+Mouse ESC,LLM.N,Q095,P40,Q04,3,-1,4,3,1,-1,3,1
+Mouse ESC,LLM.N,Q092,P40,Q05,3,-2,4,4,0,-2,4,1
+Mouse ESC,LLM.N,Q093,P40,Q06,-3,1,-3,-2,-3,1,-3,-2
+Mouse ESC,LLM.N,Q086,P40,Q07,-3,1,-4,-2,-2,1,-3,-2
+Mouse ESC,LLM.N,Q096,P40,Q08,3,-2,4,3,1,-2,3,1
+Mouse ESC,LLM.N,Q087,P40,Q09,-3,1,-3,-2,-3,0,-3,-2
+Mouse ESC,LLM.N,Q090,P40,Q10,1,2,-1,-2,4,1,-2,3
+Mouse ESC,LLM.N,Q088,P40,Q11,0,2,-2,-3,4,2,-3,3
+Mouse ESC,LLM.N,Q091,P40,Q12,2,-2,3,3,-2,-2,3,-1
+"Human RPE1, anonymous",P.LLM,Q009,P41,Q01,0,-1,-1,1,2,-1,2,0
+"Human RPE1, anonymous",P.LLM,Q011,P41,Q02,3,2,-1,-2,-4,0,-2,-4
+"Human RPE1, anonymous",P.LLM,Q002,P41,Q03,-3,-1,-2,-3,1,-2,-1,0
+"Human RPE1, anonymous",P.LLM,Q001,P41,Q04,2,2,0,-1,-3,1,-2,-4
+"Human RPE1, anonymous",P.LLM,Q004,P41,Q05,-3,0,-1,-4,-1,-3,-1,1
+"Human RPE1, anonymous",P.LLM,Q012,P41,Q06,3,3,-1,-3,-4,0,1,3
+"Human RPE1, anonymous",P.LLM,Q007,P41,Q07,2,1,1,1,-2,2,-2,-2
+"Human RPE1, anonymous",P.LLM,Q010,P41,Q08,3,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",P.LLM,Q006,P41,Q09,-1,-2,-2,2,3,0,1,-1
+"Human RPE1, anonymous",P.LLM,Q003,P41,Q10,0,2,0,-4,-2,-2,0,4
+"Human RPE1, anonymous",P.LLM,Q005,P41,Q11,-1,-2,0,3,1,0,2,-1
+"Human RPE1, anonymous",P.LLM,Q008,P41,Q12,-3,-2,-2,-1,2,0,-1,-1
+"Human RPE1, anonymous",P.LLM,Q020,P42,Q01,-1,-1,-1,1,3,-1,2,0
+"Human RPE1, anonymous",P.LLM,Q017,P42,Q02,3,2,-1,-3,-4,0,0,-1
+"Human RPE1, anonymous",P.LLM,Q021,P42,Q03,2,2,0,-4,-3,-1,1,4
+"Human RPE1, anonymous",P.LLM,Q024,P42,Q04,3,2,-1,-2,-4,0,-1,-2
+"Human RPE1, anonymous",P.LLM,Q022,P42,Q05,2,1,1,1,-1,2,-2,-2
+"Human RPE1, anonymous",P.LLM,Q016,P42,Q06,1,0,3,3,1,3,-1,0
+"Human RPE1, anonymous",P.LLM,Q015,P42,Q07,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",P.LLM,Q019,P42,Q08,2,2,0,-2,-4,0,-1,-4
+"Human RPE1, anonymous",P.LLM,Q014,P42,Q09,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",P.LLM,Q013,P42,Q10,-3,-1,-2,-2,2,-2,-1,0
+"Human RPE1, anonymous",P.LLM,Q023,P42,Q11,-3,0,-1,-4,0,-4,-1,1
+"Human RPE1, anonymous",P.LLM,Q018,P42,Q12,2,2,-1,-2,-3,0,-2,-4
+"Human RPE1, anonymous",P.LLM,Q033,P43,Q01,-2,-3,1,4,2,1,1,-1
+"Human RPE1, anonymous",P.LLM,Q036,P43,Q02,2,2,3,1,-2,3,-2,-2
+"Human RPE1, anonymous",P.LLM,Q025,P43,Q03,-1,-1,-2,1,4,0,1,0
+"Human RPE1, anonymous",P.LLM,Q026,P43,Q04,1,-1,4,4,1,4,-2,-1
+"Human RPE1, anonymous",P.LLM,Q027,P43,Q05,-1,-1,-1,1,4,-1,2,0
+"Human RPE1, anonymous",P.LLM,Q031,P43,Q06,4,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",P.LLM,Q032,P43,Q07,0,-2,4,4,1,3,-1,-1
+"Human RPE1, anonymous",P.LLM,Q034,P43,Q08,4,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",P.LLM,Q029,P43,Q09,-2,-2,0,4,2,-1,3,0
+"Human RPE1, anonymous",P.LLM,Q030,P43,Q10,0,-1,4,4,1,4,-2,-1
+"Human RPE1, anonymous",P.LLM,Q035,P43,Q11,2,3,0,-4,-3,-2,1,4
+"Human RPE1, anonymous",P.LLM,Q028,P43,Q12,1,0,4,4,0,4,-2,-1
+"Human RPE1, anonymous",P.LLM,Q037,P44,Q01,3,2,1,-1,-3,1,-2,-3
+"Human RPE1, anonymous",P.LLM,Q042,P44,Q02,-3,-1,-2,-3,1,-2,-1,0
+"Human RPE1, anonymous",P.LLM,Q040,P44,Q03,1,0,3,3,0,3,-2,-1
+"Human RPE1, anonymous",P.LLM,Q048,P44,Q04,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",P.LLM,Q047,P44,Q05,2,2,1,0,-2,2,-2,-3
+"Human RPE1, anonymous",P.LLM,Q046,P44,Q06,3,2,1,-1,-3,1,-2,-2
+"Human RPE1, anonymous",P.LLM,Q044,P44,Q07,2,1,1,1,-2,2,-2,-2
+"Human RPE1, anonymous",P.LLM,Q041,P44,Q08,2,1,3,3,0,3,-2,-2
+"Human RPE1, anonymous",P.LLM,Q039,P44,Q09,-3,-1,-2,-3,1,-2,-1,0
+"Human RPE1, anonymous",P.LLM,Q045,P44,Q10,3,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",P.LLM,Q038,P44,Q11,3,3,0,-3,-4,0,-1,0
+"Human RPE1, anonymous",P.LLM,Q043,P44,Q12,1,2,0,-4,-3,-2,1,3
+"Human RPE1, anonymous",S.LLM,Q009,P45,Q01,-1,-1,-1,1,3,-1,3,0
+"Human RPE1, anonymous",S.LLM,Q001,P45,Q02,2,2,1,1,-1,2,-2,-2
+"Human RPE1, anonymous",S.LLM,Q007,P45,Q03,3,2,-1,-2,-4,0,-2,-4
+"Human RPE1, anonymous",S.LLM,Q004,P45,Q04,-1,-1,0,3,2,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q002,P45,Q05,-3,-1,-1,-4,1,-3,-1,1
+"Human RPE1, anonymous",S.LLM,Q010,P45,Q06,3,3,-1,-3,-4,0,0,-1
+"Human RPE1, anonymous",S.LLM,Q012,P45,Q07,-1,-1,0,2,3,1,0,-1
+"Human RPE1, anonymous",S.LLM,Q006,P45,Q08,-1,-1,-1,2,2,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q008,P45,Q09,-1,-1,0,3,2,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q011,P45,Q10,1,0,3,3,1,3,-2,0
+"Human RPE1, anonymous",S.LLM,Q005,P45,Q11,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",S.LLM,Q003,P45,Q12,3,3,0,-3,-4,0,1,3
+"Human RPE1, anonymous",S.LLM,Q020,P46,Q01,-1,-1,-1,1,3,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q014,P46,Q02,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",S.LLM,Q019,P46,Q03,3,2,0,-1,-3,1,-2,-3
+"Human RPE1, anonymous",S.LLM,Q023,P46,Q04,-2,1,-1,-4,-1,-3,-1,2
+"Human RPE1, anonymous",S.LLM,Q021,P46,Q05,2,3,0,-3,-4,-1,1,4
+"Human RPE1, anonymous",S.LLM,Q022,P46,Q06,2,1,1,0,-2,2,-2,-2
+"Human RPE1, anonymous",S.LLM,Q015,P46,Q07,-1,-2,0,3,2,0,1,-1
+"Human RPE1, anonymous",S.LLM,Q016,P46,Q08,1,0,1,1,0,1,-1,-1
+"Human RPE1, anonymous",S.LLM,Q013,P46,Q09,-3,-1,-2,-2,1,-2,-1,1
+"Human RPE1, anonymous",S.LLM,Q018,P46,Q10,2,2,0,-1,-3,1,-2,-3
+"Human RPE1, anonymous",S.LLM,Q024,P46,Q11,3,2,-1,-1,-3,1,-1,-2
+"Human RPE1, anonymous",S.LLM,Q017,P46,Q12,3,3,-1,-2,-4,0,-1,-1
+"Human RPE1, anonymous",S.LLM,Q030,P47,Q01,0,-1,3,3,1,3,-2,0
+"Human RPE1, anonymous",S.LLM,Q034,P47,Q02,4,3,-1,-3,-4,0,1,2
+"Human RPE1, anonymous",S.LLM,Q036,P47,Q03,2,2,1,1,-2,2,-2,-2
+"Human RPE1, anonymous",S.LLM,Q026,P47,Q04,1,0,4,3,1,4,-2,0
+"Human RPE1, anonymous",S.LLM,Q032,P47,Q05,-1,-2,2,3,1,1,-1,-1
+"Human RPE1, anonymous",S.LLM,Q025,P47,Q06,0,-1,-1,1,3,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q035,P47,Q07,2,3,0,-4,-4,-1,1,4
+"Human RPE1, anonymous",S.LLM,Q028,P47,Q08,2,1,2,2,-1,3,-2,-1
+"Human RPE1, anonymous",S.LLM,Q029,P47,Q09,-1,-1,0,3,2,-1,3,0
+"Human RPE1, anonymous",S.LLM,Q031,P47,Q10,4,3,-1,-3,-4,0,1,1
+"Human RPE1, anonymous",S.LLM,Q033,P47,Q11,1,0,3,3,0,3,-2,-1
+"Human RPE1, anonymous",S.LLM,Q027,P47,Q12,0,-1,-1,1,3,-1,2,0
+"Human RPE1, anonymous",S.LLM,Q044,P48,Q01,2,1,2,1,-1,3,-2,-2
+"Human RPE1, anonymous",S.LLM,Q046,P48,Q02,2,1,1,0,-2,2,-1,-2
+"Human RPE1, anonymous",S.LLM,Q037,P48,Q03,3,2,-1,-2,-4,0,-2,-4
+"Human RPE1, anonymous",S.LLM,Q040,P48,Q04,2,2,0,0,-2,1,-2,-3
+"Human RPE1, anonymous",S.LLM,Q043,P48,Q05,1,2,0,-4,-3,-2,1,4
+"Human RPE1, anonymous",S.LLM,Q045,P48,Q06,3,2,-1,-3,-4,0,0,0
+"Human RPE1, anonymous",S.LLM,Q041,P48,Q07,1,1,3,3,0,4,-2,-1
+"Human RPE1, anonymous",S.LLM,Q048,P48,Q08,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",S.LLM,Q047,P48,Q09,2,2,0,-1,-2,1,-2,-3
+"Human RPE1, anonymous",S.LLM,Q042,P48,Q10,-4,-1,-1,-4,1,-3,-2,0
+"Human RPE1, anonymous",S.LLM,Q039,P48,Q11,-3,0,-1,-4,-1,-4,-1,2
+"Human RPE1, anonymous",S.LLM,Q038,P48,Q12,3,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",V.LLM,Q011,P49,Q01,3,2,0,-1,-3,1,-1,-2
+"Human RPE1, anonymous",V.LLM,Q002,P49,Q02,-3,-1,-1,-4,1,-3,-1,1
+"Human RPE1, anonymous",V.LLM,Q009,P49,Q03,-1,-1,-1,2,2,-1,2,0
+"Human RPE1, anonymous",V.LLM,Q001,P49,Q04,2,2,1,0,-2,1,-2,-3
+"Human RPE1, anonymous",V.LLM,Q008,P49,Q05,-3,-2,-2,-1,3,-1,-1,0
+"Human RPE1, anonymous",V.LLM,Q012,P49,Q06,2,1,1,0,-2,2,-2,-2
+"Human RPE1, anonymous",V.LLM,Q004,P49,Q07,0,1,0,-3,-1,-2,0,2
+"Human RPE1, anonymous",V.LLM,Q010,P49,Q08,3,3,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",V.LLM,Q003,P49,Q09,2,3,0,-4,-4,-1,1,4
+"Human RPE1, anonymous",V.LLM,Q006,P49,Q10,-1,-1,-2,1,3,0,1,-1
+"Human RPE1, anonymous",V.LLM,Q007,P49,Q11,3,2,0,-2,-4,0,-1,-2
+"Human RPE1, anonymous",V.LLM,Q005,P49,Q12,-1,-2,0,3,1,0,1,-1
+"Human RPE1, anonymous",V.LLM,Q013,P50,Q01,-3,-1,-1,-4,-1,-3,-1,1
+"Human RPE1, anonymous",V.LLM,Q020,P50,Q02,0,-1,-1,1,3,0,2,-1
+"Human RPE1, anonymous",V.LLM,Q022,P50,Q03,2,1,1,1,-1,2,-2,-2
+"Human RPE1, anonymous",V.LLM,Q017,P50,Q04,3,2,-1,-3,-4,0,0,1
+"Human RPE1, anonymous",V.LLM,Q024,P50,Q05,2,2,0,-1,-3,1,-2,-3
+"Human RPE1, anonymous",V.LLM,Q016,P50,Q06,1,1,2,2,0,3,-1,-1
+"Human RPE1, anonymous",V.LLM,Q018,P50,Q07,2,1,0,0,-2,1,-2,-3
+"Human RPE1, anonymous",V.LLM,Q015,P50,Q08,-1,-2,1,3,1,1,0,-1
+"Human RPE1, anonymous",V.LLM,Q023,P50,Q09,-3,0,-1,-4,-1,-4,-1,2
+"Human RPE1, anonymous",V.LLM,Q021,P50,Q10,2,3,0,-3,-4,-1,1,4
+"Human RPE1, anonymous",V.LLM,Q014,P50,Q11,-1,-2,0,3,1,1,1,-1
+"Human RPE1, anonymous",V.LLM,Q019,P50,Q12,2,2,0,-2,-3,1,-1,-3
+"Human RPE1, anonymous",V.LLM,Q031,P51,Q01,3,2,-1,-2,-4,0,0,1
+"Human RPE1, anonymous",V.LLM,Q032,P51,Q02,0,-1,3,4,1,3,-1,-1
+"Human RPE1, anonymous",V.LLM,Q028,P51,Q03,1,1,3,3,0,4,-2,-1
+"Human RPE1, anonymous",V.LLM,Q026,P51,Q04,0,-1,3,4,1,3,-2,-1
+"Human RPE1, anonymous",V.LLM,Q030,P51,Q05,0,-1,3,4,1,3,-1,-1
+"Human RPE1, anonymous",V.LLM,Q034,P51,Q06,3,2,-1,-2,-4,0,1,2
+"Human RPE1, anonymous",V.LLM,Q029,P51,Q07,-1,-2,0,4,2,0,3,-1
+"Human RPE1, anonymous",V.LLM,Q035,P51,Q08,1,3,0,-3,-4,-1,1,4
+"Human RPE1, anonymous",V.LLM,Q033,P51,Q09,-2,-3,1,4,2,1,1,-1
+"Human RPE1, anonymous",V.LLM,Q027,P51,Q10,-1,-1,-2,1,4,0,1,0
+"Human RPE1, anonymous",V.LLM,Q025,P51,Q11,0,-1,-1,2,3,-1,3,0
+"Human RPE1, anonymous",V.LLM,Q036,P51,Q12,2,1,2,2,0,3,-2,-2
+"Human RPE1, anonymous",V.LLM,Q046,P52,Q01,3,2,-1,-2,-4,0,-2,-4
+"Human RPE1, anonymous",V.LLM,Q044,P52,Q02,3,2,-1,-2,-4,0,-1,-2
+"Human RPE1, anonymous",V.LLM,Q042,P52,Q03,-3,0,-2,-4,1,-3,-1,1
+"Human RPE1, anonymous",V.LLM,Q048,P52,Q04,-2,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",V.LLM,Q039,P52,Q05,-3,-1,-2,-1,3,-1,-1,0
+"Human RPE1, anonymous",V.LLM,Q040,P52,Q06,1,1,3,3,1,4,-2,0
+"Human RPE1, anonymous",V.LLM,Q038,P52,Q07,3,3,-1,-3,-4,0,1,2
+"Human RPE1, anonymous",V.LLM,Q045,P52,Q08,3,2,-1,-3,-4,0,0,-1
+"Human RPE1, anonymous",V.LLM,Q041,P52,Q09,2,1,3,3,0,4,-2,-1
+"Human RPE1, anonymous",V.LLM,Q047,P52,Q10,3,2,0,-1,-3,1,-2,-4
+"Human RPE1, anonymous",V.LLM,Q043,P52,Q11,2,2,0,-4,-3,-1,1,4
+"Human RPE1, anonymous",V.LLM,Q037,P52,Q12,1,1,3,3,1,4,-2,-1
+"Human RPE1, anonymous",X.LLM,Q002,P53,Q01,-3,-1,-1,-4,1,-3,-1,1
+"Human RPE1, anonymous",X.LLM,Q012,P53,Q02,3,2,-1,-2,-4,0,-1,-2
+"Human RPE1, anonymous",X.LLM,Q006,P53,Q03,-1,-1,-1,1,3,-1,1,0
+"Human RPE1, anonymous",X.LLM,Q010,P53,Q04,3,3,-1,-3,-4,0,0,-1
+"Human RPE1, anonymous",X.LLM,Q009,P53,Q05,-1,-1,-1,1,3,-1,2,0
+"Human RPE1, anonymous",X.LLM,Q001,P53,Q06,2,1,1,0,-1,2,-2,-2
+"Human RPE1, anonymous",X.LLM,Q005,P53,Q07,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",X.LLM,Q011,P53,Q08,1,1,2,1,-1,2,-1,-1
+"Human RPE1, anonymous",X.LLM,Q007,P53,Q09,3,2,0,-2,-3,1,-2,-4
+"Human RPE1, anonymous",X.LLM,Q004,P53,Q10,-1,-1,-1,1,2,-1,2,0
+"Human RPE1, anonymous",X.LLM,Q003,P53,Q11,-3,-1,-1,-4,1,-3,-1,1
+"Human RPE1, anonymous",X.LLM,Q008,P53,Q12,-1,-1,-1,1,2,-1,1,0
+"Human RPE1, anonymous",X.LLM,Q015,P54,Q01,-1,-1,2,2,1,2,-1,-1
+"Human RPE1, anonymous",X.LLM,Q013,P54,Q02,-3,-1,-2,-4,1,-2,-1,1
+"Human RPE1, anonymous",X.LLM,Q024,P54,Q03,2,2,-1,-2,-3,1,-1,-3
+"Human RPE1, anonymous",X.LLM,Q021,P54,Q04,2,2,0,-3,-3,-1,1,4
+"Human RPE1, anonymous",X.LLM,Q017,P54,Q05,2,2,-1,-2,-3,0,0,-1
+"Human RPE1, anonymous",X.LLM,Q019,P54,Q06,2,2,0,-1,-3,0,-1,-3
+"Human RPE1, anonymous",X.LLM,Q018,P54,Q07,2,1,1,0,-2,1,-1,-2
+"Human RPE1, anonymous",X.LLM,Q022,P54,Q08,1,1,2,1,0,2,-1,-1
+"Human RPE1, anonymous",X.LLM,Q023,P54,Q09,-1,1,-1,-4,-1,-2,0,3
+"Human RPE1, anonymous",X.LLM,Q020,P54,Q10,-1,-1,-1,1,2,0,1,0
+"Human RPE1, anonymous",X.LLM,Q014,P54,Q11,-1,-2,0,3,1,1,1,-1
+"Human RPE1, anonymous",X.LLM,Q016,P54,Q12,1,0,2,2,1,2,-1,0
+"Human RPE1, anonymous",X.LLM,Q026,P55,Q01,0,-1,3,3,1,3,-1,-1
+"Human RPE1, anonymous",X.LLM,Q025,P55,Q02,-1,-1,-1,2,3,-1,2,0
+"Human RPE1, anonymous",X.LLM,Q029,P55,Q03,-1,-2,0,4,2,0,2,-1
+"Human RPE1, anonymous",X.LLM,Q028,P55,Q04,2,2,0,-1,-3,1,-2,-3
+"Human RPE1, anonymous",X.LLM,Q032,P55,Q05,0,-2,2,3,1,2,-1,-1
+"Human RPE1, anonymous",X.LLM,Q031,P55,Q06,3,2,-1,-2,-4,1,-1,-2
+"Human RPE1, anonymous",X.LLM,Q036,P55,Q07,2,2,1,0,-2,2,-2,-2
+"Human RPE1, anonymous",X.LLM,Q033,P55,Q08,1,0,3,3,1,3,-2,-1
+"Human RPE1, anonymous",X.LLM,Q035,P55,Q09,3,3,-1,-4,-4,-1,1,3
+"Human RPE1, anonymous",X.LLM,Q034,P55,Q10,4,3,-1,-3,-4,0,1,2
+"Human RPE1, anonymous",X.LLM,Q027,P55,Q11,-1,-1,-2,1,3,0,1,0
+"Human RPE1, anonymous",X.LLM,Q030,P55,Q12,1,-1,3,3,1,3,-2,-1
+"Human RPE1, anonymous",X.LLM,Q040,P56,Q01,-1,-2,-2,2,3,0,1,-1
+"Human RPE1, anonymous",X.LLM,Q037,P56,Q02,3,2,0,-2,-4,1,-2,-3
+"Human RPE1, anonymous",X.LLM,Q039,P56,Q03,-3,1,-1,-4,-1,-3,-1,2
+"Human RPE1, anonymous",X.LLM,Q043,P56,Q04,-2,-2,-2,1,3,0,0,-1
+"Human RPE1, anonymous",X.LLM,Q047,P56,Q05,2,2,1,0,-2,2,-2,-3
+"Human RPE1, anonymous",X.LLM,Q044,P56,Q06,3,3,-1,-3,-4,0,1,2
+"Human RPE1, anonymous",X.LLM,Q046,P56,Q07,3,2,-1,-2,-4,0,-1,-2
+"Human RPE1, anonymous",X.LLM,Q038,P56,Q08,3,2,1,-2,-4,1,-1,-1
+"Human RPE1, anonymous",X.LLM,Q048,P56,Q09,-1,-2,1,3,1,1,1,-1
+"Human RPE1, anonymous",X.LLM,Q045,P56,Q10,3,3,-1,-3,-4,0,1,2
+"Human RPE1, anonymous",X.LLM,Q042,P56,Q11,-3,-1,-2,-4,1,-2,-1,1
+"Human RPE1, anonymous",X.LLM,Q041,P56,Q12,2,1,2,2,-1,3,-2,-2
+Simulated,llm,Q001,P57,C4141,-1.39,-0.62,0.88,0.53,-1.32,-4.55,2.24,-4.80
+Simulated,llm,Q002,P57,C5087,1.72,0.77,-2.52,0.45,-0.27,2.90,-3.56,1.44
+Simulated,llm,Q003,P57,C3694,0.90,-0.24,0.25,-0.95,0.41,2.69,-0.16,-2.05
+Simulated,llm,Q004,P57,C8490,-2.29,-0.84,2.21,0.18,0.51,-0.23,-1.19,1.79
+Simulated,llm,Q005,P57,C4182,2.24,-0.14,-3.20,-1.93,0.61,4.23,1.33,0.90
+Simulated,llm,Q006,P57,C9908,2.30,-1.29,-0.49,-0.39,-0.29,1.82,1.80,-1.39
+Simulated,llm,Q007,P57,C2738,-5.42,-0.87,-3.51,0.83,0.17,-4.73,4.88,2.48
+Simulated,llm,Q008,P57,C4702,2.21,0.83,2.86,-1.12,-2.88,5.23,-3.28,-0.06
+Simulated,llm,Q009,P57,C6456,-1.79,-4.08,-2.95,-1.53,0.38,-5.26,2.89,-0.49
+Simulated,llm,Q010,P57,C8493,3.41,4.24,-1.89,-1.06,0.38,-1.98,3.33,2.03
+Simulated,llm,Q011,P57,C6766,-1.01,2.09,3.02,1.76,-0.88,6.22,0.40,4.53
+Simulated,llm,Q012,P57,C5316,-0.38,2.27,3.73,1.71,0.12,-2.14,-0.57,-1.00
+Simulated,llm,Q013,P58,C6383,-2.22,-2.88,1.80,-0.65,-2.41,-0.04,-2.17,2.84
+Simulated,llm,Q014,P58,C8046,-1.30,1.74,1.84,-0.71,-1.22,-1.89,0.23,-1.03
+Simulated,llm,Q015,P58,C5698,-7.10,-2.38,-3.79,0.74,-0.96,-1.78,0.48,-0.98
+Simulated,llm,Q016,P58,C8669,3.26,-3.71,6.99,-0.92,-5.58,-1.61,-0.53,1.69
+Simulated,llm,Q017,P58,C8014,5.37,1.50,3.00,4.27,5.16,0.53,0.20,-2.03
+Simulated,llm,Q018,P58,C6679,1.78,-0.08,0.75,-0.09,-0.50,-1.74,-0.50,3.21
+Simulated,llm,Q019,P58,C6878,3.80,1.35,-4.24,-0.90,-1.45,1.48,1.40,1.10
+Simulated,llm,Q020,P58,C4511,-2.12,-2.87,-2.44,0.47,0.17,-0.75,2.48,2.21
+Simulated,llm,Q021,P58,C1447,2.57,3.08,4.26,-1.28,-2.07,0.12,2.07,-6.76
+Simulated,llm,Q022,P58,C1630,-2.56,0.18,0.35,-1.92,2.14,-0.61,-0.25,1.44
+Simulated,llm,Q023,P58,C2693,3.79,-3.99,2.18,1.77,0.99,-4.18,-2.12,3.07
+Simulated,llm,Q024,P58,C6861,-0.24,3.17,5.94,-0.26,-2.28,2.29,4.53,-1.97
+Simulated,llm,Q025,P59,C7675,-3.17,-3.89,0.84,-0.97,-2.99,0.17,-3.48,4.07
+Simulated,llm,Q026,P59,C5897,-1.56,1.22,-0.59,2.48,0.97,-0.93,-1.28,-2.34
+Simulated,llm,Q027,P59,C7318,3.11,0.81,-2.30,-2.57,-5.31,5.36,1.54,2.07
+Simulated,llm,Q028,P59,C2716,6.76,4.35,-0.42,-0.30,0.48,0.33,3.11,-0.07
+Simulated,llm,Q029,P59,C9405,-0.63,-4.65,-2.00,-0.41,3.39,-2.48,0.08,3.35
+Simulated,llm,Q030,P59,C5632,-6.05,-1.87,-1.71,2.76,-0.68,1.26,-1.05,1.54
+Simulated,llm,Q031,P59,C2688,5.17,0.24,0.29,4.12,-1.06,0.79,1.39,3.63
+Simulated,llm,Q032,P59,C6871,-5.61,-5.02,0.94,0.48,2.67,2.50,0.46,1.40
+Simulated,llm,Q033,P59,C2339,-0.41,-3.36,2.39,-0.56,-2.71,0.79,0.45,-2.33
+Simulated,llm,Q034,P59,C9710,-4.48,2.10,-1.71,-3.59,-2.23,-2.32,-0.59,0.72
+Simulated,llm,Q035,P59,C4384,-3.07,1.50,3.85,0.93,2.68,4.29,0.95,0.89
+Simulated,llm,Q036,P59,C1805,0.25,2.42,0.25,0.97,-1.01,7.27,2.30,-3.68
+Simulated,llm,Q037,P60,C2125,1.11,1.72,3.71,0.54,-2.86,3.13,-1.03,-0.75
+Simulated,llm,Q038,P60,C4792,-4.79,2.65,-3.08,-1.88,-0.61,-1.80,1.02,-4.73
+Simulated,llm,Q039,P60,C8217,4.49,-2.09,3.17,2.76,0.20,1.67,0.88,4.86
+Simulated,llm,Q040,P60,C4539,-1.00,-5.53,1.27,1.11,1.34,0.31,-0.62,2.91
+Simulated,llm,Q041,P60,C8712,-0.22,1.67,2.44,0.37,-2.15,1.15,0.21,-5.17
+Simulated,llm,Q042,P60,C9232,-4.21,-2.42,3.40,-1.56,2.16,-2.43,0.40,-1.07
+Simulated,llm,Q043,P60,C5154,-1.69,2.40,-0.58,1.34,-1.06,2.30,-2.14,2.66
+Simulated,llm,Q044,P60,C1185,-1.09,2.58,-4.28,-1.50,2.69,-3.77,1.00,-1.40
+Simulated,llm,Q045,P60,C3202,-3.32,-1.71,-3.89,0.29,2.91,-0.60,0.65,4.28
+Simulated,llm,Q046,P60,C5053,3.81,-0.91,1.37,-0.26,-0.64,2.97,0.35,-1.63
+Simulated,llm,Q047,P60,C7418,-1.10,-1.14,-4.51,0.66,1.56,-0.88,0.19,2.56
+Simulated,llm,Q048,P60,C3865,-0.57,-2.79,1.84,-1.80,-2.43,1.86,-0.03,-2.57

@@ -1,0 +1,213 @@
+id,task,group,llm_condition,metric,preferred,llm_score,comparator,comparator_score,source,handbook_page
+E001,T01,Time ordering in sections and cells,Seven module maps,Pairs,Higher,0.9,"Spectral, same maps",0.3,https://doi.org/10.1126/science.abp9444,39
+E002,T01,Time ordering in sections and cells,Numeric table only,Pairs,Higher,0.5,"Spectral, same table",0.7,https://doi.org/10.1126/science.abp9444,39
+E003,T02,Time ordering in sections and cells,Smoothed table,τ-b,Higher,0.7671417912575378,Scanpy DPT,0.6876583773716833,https://doi.org/10.1038/s41467-020-14457-z,39
+E004,T02,Time ordering in sections and cells,Smoothed table,τ-b,Higher,0.7671417912575378,Module centroid,0.7521164222690125,https://doi.org/10.1038/s41467-020-14457-z,39
+E005,T02,Time ordering in sections and cells,Smoothed table,τ-b,Higher,0.7671417912575378,HVG PC1,0.7851380689051471,https://doi.org/10.1038/s41467-020-14457-z,39
+E006,T02,Time ordering in sections and cells,Smoothed table,τ-b,Higher,0.7671417912575378,HVG DPT,0.764939574263078,https://doi.org/10.1038/nmeth.3971,39
+E007,T02,Time ordering in sections and cells,Smoothed table,τ-b,Higher,0.7671417912575378,"LLM, original bars",0.7294188918681979,https://doi.org/10.1038/s41467-020-14457-z,39
+E008,T02,Time ordering in sections and cells,All cross-day pairs,Pairs,Higher,0.9378707320601851,Scanpy DPT,0.8965024594907408,https://doi.org/10.1038/s41467-020-14457-z,39
+E009,T02,Time ordering in sections and cells,Adjacent days,Pairs,Higher,0.899215133101852,Scanpy DPT,0.8207103587962963,https://doi.org/10.1038/s41467-020-14457-z,39
+E010,T02,Time ordering in sections and cells,Days 2 and 3,Pairs,Higher,0.7776150173611112,Scanpy DPT,0.5485026041666666,https://doi.org/10.1038/s41467-020-14457-z,39
+E011,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,Multiscale NCC,0.8141961048888671,https://doi.org/10.1038/s41593-020-00787-0,40
+E012,T03,Registration of pairs and landmarks,Four adjacent pairs,Layer,Higher,0.8869385742616687,Multiscale NCC,0.895435890442848,https://doi.org/10.1038/s41593-020-00787-0,40
+E013,T03,Registration of pairs and landmarks,Two wider gaps,Layer,Higher,0.7444385915925901,Multiscale NCC,0.6517165337809055,https://doi.org/10.1038/s41593-020-00787-0,40
+E014,T03,Registration of pairs and landmarks,All six pairs,Close,Higher,0.7963857683530287,Multiscale NCC,0.7925757336785326,https://doi.org/10.1038/s41593-020-00787-0,40
+E015,T03,Registration of pairs and landmarks,Known transforms,RMSE,Lower,1.5580476240926096,Multiscale NCC,0.1880902950386813,https://doi.org/10.1038/s41593-020-00787-0,40
+E016,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,Trimesh ICP,0.7044135811259062,https://doi.org/10.1038/s41593-020-00787-0,40
+E017,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,Four-channel landmarks,0.721508937625408,https://doi.org/10.1038/s41593-020-00787-0,40
+E018,T03,Registration of pairs and landmarks,Whole MERFISH image,"Error, µm",Lower,259.73256228630373,Global NCC,221.70761681805405,https://pmc.ncbi.nlm.nih.gov/articles/PMC10709594/,40
+E019,T03,Registration of pairs and landmarks,Source landmarks given,"Error, µm",Lower,234.93994046497545,Global NCC,221.70761681805405,https://pmc.ncbi.nlm.nih.gov/articles/PMC10709594/,40
+E020,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,"PASTE, 4 genes",0.63367792646653,https://doi.org/10.1038/s41592-022-01459-6,40
+E021,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,"PASTE, 4 + spatial start",0.6983838948302933,https://doi.org/10.1038/s41592-022-01459-6,40
+E022,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,"PASTE, 256 genes",0.699835157914683,https://doi.org/10.1038/s41592-022-01459-6,40
+E023,T03,Registration of pairs and landmarks,All six pairs,Layer,Higher,0.8394385800386426,"PASTE, 256 + spatial start",0.6997987320117144,https://doi.org/10.1038/s41592-022-01459-6,40
+E024,T03,Joint registration of four sections,All three donors,Close,Higher,0.7112628036939277,Pairwise NCC,0.6916292009657473,https://doi.org/10.1038/s41593-020-00787-0,41
+E025,T03,Joint registration of four sections,All three donors,Close,Higher,0.7112628036939277,No correction,0.3684665869571776,https://doi.org/10.1038/s41593-020-00787-0,41
+E026,T03,Joint registration of four sections,All three donors,Close,Higher,0.7112628036939277,Gene centroids,0.4217193578262746,https://doi.org/10.1038/s41593-020-00787-0,41
+E027,T03,Joint registration of four sections,151507–151510,Close,Higher,0.6142706183874906,Pairwise NCC,0.47974612517300147,https://doi.org/10.1038/s41593-020-00787-0,41
+E028,T03,Joint registration of four sections,151669–151672,Close,Higher,0.6958696404940645,Pairwise NCC,0.7570986209767305,https://doi.org/10.1038/s41593-020-00787-0,41
+E029,T03,Joint registration of four sections,151673–151676,Close,Higher,0.8236481522002276,Pairwise NCC,0.8380428567475094,https://doi.org/10.1038/s41593-020-00787-0,41
+E030,T03,Joint registration of four sections,Reference pairs,Close,Higher,0.7275517835941938,Pairwise NCC,0.7239902998738106,https://doi.org/10.1038/s41593-020-00787-0,41
+E031,T03,Joint registration of four sections,Moving pairs,Close,Higher,0.6949738237936613,Pairwise NCC,0.6592681020576836,https://doi.org/10.1038/s41593-020-00787-0,41
+E032,T03,Joint registration of four sections,All three donors,Close,Higher,0.7759219919037237,Pairwise NCC,0.7027906662323349,https://doi.org/10.1038/s41593-020-00787-0,41
+E033,T03,Joint registration of four sections,All three donors,Close,Higher,0.7759219919037237,No correction,0.553294594932293,https://doi.org/10.1038/s41593-020-00787-0,41
+E034,T03,Joint registration of four sections,All three donors,Close,Higher,0.7759219919037237,Gene centroids,0.42171935782627457,https://doi.org/10.1038/s41593-020-00787-0,41
+E035,T03,Joint registration of four sections,151507–151510,Close,Higher,0.7188818790970305,Pairwise NCC,0.5065304237546296,https://doi.org/10.1038/s41593-020-00787-0,41
+E036,T03,Joint registration of four sections,151669–151672,Close,Higher,0.7774479296592546,Pairwise NCC,0.7619969429477892,https://doi.org/10.1038/s41593-020-00787-0,41
+E037,T03,Joint registration of four sections,151673–151676,Close,Higher,0.8314361669548864,Pairwise NCC,0.8398446319945863,https://doi.org/10.1038/s41593-020-00787-0,41
+E038,T03,Joint registration of four sections,Reference pairs,Close,Higher,0.783485138099654,Pairwise NCC,0.7268192404511356,https://doi.org/10.1038/s41593-020-00787-0,41
+E039,T03,Joint registration of four sections,Moving pairs,Close,Higher,0.7683588457077938,Pairwise NCC,0.6787620920135345,https://doi.org/10.1038/s41593-020-00787-0,41
+E040,T03,Joint registration of four sections,"Perturbed, all donors",Close,Higher,0.7112628036939275,Full-angle multistart NCC,0.6914333608384396,https://doi.org/10.1038/s41593-020-00787-0,41
+E041,T03,Joint registration of four sections,"Original, all donors",Close,Higher,0.7759219919037238,Full-angle multistart NCC,0.7028106398475825,https://doi.org/10.1038/s41593-020-00787-0,41
+E042,T04,"Cortical domains, islet types and cycle phase",Layer polygons,ARI,Higher,0.6192234921467643,Spatial spectral model,0.16933161122055862,https://doi.org/10.1038/s41593-020-00787-0,42
+E043,T04,"Cortical domains, islet types and cycle phase",Layer polygons,ARI,Higher,0.6192234921467643,Ordered curved bands,0.5247117903459204,https://doi.org/10.1038/s41593-020-00787-0,42
+E044,T06,"Cortical domains, islet types and cycle phase",Ungrouped markers,Accuracy,Higher,0.9895833333333334,Mean marker scores,0.96875,https://pubmed.ncbi.nlm.nih.gov/27667665/,42
+E045,T07,"Cortical domains, islet types and cycle phase",LLM panel + ridge,"MAE, turn",Lower,0.1648910862086698,Matched panel + ridge,0.2181180812880356,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E046,T07,"Cortical domains, islet types and cycle phase",21 named genes,"MAE, turn",Lower,0.18497606894369303,Circular ridge,0.1526243564813193,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E047,T07,"Cortical domains, islet types and cycle phase",21 named genes,"MAE, turn",Lower,0.18497606894369303,"LLM, matched panel",0.22938859621688223,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E048,T07,"Cortical domains, islet types and cycle phase",21 named genes,"MAE, turn",Lower,0.18497606894369303,"LLM, variable genes",0.19011656597230656,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E049,T07,"Cortical domains, islet types and cycle phase",21 named genes,"MAE, turn",Lower,0.18497606894369303,"LLM, names hidden",0.20303531148321793,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E050,T07,"Cortical domains, islet types and cycle phase",21 named genes,"MAE, turn",Lower,0.18497606894369303,"LLM, names shuffled",0.2492027608887539,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E051,T07,"Cortical domains, islet types and cycle phase",21 genes + references,"MAE, turn",Lower,0.15740531457514925,"LLM, no references",0.18497606894369303,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E052,T07,"Cortical domains, islet types and cycle phase",21 genes + references,"MAE, turn",Lower,0.15740531457514925,Weighted prototypes,0.1590960333384778,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E053,T07,"Cortical domains, islet types and cycle phase",Masked + references,"MAE, turn",Lower,0.1543631558396508,Weighted prototypes,0.1590960333384778,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E054,T07,"Cortical domains, islet types and cycle phase",Five published genes,"MAE, turn",Lower,0.17277671288231278,Circular ridge,0.1351602441704092,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E055,T07,"Cortical domains, islet types and cycle phase",Five + references,"MAE, turn",Lower,0.13997120226683715,"LLM, no references",0.17277671288231278,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E056,T07,"Cortical domains, islet types and cycle phase",Five + references,"MAE, turn",Lower,0.13997120226683715,Weighted prototypes,0.14052928579132112,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E057,T07,"Cortical domains, islet types and cycle phase",Five + references,"MAE, turn",Lower,0.13997120226683715,Circular ridge,0.1351602441704092,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E058,T07,"Cortical domains, islet types and cycle phase",21 genes + phase cues,"MAE, turn",Lower,0.17931780173653622,Circular ridge,0.1526243564813193,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E059,T07,"Cortical domains, islet types and cycle phase",21 training-fold genes,"MAE, turn",Lower,0.16876682645060828,Circular ridge,0.17358513778453036,https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/,42
+E060,T08,Whole-slide detection and pancreas inputs,H&E alone,AP,Higher,0.2758580185141721,B-cell module,0.2841166397202753,https://doi.org/10.5281/zenodo.18917100,43
+E061,T08,Whole-slide detection and pancreas inputs,RNA alone,AP,Higher,0.24790962747203116,B-cell module,0.2841166397202753,https://doi.org/10.5281/zenodo.18917100,43
+E062,T08,Whole-slide detection and pancreas inputs,H&E and RNA,AP,Higher,0.26681863612471707,B-cell module,0.2841166397202753,https://doi.org/10.5281/zenodo.18917100,43
+E063,T10,Whole-slide detection and pancreas inputs,"G, scaled S and U",Cosine,Higher,0.17810316017877348,All genes increasing,0.20832713192001762,https://doi.org/10.1038/s41587-020-0591-3,43
+E064,T10,Whole-slide detection and pancreas inputs,"G, scaled S and U",Cosine,Higher,0.17810316017877348,Full-library OLS,0.24416366431777295,https://doi.org/10.1038/s41587-020-0591-3,43
+E065,T10,Whole-slide detection and pancreas inputs,"G, scaled S and U",Cosine,Higher,0.17810316017877348,Full-library scVelo,0.2958472374625574,https://doi.org/10.1038/s41587-020-0591-3,43
+E066,T10,Whole-slide detection and pancreas inputs,"G, scaled S and U",Cosine,Higher,0.17810316017877348,"Full scVelo, rescaled",0.35087130494678215,https://doi.org/10.1038/s41587-020-0591-3,43
+E067,T10,Whole-slide detection and pancreas inputs,"G, means + markers",Cosine,Higher,0.1727078030453826,"Full scVelo, rescaled",0.35087130494678215,https://doi.org/10.1038/s41587-020-0591-3,43
+E068,T10,Whole-slide detection and pancreas inputs,"G, S and U percentiles",Cosine,Higher,0.33635455077224424,"Full scVelo, rescaled",0.35087130494678215,https://doi.org/10.1038/s41587-020-0591-3,43
+E069,T10,Whole-slide detection and pancreas inputs,"G, scaled S alone",Cosine,Higher,0.3499894145401409,"Full scVelo, rescaled",0.35087130494678215,https://doi.org/10.1038/s41587-020-0591-3,43
+E070,T10,Whole-slide detection and pancreas inputs,"G, anonymous means",Cosine,Higher,0.1963581624444882,Tail regression,0.15665315223526244,https://doi.org/10.1038/s41587-020-0591-3,43
+E071,T10,Whole-slide detection and pancreas inputs,"G, anonymous means",Cosine,Higher,0.1963581624444882,scVelo linear core,0.1806376662688713,https://doi.org/10.1038/s41587-020-0591-3,43
+E072,T10,Whole-slide detection and pancreas inputs,"H, anonymous means",Cosine,Higher,0.4725295633994361,Tail regression,0.13174404507463816,https://doi.org/10.1038/s41587-020-0591-3,43
+E073,T10,Whole-slide detection and pancreas inputs,"H, anonymous means",Cosine,Higher,0.4725295633994361,scVelo linear core,0.16072432978895376,https://doi.org/10.1038/s41587-020-0591-3,43
+E074,T10,Whole-slide detection and pancreas inputs,"H, S alone",Cosine,Higher,0.6681747154542852,All genes increasing,0.633166836908863,https://doi.org/10.1038/s41587-020-0591-3,43
+E075,T10,Independent checks of expression direction,"Simulation, relative table",Cosine,Higher,0.6089228019038093,Local percentile rule,0.6225414032474913,https://doi.org/10.1038/s41587-020-0591-3,44
+E076,T10,Independent checks of expression direction,"Placenta, U fraction",Cosine,Higher,0.5040711115415092,Arithmetic residual,0.5499537852533214,https://db.cngb.org/stomics/mpsta/download/,44
+E077,T10,Independent checks of expression direction,"Erythroid, S and U",Accuracy,Higher,0.484375,Linear regression,0.5,https://pubmed.ncbi.nlm.nih.gov/30787436/,44
+E078,T10,Independent checks of expression direction,"Erythroid, two choices",Accuracy,Higher,0.479166666667,Nearest neighbor on S,0.552083333333,https://pubmed.ncbi.nlm.nih.gov/30787436/,44
+E079,T10,Independent checks of expression direction,"RPE1, S and U",Accuracy,Higher,0.5979166666666667,OLS through origin,0.6104166666666667,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,44
+E080,T10,Independent checks of expression direction,"RPE1, phase plots",Accuracy,Higher,0.6104166666666667,OLS through origin,0.6104166666666667,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,44
+E081,T10,Independent checks of expression direction,"RPE1, S and L",Accuracy,Higher,0.6604166666666667,Difference of L and S,0.6572916666666667,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,44
+E082,T10,Independent checks of expression direction,"Klein, gene and cell IDs",Bal. acc.,Higher,0.5760188087774294,S toward mean,0.582680250783699,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE275562,44
+E083,T10,Independent checks of expression direction,"Klein, extra markers",Bal. acc.,Higher,0.5862068965517242,S toward mean,0.582680250783699,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE275562,44
+E084,T10,Independent checks of expression direction,"Klein, S and gene IDs",Bal. acc.,Higher,0.6050156739811912,S toward mean,0.582680250783699,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE275562,44
+E085,T10,Independent checks of expression direction,"RPE1, S and U",Accuracy,Higher,0.5979166666666667,Same-page scVelo,0.55,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,44
+E086,T10,Pancreas prompts and neighborhood definitions,"G, short trend",Cosine,Higher,0.15606480913368287,OLS through origin,0.05413955152993562,https://doi.org/10.1038/s41587-020-0591-3,45
+E087,T10,Pancreas prompts and neighborhood definitions,"G, endpoint",Cosine,Higher,0.267844336395643,"LLM, short trend",0.15606480913368287,https://doi.org/10.1038/s41587-020-0591-3,45
+E088,T10,Pancreas prompts and neighborhood definitions,"G, endpoint, S + U",Cosine,Higher,0.267844336395643,"LLM, S alone",0.35814942315352316,https://doi.org/10.1038/s41587-020-0591-3,45
+E089,T10,Pancreas prompts and neighborhood definitions,"G, endpoint, S + U",Cosine,Higher,0.267844336395643,"LLM, mismatched U",0.2673816673076053,https://doi.org/10.1038/s41587-020-0591-3,45
+E090,T10,Pancreas prompts and neighborhood definitions,"G, external reference",Cosine,Higher,0.32992727898805824,"LLM, no reference",0.267844336395643,https://doi.org/10.1038/s41587-020-0591-3,45
+E091,T10,Pancreas prompts and neighborhood definitions,"G, external reference",Cosine,Higher,0.3299272789880582,Centroid and offset,0.2327115626976755,https://doi.org/10.1038/s41587-020-0591-3,45
+E092,T10,Pancreas prompts and neighborhood definitions,"G, external reference",Cosine,Higher,0.3299272789880582,Fixed reference vector,0.18644861377154692,https://doi.org/10.1038/s41587-020-0591-3,45
+E093,T10,Pancreas prompts and neighborhood definitions,"G, external reference",Sign,Higher,0.6064655172413793,Fixed reference vector,0.590948275862069,https://doi.org/10.1038/s41587-020-0591-3,45
+E094,T10,Pancreas prompts and neighborhood definitions,"Ga, short trend",Cosine,Higher,0.28487489041097575,OLS through origin,0.10181834069231271,https://doi.org/10.1038/s41587-020-0591-3,45
+E095,T10,Pancreas prompts and neighborhood definitions,"Ga, endpoint",Cosine,Higher,0.43192238432430347,"LLM, short trend",0.28487489041097575,https://doi.org/10.1038/s41587-020-0591-3,45
+E096,T10,Pancreas prompts and neighborhood definitions,"Ga, endpoint, S + U",Cosine,Higher,0.43192238432430347,"LLM, S alone",0.46605525092825717,https://doi.org/10.1038/s41587-020-0591-3,45
+E097,T10,Pancreas prompts and neighborhood definitions,"Ga, endpoint, S + U",Cosine,Higher,0.43192238432430347,"LLM, mismatched U",0.423114373337503,https://doi.org/10.1038/s41587-020-0591-3,45
+E098,T10,Pancreas prompts and neighborhood definitions,"Ga, external reference",Cosine,Higher,0.5217745301707237,"LLM, no reference",0.43192238432430347,https://doi.org/10.1038/s41587-020-0591-3,45
+E099,T10,Pancreas prompts and neighborhood definitions,"Ga, external reference",Cosine,Higher,0.5217745301707237,Centroid and offset,0.39670048384252227,https://doi.org/10.1038/s41587-020-0591-3,45
+E100,T10,Pancreas prompts and neighborhood definitions,"Ga, external reference",Cosine,Higher,0.5217745301707237,Fixed reference vector,0.3709965345152728,https://doi.org/10.1038/s41587-020-0591-3,45
+E101,T10,Pancreas prompts and neighborhood definitions,"Ga, external reference",Sign,Higher,0.65,Fixed reference vector,0.631896551724138,https://doi.org/10.1038/s41587-020-0591-3,45
+E102,T10,Additional pancreas targets and gene selection,"K, short trend",Cosine,Higher,0.4864849194287368,OLS through origin,0.21469175292147802,https://doi.org/10.1038/s41587-020-0591-3,46
+E103,T10,Additional pancreas targets and gene selection,"K, endpoint",Cosine,Higher,0.6635101220089102,"LLM, short trend",0.4864849194287368,https://doi.org/10.1038/s41587-020-0591-3,46
+E104,T10,Additional pancreas targets and gene selection,"K, endpoint, S + U",Cosine,Higher,0.6635101220089102,"LLM, S alone",0.6692191245569985,https://doi.org/10.1038/s41587-020-0591-3,46
+E105,T10,Additional pancreas targets and gene selection,"K, endpoint, S + U",Cosine,Higher,0.6635101220089102,"LLM, mismatched U",0.6802516909948905,https://doi.org/10.1038/s41587-020-0591-3,46
+E106,T10,Additional pancreas targets and gene selection,"K, external reference",Cosine,Higher,0.7295918721830136,"LLM, no reference",0.6635101220089102,https://doi.org/10.1038/s41587-020-0591-3,46
+E107,T10,Additional pancreas targets and gene selection,"K, external reference",Cosine,Higher,0.7295918721830136,Centroid and offset,0.5336078081860437,https://doi.org/10.1038/s41587-020-0591-3,46
+E108,T10,Additional pancreas targets and gene selection,"K, external reference",Cosine,Higher,0.7295918721830136,Fixed reference vector,0.6239290943098253,https://doi.org/10.1038/s41587-020-0591-3,46
+E109,T10,Additional pancreas targets and gene selection,"K, external reference",Sign,Higher,0.765625,Fixed reference vector,0.7845052083333334,https://doi.org/10.1038/s41587-020-0591-3,46
+E110,T10,Additional pancreas targets and gene selection,"Simulation, S + U",Cosine,Higher,0.5283955516062381,"U minus S, same scale",0.5442191358129326,https://doi.org/10.1038/s41587-020-0591-3,46
+E111,T10,Additional pancreas targets and gene selection,"RPE1, gene vote",Trend r,Higher,0.8672824433164671,Abundance matching,0.22914534210848228,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,46
+E112,T10,Additional pancreas targets and gene selection,"RPE1, gene vote",Trend r,Higher,0.8672824433164671,Expression variability,0.917580049914752,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,46
+E113,T10,Cell-cycle order and direction in RPE1,Anonymous S and U,Direction,Higher,0.8402777777777778,Shortest tour,0.7890625,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E114,T10,Cell-cycle order and direction in RPE1,Anonymous S and U,Cycle,Higher,0.9166666666666666,Shortest tour,0.75,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E115,T10,Cell-cycle order and direction in RPE1,Anonymous S and U,Direction,Higher,0.8402777777777778,"S, observed order",0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E116,T10,Cell-cycle order and direction in RPE1,S and U + markers,Direction,Higher,0.859375,Shortest tour,0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E117,T10,Cell-cycle order and direction in RPE1,S and U + markers,Cycle,Higher,1.0,Shortest tour,1.0,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E118,T10,Cell-cycle order and direction in RPE1,S and U + markers,Direction,Higher,0.859375,"S, observed order",0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E119,T10,Cell-cycle order and direction in RPE1,S + named markers,Direction,Higher,0.8611111111111112,Shortest tour,0.4201388888888889,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E120,T10,Cell-cycle order and direction in RPE1,S + named markers,Cycle,Higher,1.0,Shortest tour,0.4166666666666667,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E121,T10,Cell-cycle order and direction in RPE1,S + named markers,Direction,Higher,0.8611111111111112,"S, observed order",0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E122,T10,Cell-cycle order and direction in RPE1,S + named markers,Direction,Higher,0.8611111111111112,iPSC-oriented tour,0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E123,T10,Cell-cycle order and direction in RPE1,S and U + markers,Direction,Higher,0.859375,iPSC-oriented tour,0.8576388888888888,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365,47
+E124,T10,Final pancreas sample with original counts,Mean S and U + markers,Cosine,Higher,0.47200057744059914,Same-page scVelo,0.22501128499508244,https://doi.org/10.1038/s41587-020-0591-3,48
+E125,T10,Final pancreas sample with original counts,Percentiles + markers,Cosine,Higher,0.3213189141614772,Same-page scVelo,0.01868651307194663,https://doi.org/10.1038/s41587-020-0591-3,48
+E126,T10,Final pancreas sample with original counts,Percentiles + markers,Cosine,Higher,0.3213189141614772,"LLM, mean S and U",0.47200057744059914,https://doi.org/10.1038/s41587-020-0591-3,48
+E127,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,"LLM, mean S and U",0.47200057744059914,https://doi.org/10.1038/s41587-020-0591-3,48
+E128,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,"LLM, names hidden",0.2177286008696574,https://doi.org/10.1038/s41587-020-0591-3,48
+E129,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,"LLM, names shuffled",0.4207376588062259,https://doi.org/10.1038/s41587-020-0591-3,48
+E130,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,"LLM, other markers",0.5703090327144614,https://doi.org/10.1038/s41587-020-0591-3,48
+E131,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,All genes increasing,0.5444478568777483,https://doi.org/10.1038/s41587-020-0591-3,48
+E132,T10,Final pancreas sample with original counts,S + stage cues,Cosine,Higher,0.5918459800003678,Rescaled full scVelo,0.6040828227525556,https://doi.org/10.1038/s41587-020-0591-3,48
+E133,T10,Final pancreas sample with original counts,S + stage cues,Cosine,Higher,0.5918459800003678,Rescaled full OLS,0.63542111017853,https://doi.org/10.1038/s41587-020-0591-3,48
+E134,T10,Final pancreas sample with original counts,Named S only,Cosine,Higher,0.5681730498821106,Swapped endpoints,0.6075856246186204,https://doi.org/10.1038/s41587-020-0591-3,48
+E135,T10,Final pancreas sample with original counts,S + stage cues,Sign,Higher,0.7220911949685535,All genes increasing,0.7452830188679245,https://doi.org/10.1038/s41587-020-0591-3,48
+E136,T10,Final pancreas sample with split counts,Mean S and U + markers,Cosine,Higher,0.4319708847377195,Same-page scVelo,0.18487458286879332,https://doi.org/10.1038/s41587-020-0591-3,49
+E137,T10,Final pancreas sample with split counts,Percentiles + markers,Cosine,Higher,0.2653216473455214,Same-page scVelo,0.0538263992889069,https://doi.org/10.1038/s41587-020-0591-3,49
+E138,T10,Final pancreas sample with split counts,Percentiles + markers,Cosine,Higher,0.2653216473455214,"LLM, mean S and U",0.4319708847377195,https://doi.org/10.1038/s41587-020-0591-3,49
+E139,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,"LLM, mean S and U",0.4319708847377195,https://doi.org/10.1038/s41587-020-0591-3,49
+E140,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,"LLM, names hidden",0.14897479624882554,https://doi.org/10.1038/s41587-020-0591-3,49
+E141,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,"LLM, names shuffled",0.21665937351851577,https://doi.org/10.1038/s41587-020-0591-3,49
+E142,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,"LLM, other markers",0.5300654364482488,https://doi.org/10.1038/s41587-020-0591-3,49
+E143,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,All genes increasing,0.5396919971573848,https://doi.org/10.1038/s41587-020-0591-3,49
+E144,T10,Final pancreas sample with split counts,S + stage cues,Cosine,Higher,0.5810491748797959,Rescaled full scVelo,0.5154881450065572,https://doi.org/10.1038/s41587-020-0591-3,49
+E145,T10,Final pancreas sample with split counts,S + stage cues,Cosine,Higher,0.5810491748797959,Rescaled full OLS,0.5572376406301232,https://doi.org/10.1038/s41587-020-0591-3,49
+E146,T10,Final pancreas sample with split counts,Named S only,Cosine,Higher,0.5677097186727518,Swapped endpoints,0.5946544450673888,https://doi.org/10.1038/s41587-020-0591-3,49
+E147,T10,Final pancreas sample with split counts,S + stage cues,Sign,Higher,0.737814465408805,All genes increasing,0.7727987421383647,https://doi.org/10.1038/s41587-020-0591-3,49
+E148,T11,"Gene selection, spot labels and 3D reconstruction",Anonymous gene maps,Accuracy,Higher,0.734375,1 minus Geary’s C,0.765625,https://doi.org/10.1038/s41593-020-00787-0,50
+E149,T12,"Gene selection, spot labels and 3D reconstruction","Panel 2, cell means",Rank ρ,Higher,0.8436667010650707,Welch F,0.841833966359197,https://doi.org/10.1038/s41467-020-14457-z,50
+E150,T12,"Gene selection, spot labels and 3D reconstruction","Panel 2, donor means",Rank ρ,Higher,0.8090575820652529,Donor-blocked F,0.807555615843733,https://doi.org/10.1038/s41467-020-14457-z,50
+E151,T12,"Gene selection, spot labels and 3D reconstruction","Panel 1, cell means",Rank ρ,Higher,0.8677787688196871,Cell-level η²,0.8741725447639719,https://doi.org/10.1038/s41467-020-14457-z,50
+E152,T12,"Gene selection, spot labels and 3D reconstruction","Panel 1, donor means",Rank ρ,Higher,0.8369608715963109,Donor-blocked F,0.8281470428648942,https://doi.org/10.1038/s41467-020-14457-z,50
+E153,T14,"Gene selection, spot labels and 3D reconstruction",Table and map,Macro F1,Higher,0.8043367346938775,"LLM, table only",0.6739296021438879,https://doi.org/10.1038/s41593-020-00787-0,50
+E154,T14,"Gene selection, spot labels and 3D reconstruction",Table and map,Macro F1,Higher,0.8043367346938775,Spatial LDA,0.7621240862312291,https://doi.org/10.1038/s41593-020-00787-0,50
+E155,T14,"Gene selection, spot labels and 3D reconstruction",Table and map,Macro F1,Higher,0.8043367346938775,Local LDA,0.7299912389198103,https://doi.org/10.1038/s41593-020-00787-0,50
+E156,T18,"Gene selection, spot labels and 3D reconstruction",Density only,"Error, mm",Lower,0.2437467059740136,No correction,0.8849897293279554,https://doi.org/10.1038/s41586-023-06808-9,50
+E157,T18,"Gene selection, spot labels and 3D reconstruction",Density only,"Error, mm",Lower,0.2437467059740136,Multiscale NCC,0.22043023912036125,https://doi.org/10.1038/s41586-023-06808-9,50
+E158,T18,"Gene selection, spot labels and 3D reconstruction",Density + coordinates,"Error, mm",Lower,0.23159061968935984,No correction,0.8849897293279554,https://doi.org/10.1038/s41586-023-06808-9,50
+E159,T18,"Gene selection, spot labels and 3D reconstruction",Density + coordinates,"Error, mm",Lower,0.23159061968935984,Multiscale NCC,0.22043023912036125,https://doi.org/10.1038/s41586-023-06808-9,50
+E160,T18,"Gene selection, spot labels and 3D reconstruction","Mouse 1, density",JS dist.,Lower,0.23353693490689906,Linear interpolation,0.24321457589596523,https://doi.org/10.1038/s41586-023-06808-9,50
+E161,T18,"Gene selection, spot labels and 3D reconstruction","Mouse 2, density",JS dist.,Lower,0.21722751129724038,Linear interpolation,0.23916887521440075,https://doi.org/10.1038/s41586-023-06808-9,50
+E162,T18,"Gene selection, spot labels and 3D reconstruction",Allen whole brain,Dice,Higher,0.9678957832309226,Signed distance,0.9686376183210949,https://doi.org/10.1016/j.cell.2020.04.007,50
+E163,T19,Spatial interpolation across six studies,ARTISTA endpoints,JS dist.,Lower,0.2841523924247583,Linear by day,0.29844035347905334,https://doi.org/10.1126/science.abp9444,51
+E164,T19,Spatial interpolation across six studies,ARTISTA endpoints,JS dist.,Lower,0.2841523924247583,Optimal transport,0.2981093047188514,https://doi.org/10.1126/science.abp9444,51
+E165,T19,Spatial interpolation across six studies,ARTISTA endpoints,JS dist.,Lower,0.2841523924247583,Discrete bridge,0.28128513127853405,https://doi.org/10.1126/science.abp9444,51
+E166,T19,Spatial interpolation across six studies,ARTISTA endpoints,JS dist.,Lower,0.2841523924247583,Bidirectional affine,0.28561200886515,https://doi.org/10.1126/science.abp9444,51
+E167,T19,Spatial interpolation across six studies,Five-study mean,JS dist.,Lower,0.0729814580951338,Linear by day,0.07336692560157829,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E168,T19,Spatial interpolation across six studies,Five-study mean,JS dist.,Lower,0.0729814580951338,Optimal transport,0.07437976151957518,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E169,T19,Spatial interpolation across six studies,Five-study mean,JS dist.,Lower,0.0729814580951338,Discrete bridge,0.07157722945535484,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E170,T19,Spatial interpolation across six studies,Five-study mean,JS dist.,Lower,0.0729814580951338,Bidirectional affine,0.0728758526192715,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E171,T19,Spatial interpolation across six studies,Five-study mean,JS dist.,Lower,0.0729814580951338,Additive rows + columns,0.07076801423695385,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E172,T19,Spatial interpolation across six studies,Chick embryo heart,JS dist.,Lower,0.05328585661642782,Linear by day,0.056773521135303075,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149457,51
+E173,T19,Spatial interpolation across six studies,Mouse infarcted heart,JS dist.,Lower,0.10554385326307857,Linear by day,0.10694557977134465,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165857,51
+E174,T19,Spatial interpolation across six studies,Mouse brain ischemia,JS dist.,Lower,0.06593959194435199,Linear by day,0.06883529725288036,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE233814,51
+E175,T19,Spatial interpolation across six studies,Mouse tibialis anterior,JS dist.,Lower,0.10478110335315245,Linear by day,0.10770721559555073,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE161318,51
+E176,T19,Spatial interpolation across six studies,Mouse brain aging,JS dist.,Lower,0.03535688529865814,Linear by day,0.026573014252812544,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE287202,51
+E177,T19,Temporal context and local section order,"Days 2, 10 and 20",JS dist.,Lower,0.29621984643082855,Visible-day mean,0.2798683175454878,https://doi.org/10.1126/science.abp9444,52
+E178,T19,Temporal context and local section order,Days 2 through 15,JS dist.,Lower,0.27780584455591306,Visible-day mean,0.28066838559028057,https://doi.org/10.1126/science.abp9444,52
+E179,T19,Temporal context and local section order,Only endpoints shown,JS dist.,Lower,0.15244792878118638,Mean endpoint rate,0.15449021404951668,https://doi.org/10.1126/science.abp9444,52
+E180,T19,Temporal context and local section order,Target density shown,JS dist.,Lower,0.13610401877721945,Mean endpoint rate,0.15449021404951668,https://doi.org/10.1126/science.abp9444,52
+E181,T19,Temporal context and local section order,"Four frames, all days",JS dist.,Lower,0.28570904341278175,Four-frame mean,0.26999483222003834,https://doi.org/10.1126/science.abp9444,52
+E182,T19,Temporal context and local section order,"Four frames, all days",JS dist.,Lower,0.28570904341278175,"Nearest days, linear",0.2983232204505124,https://doi.org/10.1126/science.abp9444,52
+E183,T19,Temporal context and local section order,"Four frames, all days",JS dist.,Lower,0.28570904341278175,Four-frame PCHIP,0.3095999051954531,https://doi.org/10.1126/science.abp9444,52
+E184,T19,Temporal context and local section order,Day 5 hidden,JS dist.,Lower,0.26752493743863115,Four-frame mean,0.24165039321757442,https://doi.org/10.1126/science.abp9444,52
+E185,T19,Temporal context and local section order,Day 10 hidden,JS dist.,Lower,0.273960816673753,Four-frame mean,0.2562453792474897,https://doi.org/10.1126/science.abp9444,52
+E186,T19,Temporal context and local section order,Day 15 hidden,JS dist.,Lower,0.31564137612596116,Four-frame mean,0.31208872419505085,https://doi.org/10.1126/science.abp9444,52
+E187,T19,Temporal context and local section order,Four frames,Hotspots,Higher,0.36858974358974367,"LLM, two endpoints",0.2852564102564103,https://doi.org/10.1126/science.abp9444,52
+E188,T20,Temporal context and local section order,"Mouse 1, 147 sections",Adjacent,Higher,0.5684931506849316,Path heuristic,0.273972602739726,https://doi.org/10.1038/s41586-023-06808-9,52
+E189,T20,Temporal context and local section order,"Mouse 2, 66 sections",Adjacent,Higher,0.7846153846153846,Path heuristic,0.36923076923076925,https://doi.org/10.1038/s41586-023-06808-9,52
+E190,T21,"Spatial allocation, mixtures and paired proteins","CosMx, all markers",SSE gain,Higher,0.46580637574518613,Cell count,0.327475013742287,https://www.nature.com/articles/s41587-022-01483-z,53
+E191,T21,"Spatial allocation, mixtures and paired proteins","CosMx, all markers",SSE gain,Higher,0.46580637574518613,Cell area,0.35273453466426735,https://www.nature.com/articles/s41587-022-01483-z,53
+E192,T21,"Spatial allocation, mixtures and paired proteins","CosMx, all markers",SSE gain,Higher,0.46580637574518613,Local rate × cell count,0.35832438689975565,https://www.nature.com/articles/s41587-022-01483-z,53
+E193,T21,"Spatial allocation, mixtures and paired proteins","CosMx, all markers",SSE gain,Higher,0.46580637574518613,Cross-sample ridge,0.23422425415041628,https://www.nature.com/articles/s41587-022-01483-z,53
+E194,T21,"Spatial allocation, mixtures and paired proteins",Epithelial markers,SSE gain,Higher,0.7114326200690195,Cell count,0.3195840846580925,https://www.nature.com/articles/s41587-022-01483-z,53
+E195,T21,"Spatial allocation, mixtures and paired proteins",Leukocyte markers,SSE gain,Higher,0.32612243586561523,Cell count,0.31151581022076213,https://www.nature.com/articles/s41587-022-01483-z,53
+E196,T21,"Spatial allocation, mixtures and paired proteins",T-cell markers,SSE gain,Higher,0.35986407130092374,Cell count,0.3513251463480064,https://www.nature.com/articles/s41587-022-01483-z,53
+E197,T23,"Spatial allocation, mixtures and paired proteins",osmFISH mixtures,RMSE,Lower,0.10227196200078251,NNLS,0.1974315347827407,https://doi.org/10.1038/s41592-018-0175-z,53
+E198,T23,"Spatial allocation, mixtures and paired proteins",osmFISH mixtures,RMSE,Lower,0.10227196200078251,Weighted NNLS,0.13932505196029854,https://doi.org/10.1038/s41592-018-0175-z,53
+E199,T23,"Spatial allocation, mixtures and paired proteins",osmFISH mixtures,RMSE,Lower,0.10227196200078251,Supervised ridge,0.13393479750327358,https://doi.org/10.1038/s41592-018-0175-z,53
+E200,T24,"Spatial allocation, mixtures and paired proteins","RNA, no examples",Rank ρ,Higher,0.3579607511913818,Coding RNA,0.37731939179612145,https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-next-gem-3-1-standard-3-1-0,53
+E201,T25,"Spatial allocation, mixtures and paired proteins",RNA–protein matching,Accuracy,Higher,0.7708333333333334,"Ridge, no coding genes",0.78125,https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-next-gem-3-1-standard-3-1-0,53
+E202,T26,Cross-library and longitudinal comparisons,"Second library, named",Rank ρ,Higher,0.5131745592505433,Normalized ridge,0.5107349244139071,https://www.10xgenomics.com/datasets/10-k-human-pbm-cs-multiome-v-1-0-chromium-controller-1-standard-2-0-0,54
+E203,T26,Cross-library and longitudinal comparisons,"Second library, named",Rank ρ,Higher,0.5131745592505433,External percentile ridge,0.5167864704280699,https://www.10xgenomics.com/datasets/10-k-human-pbm-cs-multiome-v-1-0-chromium-controller-1-standard-2-0-0,54
+E204,T27,Cross-library and longitudinal comparisons,Earlier 128 differences,RMSE,Lower,0.694256205382,Nearest cell population,0.83168437406,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583,54
+E205,T27,Cross-library and longitudinal comparisons,Main 640 differences,RMSE,Lower,0.13365651272728668,Same-type reference,0.10170946519297737,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583,54
+E206,T28,Cross-library and longitudinal comparisons,Eight numeric outputs,Row RMSE,Lower,1.977178512,Ridge regression,2.013869694,https://proceedings.neurips.cc/paper_files/paper/2024/hash/24c4d51f3ef48dd2dbab78243ecb26a1-Abstract-Datasets_and_Benchmarks_Track.html,54
+E207,T29,Cross-library and longitudinal comparisons,One early cell,SSE gain,Higher,0.0511053491515,Ridge regression,0.0851935193,https://pmc.ncbi.nlm.nih.gov/articles/PMC7608074/,54
+E208,T30,Cross-library and longitudinal comparisons,RNA and H&E,Rank ρ,Higher,0.607808857809,Joint ridge,0.515151515152,https://www.10xgenomics.com/datasets/gene-protein-expression-library-of-human-tonsil-cytassist-ffpe-2-standard,54
+E209,T31,Cross-library and longitudinal comparisons,Motion history,Accuracy,Higher,0.5833333333333334,Slowdown rule,0.5333333333333333,https://doi.org/10.5281/zenodo.20186357,54
+E210,T31,Cross-library and longitudinal comparisons,Division probability,Brier,Lower,0.2508533333333333,Held-out-field logistic,0.2319137184921833,https://doi.org/10.5281/zenodo.20186357,54
+E211,T31,Cross-library and longitudinal comparisons,Equal field weights,Accuracy,Higher,0.5679347826086957,Held-out-field logistic,0.543840579710145,https://doi.org/10.5281/zenodo.20186357,54
+E212,T32,Cross-library and longitudinal comparisons,Brightfield alone,"MAE, pp",Lower,18.933247793937984,Extra Trees,18.584401577831148,https://doi.org/10.5281/zenodo.14774038,54

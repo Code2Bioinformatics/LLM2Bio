@@ -110,11 +110,32 @@ class GalleryTests(unittest.TestCase):
                 self.assertTrue((SITE / path).is_file())
                 self.assertGreater((SITE / path).stat().st_size, 0)
 
+    def test_author_order_affiliations_and_readme_icons(self):
+        page = read(SITE / "index.html")
+        readme = read(ROOT / "README.md").split("# LLM2Bio", 1)[0]
+        block = page.split('<details id="authors"', 1)[1].split("</details>", 1)[0]
+        pattern = r"([A-Za-z -]+)<sup>([\d,]+)</sup>"
+        names = re.findall(pattern, block)
+        self.assertEqual(len(names), 9)
+        self.assertEqual(names, [(n.strip(), i) for n, i in re.findall(pattern, readme)])
+        self.assertIn('<meta name="author" content="' + ", ".join(n for n, _ in names) + '">', page)
+        assigned = {ref for _, refs in names for ref in refs.split(",")}
+        units = re.findall(r'<li value="(\d+)"><span>([^<]+)</span> ([^<]+)</li>', block)
+        self.assertEqual(assigned, {i for i, _, _ in units})
+        self.assertEqual(len(assigned), len(units))
+        for i, school, university in units:
+            self.assertIn(f"| {i} | {school} | {university} |", readme)
+        icons = re.findall(r'src="(docs/assets/icons/[^"]+\.svg)"', readme)
+        self.assertEqual(len(set(icons)), 8)
+        for icon in icons:
+            self.assertTrue(read(ROOT / icon).startswith("<svg "))
+
     def test_paper_and_brief_survive_page_rebuilds(self):
         page = PageAssets()
         page.feed(read(SITE / "index.html"))
         page.close()
-        for name in ("manuscript.pdf", "LLM2Bio-brief.pdf"):
+        for name in ("manuscript.pdf", "LLM2Bio-brief.pdf", "LLM2Bio-33-Task-Handbook.pdf",
+                     "LLM2Bio-Single-Cell-Velocity.pdf"):
             with self.subTest(document=name):
                 self.assertIn(Path(name), page.paths)
                 self.assertIn("https://code2bioinformatics.github.io/LLM2Bio/" + name,
@@ -158,21 +179,20 @@ class GalleryTests(unittest.TestCase):
         with (SITE / "task-index.csv").open(encoding="utf-8", newline="") as stream:
             tasks = list(csv.DictReader(stream))
         self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in range(1, 34)])
-        self.assertEqual([r["task"].lower() for r in tasks if r["availability"] == "Illustration and benchmark"],
-                         list(self.tasks))
-        self.assertEqual(tasks[30], {"task": "T31", "title": "Internal validation",
-                         "topic": "", "question": "", "availability": "Internal validation", "link": ""})
+        self.assertEqual([r["task"] for r in tasks if r["availability"] == "Illustration and benchmark"],
+                         [r["task"] for r in tasks if r["task"] != "T31"])
+        self.assertEqual(tasks[30]["availability"], "Benchmark")
+        self.assertEqual(tasks[30]["title"], "Cell division forecasting")
+        self.assertIn('href="#t31"', read(SITE / "index.html"))
         script = SITE / "gallery.js"
         families = js_data(script, "families")
         filters = js_data(script, "filters")
         self.assertEqual(filters[:3], ["All 33", "Highlights", "Follow-ups"])
         self.assertEqual(filters[3:], list(families))
-        self.assertEqual([len(group)-1 for group in families.values()], [5, 8, 7, 6, 6])
+        self.assertEqual([len(group)-1 for group in families.values()], [5, 9, 7, 6, 6])
         self.assertCountEqual([code for _, *codes in families.values() for code in codes],
-                              [r["task"].lower() for r in tasks if r["task"] != "T31"])
+                              [r["task"].lower() for r in tasks])
         for item in tasks:
-            if item["task"] == "T31":
-                continue
             code = item["task"].lower()
             self.assertIn(code, families[item["topic"]][1:])
             self.assertTrue(item["link"].endswith("#" + code))

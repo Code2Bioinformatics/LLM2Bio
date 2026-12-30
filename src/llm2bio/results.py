@@ -10,9 +10,22 @@ import math
 _DATA = files("llm2bio").joinpath("data")
 
 
-def catalog() -> list[dict]:
-    """Read the release catalog. A task can have additional secondary endpoints."""
-    return json.loads(_DATA.joinpath("results.json").read_text(encoding="utf-8"))
+def catalog(*, edition: str = "paper") -> list[dict]:
+    """Read the original paper catalog or the expanded handbook edition."""
+    rows = json.loads(_DATA.joinpath("results.json").read_text(encoding="utf-8"))
+    if edition == "paper":
+        return rows
+    if edition != "handbook":
+        raise ValueError(f"Unknown edition: {edition}")
+    updates = json.loads(_DATA.joinpath("handbook.json").read_text(encoding="utf-8"))
+    paper = {r["id"]: r for r in rows}
+    if not paper.keys() <= updates.keys():
+        raise ValueError("Handbook is missing a paper task")
+    # Unchanged endpoints reuse the original evidence and checksum.
+    return [
+        {"id": key, **paper.get(key, {}), "evidence_file": key + ".json", **changes}
+        for key, changes in updates.items()
+    ]
 
 
 def _aggregate(rule, values, target=None) -> float:
@@ -20,11 +33,18 @@ def _aggregate(rule, values, target=None) -> float:
         raise ValueError("A score vector must contain finite numbers")
     if rule in ("mean", "rmse"):
         if rule == "rmse" and min(values) < 0:
-            raise ValueError("A mixture contribution must be a mean squared error")
+            raise ValueError("Expected a non-negative mean squared error")
         mean = math.fsum(values) / len(values)
         return math.sqrt(mean) if rule == "rmse" else mean
     if target is None or len(values) != len(target):
         raise ValueError("Unpaired targets")
+    if rule == "sse_reduction":
+        if min(values) < 0 or not all(math.isfinite(x) and x >= 0 for x in target):
+            raise ValueError("Expected non-negative squared errors")
+        denominator = math.fsum(target)
+        if not denominator:
+            raise ValueError("The reference error must be positive")
+        return 1.0 - math.fsum(values) / denominator
     if rule == "macro_f1":
         from sklearn.metrics import f1_score
 
@@ -37,9 +57,9 @@ def _aggregate(rule, values, target=None) -> float:
     raise ValueError(f"Unsupported aggregation {rule}")
 
 
-def verify(key: str | None = None) -> list[dict]:
+def verify(key: str | None = None, *, edition: str = "paper") -> list[dict]:
     """Check file integrity, declared sample counts and both unrounded scores."""
-    records = catalog()
+    records = catalog(edition=edition)
     if len({r["id"] for r in records}) != len(records):
         raise ValueError("Repeated catalog IDs")
     out = []
@@ -47,7 +67,8 @@ def verify(key: str | None = None) -> list[dict]:
         code = row["id"]
         if key and code != key.lower():
             continue
-        raw = _DATA.joinpath("evidence", f"{code}.json").read_bytes()
+        name = row.get("evidence_file", f"{code}.json")
+        raw = _DATA.joinpath("evidence", name).read_bytes()
         if sha256(raw).hexdigest() != row["evidence_sha256"]:
             raise ValueError(f"{code} evidence checksum mismatch")
         case = json.loads(raw)

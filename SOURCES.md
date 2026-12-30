@@ -1,12 +1,19 @@
 # Data sources and attribution
 
 LLM2Bio scored the model and its comparison on the same cases for each of
-the [23 archived results](src/llm2bio/data/results.json). **All comparison
+the [33 handbook results](reports/HANDBOOK.md). **All comparison
 scores were calculated locally.** The cited studies supplied data, annotations
 or methodological context. The [portable recipes](benchmarks/README.md)
 use synthetic examples and sometimes implement simpler controls.
 
-## Which comparison was run?
+## Which comparison was run in the paper?
+
+The table below preserves the [original 23 comparisons](reports/RESULTS.md).
+The [handbook](docs/LLM2Bio-33-Task-Handbook.pdf) adds ten tasks and selects
+three different controls. T08 uses ridge regression on histology and RNA with
+each patient held out. T10 uses deterministic scVelo on the displayed data.
+T14 uses logistic classification on local features. The [full comparison
+list](docs/comparisons.csv) also includes changes to the reader inputs.
 
 Supervised controls learned from labeled examples. T08 and T14 compare two
 inputs to the same type of reader. Tasks that share donors, sections or cells
@@ -132,6 +139,22 @@ follow-up changed scaling, visible fields and instructions. A separate
 spatial check used one E8.5 section from [MPSTA, STDS0000245](https://db.cngb.org/stomics/datasets/STDS0000245/summary)
 by [Wu et al. (2024)](https://doi.org/10.1038/s41421-024-00740-6).
 
+### Single-cell direction follow-ups
+
+The [T10 report](docs/LLM2Bio-Single-Cell-Velocity.pdf) includes human RPE1
+cells from [Battich et al. (2020)](https://doi.org/10.1126/science.aax3072),
+[GSE128365](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128365).
+We used separate query cells for named and anonymous panels. A curve fitted
+on other cells supplied a direction at each hidden fluorescence position.
+
+Mouse embryonic stem cells came from [Buettner et al. (2015)](https://doi.org/10.1038/nbt.3102),
+[E-MTAB-2805](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-2805),
+as processed by [Lederer et al. (2024)](https://doi.org/10.1038/s41592-024-02471-8)
+in [Zenodo 12517650](https://zenodo.org/records/12517650). DNA-content gates
+defined the reference groups. The [score replay](pipelines/velocity/) uses
+derived eight-gene directions and study-specific row IDs. The simulation
+includes known instantaneous derivatives.
+
 ### Bento
 
 [Mah et al. (2024)](https://doi.org/10.1186/s13059-024-03217-7) released
@@ -205,12 +228,11 @@ The colored map combines expression channels. Each selected spot shows the
 recorded map-assisted prediction and its held-out annotation. We evaluated
 the effect of adding the maps across all 192 spots in eight sections.
 
-## Follow-up illustrations
+## Follow-up tasks
 
-The [33-task index](docs/task-index.csv) distinguishes the original 23
-benchmarks from the studies below. Nine follow-ups have illustrations. T31
-is an internal validation. The numerical graphics were redrawn from the
-study measurements and predictions.
+The [33-task index](docs/task-index.csv) links to the score for each task.
+The gallery has nine follow-up illustrations and a text entry for T31.
+Numerical graphics were redrawn from the study measurements and predictions.
 
 ### T24 and T25 · Blood RNA and surface proteins
 
@@ -257,6 +279,18 @@ on May 15, 2023 and the [section with additional antibodies](https://www.10xgeno
 on August 24, 2023 (Space Ranger 2.1.0, [CC BY 4.0]). We cropped the latter
 H&E image, divided it into regions and rearranged the panels. Each of the
 96 blocks pools measurements from 36 spots.
+
+### T31 · Cell division forecasting
+
+Gachloo, Biswas, Lu, Greene, Hargett, Simancik, Birtwistle and Iuricich
+released [LFCT (2026)](https://doi.org/10.5281/zenodo.20186357) under
+[CC BY 4.0]. We parsed the curated [U87 tracking annotations](https://davislab.github.io/LFCT-dataset/u87.html)
+from four 20× fields, quantized positions, computed motion features and
+paired tracks within a field and time. Nine observations spanning two hours
+preceded each query. We anonymized and reordered the pairs. A recorded branch
+within the next hour defined the target. The [60 paired outcomes](src/llm2bio/data/evidence/handbook-t31.json)
+include 48 distinct positive lineages. A logistic classifier trained on the
+other three fields supplied a prediction for each held-out field.
 
 ### T32 · Cell cycle in microscopy
 

@@ -4,7 +4,8 @@
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const root = document.documentElement;
   const repo = "https://github.com/Code2Bioinformatics/LLM2Bio";
-  const rows = window.L2B_RESULTS;
+  const rows = window.L2B_HANDBOOK;
+  const paperIds = new Set(window.L2B_RESULTS.map(row => row.id));
   const svgNS = "http://www.w3.org/2000/svg";
   const make = (tag, text = "", className = "") => {
     const item = document.createElement(tag);
@@ -207,9 +208,11 @@
     right.append(make("h4",row.comparison_name + " · " + row.comparison_type),
       make("p", row.limit),make("div","Model " + row.model.toFixed(8) + " / Comparison " + row.comparison.toFixed(8),"exact"));
     const links = make("div","","detail-links");
-    links.append(link("Example",repo + "/tree/main/benchmarks/" + row.id),
-      link("Evidence",repo + "/blob/main/src/llm2bio/data/evidence/" + row.id + ".json"),
+    links.append(link("Handbook", $("handbook-link").href + "#page=" + row.handbook_page),
+      link("Evidence",repo + "/blob/main/src/llm2bio/data/evidence/" + row.evidence_file),
       link("Source",row.source));
+    if (paperIds.has(row.id)) links.append(link("Example",repo + "/tree/main/benchmarks/" + row.id));
+    if (row.id === "t10") links.append(link("Velocity report", $("velocity-report").href));
     const extra = {t18:"atlas", t19:"dynamics", t21:"resolution"}[row.id];
     if (extra) links.append(link("Explore", "#" + extra));
     body.append(left,right,links); item.append(head,body);

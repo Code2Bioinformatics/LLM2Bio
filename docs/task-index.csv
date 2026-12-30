@@ -22,13 +22,13 @@ T20,Serial section ordering,Space and time,What is the anatomical order of the s
 T21,Spatial super-resolution,Tissue structure,How should pooled RNA counts be divided among smaller regions or cells?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t21
 T22,Masked gene detection,Gene expression,At which locations did the assay detect a hidden gene?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t22
 T23,Cell mixture proportions,Tissue structure,"Which cell types contributed to a pooled sample, and in what proportions?",Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t23
-T24,Surface proteins from RNA,Linked assays,How well do RNA profiles predict eight surface protein signals?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t24
-T25,RNA and protein matching,Linked assays,Which antibody profile belongs to the same cell as each RNA profile?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t25
-T26,RNA from open chromatin,Linked assays,Can chromatin accessibility predict the relative abundance of RNA?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t26
-T27,Blood cell responses,Linked assays,How do expression changes differ between two blood cell types?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t27
-T28,Expression signature matching,Linked assays,Which expression signatures match across different cell types?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t28
-T29,Clonal RNA prediction,Cell states and fates,What will relatives of the day 2 cells express on day 6?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t29
-T30,Tonsil protein mapping,Linked assays,Can RNA and histology reveal where protein signals peak in a tonsil?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t30
-T31,Internal validation,,,Internal validation,
-T32,Cell cycle from microscopy,Cell states and fates,How far through the cell cycle is a cell in a short image sequence?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t32
-T33,Live-seq pair ordering,Cell states and fates,Which of two paired RNA records was collected later?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t33
+T24,Surface proteins from RNA,Linked assays,How well do RNA profiles predict eight surface protein signals?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t24
+T25,RNA and protein matching,Linked assays,Which antibody profile belongs to the same cell as each RNA profile?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t25
+T26,RNA from open chromatin,Linked assays,Can chromatin accessibility predict the relative abundance of RNA?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t26
+T27,Blood cell responses,Linked assays,How do expression changes differ between two blood cell types?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t27
+T28,Expression signature matching,Linked assays,Which expression signatures match across different cell types?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t28
+T29,Clonal RNA prediction,Cell states and fates,What will relatives of the day 2 cells express on day 6?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t29
+T30,Tonsil protein mapping,Linked assays,Can RNA and histology reveal where protein signals peak in a tonsil?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t30
+T31,Cell division forecasting,Cell states and fates,Which of two cell tracks will branch in the next hour?,Benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t31
+T32,Cell cycle from microscopy,Cell states and fates,How far through the cell cycle is a cell in a short image sequence?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t32
+T33,Live-seq pair ordering,Cell states and fates,Which of two paired RNA records was collected later?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t33
