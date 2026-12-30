@@ -126,8 +126,8 @@ window.L2B_FOLLOWUPS = [
     "plate": [
       "PD-L1 and PD-1 across tissue",
       "Visium · Human tonsil",
-      "The left circle shows LLM predictions and the right shows measured protein patterns. Each arc groups tissue strips by RNA markers. Wider ribbons count more boundaries, pointing from the PD-L1 side to the PD-1 side of the stronger product.",
-      "The rings show 72 boundaries between different RNA profiles. The full test includes 56 more within profiles. The model matched 100 of 128 protein orientations. These patterns alone cannot establish cell signaling."
+      "Left, model predictions. Right, measured proteins. Ribbons point from PD-L1 to PD-1 for the stronger product. Their widths count boundaries between RNA profiles. The rings show 72 cross-profile boundaries. Including 56 within profiles, the model matched 100 of 128 orientations.",
+      "Which side of a tonsil boundary has the stronger PD-L1 × PD-1 pairing?"
     ]
   },
   {
