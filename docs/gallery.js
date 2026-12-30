@@ -146,6 +146,8 @@
     $("lens").append(button);
   }
   choose(all);
+  // First task page in the manuscript. The RNA velocity gallery uses the E67 atlas.
+  const paperSections = ["S8","S16","S31","S27","S37","S12","S14","S38","S21","E67","S34","S20","S40","S28","S11","S33","S36","S42","S46","S9","S50","S52","S53","S54","S55","S56","S57","S58","S23","S39","S59","S15","S19","E61","E51","E52","E53","E55"];
   let current = 0;
   function openPlate(i) {
     current = i;
@@ -163,6 +165,13 @@
     $("view-img").alt=caption;
     $("view-input").href="#input-"+row.id;
     $("view-study").href="#"+row.id;
+    const section = paperSections[i], paper = $("view-paper");
+    paper.hidden = !section;
+    if (section) {
+      const page = (section.startsWith("E") ? 76 : 15) + Number(section.slice(1));
+      paper.href = $("manuscript-link").href + "#page=" + page;
+      paper.textContent = "Paper · " + section + " ↗";
+    }
     $("view-study").onclick=()=>{ overlay.close(); reveal(); };
     $("current-view").textContent=String(position+1).padStart(2,"0")+"  /  "+active.length;
     if (!overlay.open) overlay.showModal();
