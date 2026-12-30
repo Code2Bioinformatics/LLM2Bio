@@ -195,6 +195,11 @@ code{font:500 clamp(12px,1.04vw,14px)/1.95 var(--mono);color:var(--mint)}
   #bibtex{white-space:pre-line;text-wrap:pretty;padding-left:1.3ch;text-indent:-1.3ch}
 }
 .after-code{padding:0 25px 19px}
+#cite .cite-files,.cite-links{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap;font-size:14px;line-height:1.75}
+#cite .cite-files a,.cite-links a:not(.inline){color:var(--muted);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+#cite .cite-files a:hover,.cite-links a:not(.inline):hover{color:var(--mint);text-decoration-color:currentColor}
+#cite .cite-links{justify-content:space-between}
+#cite code{line-height:1.65}
 footer{border-top:1px solid var(--line)}
 footer .wrap{min-height:114px;gap:20px;color:var(--dim);font-size:13px}
 footer .brand{font-size:19px;color:var(--ink)}

@@ -396,7 +396,7 @@ table. [Tangram](https://doi.org/10.1038/s41592-021-01264-7) provided the transf
 ## Reuse
 
 Cite the original studies and data providers for the resources you use, and
-cite [LLM2Bio](CITATION.cff) for the task designs and measurements. Follow
+cite the [LLM2Bio preprint](https://doi.org/10.13140/RG.2.2.24864.42240) for the task designs and measurements. Follow
 the terms of each linked dataset and credit any transformations. Third-party
 data retain their original licenses. The [CC BY 4.0] labels above apply to
 the specific linked releases.

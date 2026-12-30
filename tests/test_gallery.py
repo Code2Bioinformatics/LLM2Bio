@@ -139,6 +139,25 @@ class GalleryTests(unittest.TestCase):
         for icon in icons:
             self.assertTrue(read(ROOT / icon).startswith("<svg "))
 
+    def test_preprint_citation_matches_download_and_project_authors(self):
+        page = read(SITE / "index.html")
+        paper = read(SITE / "LLM2Bio.bib").strip()
+        doi = re.search(r'doi\s*=\s*\{([^}]+)\}', paper)[1]
+        self.assertEqual(page.split('<code id="bibtex">')[1].split('</code>')[0], paper)
+        self.assertIn(f'<meta name="citation_doi" content="{doi}">', page)
+        self.assertIn(f'href="https://doi.org/{doi}"', page.split('<section id="cite"')[1])
+        self.assertIn(f'https://doi.org/{doi}', read(ROOT / "README.md"))
+        preferred = read(ROOT / "CITATION.cff").split("preferred-citation:")[1]
+        self.assertIn(f'doi: "{doi}"', preferred)
+        authors = re.findall(r'<meta name="citation_author" content="([^"]+)">', page)
+        self.assertEqual(authors, re.search(r'<meta name="author" content="([^"]+)">', page)[1].split(", "))
+        self.assertEqual(" ".join(re.search(r'author\s*=\s*\{([^}]+)\}', paper)[1].split()),
+                         " and ".join(", ".join(reversed(name.rsplit(" ", 1))) for name in authors))
+        for name in ("LLM2Bio.bib", "LLM2Bio-software.bib"):
+            self.assertIn(f'href="{name}" download', page)
+            self.assertTrue((SITE / name).is_file())
+        self.assertNotIn(doi, read(SITE / "LLM2Bio-software.bib"))
+
     def test_paper_and_brief_survive_page_rebuilds(self):
         page = PageAssets()
         page.feed(read(SITE / "index.html"))

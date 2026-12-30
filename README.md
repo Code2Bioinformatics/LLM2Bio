@@ -51,7 +51,7 @@
 
 How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** tests a general-purpose multimodal model on [38 tasks in spatiotemporal transcriptomics and single-cell biology](docs/inputs/). Given figures and tables, the model orders brain sections, ranks genes by how their expression changes over time and forecasts fluorescence in living cells. Each task includes an example input, a recorded answer and a comparison on the same cases.
 
-[**Read the article** · 15 pages](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Main.pdf) · [Full manuscript and appendices · 144 pages](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31) · [Seven selected plates](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Highlights.pdf)
+[**Preprint DOI** · 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [**Read the article** · 15 pages](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Main.pdf) · [Full manuscript and appendices · 144 pages](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31) · [Seven selected plates](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Highlights.pdf)
 
 ## Task tokenization
 
@@ -232,8 +232,14 @@ python scripts/sync_inputs.py --check
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the package layout, evaluation checklist and data boundary.
 
+## Citation
+
+Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang and Wen Zhang (2026). **[General-purpose multimodal LLMs directly tackle diverse spatiotemporal transcriptomics tasks](https://doi.org/10.13140/RG.2.2.24864.42240).** ResearchGate preprint.
+
+[DOI 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [Copy BibTeX](https://code2bioinformatics.github.io/LLM2Bio/#cite) · [Download BibTeX](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio.bib) · [Software citation](docs/LLM2Bio-software.bib)
+
 ## Attribution and scope
 
 We computed the comparison scores on the study samples. The [current input catalog](docs/inputs/) documents each task’s data, prediction format and scoring rule. The verifier recomputes scores from [saved predictions, ranks, errors or group summaries](src/llm2bio/data/evidence/). The [first-edition methods](reports/METHODS.md) describe the original controls and follow-up analyses.
 
-Cite [the software](CITATION.cff) and the [original data and methods](SOURCES.md) relevant to your analysis. Third-party materials retain their own terms.
+Please cite the [original data and methods](SOURCES.md) relevant to your analysis. [Citation metadata](CITATION.cff) covers the project and its preprint. Third-party materials retain their own terms.
