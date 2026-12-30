@@ -18,6 +18,45 @@
 .input-header{position:sticky;z-index:5;top:0;padding:13px 30px;background:#0e1c2f;border-bottom:1px solid var(--ig-line);justify-content:space-between}
 .input-eyebrow,.input-meta{font:500 12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
 .input-eyebrow,#input-id{color:var(--ig-tone)}
+#input-guide #input-index{display:flex;align-items:center;gap:9px;color:var(--ig-tone);min-height:36px}
+#input-index svg{width:17px;height:17px;flex-shrink:0}
+#input-guide[data-code="all"] .input-header{position:absolute;top:14px;right:20px;width:40px;padding:0;justify-content:flex-end;border:0;background:none}
+.input-directory{padding:32px 38px 25px}
+#input-directory-title{font:400 clamp(48px,4.2vw,62px)/1.1 var(--serif);letter-spacing:-.025em;margin:6px 0 10px}
+#input-directory-title em{color:var(--ig-tone)}
+.input-directory>p{font-size:15px;line-height:1.55;color:#c6d5e7;max-width:795px}
+.directory-tools,.directory-tools label,.directory-actions,.directory-actions a,.directory-actions button{display:flex;align-items:center;gap:12px}
+.directory-tools{justify-content:space-between;margin:20px 0 13px;flex-wrap:wrap}
+.directory-tools .input-views{gap:24px;margin:0;border-bottom:0}
+.directory-tools .input-views button{white-space:pre;padding:9px 0}
+.directory-tools label{border:1px solid var(--ig-line);border-radius:8px;padding:8px 13px;gap:7px;background:var(--ig-bg)}
+.directory-tools label:focus-within{border-color:var(--ig-tone)}
+.directory-tools label svg{width:17px;height:17px;color:var(--ig-sub);stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+#input-guide #directory-search{background:transparent;color:#fff;outline:none;font:500 14px/1.5 var(--sans);border:none;padding:0;min-width:0;flex:1}
+#directory-search::placeholder{color:#b6c8dc}
+.directory-list{border:1px solid var(--ig-line);border-radius:10px;overflow:hidden}
+.directory-row{display:grid;align-items:center;grid-template-columns:minmax(0,1.24fr) minmax(0,1.3fr) minmax(108px,.47fr) minmax(82px,.36fr) 20px;gap:14px;padding:14px 18px;font-size:14px;line-height:1.4;font-weight:540;color:#bed0e2}
+.directory-head{background:#13263e;color:#a9c1da;text-transform:uppercase;font:500 11px/1.4 var(--mono);letter-spacing:.06em;padding-block:10px}
+.directory-row span:first-child{display:flex;align-items:baseline;gap:15px}
+.directory-row b{color:#81dfd1;font:500 13px/1.5 var(--mono)}
+.directory-row strong{font-weight:680;color:#edf4ff}
+.directory-row span:nth-child(4){text-align:right;font-family:var(--mono)}
+.directory-row span:last-child{color:var(--ig-sub);text-align:right}
+#directory-rows{overflow-y:auto;max-height:clamp(260px,calc(92dvh - 435px),590px);scrollbar-color:#405674 #0c182a;overscroll-behavior:contain}
+#directory-rows .directory-row{border-top:1px solid var(--ig-line)}
+#directory-rows .directory-row:first-child{border-top:none}
+#directory-rows .directory-row:hover,#directory-rows .directory-row:focus-visible{background:#12293d;outline-offset:-3px}
+#directory-rows .directory-row span:nth-child(3){color:#b4c4ff;font-size:13px}
+#directory-rows .directory-row[data-mode="Image + table"] span:nth-child(3){color:#8fe5d6}
+#directory-rows .directory-row[data-mode="Table"] span:nth-child(3){color:#fec5ae}
+#directory-empty{padding:22px;font-size:15px;color:var(--ig-sub)}
+.directory-actions{gap:23px;margin:18px 0 12px;font-size:13.5px;font-weight:650}
+.directory-actions svg{width:15px;height:15px}
+.directory-actions a,.directory-actions button{gap:6px}
+#directory-status{margin-right:auto;font:13px/1.4 var(--mono);color:var(--ig-sub)}
+#input-guide #directory-zip{background:var(--ig-tone);color:#08242c;border-radius:7px;padding:10px 14px}
+#input-guide #directory-zip:hover{background:#b5fff4}
+.input-directory .directory-fine{font-size:12px;color:#a5b8d1;max-width:100%}
 .input-switch{gap:7px;min-width:0}
 .input-header .ic{flex-shrink:0;width:34px;height:34px;border-radius:6px}
 #input-guide select{font:600 14px/1.4 var(--sans);min-width:0;max-width:100%;text-overflow:ellipsis;border:1px solid #38506b;background:#13243a;color:white;border-radius:7px;padding:8px 11px;cursor:pointer}
@@ -90,7 +129,12 @@
   .input-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .input-header{padding:10px 18px}
   .input-actions{gap:4px 14px}
-  .input-eyebrow{display:none}
+  .input-eyebrow span{display:none}
+  .input-directory{padding:25px}
+  .directory-tools .input-views{gap:16px;font-size:13px}
+  .directory-row{font-size:13px;gap:9px;padding-inline:12px}
+  .directory-row span:first-child{gap:10px}
+  #directory-rows{max-height:clamp(240px,calc(91dvh - 455px),540px)}
   .input-bottom{grid-template-columns:1fr 1.35fr}
   .input-links{grid-column:1/-1;display:flex;gap:20px}
 }
@@ -98,6 +142,25 @@
   #input-guide{width:100vw;max-width:100vw;max-height:100dvh;height:100dvh;margin:0;border:0;border-radius:0}
   .input-header{padding:10px 13px;gap:6px}
   .input-page{padding:20px 20px 34px}
+  .input-directory{padding:23px 18px}
+  #input-guide[data-code="all"] .input-header{right:13px;top:12px}
+  #input-directory-title{font-size:43px}
+  .input-directory>p{font-size:14px}
+  .directory-tools{margin:15px 0 12px;gap:7px;flex-direction:column-reverse;align-items:stretch}
+  .directory-tools .input-views{justify-content:space-between;gap:6px}
+  .directory-tools .input-views button{font-size:12px;white-space:normal}
+  .directory-row{grid-template-columns:1fr auto;gap:4px 10px;padding:12px}
+  .directory-row span:first-child{grid-column:1/-1}
+  .directory-row span:nth-child(2){padding-left:34px;color:#b2c4db;font-size:12px}
+  .directory-row b{font-size:12px}
+  #directory-rows .directory-row span:nth-child(3){font-size:11px}
+  .directory-row span:nth-child(4),.directory-row span:last-child,.directory-head{display:none}
+  #directory-rows{max-height:clamp(230px,calc(100dvh - 460px),550px)}
+  .directory-actions{flex-wrap:wrap;justify-content:space-between;gap:7px 12px;font-size:12px}
+  #directory-status{width:100%;font-size:12px}
+  #input-guide #directory-zip{padding:10px 12px}
+  #input-guide #input-index{padding:0 3px}
+  #input-close{width:30px}
   .input-meta{font-size:11px;gap:4px 14px}
   .input-switch{flex:1;gap:4px}
   #input-guide #input-choose{width:100%;font-size:13px;padding:8px}

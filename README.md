@@ -62,7 +62,7 @@ A model can read the same experiment in different ways. We call the choice of vi
 
 [**Explore all 38 inputs**](https://code2bioinformatics.github.io/LLM2Bio/#inputs) · [Browse example files](docs/inputs/) · [Download the input table](docs/task-tokenization.csv) · [Read the 40-page guide](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf)
 
-Open a task and choose **Download input ZIP** to get the prompt and any required images. There are 17 examples with images and tables, 12 with images, and nine with tables. All include written instructions. The original measurements and image pixels are preserved. The English instructions have been adapted for reuse.
+Filter the [input directory](https://code2bioinformatics.github.io/LLM2Bio/#inputs) by format or search by dataset. Choose **All 38 inputs ZIP** for the complete collection. Open a task and choose **Download input ZIP** to get its prompt and any required images. There are 17 examples with images and tables, 12 with images, and nine with tables. All include written instructions. The original measurements and image pixels are preserved. The English instructions have been adapted for reuse.
 
 The [38-task research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) and [full-precision scores](docs/results-38.csv) cover the current evaluation. Task IDs remain stable across releases. T01–T37 and T39 are included.
 
@@ -141,7 +141,7 @@ After installation, these commands work offline without credentials.
 
 - `llm2bio verify --edition selected` recomputes **76 scores** across the 38 selected tasks. Some tasks use saved group-level contributions.
 - `llm2bio inputs` lists all formats. `llm2bio inputs t12` shows the selected design, reference method, limitations and example checksums.
-- `python scripts/pack_input.py t12` creates `LLM2Bio-T12-input.zip` in the current folder using only the prompt and numbered PNGs. Keep historical predictions out of the reader context.
+- `python scripts/pack_input.py t12` creates `LLM2Bio-T12-input.zip` in the current folder using only the prompt and numbered PNGs. Use `python scripts/pack_input.py all` to package all 38 examples in separate folders. Keep historical predictions out of the reader context.
 
 - `llm2bio verify --edition handbook` checks file hashes and recomputes **66 scores** across 33 tasks. The [released evidence](src/llm2bio/data/evidence/) contains predictions, ranks, errors or group-level contributions. Use `llm2bio results t31 --edition handbook` for a single entry.
 - `llm2bio verify` preserves the paper edition and its original 46 scores. The 23 portable examples use that edition.

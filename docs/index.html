@@ -37,13 +37,13 @@
   <script defer src="assets/results.js?v=scores33"></script>
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
-  <link rel="stylesheet" href="inputs.css?v=inputs38">
+  <link rel="stylesheet" href="inputs.css?v=directory38">
   <script defer src="assets/inputs.js?v=inputs38"></script>
   <script defer src="app.js?v=inputs38"></script>
   <script defer src="followups.js?v=inputs38"></script>
   <script defer src="gallery.js?v=inputs38"></script>
-  <script defer src="input-zip.js?v=inputs38"></script>
-  <script defer src="inputs.js?v=inputs38"></script>
+  <script defer src="input-zip.js?v=directory38"></script>
+  <script defer src="inputs.js?v=directory38"></script>
   <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
@@ -188,13 +188,33 @@
     </dialog>
     <dialog id="input-guide" aria-labelledby="input-title">
       <div class="input-header">
-        <span class="input-eyebrow">Task tokenization</span>
+        <button type="button" class="input-eyebrow" id="input-index" aria-label="All task inputs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>All inputs</span></button>
         <div class="input-switch">
           <button type="button" class="ic" id="input-prev" aria-label="Previous input"><svg class="back"><use href="#arrow"/></svg></button>
           <select id="input-choose" aria-label="Choose one of 38 tasks"></select>
           <button type="button" class="ic" id="input-next" aria-label="Next input"><svg><use href="#arrow"/></svg></button>
         </div>
         <button type="button" class="ic" id="input-close" aria-label="Close task input" autofocus><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+      </div>
+      <div class="input-directory" hidden>
+        <div class="input-meta">LLM2Bio &nbsp; / &nbsp; 38 selected examples</div>
+        <h3 id="input-directory-title">Task <em>tokenization</em></h3>
+        <p>How do we turn biological measurements into a model input? Choose a task to see the data preparation, prompt, recorded prediction and evaluation.</p>
+        <div class="directory-tools">
+          <div class="input-views" id="directory-filters" role="group" aria-label="Filter by input format"></div>
+          <label><svg aria-hidden="true"><use href="#search"/></svg><input type="search" id="directory-search" aria-label="Find an input by task, data or method" placeholder="Task, dataset or method"></label>
+        </div>
+        <div class="directory-list">
+          <div class="directory-row directory-head"><span>Task</span><span>Selected input</span><span>Format</span><span>Text tokens</span><span></span></div>
+          <div id="directory-rows"></div>
+          <p id="directory-empty" hidden>No matching task. Try a different word or select All.</p>
+        </div>
+        <div class="directory-actions">
+          <span role="status" id="directory-status"></span>
+          <a href="task-tokenization.csv?v=inputs38" download="LLM2Bio-38-inputs.csv">Input table CSV <svg><use href="#save-movie"/></svg></a>
+          <button type="button" id="directory-zip">All 38 inputs ZIP <svg><use href="#save-movie"/></svg></button>
+        </div>
+        <p class="directory-fine">Each ZIP includes only English prompts and any required images. Text counts exclude images and chat formatting. We chose one format per task after reviewing the recorded results.</p>
       </div>
       <div class="input-page">
         <div class="input-meta"><span id="input-id"></span><span id="input-sample"></span></div>

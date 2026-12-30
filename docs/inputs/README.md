@@ -1,15 +1,16 @@
 # Task tokenization
 
-[Explore on the website](https://code2bioinformatics.github.io/LLM2Bio/#input-t02) · [Illustrated guide](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf) · [All input descriptions](../task-tokenization.csv) · [All results](../results-38.csv)
+[Browse all formats](https://code2bioinformatics.github.io/LLM2Bio/#inputs) · [Illustrated guide](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf) · [All input descriptions](../task-tokenization.csv) · [All results](../results-38.csv)
 
 Task tokenization is how we turn a biological measurement into a question that a generalist model can answer. A tissue can become a sequence of anonymous maps. A cell can become a row of marker values. The format also defines what stays hidden and how to read the answer.
 
 **Choose a task below.** Each folder contains one English prompt, its numbered input images when needed, and a separate historical response. Each task page explains the preparation, visible references, output format, metric and comparison. There are 17 image-and-table examples, 12 image examples and 9 table examples. Every example includes written instructions. Values printed inside an image count as part of the image.
 
-To assemble just the prompt and its images, use the ZIP download in the interactive example or run this command from the repository root.
+The interactive directory lets you search by task or dataset, filter by format and download all 38 inputs together. For one example, use its ZIP download in the example or run the first command below from the repository root. The second builds the full collection.
 
 ```bash
 python scripts/pack_input.py t12
+python scripts/pack_input.py all
 ```
 
 | ID | Question | Selected input | PNGs | Text tokens |

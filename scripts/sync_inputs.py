@@ -120,7 +120,7 @@ def folder_page(row, response):
 def guide_index(rows):
     lines = [
         "# Task tokenization", "",
-        f"[Explore on the website]({SITE}#input-t02) · [Illustrated guide]({SITE}{GUIDE}) "
+        f"[Browse all formats]({SITE}#inputs) · [Illustrated guide]({SITE}{GUIDE}) "
         "· [All input descriptions](../task-tokenization.csv) · [All results](../results-38.csv)", "",
         "Task tokenization is how we turn a biological measurement into a question that a "
         "generalist model can answer. A tissue can become a sequence of anonymous maps. "
@@ -131,9 +131,10 @@ def guide_index(rows):
         "preparation, visible references, output format, metric and comparison. "
         "There are 17 image-and-table examples, 12 image examples and 9 table examples. "
         "Every example includes written instructions. Values printed inside an image count as part of the image.", "",
-        "To assemble just the prompt and its images, use the ZIP download in the interactive "
-        "example or run this command from the repository root.", "",
-        "```bash", "python scripts/pack_input.py t12", "```", "",
+        "The interactive directory lets you search by task or dataset, filter by format and "
+        "download all 38 inputs together. For one example, use its ZIP download in the "
+        "example or run the first command below from the repository root. The second builds the full collection.", "",
+        "```bash", "python scripts/pack_input.py t12", "python scripts/pack_input.py all", "```", "",
         "| ID | Question | Selected input | PNGs | Text tokens |", "|:---|:---|:---|---:|---:|",
     ]
     for r in rows:

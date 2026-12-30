@@ -16,14 +16,30 @@
     return data.buffer;
   }
 
-  window.downloadTaskInput = async (row, prompt, source) => {
-    const files = [["prompt.txt", encoder.encode(prompt), row.packet.prompt_sha256]];
-    for (const [i, image] of row.packet.images.entries()) {
-      const result = await fetch(source(row.id, i));
-      if (!result.ok) throw new Error("Missing image");
-      files.push([String(i + 1).padStart(2, "0") + ".png",
-        new Uint8Array(await result.arrayBuffer()), image.sha256]);
+  window.downloadTaskInput = async (rows, samples, source, progress = () => {}) => {
+    // Construct the file list explicitly so answers can never enter the archive.
+    const files = [];
+    for (const row of rows) {
+      const prefix = rows.length === 1 ? "" : row.id + "/";
+      files.push([prefix + "prompt.txt", encoder.encode(samples[row.id].prompt), row.packet.prompt_sha256]);
+      for (const [i, image] of row.packet.images.entries()) {
+        const name = prefix + String(i + 1).padStart(2, "0") + ".png";
+        files.push([name, source(row.id, i), image.sha256]);
+      }
     }
+    let finished = 0;
+    const queue = files.filter(item => typeof item[1] === "string");
+    const total = queue.length;
+    async function readImages() {
+      while (queue.length) {
+        const item = queue.shift();
+        const result = await fetch(item[1]);
+        if (!result.ok) throw new Error("Missing image");
+        item[1] = new Uint8Array(await result.arrayBuffer());
+        progress(++finished, total);
+      }
+    }
+    await Promise.all(Array.from({length:Math.min(5,total)}, readImages));
     const parts = [], directory = [];
     let offset = 0, size = 0;
     for (const [file, bytes, expected] of files) {
@@ -48,7 +64,8 @@
     const zip = new Blob([...parts, ...directory, end], {type:"application/zip"});
     const link = document.createElement("a");
     link.href = URL.createObjectURL(zip);
-    link.download = "LLM2Bio-" + row.id.toUpperCase() + "-input.zip";
+    link.download = rows.length === 1 ? "LLM2Bio-" + rows[0].id.toUpperCase() + "-input.zip"
+      : "LLM2Bio-" + rows.length + "-Input-Examples.zip";
     document.body.append(link);
     link.click();
     link.remove();

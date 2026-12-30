@@ -62,7 +62,83 @@
   }
   for (const action of actions) el(action).onclick = () => view(action);
 
+  const directory = modal.querySelector(".input-directory");
+  const search = $("directory-search"), list = $("directory-rows");
+  const synonyms = {t02:"pseudotime", t08:"TLS", t11:"SVG", t12:"TVG", t23:"deconvolution"};
+  let format = "All";
+  const directoryRows = rows.map(r => {
+    const entry = cell("a", "");
+    entry.href = "#input-" + r.id;
+    entry.className = "directory-row";
+    entry.dataset.mode = r.mode;
+    const label = cell("span","");
+    label.append(cell("b",r.id.toUpperCase()),cell("strong",r.title));
+    const numbers = cell("span",number(r.packet.english_tokens));
+    entry.append(label, cell("span",r.model_input), cell("span",r.mode), numbers, cell("span","↗"));
+    list.append(entry);
+    return {row:r, entry, text:[r.id,r.question,r.title,r.model_input,r.topic,r.mode,r.sample,r.reference_method,
+      r.comparison_name,synonyms[r.id],r.display,r.prepare].join(" ").toLowerCase()};
+  });
+  function filterDirectory() {
+    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    let count = 0;
+    for (const {row, entry, text} of directoryRows) {
+      entry.hidden = !(format === "All" || row.mode === format) || !terms.every(q => text.includes(q));
+      if (!entry.hidden) count++;
+    }
+    $("directory-empty").hidden = !!count;
+    for (const b of $("directory-filters").children) b.setAttribute("aria-pressed",String(b.dataset.format === format));
+    if (!$("directory-zip").disabled) $("directory-status").textContent = count + " of " + rows.length + " tasks";
+    list.scrollTo(0,0);
+  }
+  for (const f of ["All","Image + table","Image","Table"]) {
+    const count = f === "All" ? rows.length : rows.filter(r => r.mode === f).length;
+    const b = cell("button", f + "  " + count);
+    b.type = "button";
+    b.dataset.format = f;
+    b.onclick = () => { format = f; filterDirectory(); };
+    $("directory-filters").append(b);
+  }
+  search.addEventListener("input",filterDirectory);
+  function directoryMode(active) {
+    directory.hidden = !active;
+    el("index").hidden = active;
+    modal.querySelector(".input-switch").hidden = active;
+    modal.querySelector(".input-page").hidden = active;
+    modal.setAttribute("aria-labelledby", active ? "input-directory-title" : "input-title");
+  }
+  function openIndex() {
+    modal.dataset.code = "all";
+    if (!modal.open) { format = "All"; search.value = ""; }
+    const lastRow = list.querySelector('[href="#input-' + rows[position].id + '"]');
+    const returning = modal.open && directory.hidden;
+    directoryMode(true);
+    if (!modal.open) modal.showModal();
+    filterDirectory();
+    modal.scrollTo(0,0);
+    if (returning && lastRow && !lastRow.hidden) {
+      lastRow.scrollIntoView({block:"nearest",behavior:"instant"});
+      lastRow.focus({preventScroll:true});
+    } else if (matchMedia("(pointer:fine)").matches) search.focus({preventScroll:true});
+    else el("close").focus({preventScroll:true});
+  }
+  el("index").onclick = () => { replace("#inputs"); openIndex(); };
+  $("directory-zip").onclick = async () => {
+    const btn = $("directory-zip"), status = $("directory-status");
+    btn.disabled = true;
+    status.textContent = "Preparing 38 examples…";
+    try {
+      await window.downloadTaskInput(rows, samples, imageURL, (n,total) => {
+        status.textContent = n === total ? "Checking files…" : "Loading images " + n + " / " + total;
+      });
+      status.textContent = "All 38 inputs ready.";
+    } catch {
+      status.textContent = "Download failed. Retry or download an individual task.";
+    } finally { btn.disabled = false; }
+  };
   function render(i) {
+    const fromIndex = !directory.hidden;
+    directoryMode(false);
     position = i;
     const row = rows[i], p = row.packet, n = p.images.length;
     modal.dataset.code = row.id;
@@ -105,12 +181,13 @@
     }
     view("preview");
     if (!modal.open) modal.showModal();
+    if (fromIndex) el("index").focus({preventScroll:true});
     modal.scrollTo(0,0);
   }
 
   function indexForHash() {
     const key = location.hash.toLowerCase();
-    if (key === "#inputs") return rows.findIndex(r => r.id === "t02");
+    if (key === "#inputs") return rows.length;
     return rows.findIndex(r => key === "#input-" + r.id);
   }
   function replace(hash) {
@@ -132,7 +209,8 @@
     if (!modal.open) previousHash = before;
     if ($("viewer").open) $("viewer").close();
     if (large.open) large.close();
-    if (i !== position || !modal.open) render(i);
+    if (i === rows.length) openIndex();
+    else if (i !== position || !modal.open || !directory.hidden) render(i);
   }
   el("choose").onchange = e => navigate(e.target.selectedIndex);
   el("prev").onclick = () => navigate(position - 1);
@@ -142,7 +220,7 @@
     if (!modal.open && indexForHash() >= 0) replace(previousHash);
   });
   modal.addEventListener("keydown", event => {
-    if (event.target.closest("select,pre,.input-table-wrap") || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (!directory.hidden || event.target.closest("select,pre,.input-table-wrap") || event.altKey || event.metaKey || event.ctrlKey) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       navigate(position + (event.key === "ArrowRight" ? 1 : -1));
@@ -176,7 +254,7 @@
     el("zip").disabled = true;
     el("status").textContent = "Preparing " + row.id.toUpperCase() + "…";
     try {
-      await window.downloadTaskInput(row, samples[row.id].prompt, imageURL);
+      await window.downloadTaskInput([row], samples, imageURL);
       if (rows[position] === row) el("status").textContent = "Download ready. The ZIP contains only the input.";
     } catch {
       if (rows[position] === row) el("status").textContent = "Download unavailable. Open View files for the prompt and images.";

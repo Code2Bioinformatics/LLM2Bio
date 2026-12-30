@@ -125,6 +125,17 @@ def test_zip_only_contains_the_input(tmp_path, key):
             assert archive.read(name) == (folder / name).read_bytes()
 
 
+def test_complete_input_download(tmp_path):
+    subprocess.run([sys.executable, str(ROOT / "scripts/pack_input.py"), "all", "--out", str(tmp_path)],
+                   check=True)
+    names = [f"{k}/{f.name}" for k in CODES for f in
+             [DOCS / "inputs" / k / "prompt.txt", *sorted((DOCS / "inputs" / k).glob("*.png"))]]
+    with ZipFile(tmp_path / "LLM2Bio-38-Input-Examples.zip") as archive:
+        assert archive.testzip() is None
+        assert len(names) == 133
+        assert archive.namelist() == names
+
+
 def test_metric_edge_cases():
     assert reduce_group("cosine", [0, 0], [1, 1]) == 0
     assert reduce_group("circular_mae", [0.98], [0.02]) == pytest.approx(0.04)
