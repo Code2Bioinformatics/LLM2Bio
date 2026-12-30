@@ -54,6 +54,20 @@ cannot serve as independent replications.
 | [T22](benchmarks/t22/) | [osmFISH](#osmfish), the same 868 locations | Logistic regression holding out spatial bands |
 | [T23](benchmarks/t23/) | [Purified blood](#purified-blood), 120 synthetic mixtures | Poisson fit with the known pool size, added in follow-up |
 
+## Five models on three text-only tasks
+
+This [separate comparison](https://code2bioinformatics.github.io/LLM2Bio/#five-models)
+used two fixed text prompts, each repeated ten times per model. The five models
+were selected after pilot testing. GPT-6.3 Astra used high reasoning effort.
+The authors supplied the other four sets of replies. Their reasoning settings
+were not recorded. The repeats measure consistency on the same examples.
+
+* [Xin et al., GSE81608](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81608) supplied eight islet cells from seven donors. The prompt listed the four highest-ranked genes per cell.
+* [Chu et al., GSE75748](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75748) supplied 758 cells pooled into six expression profiles. We scored all 15 time pairs and the complete order in each run.
+* [Maynard et al.](https://doi.org/10.1038/s41593-020-00787-0) supplied four [cortical sections](#human-cortical-sections) from one donor. Each section contributed two regions of 19 spots each. The models saw six pooled expression values per region. The tissue maps were added for display.
+
+[Figure](docs/assets/five-models/figure.png) · [Model scores](docs/assets/five-models/scores.csv) · [LobeHub icons](https://github.com/lobehub/lobe-icons) under the [MIT license](docs/assets/five-models/LICENSE.txt). Both GPT models use the OpenAI mark.
+
 ## Datasets and transformations
 
 ### ARTISTA

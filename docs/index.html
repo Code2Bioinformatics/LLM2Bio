@@ -57,7 +57,7 @@
   <script defer src="paths.js?v=atlas33"></script>
   <script defer src="figures.js?v=r31"></script>
   <script defer src="workflow.js?v=atlas33"></script>
-  <link rel="stylesheet" href="method.css?v=protocol38">
+  <link rel="stylesheet" href="method.css?v=five1">
   <script defer src="method.js?v=atlas33"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
 </head>
@@ -311,6 +311,43 @@
         </div>
       </dl>
       <p class="protocol-note">We ran comparison methods separately and withheld their outputs from the model. No task-specific training or dedicated bioinformatics agent was involved.</p>
+      <details id="five-models">
+        <summary>
+          <span class="five-copy">
+            <strong>Five models on three text-only tasks</strong>
+            <span>All five classified every brain region correctly. Only 24 of 50 runs put all six time points in order.</span>
+          </span>
+          <span class="five-brands">
+            <span title="GPT-6.3 Astra"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Astra</span>
+            <span title="GPT-5.6 Luna"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Luna</span>
+            <span title="Claude-Sonnet-5.6"><img src="assets/five-models/claude-color.svg" width="28" height="28" alt="">Claude</span>
+            <span title="DeepSeek-V4.1-Flash-1214"><img src="assets/five-models/deepseek-color.svg" width="28" height="28" alt="">DeepSeek</span>
+            <span title="Gemini Helium (2026-12)"><img src="assets/five-models/gemini-color.svg" width="28" height="28" alt="">Gemini</span>
+          </span>
+          <span class="five-toggle">Results <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
+        </summary>
+        <div id="five-model-results">
+          <p>Each model answered the same two text prompts 10 times. The three tasks covered eight islet cells, eight gray or white matter regions and six stages of endoderm differentiation. Repeats measure consistency on these fixed examples.</p>
+          <table>
+            <caption class="sr-only">Correct predictions over ten runs per model. Each complete order requires all six time points in the correct sequence.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Cell types</th><th scope="col">Regions</th><th scope="col">Time pairs</th><th scope="col">Full order</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GPT-6.3 Astra</th><td>80/80</td><td>80/80</td><td>149/150</td><td>9/10</td></tr>
+              <tr><th scope="row">GPT-5.6 Luna</th><td>80/80</td><td>80/80</td><td>148/150</td><td>8/10</td></tr>
+              <tr><th scope="row">Claude-Sonnet-5.6</th><td>74/80</td><td>80/80</td><td>147/150</td><td>7/10</td></tr>
+              <tr><th scope="row">DeepSeek-V4.1-Flash-1214</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
+              <tr><th scope="row">Gemini Helium (2026-12)</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total correct</th><td>394/400</td><td>400/400</td><td>724/750</td><td>24/50</td></tr></tfoot>
+          </table>
+          <p>Every ordering error was a swap of the 72-hour and 96-hour samples. After rounding, only <i>SOX17</i> and <i>CXCR4</i> differed between them.</p>
+          <div class="five-links">
+            <a href="assets/five-models/figure.png" target="_blank" rel="noopener">View full figure ↗</a>
+            <a href="assets/five-models/scores.csv" download="LLM2Bio-five-models.csv">Scores CSV ↓</a>
+            <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#five-models-on-three-text-only-tasks">Study notes ↗</a>
+          </div>
+        </div>
+      </details>
     </div>
     <div class="routes">
       <div class="route-sample">
