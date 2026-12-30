@@ -512,8 +512,8 @@
           </div>
         </div>
       </article>
-      <div class="motion-note"><p>Five measured sections anchor the animation. The model proposed local cell paths between them, shown in 0.1-day steps.</p><a class="inline" id="path-output" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/paths">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
-      <div class="credit">ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; Sampling days follow the <a href="https://github.com/QiangweiPeng/stVCR/blob/main/tutorial/03_ARTISTA_dynamics.ipynb">stVCR example</a>. The whole-section view combines model estimates of regional motion with geometric matching.</div>
+      <div class="motion-note"><p><strong>A multimodal LLM planned and generated the motion in this LLM2Bio animation.</strong> From five measured sections, it inferred cell paths and branch times in both close-ups and regional motion across the whole section in 0.1-day steps.</p><a class="inline" id="path-output" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/paths">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
+      <div class="credit">ARTISTA data &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; We followed the <a href="https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/tutorial/03_ARTISTA_dynamics.ipynb">stVCR tutorial</a> for sampling days and cell filtering. Outside the two close-ups, our renderer uses geometric matching to connect cells.</div>
       <button class="grid-toggle" id="grid-toggle" aria-expanded="false" aria-controls="old-grid"><span>Compare with the two-endpoint experiment</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
       <div id="old-grid" hidden>
         <p class="motion-copy">In T19, the model used maps from days 2 and 20 to predict days 5, 10 and 15. Compare its predictions with the measurements on the same 16 × 8 grid.</p>
