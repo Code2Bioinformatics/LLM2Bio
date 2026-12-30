@@ -82,6 +82,8 @@ In T14, code prepared the maps and spot table and scored the answers. The genera
 
 [Inspect 14 spots in human cortex](https://code2bioinformatics.github.io/LLM2Bio/#method) · [Download the 4K diagram](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-method.png) · [Read the method references](SOURCES.md#four-approaches-to-cortical-layer-assignment)
 
+A [separate T14 resample](pipelines/layers/context/) compares the table, aligned and shuffled maps, and two ways to show the same grid values. [View all five figures](docs/t14-context/figures.pdf).
+
 ## A cell-level view of brain regeneration
 
 The tissue map and enlarged view share one timeline. Watch a new path separate from its moving parent in the [medial wall](https://code2bioinformatics.github.io/LLM2Bio/#motion) or [outer rim](https://code2bioinformatics.github.io/LLM2Bio/#rim). In these two windows, the multimodal model supplied the individual connections, parent choices and split times. Select a dot to inspect its path.
