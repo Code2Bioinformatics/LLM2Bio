@@ -104,7 +104,7 @@
     pic.loading = "lazy";
     card.dataset.task = row.id;
     pic.decoding = "async"; pic.width = 1440; pic.height = 960;
-    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.id + ".webp";
+    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp";
     const lens = make("span", "↗", "pop");
     art.append(pic,lens);
     const bottom = make("div","","card-name");
@@ -159,7 +159,7 @@
     $("view-caption").textContent=extra ? note : caption;
     $("view-result").textContent=extra ? caption : note;
     $("view-data").href=row.source;
-    $("view-img").src=base+row.id+".webp";
+    $("view-img").src=base+row.studyId+".webp";
     $("view-img").alt=caption;
     $("view-input").href="#input-"+row.id;
     $("view-study").href="#"+row.id;
@@ -269,7 +269,7 @@
     if ($("score-list").hidden) reveal();
     else {$("score-list").hidden=true;$("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="View all scores";}
   };
-  const resultLinks = new Set(data.map(row => "#" + row.id));
+  const resultLinks = new Set(data.flatMap(row => ["#" + row.id, "#" + row.studyId]));
   function linkTarget(){
     const h=location.hash.toLowerCase();
     if (resultLinks.has(h)) reveal();

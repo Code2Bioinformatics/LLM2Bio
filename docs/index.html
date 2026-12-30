@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#080f1b">
   <title>LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?</title>
   <meta name="description" content="Explore 38 tasks in spatiotemporal transcriptomics and single-cell biology. Inspect real model inputs, download prompts and compare predictions with measurements.">
-  <meta name="author" content="Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang">
+  <meta name="author" content="Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang, Wen Zhang">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?">
@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
   <link rel="stylesheet" href="style.css?v=atlas33">
   <link rel="stylesheet" href="hero.css?v=spacetime33">
-  <link rel="stylesheet" href="gallery.css?v=inputs38">
+  <link rel="stylesheet" href="gallery.css?v=paper381">
   <link rel="stylesheet" href="life.css">
   <link rel="stylesheet" href="viewer.css?v=atlas33">
   <link rel="stylesheet" href="cortex.css">
@@ -38,12 +38,12 @@
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
   <link rel="stylesheet" href="inputs.css?v=directory38">
-  <script defer src="assets/inputs.js?v=inputs38"></script>
-  <script defer src="app.js?v=inputs38"></script>
+  <script defer src="assets/inputs.js?v=paper381"></script>
+  <script defer src="app.js?v=paper381"></script>
   <script defer src="followups.js?v=inputs38"></script>
-  <script defer src="gallery.js?v=inputs38"></script>
+  <script defer src="gallery.js?v=paper381"></script>
   <script defer src="input-zip.js?v=directory38"></script>
-  <script defer src="inputs.js?v=directory38"></script>
+  <script defer src="inputs.js?v=paper381"></script>
   <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
@@ -59,7 +59,7 @@
   <script defer src="workflow.js?v=atlas33"></script>
   <link rel="stylesheet" href="method.css?v=atlas33">
   <script defer src="method.js?v=atlas33"></script>
-  <link rel="stylesheet" href="authors.css?v=byline1">
+  <link rel="stylesheet" href="authors.css?v=paper381">
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -118,8 +118,9 @@
           <span>Kun Qian<sup>7</sup></span>
           <span>Shigui Li<sup>8</sup></span>
           <span>Hong Wang<sup>9</sup></span>
+          <span title="Corresponding author">Wen Zhang<sup>10,11,*</sup></span>
         </span>
-        <span class="affiliation-toggle">Affiliations <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
+        <span class="affiliation-toggle">Affiliations &amp; contact <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
       </summary>
       <ol aria-label="Author affiliations">
         <li value="1"><span>School of Computer Science</span> Wuhan University</li>
@@ -131,11 +132,14 @@
         <li value="7"><span>School of Mathematical Sciences</span> Peking University</li>
         <li value="8"><span>School of Mathematics</span> South China University of Technology</li>
         <li value="9"><span>School of Biomedical Engineering</span> Nanjing University</li>
+        <li value="10"><span>Department of Electrical Engineering and Computer Science</span> Florida Atlantic University</li>
+        <li value="11"><span>Center for Omics Technologies and Data Engineering</span> Florida Atlantic University</li>
       </ol>
+      <div class="correspondence">* Corresponding author &nbsp; <a href="mailto:zhangw@fau.edu">Wen Zhang · zhangw@fau.edu</a></div>
     </details>
-    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal language model on <b>38 tasks</b> in spatiotemporal transcriptomics and <span>single-cell</span> biology. Explore the maps, images and tables behind each prediction.</p>
+    <p class="paper-abstract"><b>LLM2Bio</b> asks a single multimodal model to order brain sections, align tissue maps and predict which cells will divide. Across <b>38 tasks</b>, the model reads images and tables directly, without task-specific training.</p>
     <div class="paper-links">
-      <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the original 23 tasks in the paper and supplement, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript on the original 23 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
+      <a id="manuscript-link" href="manuscript.pdf?v=r31" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the full paper and both appendices, 38 tasks, 144 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 144 pages · 38 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>144 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
@@ -644,7 +648,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 1e &nbsp; / &nbsp; Mouse brain</small><h3>Can the model put brain sections back in order?</h3></div>
           <div class="plate-reading"><p>The same 2,846,908 cells appear in three arrangements. Follow the color gradient from front to back. We added the colors after scoring, so the model had to use tissue shape and density.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-brain-merfish">Zhang et al. · Allen Brain Cell Atlas <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="manuscript.pdf#page=5" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 5</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 7</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-2g" class="plate-panel wide-plate" hidden>
@@ -655,7 +659,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 2g &nbsp; / &nbsp; Mouse pancreas</small><h3>Which way does RNA expression change?</h3></div>
           <div class="plate-reading"><p>The three close-ups show 145 pre-endocrine cells. In the original paper, scVelo and the LLM scored similarly on the same input table. The <a class="inline" href="#input-t10">selected input</a> adds a population atlas. We compared directions across eight genes against a proxy for change.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="manuscript.pdf#page=6" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 6</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-3c" class="plate-panel split-plate" hidden>
@@ -666,7 +670,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 3c &nbsp; / &nbsp; Human cortex</small><h3>Where does a tissue map help?</h3></div>
           <div class="plate-reading"><p>The symbols mark spots where at least one reading was wrong. Adding the map fixed 35 calls and introduced eight errors. Section 151509 showed the largest gain.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="manuscript.pdf#page=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 7</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 9</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-4g" class="plate-panel split-plate" hidden>
@@ -677,7 +681,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 4g &nbsp; / &nbsp; MERFISH and seqFISH+</small><h3>Where does RNA collect inside a cell?</h3></div>
           <div class="plate-reading"><p>Compare the yellow dots near the cell edge with the purple dots inside the nucleus. The two assays together capture 24,485 RNA positions across 30 cells. The numbers beside each gene are model scores.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#bento">Mah et al. · Bento <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="manuscript.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 10</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-5d" class="plate-panel split-plate" hidden>
@@ -688,7 +692,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 5d &nbsp; / &nbsp; Axolotl forebrain</small><h3>How does the signal shift after injury?</h3></div>
           <div class="plate-reading"><p>Read each row from day 2 to day 20. The red signal concentrates along the injured side on day 15. These are five measured sections, each from a different time point. Colors share a scale within each row.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#artista">Wei et al. · ARTISTA <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="manuscript.pdf#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 9</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 11</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
     </div>
@@ -759,7 +763,7 @@
     <div class="table-head" aria-hidden="true"><span>Task</span><span>Metric</span><span>Model</span><span>Comparison</span><span>Compared with</span><span></span></div>
     <div id="table"></div>
 
-    <p class="footnote">We updated 16 of the first 33 input designs and added five studies. Task IDs remain stable. Earlier editions include the <a class="inline" id="handbook-link" href="LLM2Bio-33-Task-Handbook.pdf">33-task handbook</a> and the <a class="inline" href="results.csv" download="LLM2Bio-results.csv">original paper scores (CSV)</a>.</p>
+    <p class="footnote">We updated 16 of the first 33 input designs and added five studies. Earlier editions include the <a class="inline" href="LLM2Bio-23-Manuscript.pdf">first manuscript</a>, its <a class="inline" href="LLM2Bio-brief.pdf">brief</a>, the <a class="inline" id="handbook-link" href="LLM2Bio-33-Task-Handbook.pdf">33-task handbook</a> and the <a class="inline" href="results.csv" download="LLM2Bio-results.csv">original paper scores (CSV)</a>.</p>
     </div>
   </section>
   <section id="reproduce" class="band part">
@@ -780,7 +784,7 @@ llm2bio demo t14</code></pre>
     </div>
   </section>
   <section id="cite" class="wrap part twocol">
-    <div><div class="kicker">09 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>The original 23 tasks appear in <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a> and the <a href="LLM2Bio-brief.pdf">original brief</a>. Please cite the datasets and methods you use.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div><div class="kicker">09 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>Read the full 38-task manuscript <a href="manuscript.pdf?v=r31" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (144 pages)</a>, the <a href="LLM2Bio-38-Main.pdf" target="_blank" rel="noopener">15-page article</a> or <a href="LLM2Bio-38-Highlights.pdf" target="_blank" rel="noopener">seven selected plates</a>. Please cite the datasets and methods you use.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
       <pre tabindex="0"><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},

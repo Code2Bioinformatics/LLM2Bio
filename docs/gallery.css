@@ -16,7 +16,7 @@
 #lens button:hover,#marker-list button:hover{color:var(--ink)}
 #lens button[aria-pressed=true],#marker-list button[aria-pressed=true]{color:var(--mint)}
 #lens button[aria-pressed=true]::after,#marker-list button[aria-pressed=true]::after{position:absolute;content:"";bottom:-1px;left:0;right:0;height:2px;background:var(--mint)}
-#plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
+#plates{display:flex;flex-wrap:wrap;justify-content:center;--cols:4;--g:20px;gap:30px var(--g)}
 .plate-card{text-align:left;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;border-radius:12px}
 .plate-card:hover .plate-art{border-color:var(--cat)}
 .plate-art{width:100%;position:relative;overflow:hidden;background:var(--plate);border-radius:12px;border:1px solid var(--border);transition:border-color .3s ease;isolation:isolate}
@@ -116,7 +116,7 @@ dialog .inline:hover{color:white}
 #credits{padding:0 0 40px}
 #credits .credit{margin:5px 0}
 @media(max-width:1050px){
-  #plates{gap:26px 16px}
+  #plates{--g:16px;gap:26px var(--g)}
   .card-name{gap:8px}
   .card-name strong{font-size:16px}
   .plate-id{font-size:11px}
@@ -129,7 +129,7 @@ dialog .inline:hover{color:white}
   #view-caption,#view-result{font-size:13.5px}
 }
 @media(max-width:880px){
-  #plates{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #plates{--cols:2}
   .plate-card{gap:10px}
   .tools-board{flex-wrap:wrap}
   #lens{gap:0 18px}
@@ -147,7 +147,7 @@ dialog .inline:hover{color:white}
 }
 @media(max-width:760px){
   #gallery{padding-top:35px;padding-bottom:40px}
-  #plates{gap:22px 12px}
+  #plates{--g:12px;gap:22px var(--g)}
   .card-name{flex-direction:column;gap:4px}
   .card-name strong{font-size:15px}
   .gallery-tail{margin-top:29px}
@@ -188,7 +188,7 @@ dialog .inline:hover{color:white}
   .card-name strong{font-size:14px}
   #gallery h2{font-size:42px}
   .plate-id{font-size:10.5px}
-  #plates{gap:19px 11px}
+  #plates{--g:11px;gap:19px var(--g)}
   #gallery .tools-board{flex-wrap:nowrap;gap:9px}
   #lens{gap:0 15px}
   #lens button{font-size:11.5px}
@@ -207,7 +207,7 @@ dialog .inline:hover{color:white}
 
 #stack .folio-specimen{margin:0 auto;width:min(100%,790px);--orbit:rgba(122,167,213,.38)}
 @media(min-width:881px) and (max-width:1110px){
-  #plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #plates{--cols:3}
   #lens{gap:0 17px}
 }
 @media(max-width:760px){
@@ -220,3 +220,5 @@ dialog .inline:hover{color:white}
 @media(max-width:415px){
   .gallery-tail #show-all{flex-basis:100%}
 }
+
+#plates>.input-tile{flex:0 0 calc((100% + var(--g)) / var(--cols) - var(--g))}

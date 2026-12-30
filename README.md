@@ -9,7 +9,7 @@
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/icons/gallery.svg" width="17" height="17" alt="" align="absmiddle"> <strong>38 tasks</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Paper · 71 pages</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Paper · 144 pages</strong></a>
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Input guide · 40 pages</strong></a>
   <br>
@@ -24,7 +24,8 @@
 
 <p align="center">
   Yinbo Liu<sup>1</sup> &nbsp; Handi Gao<sup>2,3</sup> &nbsp; Shun Chen<sup>4</sup> &nbsp; Xiaodi Yan<sup>5</sup> &nbsp; Peiting Shi<sup>6</sup><br>
-  Ningfeng Que<sup>6</sup> &nbsp; Kun Qian<sup>7</sup> &nbsp; Shigui Li<sup>8</sup> &nbsp; Hong Wang<sup>9</sup>
+  Ningfeng Que<sup>6</sup> &nbsp; Kun Qian<sup>7</sup> &nbsp; Shigui Li<sup>8</sup> &nbsp; Hong Wang<sup>9</sup> &nbsp; Wen Zhang<sup>10,11,*</sup>
+  <br><sub>* Corresponding author &nbsp; <a href="mailto:zhangw@fau.edu">Wen Zhang · zhangw@fau.edu</a></sub>
 </p>
 
 <details>
@@ -41,12 +42,16 @@
 | 7 | School of Mathematical Sciences | Peking University |
 | 8 | School of Mathematics | South China University of Technology |
 | 9 | School of Biomedical Engineering | Nanjing University |
+| 10 | Department of Electrical Engineering and Computer Science | Florida Atlantic University |
+| 11 | Center for Omics Technologies and Data Engineering | Florida Atlantic University |
 
 </details>
 
 # LLM2Bio
 
 How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** asks a multimodal language model to read images and tables directly across [38 biological tasks](docs/inputs/). It predicts a missing tissue plane, ranks genes by their time dependence, or forecasts a live cell’s fluorescence. We compare those answers with measured or annotated outcomes and local controls.
+
+[**Read the article** · 15 pages](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Main.pdf) · [Full manuscript and appendices · 144 pages](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31) · [Seven selected plates](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Highlights.pdf)
 
 ## Task tokenization
 
@@ -64,7 +69,7 @@ A model can read the same experiment in different ways. We call the choice of vi
 
 Filter the [input directory](https://code2bioinformatics.github.io/LLM2Bio/#inputs) by format or search by dataset. Choose **All 38 inputs ZIP** for the complete collection. Open a task and choose **Download input ZIP** to get its prompt and any required images. There are 17 examples with images and tables, 12 with images, and nine with tables. All include written instructions. The original measurements and image pixels are preserved. The English instructions have been adapted for reuse.
 
-The [38-task research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) and [full-precision scores](docs/results-38.csv) cover the current evaluation. Task IDs remain stable across releases. T01–T37 and T39 are included.
+The [38-task research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) and [full-precision scores](docs/results-38.csv) cover the current evaluation. The gallery numbers the 38 tasks consecutively. Spatial ion direction appears as T38 in the gallery and T39 in the original research records.
 
 In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
 
@@ -151,7 +156,7 @@ After installation, these commands work offline without credentials.
 
 ## Earlier editions
 
-The [71-page manuscript](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf) and [brief](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf) describe the [first 23 tasks](reports/RESULTS.md). The [54-page handbook](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf) covers [33 earlier comparisons](reports/HANDBOOK.md). The project also preserves [212 supplementary comparisons](docs/comparisons.csv) and a [velocity report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf) with [87 paired comparisons](docs/velocity.csv). The current release updates 16 of those 33 input designs and adds five new questions.
+The [71-page manuscript](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-23-Manuscript.pdf) and [brief](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf) describe the [first 23 tasks](reports/RESULTS.md). The [54-page handbook](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf) covers [33 earlier comparisons](reports/HANDBOOK.md). The project also preserves [212 supplementary comparisons](docs/comparisons.csv) and a [velocity report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf) with [87 paired comparisons](docs/velocity.csv). The current release updates 16 of those 33 input designs and adds five new questions.
 
 ## Replay a study
 

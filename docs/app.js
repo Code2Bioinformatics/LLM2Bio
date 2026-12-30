@@ -4,7 +4,12 @@
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const root = document.documentElement;
   const repo = "https://github.com/Code2Bioinformatics/LLM2Bio";
-  const rows = window.L2B_INPUTS;
+  // Use consecutive gallery numbers while retaining stable scientific record IDs.
+  const rows = window.L2B_INPUTS = window.L2B_INPUTS.map((row, i) => {
+    const id = "t" + String(i + 1).padStart(2, "0");
+    if (row.id !== id) window.L2B_EXAMPLES[id] = window.L2B_EXAMPLES[row.id];
+    return {...row, studyId:row.id, id};
+  });
   const paperIds = new Set(window.L2B_RESULTS.map(row => row.id));
   const svgNS = "http://www.w3.org/2000/svg";
   const make = (tag, text = "", className = "") => {
@@ -237,7 +242,7 @@
     const words = $("query").value.trim().toLowerCase().split(/\s+/);
     let n = 0;
     for (const {element,row} of tasks) {
-      const index = [row.id,row.title,row.family,row.sample,row.model_input,row.comparison_name,
+      const index = [row.id,row.studyId,row.title,row.family,row.sample,row.model_input,row.comparison_name,
         row.metric,row.description,row.limit,row.comparison_type,row.question,row.mode,row.prepare,row.decode,
         {t11:"SVG",t12:"TVG",t08:"TLS",t10:"velocity",t02:"pseudotime",t23:"deconvolution"}[row.id]]
         .join(" ").toLowerCase();
@@ -254,7 +259,7 @@
 
   function goToHash() {
     const key = location.hash.slice(1).toLowerCase();
-    const current = tasks.find(({row}) => row.id === key);
+    const current = tasks.find(({row}) => row.id === key || row.studyId === key);
     const tab = tabs.find(t => t.getAttribute("aria-controls") === key);
     if (current) {
       selected = "All"; $("query").value = ""; filter();

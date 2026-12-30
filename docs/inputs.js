@@ -24,7 +24,7 @@
   function showSheet(i) {
     const row = rows[position], data = row.packet.images[i];
     el("sheets").selectedIndex = i;
-    el("image").src = imageURL(row.id, i);
+    el("image").src = imageURL(row.studyId, i);
     el("image").alt = row.id.toUpperCase() + " · " + data.label + ". " + row.display;
     el("dimensions").textContent = data.width + " × " + data.height;
   }
@@ -76,7 +76,7 @@
     const numbers = cell("span",number(r.packet.english_tokens));
     entry.append(label, cell("span",r.model_input), cell("span",r.mode), numbers, cell("span","↗"));
     list.append(entry);
-    return {row:r, entry, text:[r.id,r.question,r.title,r.model_input,r.topic,r.mode,r.sample,r.reference_method,
+    return {row:r, entry, text:[r.id,r.studyId,r.question,r.title,r.model_input,r.topic,r.mode,r.sample,r.reference_method,
       r.comparison_name,synonyms[r.id],r.display,r.prepare].join(" ").toLowerCase()};
   });
   function filterDirectory() {
@@ -152,7 +152,7 @@
     el("metric").textContent = row.metric + "  ·  " + row.direction + " is better";
     el("llm").textContent = "LLM " + row.model_display;
     el("control").textContent = row.comparison_name + " " + row.comparison_display;
-    el("github").href = "https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs/" + row.id;
+    el("github").href = "https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs/" + row.studyId;
     el("study").href = "#" + row.id;
     el("data").href = row.source;
     el("spec").textContent = number(p.english_tokens) + " text tokens  ·  " +
@@ -188,7 +188,7 @@
   function indexForHash() {
     const key = location.hash.toLowerCase();
     if (key === "#inputs") return rows.length;
-    return rows.findIndex(r => key === "#input-" + r.id);
+    return rows.findIndex(r => key === "#input-" + r.id || key === "#input-" + r.studyId);
   }
   function replace(hash) {
     try { history.replaceState(null, "", hash || location.pathname + location.search); }
