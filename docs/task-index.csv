@@ -1,0 +1,34 @@
+task,title,topic,question,availability,link
+T01,Section time ordering,Space and time,Can the model order five brain sections by time since injury?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t01
+T02,Single-cell pseudotime,Cell states and fates,Can it order individual cells along endoderm differentiation?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t02
+T03,Section registration,Tissue structure,Can it align neighboring sections of human cortex?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t03
+T04,Cortical segmentation,Tissue structure,Can it trace cortical layers across a tissue section?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t04
+T05,Histology and RNA matching,Gene expression,Which of four RNA profiles matches the tissue image?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t05
+T06,Cell-type annotation,Cell states and fates,Which of four endocrine cell types does each RNA profile represent?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t06
+T07,Cell cycle from RNA,Cell states and fates,"Where is a cell in its cycle, based on RNA alone?",Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t07
+T08,Lymphoid structure detection,Tissue structure,Which sites contain a tertiary lymphoid structure?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t08
+T09,Clonal fate prediction,Cell states and fates,What fraction of a clone’s later monocytes and neutrophils will be monocytes?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t09
+T10,RNA velocity direction,Cell states and fates,How closely do predicted RNA changes agree with a proxy for direction?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t10
+T11,Spatially variable genes,Gene expression,Which gene in each pair varies more across cortical layers?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t11
+T12,Temporally variable genes,Gene expression,Which genes vary most over time in new donors?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t12
+T13,Subcellular RNA localization,Gene expression,Where do RNA molecules concentrate inside each cell?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t13
+T14,Cortical layer assignment,Tissue structure,Which layer contains the marked spot?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t14
+T15,Adjacent section pairing,Space and time,Which two pairs of sections were neighbors?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t15
+T16,Segmentation quality,Tissue structure,Which of two maps better matches the reference layers?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t16
+T17,RNA from histology,Gene expression,How do relative RNA levels vary across tissue images?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t17
+T18,3D brain reconstruction,Space and time,Can the model fill in missing planes between 17 ordered brain sections?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t18
+T19,Tissue dynamics,Space and time,What do the spatial distributions look like on the missing days?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t19
+T20,Serial section ordering,Space and time,What is the anatomical order of the shuffled mouse brain sections?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t20
+T21,Spatial super-resolution,Tissue structure,How should pooled RNA counts be divided among smaller regions or cells?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t21
+T22,Masked gene detection,Gene expression,At which locations did the assay detect a hidden gene?,Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t22
+T23,Cell mixture proportions,Tissue structure,"Which cell types contributed to a pooled sample, and in what proportions?",Illustration and benchmark,https://code2bioinformatics.github.io/LLM2Bio/#t23
+T24,Surface proteins from RNA,Linked assays,How well do RNA profiles predict eight surface protein signals?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t24
+T25,RNA and protein matching,Linked assays,Which antibody profile belongs to the same cell as each RNA profile?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t25
+T26,RNA from open chromatin,Linked assays,Can chromatin accessibility predict the relative abundance of RNA?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t26
+T27,Blood cell responses,Linked assays,How do expression changes differ between two blood cell types?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t27
+T28,Expression signature matching,Linked assays,Which expression signatures match across different cell types?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t28
+T29,Clonal RNA prediction,Cell states and fates,What will relatives of the day 2 cells express on day 6?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t29
+T30,Tonsil protein mapping,Linked assays,Can RNA and histology reveal where protein signals peak in a tonsil?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t30
+T31,Internal validation,,,Internal validation,
+T32,Cell cycle from microscopy,Cell states and fates,How far through the cell cycle is a cell in a short image sequence?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t32
+T33,Live-seq pair ordering,Cell states and fates,Which of two paired RNA records was collected later?,Illustration,https://code2bioinformatics.github.io/LLM2Bio/#t33

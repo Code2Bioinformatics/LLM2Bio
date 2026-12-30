@@ -15,6 +15,7 @@
 
   // Navigation and preference controls.
   const bar = document.querySelector(".bar");
+  const nav = all("#nav a");
   function theme() {
     const light = root.dataset.theme === "light";
     $("theme").setAttribute("aria-label", light ? "Use dark theme" : "Use light theme");
@@ -32,18 +33,22 @@
     bar.classList.toggle("open", expand);
     $("menu").setAttribute("aria-expanded", String(expand));
     $("menu").setAttribute("aria-label", expand ? "Close navigation" : "Open navigation");
+    if (expand) nav[0]?.focus({preventScroll:true});
   }
   $("menu").onclick = () => toggleMenu(!bar.classList.contains("open"));
   bar.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
   document.addEventListener("click", (event) => {
     if (!bar.contains(event.target) && bar.classList.contains("open")) toggleMenu(false);
   });
+  bar.addEventListener("focusout", event => {
+    if (event.relatedTarget && !bar.contains(event.relatedTarget) && bar.classList.contains("open")) toggleMenu(false);
+  });
+  window.matchMedia("(max-width:760px)").addEventListener("change", () => toggleMenu(false));
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && bar.classList.contains("open")) {
       toggleMenu(false); $("menu").focus();
     }
   });
-  const nav = all("nav a");
   function position() {
     bar.classList.toggle("down", scrollY > 12);
     const visible = nav.filter(a => document.querySelector(a.hash).getBoundingClientRect().top <= 130);
@@ -114,10 +119,12 @@
           part.style.width = value * 100 + "%";
           part.style.background = colors[k];
           part.title = "Cell " + (k + 1) + " / " + pct;
+          part.setAttribute("role", "img");
           part.setAttribute("aria-label", part.title);
           stack.append(part);
         }
       } else {
+        stack.setAttribute("role", "img");
         stack.setAttribute("aria-label", "No measured molecules");
       }
       bars.append(row);
@@ -253,6 +260,13 @@
     }
   }
   window.addEventListener("hashchange", goToHash);
+  // A repeated link has no hashchange. Restore its row even after a manual
+  // collapse, a filter change or a visit to a different part of the page.
+  document.addEventListener("click", event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor && anchor.hash && anchor.hash === location.hash) goToHash();
+  });
   goToHash(); position();
   for (const button of all("[data-copy]")) {
     button.onclick = async () => {

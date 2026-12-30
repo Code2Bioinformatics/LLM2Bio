@@ -1,11 +1,13 @@
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/">
-    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read spatial and single-cell biology? Five measured sections of an axolotl brain.">
+    <img src="docs/assets/cover.png" width="100%" alt="LLM2Bio. Can a generalist model read cells and tissues? Five axolotl brain sections span 18 days of regeneration.">
   </a>
 </p>
 
 <p align="center">
   <a href="https://code2bioinformatics.github.io/LLM2Bio/"><strong>Project page</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><strong>33 tasks</strong></a>
   &nbsp; · &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf"><strong>Paper · 71 pages</strong></a>
   &nbsp; · &nbsp;
@@ -22,9 +24,9 @@
 
 # LLM2Bio
 
-Can a multimodal language model read a tissue map, order cells in time or fill in missing anatomy? **LLM2Bio** tests these questions with small, inspectable experiments in spatial transcriptomics and single-cell biology.
+Can a general-purpose multimodal language model read a tissue map, match RNA to proteins or fill in missing anatomy? **LLM2Bio** investigates these questions across [33 tasks in spatial and single-cell biology](docs/task-index.csv). The model reads prepared images and tables and returns its own prediction.
 
-**[A general-purpose language model reads cells and maps tissues](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf)** is the current discussion manuscript. The 11-page article presents 20 analyses. Its [60-page supplement](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf#page=12) includes three additional experiments, bringing the project total to 23. [Download the combined PDF](https://github.com/Code2Bioinformatics/LLM2Bio/raw/refs/heads/main/docs/manuscript.pdf).
+The [71-page discussion manuscript](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf) documents the **original 23 benchmarks**. The article presents 20 analyses and the [supplement](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf#page=12) adds three. The project page also shows nine follow-up studies and lists one internal validation. [Download the combined PDF](https://github.com/Code2Bioinformatics/LLM2Bio/raw/refs/heads/main/docs/manuscript.pdf).
 
 In one experiment, we asked for the cortical layer of the same 192 spots twice. Adding a whole-section map to the table corrected **35** labels and introduced **8** errors. In another, a simple average of two time points reconstructed the intervening tissue maps about as well as the model did. The input and the comparison both matter.
 
@@ -33,6 +35,14 @@ In one experiment, we asked for the cortical layer of the same 192 spots twice. 
 [Explore five paper figures](https://code2bioinformatics.github.io/LLM2Bio/#figures) at full resolution, or [follow three experiments](https://code2bioinformatics.github.io/LLM2Bio/#workflow) from the maps and tables the model saw to the measurements used for scoring.
 
 <sub>Cover and motion study derived from [ARTISTA](SOURCES.md#artista), [Wei et al., Science](https://doi.org/10.1126/science.abp9444). Each sampling day uses a different section.</sub>
+
+## Who makes the prediction?
+
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#method"><img src="docs/assets/LLM2Bio-method.png" width="100%" alt="Four approaches to assigning a cortical layer. A traditional classifier uses features, a biological foundation model encodes expression, a bioinformatics agent runs tools and LLM2Bio gives a direct answer from the supplied maps and table."></a>
+
+In T14, code prepared the maps and spot table and scored the answers. The generalist model could process those inputs directly, with no task-specific fine-tuning, web searches, source dataset access or specialist bioinformatics software. The first three workflows illustrate common approaches. The measured comparison in T14 changed one input to the same model by adding the tissue maps.
+
+[Inspect 14 spots in human cortex](https://code2bioinformatics.github.io/LLM2Bio/#method) · [Download the 4K diagram](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-method.png) · [Read the method references](SOURCES.md#four-approaches-to-cortical-layer-assignment)
 
 ## A cell-level view of brain regeneration
 
@@ -47,11 +57,11 @@ Zoom out to the [whole section](https://code2bioinformatics.github.io/LLM2Bio/#w
 
 The separate T19 test hides three of these sections. Its score measures how well the reader reconstructed their spatial distributions from the two endpoints.
 
-## The 23 tasks
+## The 33 tasks
 
-<a href="https://code2bioinformatics.github.io/LLM2Bio/#all-tasks"><img src="docs/assets/LLM2Bio-23-tasks.png" width="100%" alt="All 23 illustrated tasks, from ordering sections and finding variable genes to reconstructing anatomy and estimating mixture fractions."></a>
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/LLM2Bio-33-tasks.png" width="100%" alt="Five topics spanning 32 illustrated tasks in spatial and single-cell biology, with one additional internal validation."></a>
 
-[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-23-tasks.png) · [Compare cortical layers](https://code2bioinformatics.github.io/LLM2Bio/#cortex) · [Image credits and data terms](SOURCES.md)
+[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-33-tasks.png) · [Browse the task index](docs/task-index.csv) · [Image credits and data terms](SOURCES.md)
 
 ## Selected findings
 
@@ -89,7 +99,7 @@ After installation, these commands work offline without credentials.
 
 ## Replay a study
 
-The [methods](reports/METHODS.md) explain all 23 tasks. Seven pipelines expose additional steps behind selected results.
+The [methods](reports/METHODS.md) explain the original 23 benchmarks. Seven pipelines expose additional steps behind selected results.
 
 | Pipeline | What it reconstructs | Starting point |
 | :--- | :--- | :--- |

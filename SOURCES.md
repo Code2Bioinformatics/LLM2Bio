@@ -189,6 +189,92 @@ cells were disjoint. Each synthetic pool contains 8 or 20 cells. Its fractions
 reflect library origin. The [spatial deconvolution benchmark](https://doi.org/10.1038/s41467-023-37168-7)
 informed the evaluation design.
 
+## Four approaches to cortical layer assignment
+
+The [method diagram](docs/assets/LLM2Bio-method.png) uses one question to
+illustrate four ways to make a prediction. Related examples include spatial
+clustering in [BayesSpace](https://doi.org/10.1038/s41587-021-00935-2),
+learning cell representations in [scGPT](https://doi.org/10.1038/s41592-024-02201-0)
+and agent-led analysis in [CellVoyager](https://doi.org/10.1038/s41592-026-03029-6).
+The three diagrams summarize common workflows. We did not run those three
+systems in T14.
+
+The [interactive example](https://code2bioinformatics.github.io/LLM2Bio/#method)
+shows 14 spots from [human cortical section 151509](#human-cortical-sections).
+The colored map combines expression channels. Each selected spot shows the
+recorded map-assisted prediction and its held-out annotation. We evaluated
+the effect of adding the maps across all 192 spots in eight sections.
+
+## Follow-up illustrations
+
+The [33-task index](docs/task-index.csv) distinguishes the original 23
+benchmarks from the studies below. Nine follow-ups have illustrations. T31
+is an internal validation. The numerical graphics were redrawn from the
+study measurements and predictions.
+
+### T24 and T25 · Blood RNA and surface proteins
+
+10x Genomics published the 5k PBMC TotalSeq-B libraries using
+[v3 chemistry](https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-v-3-chemistry-3-1-standard-3-1-0)
+and [Next GEM](https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-next-gem-3-1-standard-3-1-0)
+on July 24, 2019 (Cell Ranger 3.1.0, [CC BY 4.0]). We filtered, normalized
+and relabeled paired RNA and antibody measurements. The first library
+supplied reference profiles. Two disjoint sets of 96 cells from the second
+library supplied protein prediction and four-way matching cases.
+
+### T26 · Open chromatin and RNA
+
+10x Genomics released [3k unsorted PBMCs](https://www.10xgenomics.com/datasets/pbmc-from-a-healthy-donor-no-cell-sorting-3-k-1-standard-2-0-0)
+on May 3, 2021 and [10k PBMCs](https://www.10xgenomics.com/datasets/10-k-human-pbm-cs-multiome-v-1-0-chromium-controller-1-standard-2-0-0)
+on August 9, 2021 (Epi Multiome, Cell Ranger ARC 2.0.0, [CC BY 4.0]).
+We aggregated matched chromatin accessibility and RNA measurements in groups
+of 12 nuclei. The illustration aligns eight genes by transcription start site.
+
+### T27 and T28 · Expression changes across cell types
+
+For T27 we pooled batch 2 of [GSE96583](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583)
+from [Kang et al. (2018)](https://doi.org/10.1038/nbt.4042) by donor, cell
+type and condition. Comparisons pair groups of cells within each donor.
+
+T28 uses the [Open Problems 2023](https://openproblems.bio/events/2023-08_neurips/)
+training table documented by [Szałata et al. (2024)](https://doi.org/10.52202/079017-0650)
+([CC BY 4.0]). We selected eight columns of signed scores, anonymized,
+rounded and reordered them, then split the 140 records into 60 reference
+and 80 evaluation cases.
+
+### T29 · Clonal expression
+
+The [LARRY](#larry) clone IDs and SPRING display values from Weinreb et al.
+link early cells to later relatives. We summarized day 6 gene expression
+within each clone. The plot compares estimates from day 2 with the observed
+mean for each of 96 clones.
+
+### T30 · Spatial proteins in human tonsil
+
+10x Genomics released the Visium CytAssist FFPE tonsil
+[reference section](https://www.10xgenomics.com/datasets/gene-protein-expression-library-of-human-tonsil-cytassist-ffpe-2-standard)
+on May 15, 2023 and the [section with additional antibodies](https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard)
+on August 24, 2023 (Space Ranger 2.1.0, [CC BY 4.0]). We cropped the latter
+H&E image, divided it into regions and rearranged the panels. Each of the
+96 blocks pools measurements from 36 spots.
+
+### T32 · Cell cycle in microscopy
+
+Louis-Alexandre Leger, Maxine Leonardi, Andrea Salati, Felix Naef and
+Martin Weigert released [time-lapse microscopy of cycling RPE1 cells](https://doi.org/10.5281/zenodo.14774038)
+in 2025 ([CC BY 4.0]). We cropped and resized three frames per track,
+rearranged the fields and applied a color scale to H2B for the illustration.
+The model received grayscale views. See [Leger et al. (2026)](https://proceedings.mlr.press/v301/leger26a.html).
+
+### T33 · Paired RNA records
+
+[Chen et al. (2022)](https://doi.org/10.1038/s41586-022-05046-9) released
+[GSE141064](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE141064)
+and [Live-seq metadata](https://github.com/DeplanckeLab/Live-seq/blob/6633d4d468f56031ea197474e09921088d878512/data/meta.final.csv).
+We ordered two records per complete pair ID in batch 9_4. The public tables
+give nine such IDs. The paper reports eight barcode-confirmed pairs, without
+a unique mapping to the nine IDs used here.
+
 ## Reuse
 
 Cite the original studies and data providers for the resources you use, and

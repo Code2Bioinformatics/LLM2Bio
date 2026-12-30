@@ -11,23 +11,29 @@
 .line-button:hover{border-color:var(--mint);color:var(--mint)}
 .line-button svg{width:16px;height:16px}
 #lens,#marker-list{flex-wrap:wrap;gap:10px 25px;margin:23px 0 28px}
-#lens{border-bottom:1px solid var(--rule);gap:0 28px}
+#lens{border-bottom:1px solid var(--rule);gap:0 clamp(15px,1.9vw,30px)}
 #lens button,#marker-list button{color:var(--dim);font-size:13px;font-weight:640;padding:8px 0 13px;position:relative}
 #lens button:hover,#marker-list button:hover{color:var(--ink)}
 #lens button[aria-pressed=true],#marker-list button[aria-pressed=true]{color:var(--mint)}
 #lens button[aria-pressed=true]::after,#marker-list button[aria-pressed=true]::after{position:absolute;content:"";bottom:-1px;left:0;right:0;height:2px;background:var(--mint)}
-#plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
-.plate-card{text-align:left;display:flex;flex-direction:column;gap:15px;justify-content:flex-start}
+#plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
+.plate-card{text-align:left;display:flex;flex-direction:column;gap:12px;justify-content:flex-start;border-radius:12px}
 .plate-card:hover .plate-art{border-color:var(--cat)}
 .plate-art{width:100%;position:relative;overflow:hidden;background:var(--plate);border-radius:12px;border:1px solid var(--border);transition:border-color .3s ease;isolation:isolate}
 .plate-art img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:contain;transition:transform .5s cubic-bezier(.25,.7,.2,1)}
 .plate-card:hover img,.plate-card:focus-visible img{transform:scale(1.032)}
 .pop{display:grid;position:absolute;right:12px;top:12px;background:var(--paper);color:#061526;opacity:0;transform:translate(-2px,4px);transition:opacity .3s, transform .3s;border-radius:50%;width:34px;height:34px;place-items:center;font:21px var(--sans)}
 .plate-card:hover .pop,.plate-card:focus-visible .pop{opacity:1;transform:none}
-.card-name{line-height:1.3;gap:13px;align-items:baseline}
+.card-name{line-height:1.35;gap:10px;align-items:baseline}
 .plate-id{font:500 13px var(--mono);letter-spacing:.06em;color:var(--cat)}
 [data-theme=light] .plate-id{color:color-mix(in srgb,var(--cat),#0d2035 57%)}
-.card-name strong{font-size:clamp(16px,1.41vw,20px);font-weight:640;letter-spacing:-.032em}
+.card-name strong{font-size:clamp(15px,1.17vw,17px);font-weight:660;letter-spacing:-.02em;text-wrap:balance}
+#internal-validation{display:flex;align-items:center;gap:11px;color:var(--dim);font-size:13px;margin-top:32px}
+#internal-validation span{font:13px var(--mono);color:var(--muted)}
+#internal-validation::after{content:"";height:1px;flex:1;background:var(--line);margin-left:10px}
+#internal-validation:not([hidden])+.gallery-tail{margin-top:14px}
+.gallery-tail a:first-of-type{margin-left:auto}
+.gallery-tail a{display:flex;align-items:center;gap:6px}
 .gallery-tail,.view-top,.framehead,.motion-note{justify-content:space-between}
 .gallery-tail{margin-top:38px}
 .gallery-tail a{font-size:13px;color:var(--dim)}
@@ -172,7 +178,7 @@ dialog .inline:hover{color:white}
   #channel{min-width:130px;padding-right:5px}
   #explore .tabs{display:grid;grid-template-columns:repeat(2,1fr);width:100%;border-radius:10px;gap:3px}
   #explore .tabs button{width:100%;min-height:40px;font-size:12px;padding:10px 2px}
-  #explore .tabs button:last-child{grid-column:auto}
+  #explore .tabs button:last-child:nth-child(odd){grid-column:1/-1}
   #view-name{font-size:33px}
   .view-meta{font-size:11px}
   .plate-text{padding:12px 17px 17px}
@@ -204,3 +210,17 @@ dialog .inline:hover{color:white}
 }
 
 #stack .folio-specimen{margin:0 auto;width:min(100%,790px);--orbit:rgba(122,167,213,.38)}
+@media(min-width:881px) and (max-width:1110px){
+  #plates{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #lens{gap:0 17px}
+}
+@media(max-width:760px){
+  .gallery-tail{flex-wrap:wrap;gap:12px 18px}
+  .gallery-tail #show-all{margin-right:auto}
+  .gallery-tail a:first-of-type{margin-left:0}
+  #internal-validation{margin-top:25px}
+  #approach{padding-block:0}
+}
+@media(max-width:415px){
+  .gallery-tail #show-all{flex-basis:100%}
+}

@@ -4,54 +4,68 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1b">
-  <title>LLM2Bio | Reading spatial and single-cell biology</title>
-  <meta name="description" content="Explore 23 spatial and single-cell biology tasks with a general-purpose multimodal model. Inspect the 3D reconstruction, compare inputs and verify the scores.">
+  <title>LLM2Bio | 33 tasks in spatial and single-cell biology</title>
+  <meta name="description" content="Explore 33 tasks in spatial and single-cell biology. Compare RNA and protein profiles, rotate a reconstructed mouse brain and follow cell paths during regeneration.">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LLM2Bio | Can a Generalist Model Read Spatial and Single-Cell Biology?">
-  <meta property="og:description" content="Follow 181 frames of brain regeneration, compare cortical maps and explore 23 spatial and single-cell studies.">
+  <meta property="og:title" content="LLM2Bio | Can a generalist model read cells and tissues?">
+  <meta property="og:description" content="Explore 33 tasks in spatial and single-cell biology, from paired RNA and protein profiles to 3D brain reconstruction.">
   <meta property="og:url" content="https://code2bioinformatics.github.io/LLM2Bio/">
-  <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png">
+  <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png?v=atlas33">
+  <meta property="og:image:alt" content="LLM2Bio studies 33 tasks. Five axolotl forebrain sections show regeneration from day 2 to day 20.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/InstrumentSerif-Regular.ttf" crossorigin>
   <link rel="preload" as="font" type="font/ttf" href="assets/fonts/Manrope-Variable.ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hero.css?v=paper2">
-  <link rel="stylesheet" href="gallery.css">
+  <link rel="stylesheet" href="style.css?v=atlas33">
+  <link rel="stylesheet" href="hero.css?v=atlas33">
+  <link rel="stylesheet" href="gallery.css?v=atlas33">
   <link rel="stylesheet" href="life.css">
-  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="viewer.css?v=atlas33">
   <link rel="stylesheet" href="cortex.css">
-  <link rel="stylesheet" href="flow.css?v=exhibit1">
-  <link rel="stylesheet" href="paths.css?v=exhibit1">
-  <link rel="stylesheet" href="figures.css?v=exhibit1">
-  <link rel="stylesheet" href="workflow.css?v=exhibit1">
+  <link rel="stylesheet" href="flow.css?v=atlas33">
+  <link rel="stylesheet" href="paths.css?v=atlas33">
+  <link rel="stylesheet" href="figures.css?v=atlas33">
+  <link rel="stylesheet" href="workflow.css?v=atlas33">
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
   <script defer src="assets/results.js"></script>
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
-  <script defer src="app.js"></script>
-  <script defer src="gallery.js"></script>
-  <script defer src="hero.js"></script>
+  <script defer src="app.js?v=atlas33"></script>
+  <script defer src="followups.js?v=atlas33"></script>
+  <script defer src="gallery.js?v=atlas33"></script>
+  <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
-  <script defer src="viewer.js"></script>
+  <script defer src="viewer.js?v=atlas33"></script>
   <script defer src="cortex.js"></script>
   <script defer src="assets/paths-data.js"></script>
   <script defer src="assets/branches.js"></script>
   <script defer src="assets/whole-data.js"></script>
   <script defer src="lineage.js"></script>
-  <script defer src="flow.js?v=exhibit1"></script>
-  <script defer src="paths.js?v=exhibit1"></script>
-  <script defer src="figures.js?v=exhibit1"></script>
-  <script defer src="workflow.js?v=exhibit1"></script>
+  <script defer src="flow.js?v=atlas33"></script>
+  <script defer src="paths.js?v=atlas33"></script>
+  <script defer src="figures.js?v=atlas33"></script>
+  <script defer src="workflow.js?v=atlas33"></script>
+  <link rel="stylesheet" href="method.css?v=atlas33">
+  <script defer src="method.js?v=atlas33"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="rt-features" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M9 41H55" /><rect x="12" y="23" width="4" height="15" rx="1.6" stroke="none" fill="currentColor" opacity="0.49"/><rect x="19" y="11" width="4" height="27" rx="1.6" stroke="none" fill="currentColor" opacity="0.81"/><rect x="26" y="27" width="4" height="11" rx="1.6" stroke="none" fill="currentColor" opacity="0.39"/><rect x="33" y="6" width="4" height="32" rx="1.6" stroke="none" fill="currentColor" opacity="0.94"/><rect x="40" y="17" width="4" height="21" rx="1.6" stroke="none" fill="currentColor" opacity="0.65"/><rect x="47" y="30" width="4" height="8" rx="1.6" stroke="none" fill="currentColor" opacity="0.31"/></g></symbol>
+  <symbol id="rt-boundary" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M15 43C23 20 40 34 47 4" stroke-dasharray="3 3"/><circle cx="12.00" cy="13.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="11.00" cy="27.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="17.00" cy="22.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="20.00" cy="9.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="23.00" cy="16.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="28.00" cy="19.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="28.00" cy="10.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="31.00" cy="14.00" r="2.65" fill="currentColor" opacity="0.95" stroke="none"/><circle cx="34.00" cy="32.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="38.00" cy="26.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="42.00" cy="35.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="45.00" cy="23.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="47.00" cy="30.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="52.00" cy="35.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="53.00" cy="17.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="51.00" cy="24.00" r="2.65" fill="currentColor" opacity="0.36" stroke="none"/></g></symbol>
+  <symbol id="rt-label" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="11" y="6" width="42" height="36" rx="6" /><path d="M19 14Q24 10 32 14T45 14" opacity="0.28" stroke-width="3.5"/><path d="M19 21Q24 17 32 21T45 21" opacity="0.52" stroke-width="3.5"/><path d="M19 28Q24 24 32 28T45 28" opacity="1" stroke-width="3.5"/><path d="M19 35Q24 31 32 35T45 35" opacity="0.38" stroke-width="3.5"/></g></symbol>
+  <symbol id="rt-matrix" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="13.00" cy="9.00" r="1.5" fill="currentColor" opacity="0.2" stroke="none"/><circle cx="20.60" cy="9.00" r="1.82" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="28.20" cy="9.00" r="2.14" fill="currentColor" opacity="0.51" stroke="none"/><circle cx="35.80" cy="9.00" r="2.46" fill="currentColor" opacity="0.67" stroke="none"/><circle cx="43.40" cy="9.00" r="2.7800000000000002" fill="currentColor" opacity="0.82" stroke="none"/><circle cx="51.00" cy="9.00" r="3.1" fill="currentColor" opacity="0.98" stroke="none"/><circle cx="13.00" cy="16.60" r="1.66" fill="currentColor" opacity="0.28" stroke="none"/><circle cx="20.60" cy="16.60" r="2.3" fill="currentColor" opacity="0.59" stroke="none"/><circle cx="28.20" cy="16.60" r="2.94" fill="currentColor" opacity="0.9" stroke="none"/><circle cx="35.80" cy="16.60" r="1.82" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="43.40" cy="16.60" r="2.46" fill="currentColor" opacity="0.67" stroke="none"/><circle cx="51.00" cy="16.60" r="3.1" fill="currentColor" opacity="0.98" stroke="none"/><circle cx="13.00" cy="24.20" r="1.82" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="20.60" cy="24.20" r="2.7800000000000002" fill="currentColor" opacity="0.82" stroke="none"/><circle cx="28.20" cy="24.20" r="1.98" fill="currentColor" opacity="0.43" stroke="none"/><circle cx="35.80" cy="24.20" r="2.94" fill="currentColor" opacity="0.9" stroke="none"/><circle cx="43.40" cy="24.20" r="2.14" fill="currentColor" opacity="0.51" stroke="none"/><circle cx="51.00" cy="24.20" r="3.1" fill="currentColor" opacity="0.98" stroke="none"/><circle cx="13.00" cy="31.80" r="1.98" fill="currentColor" opacity="0.43" stroke="none"/><circle cx="20.60" cy="31.80" r="1.5" fill="currentColor" opacity="0.2" stroke="none"/><circle cx="28.20" cy="31.80" r="2.7800000000000002" fill="currentColor" opacity="0.82" stroke="none"/><circle cx="35.80" cy="31.80" r="2.3" fill="currentColor" opacity="0.59" stroke="none"/><circle cx="43.40" cy="31.80" r="1.82" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="51.00" cy="31.80" r="3.1" fill="currentColor" opacity="0.98" stroke="none"/><circle cx="13.00" cy="39.40" r="2.14" fill="currentColor" opacity="0.51" stroke="none"/><circle cx="20.60" cy="39.40" r="1.98" fill="currentColor" opacity="0.43" stroke="none"/><circle cx="28.20" cy="39.40" r="1.82" fill="currentColor" opacity="0.36" stroke="none"/><circle cx="35.80" cy="39.40" r="1.66" fill="currentColor" opacity="0.28" stroke="none"/><circle cx="43.40" cy="39.40" r="1.5" fill="currentColor" opacity="0.2" stroke="none"/><circle cx="51.00" cy="39.40" r="3.1" fill="currentColor" opacity="0.98" stroke="none"/></g></symbol>
+  <symbol id="rt-encoder" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M10 6 L25 10.5" opacity=".33" stroke-width=".8"/><path d="M10 6 L25 19.5" opacity=".33" stroke-width=".8"/><path d="M10 6 L25 28.5" opacity=".33" stroke-width=".8"/><path d="M10 6 L25 37.5" opacity=".33" stroke-width=".8"/><path d="M10 15 L25 10.5" opacity=".33" stroke-width=".8"/><path d="M10 15 L25 19.5" opacity=".33" stroke-width=".8"/><path d="M10 15 L25 28.5" opacity=".33" stroke-width=".8"/><path d="M10 15 L25 37.5" opacity=".33" stroke-width=".8"/><path d="M10 24 L25 10.5" opacity=".33" stroke-width=".8"/><path d="M10 24 L25 19.5" opacity=".33" stroke-width=".8"/><path d="M10 24 L25 28.5" opacity=".33" stroke-width=".8"/><path d="M10 24 L25 37.5" opacity=".33" stroke-width=".8"/><path d="M10 33 L25 10.5" opacity=".33" stroke-width=".8"/><path d="M10 33 L25 19.5" opacity=".33" stroke-width=".8"/><path d="M10 33 L25 28.5" opacity=".33" stroke-width=".8"/><path d="M10 33 L25 37.5" opacity=".33" stroke-width=".8"/><path d="M10 42 L25 10.5" opacity=".33" stroke-width=".8"/><path d="M10 42 L25 19.5" opacity=".33" stroke-width=".8"/><path d="M10 42 L25 28.5" opacity=".33" stroke-width=".8"/><path d="M10 42 L25 37.5" opacity=".33" stroke-width=".8"/><path d="M25 10.5 L40 15" opacity=".33" stroke-width=".8"/><path d="M25 10.5 L40 24" opacity=".33" stroke-width=".8"/><path d="M25 10.5 L40 33" opacity=".33" stroke-width=".8"/><path d="M25 19.5 L40 15" opacity=".33" stroke-width=".8"/><path d="M25 19.5 L40 24" opacity=".33" stroke-width=".8"/><path d="M25 19.5 L40 33" opacity=".33" stroke-width=".8"/><path d="M25 28.5 L40 15" opacity=".33" stroke-width=".8"/><path d="M25 28.5 L40 24" opacity=".33" stroke-width=".8"/><path d="M25 28.5 L40 33" opacity=".33" stroke-width=".8"/><path d="M25 37.5 L40 15" opacity=".33" stroke-width=".8"/><path d="M25 37.5 L40 24" opacity=".33" stroke-width=".8"/><path d="M25 37.5 L40 33" opacity=".33" stroke-width=".8"/><path d="M40 15 L54 19.5" opacity=".33" stroke-width=".8"/><path d="M40 15 L54 28.5" opacity=".33" stroke-width=".8"/><path d="M40 24 L54 19.5" opacity=".33" stroke-width=".8"/><path d="M40 24 L54 28.5" opacity=".33" stroke-width=".8"/><path d="M40 33 L54 19.5" opacity=".33" stroke-width=".8"/><path d="M40 33 L54 28.5" opacity=".33" stroke-width=".8"/><circle cx="10.00" cy="6.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="10.00" cy="15.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="10.00" cy="24.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="10.00" cy="33.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="10.00" cy="42.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="25.00" cy="10.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="25.00" cy="19.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="25.00" cy="28.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="25.00" cy="37.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="40.00" cy="15.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="40.00" cy="24.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="40.00" cy="33.00" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="54.00" cy="19.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/><circle cx="54.00" cy="28.50" r="2.9" fill="currentColor" opacity="1" stroke="none"/></g></symbol>
+  <symbol id="rt-plan" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M16 14V33Q16 38 21 38H35M23 10H42Q47 10 47 15V32M16 23H25" /><rect x="9" y="4" width="14" height="11" rx="2" /><rect x="25" y="18" width="13" height="10" rx="2" /><rect x="36" y="32" width="17" height="11" rx="2" /><circle cx="47.00" cy="10.00" r="2.5" fill="currentColor" opacity="1" stroke="none"/></g></symbol>
+  <symbol id="rt-tools" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="6" y="5" width="52" height="38" rx="5" /><path d="M6 14H58M22 21L15 27L22 33M42 21L49 27L42 33M35 19L29 35" /><circle cx="12.00" cy="9.50" r="1.5" fill="currentColor" opacity="1" stroke="none"/><circle cx="17.00" cy="9.50" r="1.5" fill="currentColor" opacity="0.7" stroke="none"/><circle cx="22.00" cy="9.50" r="1.5" fill="currentColor" opacity="0.4" stroke="none"/></g></symbol>
+  <symbol id="rt-review" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M13 23A18 18 0 0 1 45 12L50 18M50 8V18H40M51 25A18 18 0 0 1 19 36L14 30M14 40V30H24M24 23L30 29L41 18" /></g></symbol>
+  <symbol id="rt-packet" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="4" y="6" width="34" height="27" rx="4" /><path d="M10 17Q16 10 23 15T32 14M10 23Q16 16 23 21T32 20M10 28Q15 23 20 25" /><rect x="23" y="24" width="37" height="19" rx="3" fill="var(--route-paper)"/><path d="M24 30H59M24 36H59M35 25V42M47 25V42" opacity=".65"/></g></symbol>
+  <symbol id="rt-reader" viewBox="0 0 64 48"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(0 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(12 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(24 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(36 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(48 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(60 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(72 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(84 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(96 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(108 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(120 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(132 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(144 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(156 32 24)" opacity=".62" stroke-width=".85"/><ellipse cx="32" cy="24" rx="22" ry="12" transform="rotate(168 32 24)" opacity=".62" stroke-width=".85"/><circle cx="54.00" cy="24.00" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="47.56" cy="39.56" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="32.00" cy="46.00" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="16.44" cy="39.56" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="10.00" cy="24.00" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="16.44" cy="8.44" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="32.00" cy="2.00" r="1.4" fill="currentColor" opacity="1" stroke="none"/><circle cx="47.56" cy="8.44" r="1.4" fill="currentColor" opacity="1" stroke="none"/></g></symbol>
   <symbol id="save-movie" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
   <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -69,7 +83,7 @@
   <div class="wrap head">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">LLM2Bio</a>
     <nav aria-label="Main" id="nav">
-      <a href="#gallery">Gallery</a><a href="#motion">In motion</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
+      <a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#motion">In motion</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
     </nav>
     <div class="tools">
       <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="LLM2Bio on GitHub"><svg><use href="#git"/></svg></a>
@@ -82,19 +96,16 @@
 <section id="top" class="hero" aria-labelledby="paper-title">
   <div class="wrap paper-cover">
     <div class="paper-lockup">
-      <span class="paper-seal"><img src="assets/mark.svg" alt="" width="48" height="48"></span>
-      <span>LLM2Bio</span>
-      <span class="paper-badge"><b>Research project</b><span>23 tasks</span></span>
+      <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
     </div>
-    <h1 id="paper-title">Can a Generalist Model Read<br> <em>Spatial and Single-Cell Biology?</em></h1>
-    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal model on <b>23 tasks</b>, from ordering cells in time and mapping tissue layers to reconstructing missing sections of a mouse brain.</p>
-    <a class="paper-byline" href="https://github.com/Code2Bioinformatics">Code2Bioinformatics</a>
+    <h1 id="paper-title">Can a generalist model read<br> <em>cells and tissues?</em></h1>
+    <p class="paper-abstract"><b>LLM2Bio</b> tests a multimodal language model on <b>33 tasks</b> in spatial and <span>single-cell</span> biology, including matching RNA to proteins and reconstructing a mouse brain from tissue sections.</p>
     <div class="paper-links">
-      <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the paper and supplementary information, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
+      <a id="manuscript-link" href="manuscript.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Read the original 23 tasks in the paper and supplement, 71 pages, PDF" title="A general-purpose language model reads cells and maps tissues · 71-page manuscript on the original 23 tasks"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>71 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
-      <a href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+      <a href="assets/LLM2Bio-33-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       <a href="LLM2Bio-brief.pdf"><svg><use href="#paper"/></svg>Brief <small>PDF</small></a>
     </div>
     <figure class="paper-sequence" aria-label="Axolotl brain regeneration after injury. Select a day to inspect the measured section.">
@@ -111,16 +122,19 @@
   <section class="wrap part" id="gallery">
     <div class="kicker">01 &nbsp; / &nbsp; Visual atlas</div>
     <div class="rowhead">
-      <h2>23 tasks, <em>up close.</em></h2>
+      <h2>33 tasks, <em>up close.</em></h2>
       <div class="tools-board">
         <button class="line-button" id="open-board"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Task board</button>
-        <a class="line-button" href="assets/LLM2Bio-23-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
+        <a class="line-button" href="assets/LLM2Bio-33-tasks.png" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>4K poster</a>
       </div>
     </div>
     <div id="lens" role="group" aria-label="Choose a collection"></div>
+    <span id="gallery-count" class="sr-only" role="status"></span>
     <div id="plates"></div>
+    <div id="internal-validation"><span>T31</span> Internal validation</div>
     <div class="gallery-tail">
-      <button id="show-all" class="inline">View all 23 tasks <svg><use href="#arrow"/></svg></button>
+      <button id="show-all" class="inline">View highlights <svg><use href="#arrow"/></svg></button>
+      <a href="task-index.csv" download="LLM2Bio-33-tasks.csv">Task index <svg><use href="#save-movie"/></svg></a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Data credits <svg><use href="#ext"/></svg></a>
     </div>
     <dialog id="viewer" aria-labelledby="view-name">
@@ -137,17 +151,104 @@
       <div class="view-controls"><button class="ic" id="view-prev" aria-label="Previous task"><svg class="back"><use href="#arrow"/></svg></button>
       <div id="current-view"></div><button class="ic" id="view-next" aria-label="Next task"><svg><use href="#arrow"/></svg></button></div>
     </dialog>
-    <dialog id="board" aria-label="All 23 tasks at a glance">
-      <div class="view-top"><a class="inline" href="assets/LLM2Bio-23-tasks.png" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
-      <a href="assets/LLM2Bio-23-tasks.png" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="All 23 LLM2Bio task illustrations and titles. Open the full size image."></a>
+    <dialog id="board" aria-label="33 tasks at a glance">
+      <div class="view-top"><a class="inline" href="assets/LLM2Bio-33-tasks.png" download>Download 4K poster <svg><use href="#ext"/></svg></a><button class="ic" id="board-close" aria-label="Close task board"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button></div>
+      <a href="assets/LLM2Bio-33-tasks.png" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="32 illustrated tasks and one internal validation. Open the full-size poster."></a>
     </dialog>
+  </section>
+  <section class="wrap part" id="method" aria-labelledby="method-title">
+    <div class="kicker">02 &nbsp; / &nbsp; How LLM2Bio differs</div>
+    <div class="rowhead">
+      <h2 id="method-title">Who makes the <em>prediction?</em></h2>
+      <a class="line-button method-export" href="assets/LLM2Bio-method.png" download><svg aria-hidden="true"><use href="#save-movie"/></svg>Download diagram</a>
+    </div>
+    <p class="method-lead">In LLM2Bio, a general-purpose multimodal language model reads the supplied maps and tables and makes the prediction itself.</p>
+    <div class="routes">
+      <div class="route-sample">
+        <div class="route-heading">
+          <span>T14 &nbsp; / &nbsp; Human cortex</span>
+          <h3>Which layer contains this spot?</h3>
+        </div>
+        <div id="route-map" role="group" aria-label="Select a spot on the expression map">
+          <img loading="lazy" src="assets/cortex-spots.webp" alt="Gene expression in a human prefrontal cortex section. Red, green and blue encode the first three principal components." width="960" height="960">
+        </div>
+        <div class="route-chooser">
+          <button id="route-prev" type="button" aria-label="Previous spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="route-index">Spot 01 / 14</span>
+          <button id="route-next" type="button" aria-label="Next spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="route-readout" aria-live="polite" aria-atomic="true">
+          <div>LLM2Bio <strong id="route-answer">L4</strong></div>
+          <div>Reference <strong id="route-key">L4</strong></div>
+        </div>
+      </div>
+      <div class="route-list">
+        <article class="route route-classic">
+          <div>
+            <h3>Traditional modeling</h3>
+            <p>A statistical rule or a fitted classifier assigns the layer from expression and location.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example traditional workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-features"/></svg>Features</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-label"/></svg>Layer label</span>
+          </div>
+        </article>
+        <article class="route route-bio">
+          <div>
+            <h3>Biological foundation model</h3>
+            <p>A model pretrained on biological data turns each expression profile into a vector. A classifier uses that vector to assign the layer.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example biological foundation model workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-matrix"/></svg>Expression</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-encoder"/></svg>Pretrained model</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
+          </div>
+        </article>
+        <article class="route route-agent">
+          <div>
+            <h3>Bioinformatics agent</h3>
+            <p>A language model plans the analysis, runs code or calls specialist tools, then interprets their outputs.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example agent workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-plan"/></svg>Plan</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-tools"/></svg>Run tools</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-review"/></svg>Review</span>
+          </div>
+        </article>
+        <article class="route route-direct">
+          <div>
+            <h3>LLM2Bio</h3>
+            <p>The generalist model reads the maps and spot table and returns a layer label directly. It uses no task-specific training or specialist software.</p>
+          </div>
+          <div class="route-diagram" aria-label="LLM2Bio workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-packet"/></svg>Maps + table</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-reader"/></svg>Generalist LLM</span>
+            <i></i>
+            <span><b id="route-output">L4</b>Direct answer</span>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="method-context">
+      <p>The first three workflows are examples. In T14, code prepared the inputs and scored the answers. We compared the same model with and without tissue maps.</p>
+      <a class="inline" href="#workflow" id="route-study">See the T14 experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="credit">Related work &nbsp; <a href="https://doi.org/10.1038/s41587-021-00935-2">BayesSpace</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-026-03029-6">CellVoyager</a> &nbsp; &nbsp; Map adapted from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> with annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </section>
   <section class="part band" id="motion">
     <div class="wrap">
-      <div class="kicker">02 &nbsp; / &nbsp; In motion</div>
+      <div class="kicker">03 &nbsp; / &nbsp; In motion</div>
       <div class="rowhead">
         <h2>A regenerating brain <em>in motion.</em></h2>
-        <div class="tools-board flow-files" aria-label="Download the animation">
+        <div class="tools-board flow-files" role="group" aria-label="Download the animation">
           <a class="line-button paths-download" href="assets/cell-paths.mp4" download="LLM2Bio-cell-paths.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>1080p</span></a>
           <a class="line-button paths-download" href="assets/cell-paths-4k.mp4" download="LLM2Bio-cell-paths-4K.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>4K</span></a>
           <a class="line-button field-download" hidden href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
@@ -155,7 +256,7 @@
           <a class="line-button" title="Whole section GIF" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">Tissue GIF <svg><use href="#ext"/></svg></a>
         </div>
       </div>
-      <p class="motion-copy">Follow the highlighted region of the axolotl forebrain. Select a cell in the enlarged view to inspect its path.</p>
+      <p class="motion-copy" id="motion-guide">Follow the highlighted region of the axolotl forebrain. Select a cell in the enlarged view to inspect its path.</p>
       <article id="flow" aria-label="Interactive reconstruction of axolotl brain regeneration">
         <div class="flow-tools">
 <div id="paths" class="paths-main">
@@ -202,7 +303,7 @@
           </div>
           <div class="scrub">
             <input id="flow-seek" type="range" min="20" max="200" step="1" value="20" aria-label="Time after injury in 0.1-day increments">
-            <div id="flow-marks" aria-label="Measured sections"></div>
+            <div id="flow-marks" role="group" aria-label="Measured sections"></div>
           </div>
           <div class="flow-pace"><output for="flow-seek" id="flow-number">001 / 181</output>
             <select id="flow-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
@@ -241,7 +342,7 @@
   </section>
 
   <section class="wrap part" id="explore">
-    <div class="kicker">03 &nbsp; / &nbsp; Interactive lab</div>
+    <div class="kicker">04 &nbsp; / &nbsp; Interactive lab</div>
     <div class="rowhead"><h2>Explore the <em>tissue.</em></h2></div>
     <div class="tabs" role="tablist" aria-label="Experiments">
       <button id="ctab" role="tab" aria-selected="true" aria-controls="volume">3D brain</button>
@@ -253,7 +354,7 @@
       <button id="stab" role="tab" aria-selected="false" aria-controls="resolution">Super-resolution</button>
     </div>
     <div class="stage">
-      <article role="tabpanel" id="volume" aria-labelledby="ctab">
+      <div role="tabpanel" id="volume" aria-labelledby="ctab">
         <div class="stage-head"><h3>A brain from 17 known planes</h3><span class="tag">T18 &nbsp; / &nbsp; Allen CCFv3</span></div>
         <p>Drag the reconstructed volume to inspect the five internal regions. The reader estimated the 112 missing planes in a known sequence.</p>
         <figure class="hero-fig">
@@ -264,8 +365,8 @@
       </figure>
         <div class="figure-note"><p>The outer shell is translucent. Color separates the olfactory areas, striatum, hippocampal formation, thalamus and cerebellum.</p><a class="inline" href="#atlas">Inspect cross sections <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 annotation</a>. <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell</a>.</div>
-      </article>
-      <article hidden role="tabpanel" id="stack" aria-labelledby="btab">
+      </div>
+      <div hidden role="tabpanel" id="stack" aria-labelledby="btab">
         <div class="stage-head"><h3>Five planes through a mouse brain</h3><span class="tag">T20 &nbsp; / &nbsp; MERFISH</span></div>
         <p>Select a numbered section to isolate its measured cells. Cooler colors show lower local density. The gaps and viewing angle are schematic.</p>
         <figure class="folio-specimen" aria-label="Mouse brain. Select a section number to isolate it. Select it again to show the stack.">
@@ -282,10 +383,10 @@
         </svg>
         <div class="folio-layers" aria-hidden="true">
           <img class="folio-plane" src="assets/gallery/section-i.webp" width="1180" height="470" alt="" loading="lazy">
-          <img class="folio-plane" src="assets/gallery/section-ii.webp" width="1180" height="470" alt="">
+          <img loading="lazy" class="folio-plane" src="assets/gallery/section-ii.webp" width="1180" height="470" alt="">
           <img class="folio-plane" src="assets/gallery/section-iii.webp" width="1180" height="470" alt="" loading="lazy">
-          <img class="folio-plane" src="assets/gallery/section-iv.webp" width="1180" height="470" alt="">
-          <img class="folio-plane" src="assets/gallery/section-v.webp" width="1180" height="470" alt="">
+          <img loading="lazy" class="folio-plane" src="assets/gallery/section-iv.webp" width="1180" height="470" alt="">
+          <img loading="lazy" class="folio-plane" src="assets/gallery/section-v.webp" width="1180" height="470" alt="">
         </div>
         <div class="folio-keys" role="group" aria-label="Isolate a mouse brain section">
           <button aria-label="Section 48" aria-pressed="false" data-cells="21,107">048</button>
@@ -304,8 +405,8 @@
     </figure>
         <div class="figure-note"><p>Here the order is shown. In a separate test the reader saw shuffled maps and had to recover the published sequence.</p><a class="inline" href="#t20">Study details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Adapted from <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas, Zhuang-ABCA-1</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://doi.org/10.1038/s41586-023-06808-9">Zhang et al., Nature</a>.</div>
-      </article>
-      <article hidden role="tabpanel" id="cortex" aria-labelledby="xtab">
+      </div>
+      <div hidden role="tabpanel" id="cortex" aria-labelledby="xtab">
   <div class="stage-head"><h3>Where do the cortical layers meet?</h3><span class="tag">T04 &nbsp; / &nbsp; Human DLPFC</span></div>
   <p id="cx-guide">Drag the divider or use the arrow keys to compare the annotated layers with the model’s boundaries. Each dot marks the same spot on both maps.</p>
   <figure class="cx-figure">
@@ -319,7 +420,7 @@
       </div>
     </div>
     <figcaption>
-      <div class="cx-legend" aria-label="Cortical layers and white matter"></div>
+      <div class="cx-legend" role="group" aria-label="Cortical layers and white matter"></div>
       <div class="cx-actions">
         <button type="button" id="cx-sweep" aria-controls="cx-reveal">
           <svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8z"/></svg><span>Sweep</span>
@@ -335,16 +436,16 @@
   </figure>
   <div class="figure-note"><p>The model drew one polygon per region from gene expression maps. On this section, its labels differed from the reference at <b>836 of 4,221 spots</b>. Select Differences to see where.</p><a class="inline" href="#t04">Study details <svg><use href="#arrow"/></svg></a></div>
   <div class="credit">Human prefrontal cortex from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> Spot positions from <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a> and layer annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Five unlabeled spots are omitted.</div>
-</article>
-      <article hidden role="tabpanel" id="markers" aria-labelledby="mtab">
+</div>
+      <div hidden role="tabpanel" id="markers" aria-labelledby="mtab">
         <div class="stage-head"><h3>Four genes in the same tissue</h3><span class="tag">T21 + T22 &nbsp; / &nbsp; osmFISH</span></div>
         <p>Switch genes to see where the measured signal concentrates in mouse somatosensory cortex. Each map contains the same 4,363 distinct locations.</p>
         <div id="marker-list" role="group" aria-label="Show a gene map"></div>
-        <div id="marker-panel"><img id="marker-image" width="1680" height="852" alt="Gene expression in mouse cortex"></div>
+        <div id="marker-panel"><img loading="lazy" id="marker-image" width="1680" height="852" alt="Gene expression in mouse cortex"></div>
         <div class="legend"><span><i style="background:#ff536a"></i>Gad2</span><span><i style="background:#55fdcd"></i>Aldoc</span><span><i style="background:#b078ff"></i>Plp1</span><span><i style="background:#2de4fa"></i>Tbr1</span></div>
         <div class="credit">In the combined map, color shows the strongest count relative to each gene’s 95th percentile. In single-gene views, brighter points show higher counts. Data from <a href="https://doi.org/10.1038/s41592-018-0175-z">Codeluppi et al., Nature Methods</a>.</div>
-      </article>
-      <article hidden role="tabpanel" id="atlas" aria-labelledby="atab">
+      </div>
+      <div hidden role="tabpanel" id="atlas" aria-labelledby="atab">
         <div class="stage-head"><h3>What belongs between two sections?</h3><span class="tag">T18 &nbsp; / &nbsp; Allen CCFv3</span></div>
         <p>The model knew the order of 17 sections. It estimated the other 112. Move through the stack to compare the masks on each plane.</p>
         <div class="triptych">
@@ -362,15 +463,15 @@
         <div class="legend" id="anatomy"></div>
         <div class="figure-note"><p>Mean Dice over five internal regions was <b>0.8583</b> for the model and <b>0.8582</b> for interpolation. Their difference was just 0.00011653. Whole-brain Dice favored interpolation.</p><a class="inline" href="#t18">Details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 annotation</a>. <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell</a>. Colored regions can overlap. Scores use independent masks.</div>
-      </article>
-      <article hidden role="tabpanel" id="dynamics" aria-labelledby="dtab">
+      </div>
+      <div hidden role="tabpanel" id="dynamics" aria-labelledby="dtab">
         <div class="stage-head"><h3>Can two days reveal the days between?</h3><span class="tag">T19 &nbsp; / &nbsp; ARTISTA</span></div>
         <p>Days 2 and 20 were visible. Days 5, 10 and 15 were hidden. Watch how the estimates change when measured cell density becomes available.</p>
         <video id="movie" preload="none" controls playsinline poster="assets/poster.jpg" aria-label="Animation comparing predicted and measured spatial distributions"><source src="assets/dynamics.mp4" type="video/mp4"><track src="assets/dynamics.vtt" kind="captions" label="English" srclang="en">Your browser cannot play this video.</video>
         <div class="figure-note"><p>The endpoint mean matched the measured maps about as closely as the model. In a separate test with measured intermediate cell counts, the correct order ranked first for expression rates in all three runs. Linear interpolation also ranked it first.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Axolotl telencephalon regeneration, <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a>. Separate tissue sections at each time point cannot trace individual cells.</div>
-      </article>
-      <article hidden role="tabpanel" id="resolution" aria-labelledby="stab">
+      </div>
+      <div hidden role="tabpanel" id="resolution" aria-labelledby="stab">
         <div class="stage-head"><h3>One bin. Four cells. Who gets the signal?</h3><span class="tag">T21 &nbsp; / &nbsp; osmFISH</span></div>
         <p>Each bin contains four distinct locations. Given the total for a gene and eight guide genes, predict how that total splits among the four cells.</p>
         <div class="select-line"><label>Target gene <select id="gene"><option>Gad2</option><option>Aldoc</option><option>Plp1</option><option>Tbr1</option></select></label><span id="case-note"></span></div>
@@ -379,12 +480,12 @@
         <div class="legend" id="cell-key"></div>
         <div class="figure-note"><p>Relative to splitting every total evenly, squared error fell by <b>49.02%</b> with the model and <b>54.36%</b> with supervised ridge regression, averaged over four genes.</p><a class="inline" href="#t21">Details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Cells are numbered in randomized order within each bin. The panels show fractions. The score uses counts. Data from <a href="https://doi.org/10.1038/s41592-018-0175-z">Codeluppi et al., Nature Methods</a>.</div>
-      </article>
+      </div>
     </div>
   </section>
   <section class="part band" id="figures" aria-labelledby="plates-title">
   <div class="wrap">
-    <div class="kicker">04 &nbsp; / &nbsp; Paper figures</div>
+    <div class="kicker">05 &nbsp; / &nbsp; Paper figures</div>
     <h2 id="plates-title">From whole brains <em>to single molecules.</em></h2>
     <div class="plate-picker" role="group" aria-label="Choose a figure">
       <button type="button" data-plate="1e" aria-pressed="true" aria-controls="panel-1e">
@@ -478,7 +579,7 @@
   </div>
 </section>
   <section class="wrap part" id="workflow" aria-labelledby="wf-heading">
-  <div class="kicker">05 &nbsp; / &nbsp; Workflow</div>
+  <div class="kicker">06 &nbsp; / &nbsp; Workflow</div>
   <div class="wf-header">
     <h2 id="wf-heading">From measurements <em>to scores.</em></h2>
     <p>A multimodal language model read maps, tables or both. We withheld the answers, then scored the model and a comparison method on the same cases.</p>
@@ -508,7 +609,7 @@
   <details id="approach">
     <summary>Model setup and section-level scores for T14</summary>
     <div class="method">
-        <div class="intro-method"><p>We turned measurements into maps, point clouds or compact tables. A general-purpose model read the inputs and returned a structured answer.</p><p>Code handled sampling, rendering and scoring. We used Codex sessions labeled <b>gpt-6.3-astra</b> without task-specific fine-tuning. Comparisons include fixed rules, trained methods and alternative inputs.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
+        <div class="intro-method"><p>We turned measurements into maps, point clouds or compact tables. A general-purpose model read the inputs and returned a structured answer.</p><p>Code handled sampling, rendering and scoring. During prediction, the model could process the supplied material but could not search the web, open the source datasets or run specialist bioinformatics software.</p><p>We used Codex without task-specific fine-tuning. Later sessions recorded GPT-6.3 Astra. The earliest records did not consistently identify a model version. Comparisons include fixed rules, trained methods and alternative inputs.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
         <figure class="gain">
           <figcaption><span class="smallhead">T14 &nbsp; / &nbsp; Cortical layer calls</span><strong>What a spatial map adds</strong></figcaption>
           <div class="slope-title"><span>Same table</span><span>Table + map</span></div>
@@ -519,29 +620,30 @@
   </details>
 </section>
   <section id="results" class="wrap part">
-    <div class="kicker">06 &nbsp; / &nbsp; Evidence</div>
-    <div class="rowhead"><h2>Scores and comparisons.</h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div></div>
+    <div class="kicker">07 &nbsp; / &nbsp; Evidence</div>
+    <div class="rowhead"><h2>Scores for the <em>original 23 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results.csv" download>Download CSV <svg><use href="#ext"/></svg></a></div></div>
+    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results.csv">download the 23 benchmark scores</a>.</p></noscript>
     <div id="score-list" hidden>
     <p class="lead">Read each row on its own scale. The arrow shows which way is better. Open a task for its input, comparison, scores to eight places and limits.</p>
     <div class="filters">
-      <div id="groups" aria-label="Filter tasks"></div>
+      <div id="groups" role="group" aria-label="Filter tasks"></div>
       <label class="searchbox"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search tasks" placeholder="Find a task"></label>
     </div>
     <div id="shown" role="status"></div>
     <div class="table-head" aria-hidden="true"><span>Task</span><span>Metric</span><span>Model</span><span>Comparison</span><span>Compared with</span><span></span></div>
     <div id="table"></div>
-    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results.csv">download all results</a>.</p></noscript>
+
     <p class="footnote">One selected comparison per task. Some rows compare two input formats. A shared dataset, repeated prompt or nearby location does not add an independent biological sample.</p>
     </div>
   </section>
   <section id="reproduce" class="band part">
     <div class="wrap">
-      <div class="kicker">07 &nbsp; / &nbsp; Reproduce</div>
-      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute the published scores offline from the released contributions. Try a synthetic case or add a new spatial or virtual-cell task.</p>
+      <div class="kicker">08 &nbsp; / &nbsp; Reproduce</div>
+      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute the 23 benchmark scores offline from the released data. Try a synthetic case or add a new spatial or virtual-cell task.</p>
         <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
       </div>
       <div class="codebox"><div class="codebar"><span>Terminal &nbsp; / &nbsp; Python 3.11+</span><button data-copy="command" aria-label="Copy commands"><svg><use href="#copy"/></svg> Copy</button></div>
-        <pre><code id="command">git clone https://github.com/Code2Bioinformatics/LLM2Bio.git
+        <pre tabindex="0"><code id="command">git clone https://github.com/<wbr>Code2Bioinformatics/<wbr>LLM2Bio.git
 cd LLM2Bio
 python -m pip install -e .
 llm2bio verify
@@ -551,17 +653,18 @@ llm2bio demo t14</code></pre>
     </div>
   </section>
   <section id="cite" class="wrap part twocol">
-    <div><div class="kicker">08 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>Read the manuscript <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a>. Please cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
+    <div><div class="kicker">09 &nbsp; / &nbsp; Citation</div><h2>Cite the project.</h2><p>The original 23 tasks appear in <a href="manuscript.pdf" download="LLM2Bio-paper.pdf"><em>A general-purpose language model reads cells and maps tissues</em> (PDF)</a>. Please cite the datasets and methods your analysis uses.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">Sources and attribution <svg><use href="#ext"/></svg></a></div>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
-      <pre><code id="bibtex">@software{llm2bio,
+      <pre tabindex="0"><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},
   title   = {{LLM2Bio}: Multimodal evaluation for
              spatial and single-cell biology},
   version = {0.1.0},
-  url     = {https://github.com/Code2Bioinformatics/LLM2Bio}
+  url     = {https://github.com/<wbr>Code2Bioinformatics/<wbr>LLM2Bio}
 }</code></pre></div>
   </section>
   <section id="credits" class="wrap" aria-label="Image credits">
+    <p class="credit">The nine follow-up illustrations include cropped and rearranged tonsil images from <a href="https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard">10x Genomics</a> and cropped, resized and pseudocolored microscopy from <a href="https://doi.org/10.5281/zenodo.14774038">Leger et al.</a>, adapted for a dark background (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     <p class="credit">Mouse brain section maps and stacks cropped, reordered and colored using data from the <a href="https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html">Allen Brain Cell Atlas</a>, Zhang et al. (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Reconstruction derived from the Allen Institute for Brain Science <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 CCFv3 annotation</a>. Section gaps are schematic.</p>
     <p class="credit">Breast tissue labels adapted from <a href="https://doi.org/10.5281/zenodo.18917100">van der Leij and Swarbrick</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Cortical maps use <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and layer annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Additional credits are in the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md">dataset guide</a>.</p>
   </section>

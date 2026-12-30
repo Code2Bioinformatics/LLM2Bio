@@ -2,7 +2,9 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const data = window.L2B_RESULTS;
+  const benchmarks = window.L2B_RESULTS;
+  const followups = window.L2B_FOLLOWUPS;
+  const data = [...benchmarks, ...followups];
   const base = "assets/gallery/";
   const make = (tag, text, className) => {
     const el = document.createElement(tag);
@@ -10,10 +12,19 @@
     if (className) el.className = className;
     return el;
   };
+  // Gallery topics follow the 33-task poster. The 23 original comparisons
+  // retain their benchmark families in the independently versioned score table.
   const families = {
-    "Time":"#6eefdb", "Space":"#80cfff", "Multimodal":"#ffb480",
-    "Cell identity":"#ff99ba", "Gene selection":"#c6a1ff", "Reconstruction":"#ffdc82"
+    "Space and time":["#76d2ff","t01","t15","t18","t19","t20"],
+    "Cell states and fates":["#86eddb","t02","t06","t07","t09","t10","t29","t32","t33"],
+    "Tissue structure":["#bfacff","t03","t04","t08","t14","t16","t21","t23"],
+    "Gene expression":["#ffb691","t05","t11","t12","t13","t17","t22"],
+    "Linked assays":["#f5aaca","t24","t25","t26","t27","t28","t30"]
   };
+  const topics = new Map();
+  for (const [topic, [, ...ids]] of Object.entries(families)) {
+    for (const id of ids) topics.set(id, topic);
+  }
   const plates = [
     ["Section time ordering","ARTISTA · Axolotl forebrain",
       "Three measured sections from days 2, 10 and 20 appear from top to bottom. Each point marks a cell. Warm, blue and green light encode neighborhood expression of injury, progenitor and neuronal marker groups. This illustration uses three marker groups for display. The ordering test used seven modules.",
@@ -85,75 +96,96 @@
       "Every circle is one of 120 mixtures of real cell profiles. The outer ring records known source proportions and the inner disk shows the model estimate. Mismatched arcs reveal allocation errors.",
       "These pools were constructed from four purified libraries. The source of a cell and its type are linked in this design."]
   ];
+  plates.push(...followups.map(row => row.plate));
   if (plates.length !== data.length) throw new Error("Missing illustration");
-  const highlight = [4,13,21,7,14,20].map(i => i - 1);
+  const highlight = ["t04","t13","t21","t07","t14","t20","t25","t30"];
   const order = data.map((r,i) => i);
-  const filters = ["Highlights","All 23","Space","Time","Cell identity","Gene selection","Multimodal","Reconstruction"];
+  const filters = ["All 33","Highlights","Follow-ups","Space and time","Cell states and fates","Tissue structure","Gene expression","Linked assays"];
+  const [all, featured, recent] = filters;
+  let active = order;
   const overlay = $("viewer"), board = $("board");
   const pool = data.map((row,i) => {
     const card = make("button", "", "plate-card");
     const art = make("div","","plate-art");
     const code = row.id.toUpperCase();
     const pic = make("img");
-    pic.loading = highlight.includes(i) ? "eager" : "lazy";
+    pic.loading = "lazy";
+    card.dataset.task = row.id;
     pic.decoding = "async"; pic.width = 1440; pic.height = 960;
     pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.id + ".webp";
     const lens = make("span", "↗", "pop");
     art.append(pic,lens);
     const bottom = make("div","","card-name");
     bottom.append(make("span",code,"plate-id"),make("strong",plates[i][0]));
-    card.style.setProperty("--cat",families[row.family]);
+    card.style.setProperty("--cat",families[topics.get(row.id)][0]);
     card.setAttribute("aria-label","Open " + code + ", " + plates[i][0]);
     card.append(art,bottom);
     card.onclick = () => openPlate(i);
     return card;
   });
   function choose(name, focus = false) {
-    const active = name === "Highlights" ? highlight : name === "All 23" ? order :
-      order.filter(i=> data[i].family === name);
-    for (const btn of $("lens").children) btn.setAttribute("aria-pressed",btn.textContent === name);
+    active = name === all ? order : order.filter(i => name === featured ? highlight.includes(data[i].id)
+      : name === recent ? i >= benchmarks.length : topics.get(data[i].id) === name);
+    for (const btn of $("lens").children) btn.setAttribute("aria-pressed",btn.dataset.filter === name);
     $("plates").replaceChildren(...active.map(i => pool[i]));
+    const internal = name === all || name === recent;
+    $("internal-validation").hidden = !internal;
+    $("gallery-count").textContent = active.length + " illustrations" + (internal ? " and one internal validation" : "");
     for (const i of active) {
       const pic = pool[i].querySelector("img");
       if (!pic.getAttribute("src")) pic.src = pic.dataset.file;
     }
-    $("show-all").firstChild.textContent = name === "All 23" ? "Back to highlights " : "View all 23 tasks ";
-    $("show-all").onclick = () => choose(name === "All 23" ? "Highlights" : "All 23", true);
-    if (focus) $("gallery").scrollIntoView();
+    $("show-all").firstChild.textContent = name === all ? "View highlights " : "View all 33 tasks ";
+    $("show-all").onclick = () => choose(name === all ? featured : all, true);
+    if (focus) {
+      $("gallery").scrollIntoView();
+      $("lens").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    }
   }
   for (const filter of filters) {
     const button=make("button",filter);
+    button.dataset.filter=filter;
     button.onclick=() => choose(filter);
     $("lens").append(button);
   }
-  choose("Highlights");
+  choose(all);
   let current = 0;
   function openPlate(i) {
-    current = (i + data.length) % data.length;
+    current = i;
     const row=data[current], [name,src,caption,note]=plates[current];
+    const extra = i >= benchmarks.length;
+    const position = active.indexOf(i);
+    overlay.dataset.code = row.id;
+    overlay.dataset.count = active.length;
     $("folio").textContent=row.id.toUpperCase()+"   /   "+src;
     $("view-name").textContent=name;
-    $("view-caption").textContent=caption;
-    $("view-result").textContent=note;
+    $("view-caption").textContent=extra ? note : caption;
+    $("view-result").textContent=extra ? caption : note;
     $("view-data").href=row.source;
     $("view-img").src=base+row.id+".webp";
     $("view-img").alt=caption;
-    $("view-study").href="#"+row.id;
+    $("view-study").hidden=extra;
+    if (extra) $("view-study").removeAttribute("href");
+    else $("view-study").href="#"+row.id;
     $("view-study").onclick=()=>{ overlay.close(); reveal(); };
-    $("current-view").textContent=String(current+1).padStart(2,"0")+"  /  23";
+    $("current-view").textContent=String(position+1).padStart(2,"0")+"  /  "+active.length;
     if (!overlay.open) overlay.showModal();
   }
+  function stepPlate(delta) {
+    const n=active.length;
+    openPlate(active[(active.indexOf(current)+delta+n)%n]);
+  }
   $("view-close").onclick=()=>overlay.close();
-  $("view-prev").onclick=()=>openPlate(current-1);
-  $("view-next").onclick=()=>openPlate(current+1);
+  $("view-prev").onclick=()=>stepPlate(-1);
+  $("view-next").onclick=()=>stepPlate(1);
   overlay.onkeydown=e=>{
     if (e.key==="ArrowLeft" || e.key==="ArrowRight") {
-      e.preventDefault();openPlate(current+(e.key==="ArrowLeft"?-1:1));
+      e.preventDefault();stepPlate(e.key==="ArrowLeft"?-1:1);
     }
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-23-tasks.png";board.showModal();
+      $("poster-pic").src="assets/LLM2Bio-33-tasks.png";board.showModal();
     }
   }
   $("open-board").onclick=showBoard;
@@ -243,13 +275,20 @@
   };
   function linkTarget(){
     const h=location.hash.toLowerCase();
-    if (/^#t\d\d$/.test(h)) reveal();
-    if(h==="#all-tasks") choose("All 23",true);
+    if (benchmarks.some(row => "#"+row.id === h)) reveal();
+    const index=data.findIndex(row => "#"+row.id === h);
+    if(index>=benchmarks.length) {
+      if (!active.includes(index)) choose(all);
+      pool[index].scrollIntoView({block:"center",behavior:"instant"});
+      openPlate(index);
+    }
+    if(h==="#all-tasks") choose(all,true);
+    if(h==="#follow-ups") choose(recent,true);
     if(h==="#board") showBoard();
   }
   document.addEventListener("click",e=>{
     const link=e.target.closest('a[href^="#"]');
-    if(link && /^#t\d\d$/i.test(link.hash)) reveal();
+    if(link && benchmarks.some(row => "#"+row.id === link.hash.toLowerCase())) reveal();
   });
   window.addEventListener("hashchange",linkTarget);
   linkTarget();

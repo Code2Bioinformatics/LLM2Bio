@@ -6,6 +6,44 @@
   const image = frame.querySelector("img");
   const levels = [1, 1.5, 2, 3, 4, 6, 8];
   let level = 0, ratio = 1, drag = null;
+  // The overview reuses the open image, including in the single-file edition.
+  const overview = document.createElement("div");
+  overview.id = "plate-overview";
+  overview.hidden = true;
+  overview.innerHTML = '<button type="button" id="plate-map" aria-label="Center the enlarged view. Use the arrow keys to pan." aria-controls="plate-scroll"><img alt="" draggable="false"><i></i></button><span>Drag the figure or select an area above.</span>';
+  dialog.append(overview);
+  const map = byId("plate-map"), windowBox = map.querySelector("i");
+  function updateMap() {
+    if (overview.hidden) return;
+    const {scrollLeft,scrollTop,clientWidth,clientHeight,scrollWidth,scrollHeight} = frame;
+    windowBox.style.left = 100 * scrollLeft / scrollWidth + "%";
+    windowBox.style.top = 100 * scrollTop / scrollHeight + "%";
+    windowBox.style.width = 100 * clientWidth / scrollWidth + "%";
+    windowBox.style.height = 100 * clientHeight / scrollHeight + "%";
+  }
+  frame.addEventListener("scroll", updateMap, {passive:true});
+  function moveTo(u,v) {
+    frame.scrollLeft = u * frame.scrollWidth - frame.clientWidth / 2;
+    frame.scrollTop = v * frame.scrollHeight - frame.clientHeight / 2;
+    updateMap();
+  }
+  function inspect(event) {
+    const area = map.getBoundingClientRect();
+    moveTo((event.clientX - area.left) / area.width, (event.clientY - area.top) / area.height);
+  }
+  map.onpointerdown = event => {
+    if (event.button || !event.isPrimary) return;
+    map.setPointerCapture(event.pointerId);
+    inspect(event);
+  };
+  map.onpointermove = event => { if (map.hasPointerCapture(event.pointerId)) inspect(event); };
+  map.onclick = event => { if (!event.detail) moveTo(.5,.5); };
+  map.onkeydown = event => {
+    const step = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    frame.scrollBy(step[0] * frame.clientWidth / 4,step[1] * frame.clientHeight / 4);
+  };
   function select(button) {
     for (const entry of buttons) {
       const current = entry === button;
@@ -18,7 +56,9 @@
     const u = bounds.width ? (area.left + x - bounds.left) / bounds.width : .5;
     const v = bounds.height ? (area.top + y - bounds.top) / bounds.height : .5;
     level = Math.max(0, Math.min(next, levels.length - 1));
-    const fit = Math.min(frame.offsetWidth, frame.offsetHeight * ratio);
+    overview.hidden = level === 0;
+    // Keep the same fit size when the overview takes a row from the viewport.
+    const fit = Math.min(frame.offsetWidth, (frame.offsetHeight + overview.offsetHeight) * ratio);
     const width = Math.floor(fit * levels[level]);
     image.style.width = width + "px";
     image.style.height = Math.floor(width / ratio) + "px";
@@ -28,6 +68,7 @@
     byId("plate-fit").textContent = level ? Math.round(levels[level] * 100) + "%" : "Fit";
     byId("plate-out").disabled = !level;
     byId("plate-in").disabled = level === levels.length - 1;
+    updateMap();
   }
   for (const [i, button] of buttons.entries()) {
     button.onclick = () => select(button);
@@ -44,10 +85,15 @@
       const source = panel.querySelector("img");
       byId("plate-name").textContent = button.querySelector("small").textContent;
       ratio = Number(source.getAttribute("width")) / Number(source.getAttribute("height"));
+      dialog.style.setProperty("--plate-ratio",ratio);
       image.alt = source.alt;
       image.src = source.src;
+      map.querySelector("img").src = source.src;
       dialog.showModal();
-      resize(0);
+      // Wide figures open on the central panel on phones. Fit restores the
+      // entire plate and the overview keeps the surrounding panels visible.
+      resize(innerWidth <= 600 ? (ratio > 3 ? 3 : 2) : 0);
+      moveTo(.5,.5);
     };
   }
   byId("plate-in").onclick = () => resize(level + 1);

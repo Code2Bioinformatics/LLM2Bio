@@ -127,25 +127,75 @@ class GalleryTests(unittest.TestCase):
     def test_illustrations_and_captions_follow_catalog_order(self):
         script = SITE / "gallery.js"
         plates = js_data(script, "plates")
-        families = {r["family"] for r in self.rows}
-        self.assertEqual(set(js_data(script, "families")), families)
-        self.assertTrue(families.issubset(js_data(script, "filters")))
-        self.assertCountEqual([p.stem for p in GALLERY.glob("t[0-9][0-9].webp")], self.tasks)
+        additional = js_data(SITE / "followups.js", "L2B_FOLLOWUPS")
+        self.assertEqual([row["id"] for row in additional],
+                         [f"t{i}" for i in range(24, 34) if i != 31])
+        ids = [*self.tasks, *(row["id"] for row in additional)]
+        self.assertCountEqual([p.stem for p in GALLERY.glob("t[0-9][0-9].webp")], ids)
         images = set()
-        for row, plate in zip(self.rows, plates, strict=True):
+        rows = [*self.rows, *additional]
+        for row, plate in zip(rows, plates + [a["plate"] for a in additional], strict=True):
             with self.subTest(task=row["id"]):
                 title, source, caption, note = plate
+                self.assertTrue(title.strip() and source.strip())
                 self.assertTrue(caption.strip() and note.strip())
-                # Short gallery titles may differ from the full titles. The dataset
-                # is a second check because the gallery joins these lists by index.
-                dataset = row["sample"].split(",")[0]
-                self.assertTrue(terms(dataset) & terms(source), source)
-                self.assertTrue(terms(title) & terms(row["title"]), title)
+                if row["id"] in self.tasks:
+                    # Gallery titles may be shorter than the benchmark titles.
+                    dataset = row["sample"].split(",")[0]
+                    self.assertTrue(terms(dataset) & terms(source), source)
+                    self.assertTrue(terms(title) & terms(row["title"]), title)
+                else:
+                    self.assertTrue(row["source"].startswith("https://"))
+                    self.assertNotIn("model", row)
+                    self.assertTrue(note.endswith("?"))
                 image = (GALLERY / f"{row['id']}.webp").read_bytes()
                 self.assertEqual(image[:4] + image[8:12], b"RIFFWEBP")
                 self.assertEqual(int.from_bytes(image[4:8], "little") + 8, len(image))
                 images.add(sha256(image).digest())
-        self.assertEqual(len(images), len(self.rows), "Two tasks share the same illustration")
+        self.assertEqual(len(images), len(ids), "Two tasks share the same illustration")
+
+    def test_public_index_and_filters_agree_with_the_task_board(self):
+        with (SITE / "task-index.csv").open(encoding="utf-8", newline="") as stream:
+            tasks = list(csv.DictReader(stream))
+        self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in range(1, 34)])
+        self.assertEqual([r["task"].lower() for r in tasks if r["availability"] == "Illustration and benchmark"],
+                         list(self.tasks))
+        self.assertEqual(tasks[30], {"task": "T31", "title": "Internal validation",
+                         "topic": "", "question": "", "availability": "Internal validation", "link": ""})
+        script = SITE / "gallery.js"
+        families = js_data(script, "families")
+        filters = js_data(script, "filters")
+        self.assertEqual(filters[:3], ["All 33", "Highlights", "Follow-ups"])
+        self.assertEqual(filters[3:], list(families))
+        self.assertEqual([len(group)-1 for group in families.values()], [5, 8, 7, 6, 6])
+        self.assertCountEqual([code for _, *codes in families.values() for code in codes],
+                              [r["task"].lower() for r in tasks if r["task"] != "T31"])
+        for item in tasks:
+            if item["task"] == "T31":
+                continue
+            code = item["task"].lower()
+            self.assertIn(code, families[item["topic"]][1:])
+            self.assertTrue(item["link"].endswith("#" + code))
+            self.assertTrue(item["question"].endswith("?"))
+        for name in ("LLM2Bio-33-tasks.png", "LLM2Bio-method.png"):
+            with (SITE / "assets" / name).open("rb") as stream:
+                header = stream.read(24)
+            self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual([int.from_bytes(header[start:start+4], "big") for start in (16, 20)], [3840, 2160])
+
+    def test_method_diagram_uses_the_recorded_t14_examples(self):
+        spots = js_data(SITE / "method.js", "spots")
+        self.assertEqual(len(spots), 14)
+        self.assertEqual(sum(answer != key for x, y, answer, key in spots), 1)
+        self.assertEqual(spots[8], [310, 955, "L6", "WM"])
+        for x, y, answer, key in spots:
+            self.assertTrue(0 <= x <= 1000 and 0 <= y <= 1000)
+            self.assertTrue({answer, key} <= {"L1", "L2", "L3", "L4", "L5", "L6", "WM"})
+        workflow = read(SITE / "workflow.js").split("/*wf-data*/",1)[1].split("/*wf-end*/",1)[0]
+        t14 = json.loads(workflow)["t14"]
+        self.assertEqual([spot[:2] for spot in spots[:5]], [r[:2] for r in t14["table"]])
+        self.assertEqual([spot[2] for spot in spots[:5]], t14["output"][0])
+        self.assertEqual([spot[3] for spot in spots[:5]], t14["output"][2])
 
     def check_map(self, actual, original, tolerance=5.01e-9):
         """Allow rounding to eight decimal places when exporting the gallery."""

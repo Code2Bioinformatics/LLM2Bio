@@ -8,7 +8,7 @@
   const figure = byId("view-figure"), title = byId("view-name");
   const close = byId("view-close"), next = byId("view-next"), prev = byId("view-prev");
   const count = byId("current-view"), controls = dialog.querySelector(".view-controls");
-  const total = window.L2B_RESULTS.length;
+  let total = 0;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const dwell = 6000;
   const icons = {
@@ -29,6 +29,7 @@
     el.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24">'+icons[icon]+'</svg><span>'+text+'</span>';
   }
   const save = element("a","view-save","plate-action");
+  save.setAttribute("aria-label","Download figure");
   label(save,"save","Download");
   close.autofocus = true;
   close.before(save);
@@ -38,8 +39,7 @@
   const zoom = element("button","view-zoom","plate-action");
   const meter = element("div",null,"plate-progress");
   meter.setAttribute("aria-hidden","true");
-  const ticks = Array.from({length:total},()=>element("i"));
-  meter.append(...ticks);
+  let ticks = [];
   controls.append(meter,play,nav,zoom);
   const pane = element("button","view-pane");
   image.before(pane); pane.append(image);
@@ -65,7 +65,7 @@
     visited = 1;
     clearTimer();
     label(play,enabled?"pause":"play",enabled?"Pause tour":"Play tour");
-    play.title = enabled ? "Pause on this illustration" : "Show all "+total+" tasks, starting here";
+    play.title = enabled ? "Pause on this illustration" : "Show all "+total+" figures in this collection";
     if (playing) {
       reset();
       figure.scrollTop=0;
@@ -221,7 +221,13 @@
     pane.classList.add("changing");
     reset();
     number=Number.parseInt(count.textContent,10);
-    const code=window.L2B_RESULTS[number-1].id.toUpperCase();
+    const code=dialog.dataset.code.toUpperCase();
+    if (total !== Number(dialog.dataset.count)) {
+      total = Number(dialog.dataset.count);
+      ticks = Array.from({length:total},()=>element("i"));
+      meter.replaceChildren(...ticks);
+      play.title="Show all "+total+" figures in this collection";
+    }
     for(const [i,tick] of ticks.entries()) {
       tick.classList.toggle("past",i<number-1);
       tick.classList.toggle("here",i===number-1);
@@ -231,7 +237,7 @@
     save.href=image.src;
     save.setAttribute("aria-disabled","true");
     save.download="LLM2Bio-"+code+".webp";
-    const description=title.textContent+", task "+number+" of "+total;
+    const description=code+", "+title.textContent+", figure "+number+" of "+total;
     if(!automatic)status.textContent=description;
     const ready=()=>{
       if(token!==generation || !dialog.open || image.src!==source) return;

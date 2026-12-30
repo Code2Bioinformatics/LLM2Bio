@@ -197,6 +197,10 @@
   function mode(value){
     field=value;pick=null;state=null;cancelAnimationFrame(queued);
     const detail=field!=="whole";
+    const guide=$("motion-guide") || document.querySelector("#motion .motion-copy");
+    if(guide)guide.textContent=detail
+      ? "Follow the highlighted region of the axolotl forebrain. Select a cell in the enlarged view to inspect its path."
+      : "Move the lens over the section or tap to pin it. Switch between cell types, density and marker signals.";
     $("path-region").textContent=field==="rim"?"Outer rim":"Medial wall";
     for(const b of document.querySelectorAll("[data-field]"))b.setAttribute("aria-pressed",b.dataset.field===value);
     document.querySelectorAll(".field-download").forEach(a=>a.hidden=detail);
