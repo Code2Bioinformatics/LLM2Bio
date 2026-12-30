@@ -28,3 +28,10 @@ about other spots. This limits conclusions about image format alone.
 
 See [Maynard et al.](https://doi.org/10.1038/s41593-020-00787-0),
 [spatialLIBD](https://research.libd.org/spatialLIBD/) and the [study methods](../../reports/METHODS.md).
+
+## Follow-up with a new sample
+
+The [five-input comparison](context/) uses a new draw from the same study.
+Its [figures](../../docs/t14-context/figures.pdf) show three passes over 192 spots,
+including the shuffled-map control and both grid formats. The scores above
+and the archived predictions remain specific to the original experiment.

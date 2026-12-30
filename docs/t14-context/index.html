@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T14 follow-up | What does a section map add? · LLM2Bio</title>
+  <meta name="description" content="Compare five ways to present cortical layer data. Inspect 192 spots, eight sections and three readings of each input in a separate T14 resample.">
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="context.css">
+  <script>try { if (localStorage.getItem('l2b-theme') === 'light') document.documentElement.dataset.theme = 'light' } catch {}</script>
+  <script defer src="context.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="../"><img src="../assets/mark.svg" width="34" height="34" alt="">LLM2Bio</a>
+  <nav aria-label="On this page">
+    <a href="#scores">Inputs</a><a href="#compare">Compare</a><a href="#spots">Spots</a><a href="#methods">Methods</a>
+  </nav>
+  <button type="button" class="ic" id="theme" aria-label="Switch colour theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+  </button>
+</header>
+<main id="main">
+  <section class="wrap opening">
+    <div>
+      <div class="eyebrow"><span class="signal"></span>T14 follow-up &nbsp; / &nbsp; Human cortex</div>
+      <h1>What does a <br><em>section map</em> add?</h1>
+      <p>With the same local table, an aligned map helped the model place <b>15 more spots</b> in the correct cortical layer per pass, on average. Seven of eight sections improved.</p>
+      <div class="actions">
+        <a href="#compare" class="btn accent">Explore all six comparisons ↓</a>
+        <a href="figures.pdf" class="btn" download="T14-context.pdf">Five figures <small>PDF</small></a>
+      </div>
+    </div>
+    <figure class="specimen card">
+      <div class="between">
+        <span class="tag">R1 &nbsp; / &nbsp; Module M1</span>
+        <div class="switch" role="group" aria-label="Input example">
+          <button type="button" data-example="maps" aria-pressed="true">Maps</button>
+          <button type="button" data-example="grids" aria-pressed="false">Grids</button>
+        </div>
+      </div>
+      <div id="maps">
+        <div class="twins">
+          <div><img src="m1-i.png" alt="Aligned expression map with a dark band across the lower half."><b>I · Aligned</b></div>
+          <div><img src="m1-j.png" alt="The same tissue shape with expression vectors shuffled across locations."><b>J · Shuffled</b></div>
+        </div>
+        <p>One channel from the actual inputs. The shuffle moved ten values together at each location, keeping the tissue outline fixed.</p>
+      </div>
+      <div id="grids" hidden>
+        <div class="twins">
+          <div><div class="grid-view" tabindex="0" role="group" aria-label="Inspect a grid cell with the arrow keys">
+            <img src="m1-b.png" alt="A 16 by 16 image of M1 with each occupied cell numbered.">
+          </div><b>B · Grid image</b></div>
+          <div><div class="grid-view"><div id="digits" aria-label="The same grid in plain text"></div></div><b>D · Grid digits</b></div>
+        </div>
+        <p id="cell-info" role="status"></p>
+        <p>The grid image and text carry the same integers. White cells and dots mark empty bins. The image also included a separate target panel.</p>
+      </div>
+      <figcaption class="between"><span>Low <i class="swatch"></i> High</span><span>1 of 10 features</span></figcaption>
+    </figure>
+  </section>
+  <div class="wrap facts">
+    <div><b>192</b> distinct spots</div><div><b>8</b> sections · 2 donors</div>
+    <div><b>3</b> passes per input</div><div><b>240 / 240</b> valid page answers</div>
+  </div>
+  <noscript><div class="wrap warning">Enable JavaScript to filter results, or <a href="figures.pdf">read all five figures</a>.</div></noscript>
+  <p class="wrap warning" id="load-status" role="status" hidden></p>
+  <section class="wrap block" id="scores">
+    <div class="kicker">01 &nbsp; / &nbsp; The full resample</div>
+    <h2>Five ways to read <em>the same spots.</em></h2>
+    <p class="intro-text">The table already gave coordinates, local and neighbouring expression, and smoothed marker scores. Each condition used it. A, I and J used identical wording.</p>
+    <div class="card scorecard">
+      <div id="all-scores"></div>
+      <p class="caption">Macro F1 weights sections and passes equally. <span class="chart-note">The line spans the three observed pass scores. The diamond marks their mean.</span> Agreement compares predicted labels across all three pairs of readings per spot.</p>
+    </div>
+    <div class="insights">
+      <div>
+        <h3>The shuffled map scored below the table.</h3>
+        <p>The aligned map beat the table by <b>0.0797</b> in macro F1. Its larger lead over the shuffled map (<b>0.1138</b>) includes the shuffle’s own drop of <b>0.0341</b> below the table.</p>
+      </div>
+      <div>
+        <h3>The grid comparison changed direction.</h3>
+        <p>Grid digits led by <b>0.0093</b> overall. They scored higher in two passes and in donor 1. The image led in the third pass and in donor 2. Neither format won consistently.</p>
+      </div>
+    </div>
+  </section>
+  <div class="analysis band">
+    <section class="wrap start" id="compare">
+      <div class="kicker">02 &nbsp; / &nbsp; Paired comparisons</div>
+      <h2>Where did the scores <em>change?</em></h2>
+      <p class="intro-text">Choose a comparison. The first input is measured against the second. The six summaries below always show the complete resample.</p>
+      <div id="comparisons" role="group" aria-label="All comparisons"></div>
+    </section>
+    <div class="controls">
+      <div class="wrap">
+        <label>Comparison<select id="pair"></select></label>
+        <label>Sample<select id="scope"></select></label>
+        <label>Reading<select id="pass"><option value="all">All passes</option><option value="1">Pass 1</option><option value="2">Pass 2</option><option value="3">Pass 3</option></select></label>
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div id="outcome" aria-live="polite" aria-atomic="true"></div>
+      <div class="duo">
+        <div class="card">
+          <h3>Section differences</h3>
+          <p class="caption">Select a row to change the sample. All eight sections stay visible for the selected reading.</p>
+          <div id="sections" role="group" aria-label="Section differences in macro F1"></div>
+          <p class="caption" id="omit"></p>
+        </div>
+        <div class="card">
+          <h3>Changes in correctness</h3>
+          <p class="caption" id="counts-caption"></p>
+          <div id="changes"></div>
+          <div class="divider"></div>
+          <h3>Three readings</h3>
+          <p class="caption">All passes for the selected sample. Passes repeat the same spots.</p>
+          <div id="readings"></div>
+        </div>
+      </div>
+      <div class="aside-note">
+        <span><b>One reversal to inspect.</b> In R6, the aligned map trailed the table by 0.0401 on average despite a gain in pass 2.</span>
+        <button type="button" id="exception">Show R6 · I − A ↗</button>
+      </div>
+      <section id="layers" class="subblock">
+        <div class="kicker">03 &nbsp; / &nbsp; Exploratory breakdown</div>
+        <h2>Which layers account for <em>the difference?</em></h2>
+        <p class="intro-text">Across all readings, L4 and L5 contributed 29 of the 45 net gains with the aligned map over the table. These layers also started with more errors. The table below follows your selection.</p>
+        <div class="card">
+          <div id="by-layer"></div>
+          <p class="caption">The last two rows regroup the same spots. A boundary spot has at least one of its six nearest neighbours in another layer. D2 has a combined L2/3 annotation. WM denotes white matter.</p>
+        </div>
+      </section>
+      <section class="subblock" id="spots">
+        <div class="kicker">04 &nbsp; / &nbsp; Exploratory spot analysis</div>
+        <h2>Follow a <em>single spot.</em></h2>
+        <p class="intro-text">Each symbol represents one spot. Shape shows the change in its number of correct readings. A tie can hide different errors. Select a symbol or choose its code to see all 15 predictions.</p>
+        <div id="spot-filter" role="group" aria-label="Filter by change in correct readings"></div>
+        <div class="atlas">
+          <div>
+            <div id="maps-grid"></div>
+            <p class="caption">Pale silhouettes show tissue coverage. Coordinates are rounded to 1% of section width and height. Nearby symbols can overlap.</p>
+          </div>
+          <div class="card inspector">
+            <label>Spot<select id="spot"></select></label>
+            <div id="detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <section id="methods" class="wrap block">
+    <div class="kicker">05 &nbsp; / &nbsp; Scope and downloads</div>
+    <h2>How to read <em>the evidence.</em></h2>
+    <div class="insights">
+      <div>
+        <h3>A new draw from the same study</h3>
+        <p>Four targets per available class were sampled in each human DLPFC section. The 192 spots may overlap the original T14 set. The earlier study used Chinese prompts. Its <a class="example-link" href="../#input-t14">public English example</a> covers 14 spots. The full historical draw cannot be matched spot by spot. Its scores of 0.6739 and 0.8043 remain separate.</p>
+        <p>The client reported <code>gpt-6.3-astra</code> with persistent effort. The serving weights and historical snapshot could not be verified. Three technical readings of two donors cannot establish transfer to new donors.</p>
+      </div>
+      <div>
+        <h3>What the controls leave open</h3>
+        <p>One fixed shuffle per section breaks both spatial organisation and agreement between the map and the table. The contribution of distant locations remains unresolved.</p>
+        <p>B and D matched in all 40,960 source cells across 16 pages. Both included grid instructions. Position cues, token counts and the effective image resolution could still differ. The data do not establish format equivalence.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn accent" href="figures.pdf" download="T14-context.pdf">Five figures <small>PDF</small></a>
+      <a class="btn" href="spots.csv" download="T14-spots.csv">Paired predictions <small>CSV</small></a>
+      <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/layers/context">Study notes and code ↗</a>
+    </div>
+    <p class="caption attribution">Measurements from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a>. Reference layers adapted from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou, ADEPT</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Labels were abbreviated and sampled, and display coordinates were normalized and rounded. The reference data and predictions are for scoring only.</p>
+  </section>
+</main>
+<footer><div class="wrap"><a class="brand" href="../">LLM2Bio</a><span>T14 · Spatial context</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
