@@ -99,3 +99,10 @@
   .plate-panel:not([hidden]){animation:plate-appear .32s ease-out}
   @keyframes plate-appear{from{opacity:.45}to{opacity:1}}
 }
+
+#panel-4g .plate-zoom{background:#081d2d}
+@container (min-width:891px){
+  #panel-4f,#panel-3g{grid-template-columns:1.12fr 1fr}
+  #panel-4f .plate-zoom img,#panel-3g .plate-zoom img{max-height:510px;object-fit:contain}
+}
+.plate-jumps a:only-child,.plate-jumps a[href^="#input-"]{color:var(--mint)}

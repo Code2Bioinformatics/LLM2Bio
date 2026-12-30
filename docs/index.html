@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="cortex.css">
   <link rel="stylesheet" href="flow.css?v=atlas33">
   <link rel="stylesheet" href="paths.css?v=atlas33">
-  <link rel="stylesheet" href="figures.css?v=atlas33">
+  <link rel="stylesheet" href="figures.css?v=r31">
   <link rel="stylesheet" href="workflow.css?v=atlas33">
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
@@ -55,7 +55,7 @@
   <script defer src="lineage.js"></script>
   <script defer src="flow.js?v=atlas33"></script>
   <script defer src="paths.js?v=atlas33"></script>
-  <script defer src="figures.js?v=atlas33"></script>
+  <script defer src="figures.js?v=r31"></script>
   <script defer src="workflow.js?v=atlas33"></script>
   <link rel="stylesheet" href="method.css?v=atlas33">
   <script defer src="method.js?v=atlas33"></script>
@@ -619,80 +619,155 @@
     <h2 id="plates-title">From whole brains <em>to single molecules.</em></h2>
     <div class="plate-picker" role="group" aria-label="Choose a figure">
       <button type="button" data-plate="1e" aria-pressed="true" aria-controls="panel-1e">
-        <img src="assets/figures/1e-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <img src="assets/figures/1e-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 1e</small>Section order</span>
       </button>
+      <button type="button" data-plate="2b" aria-pressed="false" aria-controls="panel-2b">
+        <img src="assets/figures/2b-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 2b</small>Cell cycle</span>
+      </button>
+      <button type="button" data-plate="2c" aria-pressed="false" aria-controls="panel-2c">
+        <img src="assets/figures/2c-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 2c</small>Cell differentiation</span>
+      </button>
       <button type="button" data-plate="2g" aria-pressed="false" aria-controls="panel-2g">
-        <img src="assets/figures/2g-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <img src="assets/figures/2g-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 2g</small>RNA velocity</span>
       </button>
       <button type="button" data-plate="3c" aria-pressed="false" aria-controls="panel-3c">
-        <img src="assets/figures/3c-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <img src="assets/figures/3c-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 3c</small>Cortical layers</span>
       </button>
+      <button type="button" data-plate="3g" aria-pressed="false" aria-controls="panel-3g">
+        <img src="assets/figures/3g-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 3g</small>Spatial genes</span>
+      </button>
+      <button type="button" data-plate="4f" aria-pressed="false" aria-controls="panel-4f">
+        <img src="assets/figures/4f-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 4f</small>Immune sites</span>
+      </button>
       <button type="button" data-plate="4g" aria-pressed="false" aria-controls="panel-4g">
-        <img src="assets/figures/4g-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <img src="assets/figures/4g-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 4g</small>RNA location</span>
       </button>
+      <button type="button" data-plate="5a" aria-pressed="false" aria-controls="panel-5a">
+        <img src="assets/figures/5a-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 5a</small>3D reconstruction</span>
+      </button>
       <button type="button" data-plate="5d" aria-pressed="false" aria-controls="panel-5d">
-        <img src="assets/figures/5d-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <img src="assets/figures/5d-detail.webp?v=r31" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 5d</small>Brain repair</span>
       </button>
     </div>
     <div aria-live="polite" class="plate-stage">
       <figure id="panel-1e" class="plate-panel wide-plate">
         <button class="plate-zoom" aria-label="Enlarge Figure 1e, Section order" aria-haspopup="dialog" type="button">
-          <img src="assets/figures/1e.webp" alt="Shuffled, predicted and recorded arrangements of the same color-coded brain sections." width="3600" height="845" loading="lazy" decoding="async">
+          <img src="assets/figures/1e.webp?v=r31" alt="Mouse brain. The model saw 147 shuffled sections as maps of cell density. Follow the color bands across the three stacks to compare its order with the recorded anatomy. We added color after scoring." width="3601" height="1035" loading="lazy" decoding="async">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
         </button>
         <figcaption>
-          <div class="plate-info"><small>Fig. 1e &nbsp; / &nbsp; Mouse brain</small><h3>Can the model put brain sections back in order?</h3></div>
-          <div class="plate-reading"><p>The same 2,846,908 cells appear in three arrangements. Follow the color gradient from front to back. We added the colors after scoring, so the model had to use tissue shape and density.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-brain-merfish">Zhang et al. · Allen Brain Cell Atlas <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 7</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-info"><small>Fig. 1e &nbsp; / &nbsp; Mouse brain</small><h3>Can the model put a brain back in order?</h3></div>
+          <div class="plate-reading"><p>The model saw 147 shuffled sections as maps of cell density. Follow the color bands across the three stacks to compare its order with the recorded anatomy. We added color after scoring.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-brain-merfish">Zhang et al. · Allen Brain Cell Atlas <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 7</a><a href="#input-t20">Model input ↗</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-2b" class="plate-panel split-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 2b, Cell cycle" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/2b.webp?v=r31" alt="Human stem cells and live microscopy. Each curve joins a fluorescence measurement to a phase estimated from RNA in one of 96 cells. A separate microscopy example at right follows a living cell up to the last visible frame." width="2251" height="1262" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 2b &nbsp; / &nbsp; Human stem cells and live microscopy</small><h3>How far has a cell moved through its cycle?</h3></div>
+          <div class="plate-reading"><p>Each curve joins a fluorescence measurement to a phase estimated from RNA in one of 96 cells. A separate microscopy example at right follows a living cell up to the last visible frame.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#fucci">Hsiao et al. · FUCCI <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#input-t07">Model input ↗</a><a href="#t07">T07 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-2c" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 2c, Cell differentiation" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/2c.webp?v=r31" alt="Human endoderm. The same 384 cells appear three times. Color shows collection day on the left, progress inferred from marker bars in the middle and progress inferred with daily reference profiles on the right." width="2251" height="960" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 2c &nbsp; / &nbsp; Human endoderm</small><h3>Can a model read developmental time?</h3></div>
+          <div class="plate-reading"><p>The same 384 cells appear three times. Color shows collection day on the left, progress inferred from marker bars in the middle and progress inferred with daily reference profiles on the right.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#differentiation">Cuomo et al. · Human iPSCs <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#input-t02">Model input ↗</a><a href="#t02">T02 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-2g" class="plate-panel wide-plate" hidden>
         <button class="plate-zoom" aria-label="Enlarge Figure 2g, RNA velocity" aria-haspopup="dialog" type="button">
-          <img src="assets/figures/2g.webp" alt="RNA direction arrows on a pancreas map and three close-ups of the same target cells." width="3600" height="1042" loading="lazy" decoding="async">
+          <img src="assets/figures/2g.webp?v=r31" alt="Mouse pancreas. The arrows show local directions for 159 pre-endocrine cells. We split the RNA counts before prediction. Across eight genes, mean cosine similarity to the held-out reference was 0.5810 for the model and 0.5155 for scVelo. T10 uses a separate 145-cell evaluation." width="3601" height="893" loading="lazy" decoding="async">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
         </button>
         <figcaption>
           <div class="plate-info"><small>Fig. 2g &nbsp; / &nbsp; Mouse pancreas</small><h3>Which way does RNA expression change?</h3></div>
-          <div class="plate-reading"><p>The three close-ups show 145 pre-endocrine cells. In the original paper, scVelo and the LLM scored similarly on the same input table. The <a class="inline" href="#input-t10">selected input</a> adds a population atlas. We compared directions across eight genes against a proxy for change.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-reading"><p>The arrows show local directions for 159 pre-endocrine cells. We split the RNA counts before prediction. Across eight genes, mean cosine similarity to the held-out reference was 0.5810 for the model and 0.5155 for scVelo. T10 uses a separate 145-cell evaluation.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 8</a><a href="#input-t10">Model input ↗</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-3c" class="plate-panel split-plate" hidden>
         <button class="plate-zoom" aria-label="Enlarge Figure 3c, Cortical layers" aria-haspopup="dialog" type="button">
-          <img src="assets/figures/3c.webp" alt="Eight cortical sections with corrected calls, new errors and persistent errors marked." width="1982" height="1231" loading="lazy" decoding="async">
+          <img src="assets/figures/3c.webp?v=r31" alt="Human cortex. Across 192 spots, adding a tissue map corrected 35 layer assignments and introduced eight errors. Teal dots mark corrections, orange crosses mark new errors and open circles mark errors in both readings." width="2251" height="1391" loading="lazy" decoding="async">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
         </button>
         <figcaption>
           <div class="plate-info"><small>Fig. 3c &nbsp; / &nbsp; Human cortex</small><h3>Where does a tissue map help?</h3></div>
-          <div class="plate-reading"><p>The symbols mark spots where at least one reading was wrong. Adding the map fixed 35 calls and introduced eight errors. Section 151509 showed the largest gain.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 9</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-reading"><p>Across 192 spots, adding a tissue map corrected 35 layer assignments and introduced eight errors. Teal dots mark corrections, orange crosses mark new errors and open circles mark errors in both readings.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 9</a><a href="#input-t14">Model input ↗</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-3g" class="plate-panel split-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 3g, Spatial genes" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/3g.webp?v=r31" alt="Human cortex. The model chose LANCL2 over NELFB from two cortical sections. Independent donors confirmed the stronger layer pattern. With landmark maps, the model chose the stronger gene in 49 of 64 pairs." width="2251" height="1968" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 3g &nbsp; / &nbsp; Human cortex</small><h3>Which gene follows the cortical layers?</h3></div>
+          <div class="plate-reading"><p>The model chose LANCL2 over NELFB from two cortical sections. Independent donors confirmed the stronger layer pattern. With landmark maps, the model chose the stronger gene in 49 of 64 pairs.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 9</a><a href="#input-t11">Model input ↗</a><a href="#t11">T11 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-4f" class="plate-panel split-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 4f, Immune sites" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/4f.webp?v=r31" alt="Breast tissue. Each column shows one tissue section. Compare the circles across rows to see how adding histology to local RNA measurements changed the scores for lymphoid structures and other immune cell clusters." width="2251" height="2364" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 4f &nbsp; / &nbsp; Breast tissue</small><h3>Which sites contain a lymphoid structure?</h3></div>
+          <div class="plate-reading"><p>Each column shows one tissue section. Compare the circles across rows to see how adding histology to local RNA measurements changed the scores for lymphoid structures and other immune cell clusters.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#breast-visium">van der Leij and Swarbrick · Visium <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 10</a><a href="#input-t08">Model input ↗</a><a href="#t08">T08 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-4g" class="plate-panel split-plate" hidden>
         <button class="plate-zoom" aria-label="Enlarge Figure 4g, RNA location" aria-haspopup="dialog" type="button">
-          <img src="assets/figures/4g.webp" alt="Five RNA localization patterns in two assays, from the cell edge to the nuclear edge." width="3091" height="1793" loading="lazy" decoding="async">
+          <img src="assets/figures/4g.webp?v=r31" alt="Single molecules. Each row shows molecules from a different imaging assay. Compare the yellow dots at the cell edge with the purple dots inside the nucleus. The numbers give the model’s score for each pattern." width="3601" height="1941" loading="lazy" decoding="async">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
         </button>
         <figcaption>
-          <div class="plate-info"><small>Fig. 4g &nbsp; / &nbsp; MERFISH and seqFISH+</small><h3>Where does RNA collect inside a cell?</h3></div>
-          <div class="plate-reading"><p>Compare the yellow dots near the cell edge with the purple dots inside the nucleus. The two assays together capture 24,485 RNA positions across 30 cells. The numbers beside each gene are model scores.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#bento">Mah et al. · Bento <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 10</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-info"><small>Fig. 4g &nbsp; / &nbsp; Single molecules</small><h3>Where does RNA collect inside a cell?</h3></div>
+          <div class="plate-reading"><p>Each row shows molecules from a different imaging assay. Compare the yellow dots at the cell edge with the purple dots inside the nucleus. The numbers give the model’s score for each pattern.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#bento">Mah et al. · Bento <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 10</a><a href="#input-t13">Model input ↗</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-5a" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 5a, 3D reconstruction" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/5a.webp?v=r31" alt="Mouse brain atlas. The model received the sections in anatomical order. It filled 112 missing planes across five brain regions. The ticks below the reconstructions distinguish measured sections, predicted midpoints and the remaining estimates." width="3601" height="966" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 5a &nbsp; / &nbsp; Mouse brain atlas</small><h3>What fills the gaps between 17 sections?</h3></div>
+          <div class="plate-reading"><p>The model received the sections in anatomical order. It filled 112 missing planes across five brain regions. The ticks below the reconstructions distinguish measured sections, predicted midpoints and the remaining estimates.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#allen-mouse-brain-ccfv3">Allen Institute · CCFv3 <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 11</a><a href="#input-t18">Model input ↗</a><a href="#t18">T18 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-5d" class="plate-panel split-plate" hidden>
         <button class="plate-zoom" aria-label="Enlarge Figure 5d, Brain repair" aria-haspopup="dialog" type="button">
-          <img src="assets/figures/5d.webp" alt="Three gene sets mapped across five axolotl brain sections after injury." width="2832" height="1326" loading="lazy" decoding="async">
+          <img src="assets/figures/5d.webp?v=r31" alt="Axolotl forebrain. Read each row from day 2 to day 20. The red signal concentrates along the injured side on day 15. Each column shows a measured section, with a shared color scale across each row." width="2251" height="1467" loading="lazy" decoding="async">
           <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
         </button>
         <figcaption>
-          <div class="plate-info"><small>Fig. 5d &nbsp; / &nbsp; Axolotl forebrain</small><h3>How does the signal shift after injury?</h3></div>
-          <div class="plate-reading"><p>Read each row from day 2 to day 20. The red signal concentrates along the injured side on day 15. These are five measured sections, each from a different time point. Colors share a scale within each row.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#artista">Wei et al. · ARTISTA <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 11</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-info"><small>Fig. 5d &nbsp; / &nbsp; Axolotl forebrain</small><h3>How does expression shift after injury?</h3></div>
+          <div class="plate-reading"><p>Read each row from day 2 to day 20. The red signal concentrates along the injured side on day 15. Each column shows a measured section, with a shared color scale across each row.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#artista">Wei et al. · ARTISTA <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="LLM2Bio-38-Main.pdf#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper, p. 11</a><a href="#input-t19">Model input ↗</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
     </div>

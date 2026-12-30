@@ -71,6 +71,14 @@
     updateMap();
   }
   for (const [i, button] of buttons.entries()) {
+    const jump = () => {
+      if (location.hash.toLowerCase() === "#fig-" + button.dataset.plate) {
+        select(button);
+        byId("figures").scrollIntoView({block:"start"});
+      }
+    };
+    addEventListener("hashchange", jump);
+    jump();
     button.onclick = () => select(button);
     button.onkeydown = event => {
       const step = {ArrowRight:1, ArrowLeft:-1}[event.key];
