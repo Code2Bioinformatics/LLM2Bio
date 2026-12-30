@@ -45,9 +45,9 @@
     ["Clone fate bias","LARRY · Mouse blood development",
       "In this earlier experiment, ribbons connect an estimate from one early cell to the monocyte fraction among later monocytes and neutrophils in its clone. Each interval spans 20 percentage points. The width counts clones and color follows the observed fraction.",
       "The data link relatives using barcodes. These ribbons summarize clone outcomes and cannot trace the fate of a particular cell."],
-    ["RNA direction","Pancreas · Mouse development",
-      "Each arrow represents one cell in the earlier same-table experiment. Right points toward agreement with the terminal-neighborhood proxy, up is orthogonal and left points away. Cells are grouped by branch and sorted by cosine similarity.",
-      "The grid arranges scores for viewing. Neither the positions nor the arrows are measured tissue motion."],
+    ["RNA velocity","Mouse pancreas · 3,696 cells",
+      "Each dot is a cell, colored by cell type or developmental stage. The box marks the region enlarged at right. White arrows show a subset of the model’s projected RNA velocity predictions for 145 pre-endocrine cells.",
+      "We scored the full eight-gene vectors before projecting them onto the UMAP. Arrows show changes in gene expression. Their lengths are fixed for readability."],
     ["Spatially variable genes","DLPFC · Human cortex",
       "Each column pairs genes with similar abundance and detection. Brighter colors indicate stronger smoothed expression. The model saw the maps without gene names.",
       "The test asked which map would show a stronger layer effect in other donors. The donors often disagreed."],
@@ -104,7 +104,7 @@
     pic.loading = "lazy";
     card.dataset.task = row.id;
     pic.decoding = "async"; pic.width = 1440; pic.height = 960;
-    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp";
+    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp" + (row.id === "t10" ? "?v=pancreas" : "");
     const lens = make("span", "↗", "pop");
     art.append(pic,lens);
     const bottom = make("div","","card-name");
@@ -159,7 +159,7 @@
     $("view-caption").textContent=extra ? note : caption;
     $("view-result").textContent=extra ? caption : note;
     $("view-data").href=row.source;
-    $("view-img").src=base+row.studyId+".webp";
+    $("view-img").src=pool[i].querySelector("img").dataset.file;
     $("view-img").alt=caption;
     $("view-input").href="#input-"+row.id;
     $("view-study").href="#"+row.id;
@@ -181,7 +181,7 @@
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=paper38";board.showModal();
+      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=pancreas";board.showModal();
     }
   }
   $("open-board").onclick=showBoard;
@@ -276,10 +276,20 @@
     if(h==="#all-tasks") choose(all,true);
     if(h==="#follow-ups") choose(recent,true);
     if(h==="#board") showBoard();
+    if (h.startsWith("#gallery-t")) {
+      const i = data.findIndex(r => h === "#gallery-" + r.id);
+      if (i < 0) return;
+      if (!active.includes(i)) choose(all);
+      pool[i].scrollIntoView({block:"center",behavior:"instant"});
+      openPlate(i);
+    }
   }
   document.addEventListener("click",e=>{
     const link=e.target.closest('a[href^="#"]');
     if(link && resultLinks.has(link.hash.toLowerCase())) reveal();
+  });
+  overlay.addEventListener("close", () => {
+    if (location.hash.startsWith("#gallery-t")) history.replaceState(null, "", "#gallery");
   });
   window.addEventListener("hashchange",linkTarget);
   linkTarget();

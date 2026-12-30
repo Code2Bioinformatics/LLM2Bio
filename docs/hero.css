@@ -180,3 +180,10 @@
 @media(max-width:374px){
   .folio-caption span{display:none}
 }
+
+.paper-findings{max-width:855px;margin:17px 0 0;text-wrap:pretty;font:500 clamp(15px,1.32vw,18px)/1.63 var(--sans)}
+#outlook{text-align:center;padding-block:clamp(48px,5.7vw,86px);border-bottom:1px solid var(--line);scroll-margin-top:76px}
+#outlook .kicker{font:550 12px/1.5 var(--mono);justify-content:center;letter-spacing:.14em;margin-bottom:22px}
+#outlook .kicker:after{content:"";width:31px;height:1px;background:currentColor}
+#outlook p{max-width:1040px;margin:auto;font:400 clamp(30px,3.2vw,50px)/1.18 var(--serif);color:var(--ink);letter-spacing:-.012em;text-wrap:balance}
+#outlook em{color:var(--mint)}
