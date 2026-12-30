@@ -124,10 +124,10 @@ window.L2B_FOLLOWUPS = [
     "id": "t36",
     "source": "https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard",
     "plate": [
-      "Boundary orientation",
+      "PD-L1 and PD-1 across tissue",
       "Visium · Human tonsil",
-      "The full field shows CD274 RNA across the tissue. The registered H&E crops show the first four test boundaries. The middle seam separates the two inner strips used for scoring.",
-      "Which side of the tissue boundary has the stronger PD-L1 × PD-1 orientation?"
+      "The left circle shows LLM predictions and the right shows measured protein patterns. Each arc groups tissue strips by RNA markers. Wider ribbons count more boundaries, pointing from the PD-L1 side to the PD-1 side of the stronger product.",
+      "The rings show 72 boundaries between different RNA profiles. The full test includes 56 more within profiles. The model matched 100 of 128 protein orientations. These patterns alone cannot establish cell signaling."
     ]
   },
   {

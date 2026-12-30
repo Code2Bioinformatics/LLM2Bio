@@ -46,8 +46,8 @@
       "In this earlier experiment, ribbons connect an estimate from one early cell to the monocyte fraction among later monocytes and neutrophils in its clone. Each interval spans 20 percentage points. The width counts clones and color follows the observed fraction.",
       "The data link relatives using barcodes. These ribbons summarize clone outcomes and cannot trace the fate of a particular cell."],
     ["RNA velocity","Mouse pancreas · 3,696 cells",
-      "Each dot is a cell, colored by cell type or developmental stage. The box marks the region enlarged at right. White arrows show a subset of the model’s projected RNA velocity predictions for 145 pre-endocrine cells.",
-      "We scored the full eight-gene vectors before projecting them onto the UMAP. Arrows show changes in gene expression. Their lengths are fixed for readability."],
+      "Each dot is a cell, colored by cell type or developmental stage. The box marks the region enlarged at right. White curves trace the local average of RNA velocity directions predicted for 145 pre-endocrine cells.",
+      "We scored eight-gene predictions before projecting them onto the UMAP. Arrowheads indicate the direction of expression change. Curve length is for display only."],
     ["Spatially variable genes","DLPFC · Human cortex",
       "Each column pairs genes with similar abundance and detection. Brighter colors indicate stronger smoothed expression. The model saw the maps without gene names.",
       "The test asked which map would show a stronger layer effect in other donors. The donors often disagreed."],
@@ -104,7 +104,7 @@
     pic.loading = "lazy";
     card.dataset.task = row.id;
     pic.decoding = "async"; pic.width = 1440; pic.height = 960;
-    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp" + (row.id === "t10" ? "?v=pancreas" : "");
+    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp" + (["t10","t36"].includes(row.id) ? "?v=flow36" : "");
     const lens = make("span", "↗", "pop");
     art.append(pic,lens);
     const bottom = make("div","","card-name");
@@ -181,7 +181,7 @@
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=pancreas";board.showModal();
+      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=flow36";board.showModal();
     }
   }
   $("open-board").onclick=showBoard;

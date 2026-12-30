@@ -143,7 +143,12 @@ on days 4 and 6 in the same clone.
 T10 used dissociated cells from [Bastidas-Ponce et al. (2019)](https://doi.org/10.1242/dev.173849),
 distributed in the [scVelo pancreas dataset](https://scvelo.readthedocs.io/en/stable/scvelo.datasets.pancreas.html)
 by [Bergen et al. (2020)](https://doi.org/10.1038/s41587-020-0591-3).
-The input and the terminal-neighborhood proxy share spliced counts. The
+The [cell map](https://code2bioinformatics.github.io/LLM2Bio/#gallery-t10) shows
+3,696 cells. We projected the 145 selected eight-gene predictions onto local
+UMAP steps using 14 neighbors per cell, averaged nearby unit directions
+with Gaussian weights and traced 14 representative curves for display.
+The score uses the original eight-dimensional vectors. The input and the
+terminal-neighborhood proxy share spliced counts. The
 follow-up changed scaling, visible fields and instructions. A separate
 spatial check used one E8.5 section from [MPSTA, STDS0000245](https://db.cngb.org/stomics/datasets/STDS0000245/summary)
 by [Wu et al. (2024)](https://doi.org/10.1038/s41421-024-00740-6).
@@ -340,8 +345,19 @@ showed labeled means from replicate 1. The illustration plots counts from
 The 10x Genomics [human tonsil sections](#t30--spatial-proteins-in-human-tonsil)
 supplied paired RNA, H&E and antibody measurements under [CC BY 4.0].
 We extracted eight-spot strips, registered the crops to a shared orientation,
-and rendered gene maps with zoomed fields. The gallery crops and recolors
-the CD274 overview beside four H&E fields. The control uses
+and rendered gene maps with zoomed fields. The [paired chord diagrams](https://code2bioinformatics.github.io/LLM2Bio/#gallery-t36)
+compare predicted and observed protein orientation. For display, we grouped
+256 inner strips by the strongest of six RNA profiles. We standardized
+log1p counts per million within each gene across strips, then averaged
+the standardized values within each marker set. The sets use CD3D/CD4/TRAC,
+MS4A1/CD79A, CD68/CD163, CD14, CXCL13 and KRT5. CD274 and PDCD1 were
+excluded from grouping. The sectors describe tissue profiles, which can
+mix several cell types. For each of 72 cross-profile boundaries, the
+larger of the two opposing PD-L1 × PD-1 products defines the observed
+direction. Ribbon color identifies the PD-L1 side, the tip marks the PD-1
+side and width counts boundaries. The full evaluation also includes 56
+within-profile boundaries. Co-abundance alone cannot establish functional
+signaling. The control uses
 [Seurat anchor transfer](https://doi.org/10.1016/j.cell.2019.05.031).
 
 ### T37 · Reporter forecasting
