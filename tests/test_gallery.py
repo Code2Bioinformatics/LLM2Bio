@@ -117,10 +117,15 @@ class GalleryTests(unittest.TestCase):
         pattern = r"([A-Za-z -]+)<sup>(\d+(?:,\d+)*)(?:,[*])?</sup>"
         names = re.findall(pattern, block)
         self.assertEqual(len(names), 10)
+        self.assertEqual(names[0], ("Yinbo Liu", "1"))
         self.assertEqual(names[-1], ("Wen Zhang", "10,11"))
         for source in (block, readme):
-            self.assertIn("Wen Zhang<sup>10,11,*</sup>", source)
-            self.assertIn("mailto:zhangw@fau.edu", source)
+            self.assertIn("* Corresponding authors", source)
+            self.assertEqual(source.count(",*</sup>"), 2)
+            for name, refs, address in (("Yinbo Liu", "1", "yinboliu@whu.edu.cn"),
+                                        ("Wen Zhang", "10,11", "zhangw@fau.edu")):
+                self.assertIn(f"{name}<sup>{refs},*</sup>", source)
+                self.assertIn(f'<a href="mailto:{address}">{name} · {address}</a>', source)
         self.assertEqual(names, [(n.strip(), i) for n, i in re.findall(pattern, readme)])
         self.assertIn('<meta name="author" content="' + ", ".join(n for n, _ in names) + '">', page)
         assigned = {ref for _, refs in names for ref in refs.split(",")}

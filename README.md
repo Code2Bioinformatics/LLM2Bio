@@ -23,9 +23,9 @@
 </p>
 
 <p align="center">
-  Yinbo Liu<sup>1</sup> &nbsp; Handi Gao<sup>2,3</sup> &nbsp; Shun Chen<sup>4</sup> &nbsp; Xiaodi Yan<sup>5</sup> &nbsp; Peiting Shi<sup>6</sup><br>
+  Yinbo Liu<sup>1,*</sup> &nbsp; Handi Gao<sup>2,3</sup> &nbsp; Shun Chen<sup>4</sup> &nbsp; Xiaodi Yan<sup>5</sup> &nbsp; Peiting Shi<sup>6</sup><br>
   Ningfeng Que<sup>6</sup> &nbsp; Kun Qian<sup>7</sup> &nbsp; Shigui Li<sup>8</sup> &nbsp; Hong Wang<sup>9</sup> &nbsp; Wen Zhang<sup>10,11,*</sup>
-  <br><sub>* Corresponding author &nbsp; <a href="mailto:zhangw@fau.edu">Wen Zhang · zhangw@fau.edu</a></sub>
+  <br><sub>* Corresponding authors &nbsp; <a href="mailto:yinboliu@whu.edu.cn">Yinbo Liu · yinboliu@whu.edu.cn</a> &nbsp; &nbsp; <a href="mailto:zhangw@fau.edu">Wen Zhang · zhangw@fau.edu</a></sub>
 </p>
 
 <details>
