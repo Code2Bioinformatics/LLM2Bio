@@ -33,6 +33,6 @@ one early cell per clone for the single-cell arm. Of 371 eligible clones,
 additional clones against ridge regression trained on the remaining 203.
 Other comparisons used expression and detection
 contrasts and paired clone bootstrap intervals. This portable reference
-omits training and resampling. Many clones have just one early cell.
-Sampling noise and conditioning on later lineage counts limit inference
-about an individual cell's future.
+omits training and resampling. In the 96-clone panel, 29 clones
+contributed multiple early cells. The endpoint describes later lineage
+composition among sampled relatives in each clone.

@@ -33,7 +33,7 @@ The English prompt contains **1,765 text tokens** using `o200k_base`. The archiv
 
 Query 01 · eight signed grades · `Q01,0,1,1,2,0,1,0,1`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 Q01,0,1,1,2,0,1,0,1
@@ -80,12 +80,12 @@ This is a directional proxy. The reader received an extra population atlas. The 
 
 Selected retrospectively from 8 eligible conditions for this endpoint.
 
-Run `llm2bio verify t10 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t10 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
 [scVelo (deterministic)](https://doi.org/10.1038/s41587-020-0591-3) · Local implementation, deterministic mode
 
-Local deterministic scVelo estimates steady-state residuals. The selected reader used named spliced RNA and a same-library atlas. Neither method observed actual futures.
+Local deterministic scVelo estimates steady-state residuals. The selected reader used named spliced RNA and a same-library atlas. Both methods used a directional proxy derived from cell populations.
 
 [Score evidence](../../../src/llm2bio/data/evidence/selected-t10.json) · [Control evidence](../../../src/llm2bio/data/evidence/handbook-t10.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=12)

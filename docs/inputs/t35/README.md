@@ -35,7 +35,7 @@ The English prompt contains **796 text tokens** using `o200k_base`. The archived
 
 Event Q01 · probability in percent · `Q01,36`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,p_double
@@ -66,11 +66,11 @@ Q12,49
 
 Scrublet 0.2.3 used 1,433 unlabeled eligible wells. Readers saw labeled gate means from replicate 1.
 
-The reference is the sorting gate. A positive call cannot establish physical contact or signaling.
+The reference is the double-positive sorting gate. Physical contact and signaling would require separate measurements.
 
 Replicate 4 is the primary study. Replicate 2 is a separate check using the same marker table.
 
-Run `llm2bio verify t35 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t35 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

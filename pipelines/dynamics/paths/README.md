@@ -1,10 +1,10 @@
 # Hypothetical cell paths in two moving windows
 
 Five independent [ARTISTA forebrain sections](../../../SOURCES.md#artista)
-supply **936 measured positions**. Cell identities across sections are
-unknown. The animation illustrates one possible way to connect the points.
-Its 658 direct continuations, 102 branches and 64 exits describe the display.
-They provide no evidence of individual migration, division, death or lineage.
+supply **936 measured positions**. The model inferred 658 direct
+continuations, 102 branches and 64 exits between sections. Each day comes
+from a different section, so these counts describe the animation. Individual
+cell identities and lineage across days remain unknown.
 
 A general-purpose multimodal LLM chose the window centers and wrote the
 trajectory decisions directly from paired plots and tables of positions and

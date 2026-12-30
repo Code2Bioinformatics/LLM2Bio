@@ -13,10 +13,10 @@ On day 5, the endpoint mean matched cell density more closely.
 On day 10, the model gave the closer density match.
 
 00:00:13.000 --> 00:00:17.000 line:93% position:50% align:center
-On day 15, the two density scores differed by just 0.0011.
+On day 15, the two density scores differed by 0.0011.
 
 00:00:17.000 --> 00:00:20.000 line:93% position:50% align:center
-Across all 12 maps, the endpoint mean edged ahead.
+Across 12 maps, the endpoint mean had a lower average distance.
 
 00:00:20.000 --> 00:00:23.000 line:93% position:50% align:center
 The correct sequence ranked fourth out of six.
@@ -31,4 +31,4 @@ H also saw counts for the missing days.
 H had the lowest average JS distance.
 
 00:00:31.000 --> 00:00:34.000 line:93% position:50% align:center
-Separate sections cannot trace individual cells.
+Each day shows a different tissue section.

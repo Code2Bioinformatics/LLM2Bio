@@ -5,9 +5,10 @@ the earlier 112-spot study. Four spots per available class gave 28 targets
 on each seven-class section and 20 on each five-class section, 192 in all.
 Each section was split into two pages. Both conditions used identical text
 with target coordinates, expression, module scores and allowed layer names.
-One condition added whole-section principal component and module maps with
-the targets marked. These maps supply expression outside the target
-neighborhoods, so the comparison cannot isolate a visual effect.
+One condition added whole-section maps of principal components and gene
+modules. Colors encode gene expression only. Circles mark the query spots.
+Expert assignments were held out for scoring. Adding the maps changed both
+the visual format and the coverage of expression outside each neighborhood.
 
 Provide data.xy for at least seven tissue spots, data.expression as log1p
 counts per 10,000 in recipe.GENES order (21 genes), data.layers as the

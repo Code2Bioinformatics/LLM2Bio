@@ -1,8 +1,10 @@
-# Results for 33 tasks
+# Archived handbook · 33 tasks
+
+For the current study, see the [38 task inputs](../docs/inputs/) and [paired scores](../docs/results-38.csv).
 
 [Task handbook](../docs/LLM2Bio-33-Task-Handbook.pdf) · [Primary scores](../docs/results-33.csv) · [212 additional comparisons](../docs/comparisons.csv) · [RNA velocity study](../pipelines/velocity/) · [Original paper table](RESULTS.md)
 
-Each task has one selected comparison. The model scored better on 14 tasks, the comparator on 15, and the unrounded scores tied on four. The arrows show the preferred direction. Reused samples, different metrics and unequal training data limit what these counts tell us about other tasks.
+Each task has one selected comparison. The model scored better on 14 tasks, the comparator on 15, and the unrounded scores tied on four. The arrows show the preferred direction. Some tasks share samples. Metrics and training data vary by task.
 
 Run `llm2bio verify --edition handbook` to recompute both scores in every row. The task ID opens the corresponding PDF page. The evidence link opens the paired contributions used by the verifier.
 
@@ -42,7 +44,7 @@ Run `llm2bio verify --edition handbook` to recompute both scores in every row. T
 | [T32](../docs/LLM2Bio-33-Task-Handbook.pdf#page=36) | Cell cycle from microscopy | RPE1, 96 complete tracks | MAE (points) ↓ | 13.5469 | 12.7098 | Extra Trees | [Evidence](../src/llm2bio/data/evidence/handbook-t32.json) |
 | [T33](../docs/LLM2Bio-33-Task-Handbook.pdf#page=37) | Live-seq pair ordering | Live-seq, 9 paired RNA record IDs | Pair accuracy ↑ | 1.0000 | 1.0000 | Stage centroid | [Evidence](../src/llm2bio/data/evidence/handbook-t33.json) |
 
-## What changed since the paper
+## Changes from the first edition
 
 All 23 original model scores are unchanged. The handbook changes the selected comparator in three rows. The paper results and their evidence remain available through `llm2bio verify`.
 
@@ -58,9 +60,9 @@ T24 averages eight per-protein correlations. T25 and T28 average matching accura
 
 T31 uses the open LFCT U87 evaluation. Each pair contains exactly one track that branches within an hour. The evidence also contains field numbers, binary outcomes and estimates for track A. T32 gives absolute errors in percentage points. T33 gives credit per public pair identifier.
 
-The handbook records the original research file paths for provenance. Use the links here for the public evidence. The 212 supplementary rows and the 87 RNA velocity comparisons include repeated cases and overlapping experiments. The verifier for the primary scores does not refit any models.
+The handbook records the original research file paths for provenance. Use the links here for the public evidence. The 212 supplementary rows and the 87 RNA velocity comparisons include repeated cases and overlapping experiments. The verifier recomputes the primary scores from saved outputs.
 
-## Inputs and limits
+## Inputs and evaluation scope
 
 ### T01 · Section time ordering
 
@@ -90,7 +92,7 @@ NCC scored 0.8142 on these pairs. A separate four-section test across three dono
 
 Outline cortical layers on spatial expression maps. Rasterize the polygons, score each section against its annotations, then average the eight section scores.
 
-Layer vocabulary and count are supplied. Sections come from only two donors.
+The model received the layer names and count. Two donors contributed eight sections.
 
 [Source](https://doi.org/10.1038/s41593-020-00787-0)
 
@@ -138,7 +140,7 @@ Barcode-linked descendants describe a clone. The fate of one specific cell remai
 
 Estimate an eight-gene direction from scaled spliced and unspliced RNA. The reference is displacement toward a terminal neighborhood. Both methods used the displayed data.
 
-With access to all 3,696 cells, scVelo scored 0.2958. These real-cell references measure direction. Only the simulation has known instantaneous derivatives.
+With access to all 3,696 cells, scVelo scored 0.2958. The real-cell references measure direction. The simulation provides known instantaneous derivatives.
 
 [Source](https://doi.org/10.1038/s41587-020-0591-3)
 
@@ -146,7 +148,7 @@ With access to all 3,696 cells, scVelo scored 0.2958. These real-cell references
 
 Choose the gene with the stronger layer-associated effect in held-out donors. Match candidates for expression and detection to reduce abundance shortcuts.
 
-The target is a cortical layer effect. The two validation donors agree on only 39 of 64 directions.
+The target is a cortical layer effect. The two validation donors agreed on 39 of 64 directions.
 
 [Source](https://doi.org/10.1038/s41593-020-00787-0)
 
@@ -178,7 +180,7 @@ The same model scored 0.6739 with the table alone and 0.8043 with tissue maps. T
 
 Recover the two closest disjoint pairs in an anonymous set of four. Score the first permutation per donor, then use two repeats to check stability.
 
-Both methods returned the same physical order. Only one of two complete sequences was correct.
+Both methods returned the same physical order and recovered one of the two complete sequences.
 
 [Source](https://doi.org/10.1038/s41593-020-00787-0)
 
@@ -194,7 +196,7 @@ Smoothness wins exactly half the time by design. The errors are synthetic.
 
 Predict relative expression for eight genes from histology. Score across windows within each patient and gene, then average equally.
 
-The windows are shared with retrieval. Only six patients contribute to the mean.
+The mean covers six patients. The retrieval task uses the same windows.
 
 [Source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843)
 
@@ -202,7 +204,7 @@ The windows are shared with retrieval. Only six patients contribute to the mean.
 
 Keep slice order fixed and predict every missing plane. Estimate intervals on a half-brain grid, mirror and score five internal masks. The distance control sets absent regions to -6 voxels.
 
-The two methods differ by just 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.
+The two methods differ by 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.
 
 [Source](https://doi.org/10.1016/j.cell.2020.04.007)
 
@@ -210,7 +212,7 @@ The two methods differ by just 0.00011653 on internal structures in one atlas. I
 
 Use days 2 and 20 to reconstruct days 5, 10 and 15. The correct time assignment ranked fourth of six. Providing measured intermediate density changes the task.
 
-In a separate test with four observed days, mean distance was 0.2857 for the reader, 0.2983 for linear interpolation and 0.2700 for the four-day mean. These maps cannot establish cell lineages.
+In a separate test with four observed days, mean distance was 0.2857 for the reader, 0.2983 for linear interpolation and 0.2700 for the four-day mean. The maps represent spatial distributions from different tissue sections.
 
 [Source](https://doi.org/10.1126/science.abp9444)
 
@@ -218,7 +220,7 @@ In a separate test with four observed days, mean distance was 0.2857 for the rea
 
 Recover section order twice per mouse using shuffled density images. Average trials within each mouse, then weight both mice equally.
 
-High rank correlation hides broken local adjacencies. This order is never used in T18.
+The study measures overall rank correlation and local adjacencies separately. T18 starts from a known order.
 
 [Source](https://doi.org/10.1038/s41586-023-06808-9)
 
@@ -274,7 +276,7 @@ The unit is a group of 12 nuclei. On a second library, the reader scored 0.5132 
 
 Recover signed expression differences from a baseline measurement and four reference populations. Each page has 20 targets. Pool their squared errors before taking the square root.
 
-The reference pairs cell populations from the same donor. Different cells contributed to each condition, so the scores do not measure within-cell change.
+The reference pairs cell populations from the same donor. Different cells contributed to each condition. The score measures change at the population level.
 
 [Source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583)
 
@@ -322,6 +324,6 @@ The reader saw six labeled examples. The comparison learned from 262 tracks. Thi
 
 Identify the day 2 column in each pair of anonymized RNA profiles. Both methods selected the correct column for all nine pair IDs.
 
-The public tables contain nine complete IDs. The original study reports eight barcode-confirmed pairs and does not uniquely map them to these IDs.
+The public tables contain nine complete IDs. The original study reports eight barcode-confirmed pairs. Their correspondence to the nine public IDs is unresolved.
 
 [Source](https://www.nature.com/articles/s41586-022-05046-9)

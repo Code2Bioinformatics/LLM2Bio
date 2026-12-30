@@ -55,7 +55,7 @@
     "comparison_name": "Same-page scVelo",
     "comparison_type": "deterministic",
     "description": "Estimate an eight-gene direction from scaled spliced and unspliced RNA. The reference is displacement toward a terminal neighborhood. Both methods used the displayed data.",
-    "limit": "With access to all 3,696 cells, scVelo scored 0.2958. These real-cell references measure direction. Only the simulation has known instantaneous derivatives.",
+    "limit": "With access to all 3,696 cells, scVelo scored 0.2958. The real-cell references measure direction. The simulation provides known instantaneous derivatives.",
     "direction": "higher",
     "model": 0.17810316017877348,
     "comparison": 0.17759137171210163,
@@ -111,7 +111,7 @@
     "handbook_page": 22
   },
   "t19": {
-    "limit": "In a separate test with four observed days, mean distance was 0.2857 for the reader, 0.2983 for linear interpolation and 0.2700 for the four-day mean. These maps cannot establish cell lineages.",
+    "limit": "In a separate test with four observed days, mean distance was 0.2857 for the reader, 0.2983 for linear interpolation and 0.2700 for the four-day mean. The maps represent spatial distributions from different tissue sections.",
     "handbook_page": 23
   },
   "t20": {
@@ -199,7 +199,7 @@
     "comparison_name": "Gene-wise ridge",
     "comparison_type": "same references",
     "description": "Recover signed expression differences from a baseline measurement and four reference populations. Each page has 20 targets. Pool their squared errors before taking the square root.",
-    "limit": "The reference pairs cell populations from the same donor. Different cells contributed to each condition, so the scores do not measure within-cell change.",
+    "limit": "The reference pairs cell populations from the same donor. Different cells contributed to each condition. The score measures change at the population level.",
     "direction": "lower",
     "model": 0.13365651272728668,
     "comparison": 0.1695765909688835,
@@ -325,7 +325,7 @@
     "comparison_name": "Stage centroid",
     "comparison_type": "reference profiles",
     "description": "Identify the day 2 column in each pair of anonymized RNA profiles. Both methods selected the correct column for all nine pair IDs.",
-    "limit": "The public tables contain nine complete IDs. The original study reports eight barcode-confirmed pairs and does not uniquely map them to these IDs.",
+    "limit": "The public tables contain nine complete IDs. The original study reports eight barcode-confirmed pairs. Their correspondence to the nine public IDs is unresolved.",
     "direction": "higher",
     "model": 1.0,
     "comparison": 1.0,

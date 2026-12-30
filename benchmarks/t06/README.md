@@ -41,7 +41,7 @@ The original plan emphasized accuracy. The release reports macro F1 against
 a supervised nearest-centroid classifier that estimated normalization and
 class centroids using other donors. Both methods made the same single
 error. Macro F1 (0.98957881) and accuracy (95/96) round to the same four
-decimal places. The annotations do not establish cell function.
+decimal places. The reference labels identify expression-based cell types.
 
 The immune extension used 64 cells from each purified 10x library
 ([B](https://cf.10xgenomics.com/samples/cell-exp/1.1.0/b_cells/b_cells_filtered_gene_bc_matrices.tar.gz),

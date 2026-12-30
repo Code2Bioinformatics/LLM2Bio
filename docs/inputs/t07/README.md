@@ -9,7 +9,7 @@ FUCCI, 96 iPSCs · Image + table · 16 cells and 8 reference bins
 ## Phase ring and 13 RNA features
 
 1. **Prepare the data.** From 32 genes, retain five individual markers and the means and detection fractions of four eight-gene modules. Standardize the 13 features using the five other donors.
-2. **Build the input.** Arrange the eight donor-derived phase averages on a clockwise ring. Pair each heatmap row with its exact values and reference curves. Only RNA is visible for the queries.
+2. **Build the input.** Arrange the eight donor-derived phase averages on a clockwise ring. Pair each heatmap row with its exact values and reference curves. Each query provides RNA measurements with the fluorescence labels held out.
 3. **Request a prediction.** Predict a position from 0 to 1 turn for each cell. Positions near zero and one are neighbors.
 4. **Score the output.** Compare with FUCCI fluorescence in 96 held-out cells. Average the shorter of the two arcs separating each prediction and its reference.
 
@@ -32,7 +32,7 @@ The English prompt contains **1,904 text tokens** using `o200k_base`. The archiv
 
 Query 01 · turns · `01,0.421`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 01,0.421
@@ -70,11 +70,11 @@ The reference profiles carry phase labels. A quarter-turn error corresponds to o
 
 Selected retrospectively from 4 eligible conditions for this endpoint.
 
-Run `llm2bio verify t07 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t07 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[peco](https://doi.org/10.1101/gr.247759.118) · Not run, adaptation needed
+[peco](https://doi.org/10.1101/gr.247759.118) · Literature reference, adaptation required for local evaluation
 
 The 96-cell test spans six donors. The selected display includes eight phase summaries from other donors. The 144-cell, five-gene transfer test is separate.
 

@@ -32,14 +32,14 @@ def load(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="llm2bio", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list", help="List installed task recipes")
+    sub.add_parser("list", help="List installed synthetic task recipes")
     for name in ("results", "verify"):
         p = sub.add_parser(name, help="Read the catalog" if name == "results"
                            else "Recompute paired headline scores")
         p.add_argument("task", nargs="?")
         p.add_argument("--edition", choices=("paper", "handbook", "selected"), default="paper",
-                       help="Select the 23 paper, 33 handbook or 38 selected input comparisons")
-    p = sub.add_parser("inputs", help="List selected input formats or describe one task")
+                       help="Use selected for the current 38 tasks, handbook for the earlier 33 or paper for the original 23 (default)")
+    p = sub.add_parser("inputs", help="List the 38 current input formats or describe one task")
     p.add_argument("task", nargs="?")
     for name, help_text in (
         ("example", "Print a synthetic case including the held-out key"),

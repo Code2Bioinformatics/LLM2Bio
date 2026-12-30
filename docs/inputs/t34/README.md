@@ -41,7 +41,7 @@ The English prompt contains **2,390 text tokens** using `o200k_base`. The archiv
 
 Band F01Q1 · signed changes · `[1,-1,-1,-1,-1,2,2,1,0,-2]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"page": "F01", "predictions": {"F01Q1": [1, -1, -1, -1, -1, 2, 2, 1, 0, -2], "F01Q2": [1, -1, -2, -1, 1, 1, 1, 0, 1, -2], "F01Q3": [2, 1, -1, 1, -1, -1, 2, 2, 2, -2], "F01Q4": [-2, -1, -2, -2, 0, 1, 1, -2, -2, -2], "F01Q5": [-1, -1, -1, -2, -1, 0, 1, -1, -1, -2], "F01Q6": [-1, -1, -2, -1, 1, -1, 1, -2, 1, -2]}}
@@ -64,7 +64,7 @@ The two stages come from different embryos. The target is regional RNA change. T
 
 The first complete map reading had the highest recorded score. The two later readings are reported separately as a repeatability check.
 
-Run `llm2bio verify t34 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t34 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

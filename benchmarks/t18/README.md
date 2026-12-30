@@ -55,7 +55,7 @@ It omits that decoding, the staged requests and surface measurements.
 provided oriented MERFISH coordinates. Each mouse contributed 16 anchors and
 15 held-out sections. Truth counted retained cells on 16 by 18 grids of
 0.5 mm bins. Original controls included nearest, simple mean and linear
-interpolation. Only published planes have measured targets. Keep animals
-separate and account for shared anchors. Counts cannot recover individual
-locations or establish raw tissue registration.
+interpolation. Published planes provide the measured targets. Keep animals
+separate and account for shared anchors. This score evaluates cell counts
+in bins on prealigned sections.
 

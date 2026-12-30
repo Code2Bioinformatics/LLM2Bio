@@ -108,8 +108,8 @@ Cuomo comparison. The two model runs returned integer scores from 0 to 100.
 C07 improved on C00 within six of eight experiments. Days 2-3 contributed
 1,080.5 of the 1,122.5 net pair points gained. Smoothing the fixed three-group
 rule alone increased tau-b by 0.04083609. The C07 revision changed the
-markers, display and smoothing together, so its gain cannot be attributed
-to the reader alone.
+markers, display and smoothing together. The gain measures their combined
+effect in the revised workflow.
 
 The near tie between C07 and `legacy_stage_sm` hides different errors. Among
 55,296 cross-day pairs, C07 reversed 3,362 and tied 147. It also had 1,329

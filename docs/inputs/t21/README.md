@@ -39,7 +39,7 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 
 Bin 01 · Gad2 weights A–D · `4 6 8 5`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 01 4 6 8 5 | 2 6 10 3 | 2 4 2 3 | 14 6 26 18
@@ -92,11 +92,11 @@ Cell locations and bin totals are known. The reference cells provide extra infor
 
 Selected retrospectively from 9 eligible conditions for this endpoint.
 
-Run `llm2bio verify t21 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t21 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[Thor](https://doi.org/10.1038/s41467-025-62593-1) · Not run, adaptation needed
+[Thor](https://doi.org/10.1038/s41467-025-62593-1) · Literature reference, adaptation required for local evaluation
 
 Thor uses spot RNA and histology. T21 supplies 29 RNA guides, known cell locations, target totals and summaries from 302 reference cells, without histology.
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>T14 follow-up | What does a section map add? · LLM2Bio</title>
-  <meta name="description" content="Compare five ways to present cortical layer data. Inspect 192 spots, eight sections and three readings of each input in a separate T14 resample.">
+  <meta name="description" content="Compare five ways to present gene expression for cortical layer prediction. Explore 192 spots in eight sections, with three runs per input.">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="context.css">
@@ -46,7 +46,7 @@
           <div><img src="m1-i.png" alt="Aligned expression map with a dark band across the lower half."><b>I · Aligned</b></div>
           <div><img src="m1-j.png" alt="The same tissue shape with expression vectors shuffled across locations."><b>J · Shuffled</b></div>
         </div>
-        <p>One channel from the actual inputs. The shuffle moved ten values together at each location, keeping the tissue outline fixed.</p>
+        <p>Color shows gene expression only. We held out layer labels for scoring. Shuffling moved all ten values together at each spot and preserved the tissue outline.</p>
       </div>
       <div id="grids" hidden>
         <div class="twins">
@@ -77,12 +77,12 @@
     </div>
     <div class="insights">
       <div>
-        <h3>The shuffled map scored below the table.</h3>
-        <p>The aligned map beat the table by <b>0.0797</b> in macro F1. Its larger lead over the shuffled map (<b>0.1138</b>) includes the shuffle’s own drop of <b>0.0341</b> below the table.</p>
+        <h3>How alignment changed macro F1</h3>
+        <p>Adding an aligned map raised macro F1 by <b>0.0797</b> relative to the table. Adding a shuffled map lowered it by <b>0.0341</b>. The gap between the two map conditions was <b>0.1138</b>.</p>
       </div>
       <div>
-        <h3>The grid comparison changed direction.</h3>
-        <p>Grid digits led by <b>0.0093</b> overall. They scored higher in two passes and in donor 1. The image led in the third pass and in donor 2. Neither format won consistently.</p>
+        <h3>How grid format affected each pass</h3>
+        <p>The numerical grid scored <b>0.0093</b> higher on average. It scored higher in two passes and in donor 1. The grid image scored higher in the third pass and in donor 2.</p>
       </div>
     </div>
   </section>
@@ -121,7 +121,7 @@
         </div>
       </div>
       <div class="aside-note">
-        <span><b>One reversal to inspect.</b> In R6, the aligned map trailed the table by 0.0401 on average despite a gain in pass 2.</span>
+        <span><b>Section R6.</b> Adding the aligned map raised macro F1 in pass 2 and lowered the three-pass mean by 0.0401.</span>
         <button type="button" id="exception">Show R6 · I − A ↗</button>
       </div>
       <section id="layers" class="subblock">
@@ -136,7 +136,7 @@
       <section class="subblock" id="spots">
         <div class="kicker">04 &nbsp; / &nbsp; Exploratory spot analysis</div>
         <h2>Follow a <em>single spot.</em></h2>
-        <p class="intro-text">Each symbol represents one spot. Shape shows the change in its number of correct readings. A tie can hide different errors. Select a symbol or choose its code to see all 15 predictions.</p>
+        <p class="intro-text">Each symbol represents one spot. Shape shows the change in its number of correct readings. Two inputs can yield the same number of correct readings with different layer labels. Select a symbol or choose its code to see all 15 predictions.</p>
         <div id="spot-filter" role="group" aria-label="Filter by change in correct readings"></div>
         <div class="atlas">
           <div>
@@ -157,13 +157,13 @@
     <div class="insights">
       <div>
         <h3>A new draw from the same study</h3>
-        <p>Four targets per available class were sampled in each human DLPFC section. The 192 spots may overlap the original T14 set. The earlier study used Chinese prompts. Its <a class="example-link" href="../#input-t14">public English example</a> covers 14 spots. The full historical draw cannot be matched spot by spot. Its scores of 0.6739 and 0.8043 remain separate.</p>
-        <p>The client reported <code>gpt-6.3-astra</code> with persistent effort. The serving weights and historical snapshot could not be verified. Three technical readings of two donors cannot establish transfer to new donors.</p>
+        <p>We sampled four spots per available class in each DLPFC section. The exact overlap with the original T14 sample is unknown. That experiment used Chinese prompts and scored 0.6739 with the table and 0.8043 with the map. Its <a class="example-link" href="../#input-t14">English example</a> covers 14 spots.</p>
+        <p>The client reported <code>gpt-6.3-astra</code> with persistent effort. The exact model snapshot and weights remain unverified. The three passes measure repeatability on the same two donors.</p>
       </div>
       <div>
-        <h3>What the controls leave open</h3>
-        <p>One fixed shuffle per section breaks both spatial organisation and agreement between the map and the table. The contribution of distant locations remains unresolved.</p>
-        <p>B and D matched in all 40,960 source cells across 16 pages. Both included grid instructions. Position cues, token counts and the effective image resolution could still differ. The data do not establish format equivalence.</p>
+        <h3>What changed between inputs</h3>
+        <p>Each section used one fixed shuffle. It changed spatial organization and map–table agreement together, so the score reflects both changes.</p>
+        <p>B and D shared the same 40,960 grid values across 16 pages and both included grid instructions. The formats can differ in position cues, token count and effective image resolution.</p>
       </div>
     </div>
     <div class="actions">
@@ -171,7 +171,7 @@
       <a class="btn" href="spots.csv" download="T14-spots.csv">Paired predictions <small>CSV</small></a>
       <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/layers/context">Study notes and code ↗</a>
     </div>
-    <p class="caption attribution">Measurements from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a>. Reference layers adapted from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou, ADEPT</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Labels were abbreviated and sampled, and display coordinates were normalized and rounded. The reference data and predictions are for scoring only.</p>
+    <p class="caption attribution">Measurements from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> and <a href="https://github.com/LieberInstitute/HumanPilot">HumanPilot</a>. Reference layers adapted from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou, ADEPT</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Labels were abbreviated and sampled, and display coordinates were normalized and rounded. We used the reference data and saved predictions for scoring.</p>
   </section>
 </main>
 <footer><div class="wrap"><a class="brand" href="../">LLM2Bio</a><span>T14 · Spatial context</span><a href="#top">Back to top ↑</a></div></footer>

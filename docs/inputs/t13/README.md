@@ -36,7 +36,7 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 
 Query A · five pattern scores · `[36,56,53,8,24]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [
@@ -80,11 +80,11 @@ The examples include several genes from the same cells. There are 30 distinct ce
 
 Selected retrospectively from 5 eligible conditions for this endpoint.
 
-Run `llm2bio verify t13 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t13 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[RNAforest (Bento)](https://doi.org/10.1186/s13059-024-03217-7) · Not run, adaptation needed
+[RNAforest (Bento)](https://doi.org/10.1186/s13059-024-03217-7) · Literature reference, adaptation required for local evaluation
 
 The 403 original records yield 380 unique cell–gene pairs. The reader used illustrative diagrams. An existing classifier may have seen examples during training.
 

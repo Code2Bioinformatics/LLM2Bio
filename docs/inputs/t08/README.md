@@ -34,7 +34,7 @@ This page was read alongside other pages in the original experiment. The example
 
 Center B · ranking score · `88`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"01":[9,88,84,74,76,98,97,79,34,49]}
@@ -53,15 +53,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Ridge regression held out one patient at a time.
 
-These are selected immune-rich centers. The test does not measure whole-slide screening performance.
+The evaluation measures discrimination between two types of immune-rich sites at selected centers within each patient.
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t08 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t08 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[HookNet-TLS](https://doi.org/10.1038/s43856-023-00421-7) · Not run, adaptation needed
+[HookNet-TLS](https://doi.org/10.1038/s43856-023-00421-7) · Literature reference, adaptation required for local evaluation
 
 HookNet-TLS segments TLS on H&E in other cancers. T08 ranks selected breast centers with both H&E and RNA.
 

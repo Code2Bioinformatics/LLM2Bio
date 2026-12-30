@@ -2,7 +2,7 @@
 
 [Open the viewer](https://code2bioinformatics.github.io/LLM2Bio/#whole) · [Download the 4K film](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [Data source](../../../SOURCES.md#artista)
 
-The film uses all five independently sampled sections. **It is a reconstruction with five anchors.** The scored [T19 experiment](../README.md) withholds the three middle dates. Its numbers do not evaluate this movie.
+This film reconstructs motion from five independently sampled sections. The separate [T19 experiment](../README.md) scores predictions for the three intermediate dates using the two endpoints.
 
 ## What the multimodal reader saw
 
@@ -42,7 +42,7 @@ The [browser table](../../../docs/assets/whole-data.js) stores one row per earli
 | 10–15 | 7,357 | 2,306 | 2,079 |
 | 15–20 | 8,307 | 3,009 | 1,356 |
 
-These counts include the two local windows. They describe drawing decisions. The sections were sampled independently, so the counts cannot measure division, differentiation or death. The [original field replay](../particles.py) retains the two-layer blending convention for comparison.
+These counts describe how the renderer connects points across independent sections, including both local windows. Division, differentiation and death remain unobserved. The [original field replay](../particles.py) retains the two-layer blending convention for comparison.
 
 The color options show the source annotation group, neighborhood density or one of three marker groups. We use the 21 nearest measured locations including the query. Density is proportional to the inverse squared distance to the last neighbor. The marker channels summarize the mean of log-transformed counts for ATF3/TNC/S100A10, SOX2/NES/SLC1A3 and DCX/GAP43/NPTX1. Channels are clipped at their pooled 98th percentiles and quantized for display. The viewer uses a square-root color scale. The labels and marker values travel with their source points. They are not predictions of expression at unobserved times.
 

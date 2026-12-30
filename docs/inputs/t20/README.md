@@ -41,7 +41,7 @@ The English prompt contains **195 text tokens** using `o200k_base`. The archived
 
 Anterior end · first six IDs · `[15,121,125,92,94,9]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [15,121,125,92,94,9,60,83,37,4,93,66,137,97,99,81,115,123,122,134,140,36,86,33,63,90,23,28,26,126,65,61,32,111,3,62,38,113,112,139,75,131,57,1,82,25,68,108,107,88,39,48,101,53,89,74,85,45,18,70,21,64,147,76,22,19,84,91,79,78,96,56,35,102,117,31,106,69,132,133,34,16,5,49,144,2,54,13,42,120,87,138,119,116,104,130,118,55,47,29,59,30,109,128,6,110,12,17,145,51,136,10,43,135,7,114,142,71,95,100,129,77,80,105,146,27,58,141,11,44,46,41,14,40,72,127,8,124,52,67,103,73,98,143,50,24,20]
@@ -60,15 +60,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Multistart nearest-neighbor paths with 2-opt refinement.
 
-The two stacks contain 213 sections in total. A high global rank correlation can coexist with local swaps.
+The two stacks contain 213 sections. Kendall’s tau measures the overall order. The adjacency analysis tracks local swaps.
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t20 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t20 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Not run, adaptation needed
+[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Literature reference, adaptation required for local evaluation
 
 VALIS orders H&E sections by similarity. MERFISH density maps require a direction, which similarity alone leaves ambiguous.
 

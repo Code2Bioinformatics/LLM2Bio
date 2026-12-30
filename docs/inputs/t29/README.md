@@ -35,7 +35,7 @@ The English prompt contains **2,052 text tokens** using `o200k_base`. The archiv
 
 First clone · eight means · `184,459,720,229,114,371,1870,562`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 184,459,720,229,114,371,1870,562
@@ -69,11 +69,11 @@ Later measurements come from other cells in the same clone. Several groups in th
 
 Selected retrospectively from 3 eligible conditions for this endpoint.
 
-Run `llm2bio verify t29 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t29 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[PRESCIENT](https://doi.org/10.1038/s41467-021-23518-w) · Not run, adaptation needed
+[PRESCIENT](https://doi.org/10.1038/s41467-021-23518-w) · Literature reference, adaptation required for local evaluation
 
 PRESCIENT models cell-state trajectories. The selected reader uses 32 early genes and summaries from 664 development clones to estimate eight day-6 clone means.
 

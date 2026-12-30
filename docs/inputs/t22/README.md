@@ -39,7 +39,7 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 
 Field 01 · cell A, four genes · `94 82 40 99`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 01 94 82 40 99 | 98 99 62 97 | 97 98 56 100 | 97 90 55 100
@@ -92,11 +92,11 @@ This tests assay detection. The reference cells are from the same section. No ta
 
 Selected retrospectively from 6 eligible conditions for this endpoint.
 
-Run `llm2bio verify t22 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t22 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[scProjection](https://doi.org/10.1038/s41467-023-40744-6) · Not run, adaptation needed
+[scProjection](https://doi.org/10.1038/s41467-023-40744-6) · Literature reference, adaptation required for local evaluation
 
 The paper masks one of 33 osmFISH genes using a separate atlas. The selected reader uses 29 guides and 302 reference cells while four target genes are hidden together.
 

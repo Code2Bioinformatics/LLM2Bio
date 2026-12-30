@@ -1,4 +1,6 @@
-# Original 23 paper comparisons
+# First edition · 23 task comparisons
+
+For the current study, see the [38 task inputs](../docs/inputs/) and [paired scores](../docs/results-38.csv).
 
 [Expanded handbook](HANDBOOK.md) · [Full precision CSV](../docs/results.csv) · [Methods](METHODS.md) · [Sources](../SOURCES.md)
 
@@ -34,7 +36,7 @@ Run `llm2bio verify` to recompute the numbers. The task link opens a portable ex
 
 ## Interpreting close scores
 
-T06 made the same single error as the centroid classifier. T15 measures only two pairing decisions. T18 changes by 0.00011653 on internal regions and reverses direction on whole-brain overlap. In T19, the endpoint mean has slightly lower error.
+In T06 the model and the centroid classifier misclassified the same cell. T15 scores two pairing decisions. In T18 the model scored 0.00011653 higher on internal regions and interpolation scored higher on whole-brain overlap. In T19 mean distance was 0.2842 for the model and 0.2839 for the endpoint mean.
 
 ## Evaluation notes
 
@@ -66,7 +68,7 @@ Most of the difference comes from two wide gaps. Layer agreement is a proxy for 
 
 Outline cortical layers on spatial expression maps. Rasterize the polygons, score each section against its annotations, then average the eight section scores.
 
-Layer vocabulary and count are supplied. Sections come from only two donors.
+The model received the layer names and count. Two donors contributed eight sections.
 
 [Related source](https://doi.org/10.1038/s41593-020-00787-0) · [Score contributions](../src/llm2bio/data/evidence/t04.json)
 
@@ -122,7 +124,7 @@ A terminal-neighborhood displacement is a proxy. These cells have no tissue coor
 
 Choose the gene with the stronger layer-associated effect in held-out donors. Match candidates for expression and detection to reduce abundance shortcuts.
 
-The target is a cortical layer effect. The two validation donors agree on only 39 of 64 directions.
+The target is a cortical layer effect. The two validation donors agreed on 39 of 64 directions.
 
 [Related source](https://doi.org/10.1038/s41593-020-00787-0) · [Score contributions](../src/llm2bio/data/evidence/t11.json)
 
@@ -130,7 +132,7 @@ The target is a cortical layer effect. The two validation donors agree on only 3
 
 Use four-day summaries from 32 donors to predict temporal effect ranks in 32 other donors. Reader correlation was 0.8091 with donor summaries.
 
-The second gene panel shares the same donors. The target measures association with day. It cannot establish causality.
+The second gene panel shares the same donors. The score measures the association between expression and collection day.
 
 [Related source](https://doi.org/10.1038/s41467-020-14457-z) · [Score contributions](../src/llm2bio/data/evidence/t12.json)
 
@@ -146,7 +148,7 @@ The five labels can overlap. Results vary across imaging platforms.
 
 Assign layers at the same spots with identical text in both conditions. Adding a map corrected 35 predictions and introduced eight errors. A separate supervised logistic control scored 0.5522.
 
-The map adds whole-section information. Two donors limit generalization.
+The map adds whole-section information. The study covers eight sections from two donors.
 
 [Related source](https://doi.org/10.1038/s41593-020-00787-0) · [Score contributions](../src/llm2bio/data/evidence/t14.json)
 
@@ -154,7 +156,7 @@ The map adds whole-section information. Two donors limit generalization.
 
 Recover the two closest disjoint pairs in an anonymous set of four. Score the first permutation per donor, then use two repeats to check stability.
 
-Both methods returned the same physical order. Only one of two complete sequences was correct.
+Both methods returned the same physical order and recovered one of the two complete sequences.
 
 [Related source](https://doi.org/10.1038/s41593-020-00787-0) · [Score contributions](../src/llm2bio/data/evidence/t15.json)
 
@@ -170,7 +172,7 @@ Smoothness wins exactly half the time by design. The errors are synthetic.
 
 Predict relative expression for eight genes from histology. Score across windows within each patient and gene, then average equally.
 
-The windows are shared with retrieval. Only six patients contribute to the mean.
+The mean covers six patients. The retrieval task uses the same windows.
 
 [Related source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843) · [Score contributions](../src/llm2bio/data/evidence/t17.json)
 
@@ -178,7 +180,7 @@ The windows are shared with retrieval. Only six patients contribute to the mean.
 
 Keep slice order fixed and predict every missing plane. Estimate intervals on a half-brain grid, mirror and score five internal masks. The distance control sets absent regions to -6 voxels.
 
-The two methods differ by just 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.
+The two methods differ by 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.
 
 [Related source](https://doi.org/10.1016/j.cell.2020.04.007) · [Score contributions](../src/llm2bio/data/evidence/t18.json)
 
@@ -186,7 +188,7 @@ The two methods differ by just 0.00011653 on internal structures in one atlas. I
 
 Use days 2 and 20 to reconstruct days 5, 10 and 15. The correct time assignment ranked fourth of six. Providing measured intermediate density changes the task.
 
-One section per day. These frame estimates cannot track the movement of individual cells.
+Each day comes from a different section. The score measures spatial distributions across days.
 
 [Related source](https://doi.org/10.1126/science.abp9444) · [Score contributions](../src/llm2bio/data/evidence/t19.json)
 
@@ -194,7 +196,7 @@ One section per day. These frame estimates cannot track the movement of individu
 
 Recover section order twice per mouse using shuffled density images. Average trials within each mouse, then weight both mice equally.
 
-High rank correlation hides broken local adjacencies. This order is never used in T18.
+The study measures overall rank correlation and local adjacencies separately. T18 starts from a known order.
 
 [Related source](https://doi.org/10.1038/s41586-023-06808-9) · [Score contributions](../src/llm2bio/data/evidence/t20.json)
 
@@ -202,7 +204,7 @@ High rank correlation hides broken local adjacencies. This order is never used i
 
 Allocate four measured totals across a bin using cell area, local positions and eight guide genes. Score error reduction against splitting each total evenly. Duplicate coordinates were removed before rebuilding the bins.
 
-Four locations per bin with known totals. This does not recover unknown cells or cell boundaries.
+Each bin has four known locations and a measured total. The task allocates this total across the four locations.
 
 [Related source](https://doi.org/10.1038/s41592-018-0175-z) · [Score contributions](../src/llm2bio/data/evidence/t21.json)
 

@@ -13,7 +13,7 @@ Each answer contains eight signed components for one cell. For every comparison 
 | Same 145 cells | Scaled counts | Deterministic scVelo using 3,696 cells | 0.1781 | 0.2958 |
 | Simulated, 48 cells | Noisy counts and equilibrium | Calibrated residual | 0.9175 | 0.9205 |
 
-RPE1 uses the tangent of a population curve at a measured fluorescence position. Mouse stem cells use differences between DNA-content group means, and pancreas cells use displacement toward a terminal neighborhood. Only the simulation has an observed reference for the instantaneous derivative. The human and mouse scVelo fits used unrounded counts and a shared graph. The reader used prepared tables or images. The model and controls had different information in several rows.
+RPE1 uses the tangent of a population curve at a measured fluorescence position. Mouse stem cells use differences between DNA-content group means, and pancreas cells use displacement toward a terminal neighborhood. The simulation supplies a known instantaneous derivative. The human and mouse scVelo fits used unrounded counts and a shared graph. The reader used prepared tables or images. The model and controls had different information in several rows.
 
 ## Run the offline check
 

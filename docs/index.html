@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080f1b">
   <title>LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?</title>
-  <meta name="description" content="Can a single multimodal model read cells and tissues from figures and tables? Explore 38 tasks in single-cell, spatial and spatiotemporal biology.">
+  <meta name="description" content="Explore 38 tasks in spatiotemporal transcriptomics and single-cell biology. See the figures and tables a generalist model received, its predictions and the results.">
   <meta name="author" content="Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang, Wen Zhang">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="LLM2Bio | How far can a generalist model go in spatiotemporal transcriptomics?">
-  <meta property="og:description" content="Explore 38 biology tasks with original input sheets, numerical tables, prompts and recorded predictions.">
+  <meta property="og:description" content="Explore 38 tasks in spatiotemporal transcriptomics and single-cell biology through the model’s inputs, predictions and scores.">
   <meta property="og:url" content="https://code2bioinformatics.github.io/LLM2Bio/">
   <meta property="og:image" content="https://code2bioinformatics.github.io/LLM2Bio/assets/cover.png?v=inputs38">
   <meta property="og:image:alt" content="How far can a generalist model go in spatiotemporal transcriptomics? Five axolotl forebrain sections show regeneration from day 2 to day 20.">
@@ -34,16 +34,16 @@
   <script>try{if(localStorage.getItem('l2b-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
   <script defer src="assets/volume.js"></script>
   <script defer src="assets/shares.js"></script>
-  <script defer src="assets/results.js?v=scores33"></script>
+  <script defer src="assets/results.js?v=editions38"></script>
   <script defer src="atlas.js"></script>
   <script defer src="assets/gallery/grids.js"></script>
   <link rel="stylesheet" href="inputs.css?v=directory38">
-  <script defer src="assets/inputs.js?v=paper381"></script>
+  <script defer src="assets/inputs.js?v=study38a"></script>
   <script defer src="app.js?v=paper381"></script>
-  <script defer src="followups.js?v=chord36"></script>
-  <script defer src="gallery.js?v=paperlinks36"></script>
+  <script defer src="followups.js?v=study38a"></script>
+  <script defer src="gallery.js?v=study38a"></script>
   <script defer src="input-zip.js?v=directory38"></script>
-  <script defer src="inputs.js?v=paper381"></script>
+  <script defer src="inputs.js?v=study38a"></script>
   <script defer src="hero.js?v=atlas33"></script>
   <script defer src="assets/particles.js"></script>
   <script defer src="life.js"></script>
@@ -56,7 +56,7 @@
   <script defer src="flow.js?v=atlas33"></script>
   <script defer src="paths.js?v=atlas33"></script>
   <script defer src="figures.js?v=r31"></script>
-  <script defer src="workflow.js?v=atlas33"></script>
+  <script defer src="workflow.js?v=gene38b"></script>
   <link rel="stylesheet" href="method.css?v=five1">
   <script defer src="method.js?v=atlas33"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
@@ -223,7 +223,7 @@
           <a href="task-tokenization.csv?v=inputs38" download="LLM2Bio-38-inputs.csv">Input table CSV <svg><use href="#save-movie"/></svg></a>
           <button type="button" id="directory-zip">All 38 inputs ZIP <svg><use href="#save-movie"/></svg></button>
         </div>
-        <p class="directory-fine">Each ZIP includes only English prompts and any required images. Text counts exclude images and chat formatting. We chose one format per task after reviewing the recorded results.</p>
+        <p class="directory-fine">Each ZIP contains the English prompt and any images the model needs. Token counts cover the prompt text. We selected one format per task after reviewing the results.</p>
       </div>
       <div class="input-page">
         <div class="input-meta"><span id="input-id"></span><span id="input-sample"></span></div>
@@ -303,19 +303,19 @@
       <dl class="protocol-rules">
         <div>
           <dt>Allowed</dt>
-          <dd>Data preprocessing, statistical analysis and visualization to prepare and summarize the evidence. The model had to use its own reasoning and generation capabilities to solve the task.</dd>
+          <dd>We used preprocessing, statistical analysis and visualization to prepare the inputs. The model used its own reasoning to generate each answer.</dd>
         </div>
         <div>
           <dt>Prohibited during prediction</dt>
-          <dd>We prohibited web searches and external lookups to prevent answer leakage. The model could not call other models, use specialist tools or run existing open-source methods or code to solve the task.</dd>
+          <dd>The protocol prohibited web searches and external lookups to prevent answer leakage. It also prohibited calls to other models, specialist tools and existing open-source methods or code for solving the task.</dd>
         </div>
       </dl>
-      <p class="protocol-note">We ran comparison methods separately and withheld their outputs from the model. No task-specific training or dedicated bioinformatics agent was involved.</p>
+      <p class="protocol-note">The model worked without task-specific training or a bioinformatics agent. We ran the comparison methods separately and kept their outputs hidden during prediction.</p>
       <details id="five-models">
         <summary>
           <span class="five-copy">
             <strong>Five models on three text-only tasks</strong>
-            <span>All five classified every brain region correctly. Only 24 of 50 runs put all six time points in order.</span>
+            <span>All five models classified every brain region correctly. They recovered the full six-stage sequence in 24 of 50 runs.</span>
           </span>
           <span class="five-brands">
             <span title="GPT-6.3 Astra"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Astra</span>
@@ -327,7 +327,7 @@
           <span class="five-toggle">Results <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
         </summary>
         <div id="five-model-results">
-          <p>Each model answered the same two text prompts 10 times. The three tasks covered eight islet cells, eight gray or white matter regions and six stages of endoderm differentiation. Repeats measure consistency on these fixed examples.</p>
+          <p>Each model answered the same two text prompts ten times. The models identified eight islet cells, classified eight cortical regions as gray or white matter and ordered six stages of endoderm differentiation. Each run used the same examples.</p>
           <table>
             <caption class="sr-only">Correct predictions over ten runs per model. Each complete order requires all six time points in the correct sequence.</caption>
             <thead><tr><th scope="col">Model</th><th scope="col">Cell types</th><th scope="col">Regions</th><th scope="col">Time pairs</th><th scope="col">Full order</th></tr></thead>
@@ -340,7 +340,7 @@
             </tbody>
             <tfoot><tr><th scope="row">Total correct</th><td>394/400</td><td>400/400</td><td>724/750</td><td>24/50</td></tr></tfoot>
           </table>
-          <p>Every ordering error was a swap of the 72-hour and 96-hour samples. After rounding, only <i>SOX17</i> and <i>CXCR4</i> differed between them.</p>
+          <p>All 26 ordering errors involved the same swap between 72 and 96 hours. After rounding, the two profiles differed in <i>SOX17</i> and <i>CXCR4</i>.</p>
           <div class="five-links">
             <a href="assets/five-models/figure.png" target="_blank" rel="noopener">View full figure ↗</a>
             <a href="assets/five-models/scores.csv" download="LLM2Bio-five-models.csv">Scores CSV ↓</a>
@@ -411,7 +411,7 @@
         <article class="route route-direct">
           <div>
             <h3>LLM2Bio</h3>
-            <p>The generalist model reads the maps and spot table and returns a layer label directly. It uses no task-specific training or specialist software.</p>
+            <p>The generalist model reads the maps and spot table, then assigns a cortical layer to each spot directly.</p>
           </div>
           <div class="route-diagram" aria-label="LLM2Bio workflow" role="group">
             <span><svg aria-hidden="true"><use href="#rt-packet"/></svg>Maps + table</span>
@@ -424,10 +424,10 @@
       </div>
     </div>
     <div class="method-context">
-      <p>The first three workflows are examples. In T14, code prepared the inputs and scored the answers. We compared the same model with and without tissue maps.</p>
+      <p>In T14, both runs used the same spot table. One added maps colored by gene expression. Expert layer annotations were held out for scoring.</p>
       <a class="inline" href="#workflow" id="route-study">See the T14 experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
-    <p class="credit">Model records &nbsp; Later runs identify GPT-6.3-Astra. Some early runs and the latest RNA velocity experiments lack an exact model version. <a href="LLM2Bio-38-Main.pdf#page=12" target="_blank" rel="noopener">Methods, p. 12 ↗</a></p>
+    <p class="credit">Model records &nbsp; Later sessions recorded GPT-6.3-Astra. The exact version is unspecified for some early sessions and the latest RNA velocity experiments. <a href="LLM2Bio-38-Main.pdf#page=12" target="_blank" rel="noopener">Methods, p. 12 ↗</a></p>
     <p class="credit">Related work &nbsp; <a href="https://doi.org/10.1038/s41587-021-00935-2">BayesSpace</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-026-03029-6">CellVoyager</a> &nbsp; &nbsp; Map adapted from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> with annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
   </section>
   <section class="part band" id="motion">
@@ -501,7 +501,7 @@
       <div class="credit">ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; Sampling days follow the <a href="https://github.com/QiangweiPeng/stVCR/blob/main/tutorial/03_ARTISTA_dynamics.ipynb">stVCR example</a>. The whole-section view combines model estimates of regional motion with geometric matching.</div>
       <button class="grid-toggle" id="grid-toggle" aria-expanded="false" aria-controls="old-grid"><span>Compare with the two-endpoint experiment</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
       <div id="old-grid" hidden>
-        <p class="motion-copy">For this separate test, the model saw only days 2 and 20. Compare its estimates for days 5, 10 and 15 with the measured distributions at the original spatial resolution.</p>
+        <p class="motion-copy">In T19, the model used maps from days 2 and 20 to predict days 5, 10 and 15. Compare its predictions with the measurements on the same 16 × 8 grid.</p>
         <article id="story">
         <div class="film">
           <div class="framehead"><div class="view-meta"><i></i> Measured tissue</div><span id="daycount"></span></div>
@@ -648,19 +648,19 @@
           <output for="plane" id="plane-label">AP 61</output>
         </div>
         <div class="legend" id="anatomy"></div>
-        <div class="figure-note"><p>Mean Dice over five internal regions was <b>0.8583</b> for the model and <b>0.8582</b> for interpolation. Their difference was just 0.00011653. Whole-brain Dice favored interpolation.</p><a class="inline" href="#t18">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="figure-note"><p>Mean Dice over five internal regions was <b>0.8583</b> for the model and <b>0.8582</b> for interpolation. The unrounded difference was 0.00011653. Interpolation scored higher on whole-brain Dice.</p><a class="inline" href="#t18">Details <svg><use href="#arrow"/></svg></a></div>
         <div class="credit">Derived from the Allen Institute for Brain Science, Allen Mouse Brain Common Coordinate Framework v3, <a href="https://download.alleninstitute.org/informatics-archive/current-release/mouse_ccf/annotation/ccf_2017/annotation_100.nrrd">2017 annotation</a>. <a href="https://doi.org/10.1016/j.cell.2020.04.007">Wang et al., Cell</a>. Colored regions can overlap. Scores use independent masks.</div>
       </div>
       <div hidden role="tabpanel" id="dynamics" aria-labelledby="dtab">
         <div class="stage-head"><h3>Can two days reveal the days between?</h3><span class="tag">T19 &nbsp; / &nbsp; ARTISTA</span></div>
         <p>Days 2 and 20 were visible. Days 5, 10 and 15 were hidden. Watch how the estimates change when measured cell density becomes available.</p>
-        <video id="movie" preload="none" controls playsinline poster="assets/poster.jpg" aria-label="Animation comparing predicted and measured spatial distributions"><source src="assets/dynamics.mp4" type="video/mp4"><track src="assets/dynamics.vtt" kind="captions" label="English" srclang="en">Your browser cannot play this video.</video>
-        <div class="figure-note"><p>The endpoint mean matched the measured maps about as closely as the model. In a separate test with measured intermediate cell counts, the correct order ranked first for expression rates in all three runs. Linear interpolation also ranked it first.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
-        <div class="credit">Axolotl telencephalon regeneration, <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a>. Separate tissue sections at each time point cannot trace individual cells.</div>
+        <video id="movie" preload="none" controls playsinline poster="assets/poster.jpg" aria-label="Animation comparing predicted and measured spatial distributions"><source src="assets/dynamics.mp4" type="video/mp4"><track src="assets/dynamics.vtt?v=study38a" kind="captions" label="English" srclang="en">Your browser cannot play this video.</video>
+        <div class="figure-note"><p>Across 12 maps, mean Jensen–Shannon distance was 0.2842 for the model and 0.2839 for the endpoint mean. With intermediate cell counts supplied, the model ranked the true sequence first in all three runs using expression rates. Linear interpolation also ranked it first.</p><a class="inline" href="#t19">Details <svg><use href="#arrow"/></svg></a></div>
+        <div class="credit">Axolotl telencephalon regeneration, <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a>. Each day represents a distinct tissue section. The maps show cell density and three groups of marker genes.</div>
       </div>
       <div hidden role="tabpanel" id="resolution" aria-labelledby="stab">
         <div class="stage-head"><h3>One bin. Four cells. Who gets the signal?</h3><span class="tag">T21 &nbsp; / &nbsp; osmFISH</span></div>
-        <p>This paper example uses eight guide genes and the bin total. The <a class="inline" href="#input-t21">selected input</a> uses 29 guides and a reference sheet.</p>
+        <p>This earlier example uses eight guide genes and the bin total. The <a class="inline" href="#input-t21">selected input</a> uses 29 guides and a reference sheet.</p>
         <div class="select-line"><label>Target gene <select id="gene"><option>Gad2</option><option>Aldoc</option><option>Plp1</option><option>Tbr1</option></select></label><span id="case-note"></span></div>
         <div id="bars" aria-live="polite"></div>
         <div class="rangebar"><button class="ic" id="prev-bin" aria-label="Previous bin"><svg class="back"><use href="#arrow"/></svg></button><label class="sr-only" for="bin">Spatial bin</label><input id="bin" type="range" min="1" max="217" value="1"><button id="next-bin" class="ic" aria-label="Next bin"><svg><use href="#arrow"/></svg></button><output for="bin" id="bin-label"></output></div>
@@ -872,7 +872,7 @@
   <details id="approach">
     <summary>Model setup and section-level scores for T14</summary>
     <div class="method">
-        <div class="intro-method"><p>We turned measurements into maps, point clouds or compact tables. A general-purpose model read the inputs and returned a structured answer.</p><p>Code handled sampling, rendering and scoring. During prediction, the model could process the supplied material but could not search the web, open the source datasets or run specialist bioinformatics software.</p><p>We used Codex without task-specific fine-tuning. Later sessions recorded GPT-6.3 Astra. The earliest records did not consistently identify a model version. Comparisons include fixed rules, trained methods and alternative inputs.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
+        <div class="intro-method"><p>We represented each measurement as a map, point cloud or table. The model returned a structured answer for each task.</p><p>Code handled sampling, rendering and scoring. The model worked offline from the supplied inputs under the <a class="inline" href="#protocol">experiment rules</a>.</p><p>In T14, we compared predictions from the same table with and without a section map. The 38-task evaluation also includes fixed rules and trained comparison methods.</p><a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/benchmarks">Inspect the recipes <svg><use href="#ext"/></svg></a></div>
         <figure class="gain">
           <figcaption><span class="smallhead">T14 &nbsp; / &nbsp; Cortical layer calls</span><strong>What a spatial map adds</strong></figcaption>
           <div class="slope-title"><span>Same table</span><span>Table + map</span></div>
@@ -886,7 +886,7 @@
   <section id="results" class="wrap part">
     <div class="kicker">07 &nbsp; / &nbsp; Evidence</div>
     <div class="rowhead"><h2>Scores for <em>all 38 tasks.</em></h2><div class="tools-board"><button class="line-button" id="reveal" aria-expanded="false" aria-controls="score-list">View all scores</button><a class="line-button" href="results-38.csv" download="LLM2Bio-results-38.csv">Download CSV <svg><use href="#ext"/></svg></a></div></div>
-    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs">study methods</a> or <a href="results-38.csv">download all 38 scores</a>.</p></noscript>
+    <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs">study methods</a> or <a href="results-38.csv">download all 38 score pairs</a>.</p></noscript>
     <div id="score-list" hidden>
     <p class="lead">The <a class="inline" href="LLM2Bio-38-Research-Report.pdf" target="_blank" rel="noopener">38-task report</a> presents one retrospectively selected input per task. Each row compares the same cases, sometimes with different reference data. The arrow marks the preferred direction. Earlier studies include <a class="inline" href="comparisons.csv" download="LLM2Bio-212-Comparisons.csv">212 additional comparisons</a> and the <a class="inline" id="velocity-report" href="LLM2Bio-Single-Cell-Velocity.pdf">RNA velocity report</a>.</p>
     <div class="filters">
@@ -903,7 +903,7 @@
   <section id="reproduce" class="band part">
     <div class="wrap">
       <div class="kicker">08 &nbsp; / &nbsp; Reproduce</div>
-      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute both scores for all 38 tasks offline. The original 23 tasks also include synthetic examples.</p>
+      <div class="twocol"><div><h2>Check the numbers.</h2><p>Recompute 76 scores offline, one for the model and one for the comparison method on each of 38 tasks.</p>
         <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/CONTRIBUTING.md">Add a task <svg><use href="#ext"/></svg></a>
       </div>
       <div class="codebox"><div class="codebar"><span>Terminal &nbsp; / &nbsp; Python 3.11+</span><button data-copy="command" aria-label="Copy commands"><svg><use href="#copy"/></svg> Copy</button></div>
@@ -913,7 +913,7 @@ python -m pip install -e .
 llm2bio verify --edition selected
 llm2bio inputs t12
 llm2bio demo t14</code></pre>
-        <div class="after-code">No API key required. The demo uses a fixed example answer.</div></div>
+        <div class="after-code">The offline demo scores a saved answer on synthetic data.</div></div>
       </div>
     </div>
   </section>
@@ -926,8 +926,8 @@ llm2bio demo t14</code></pre>
     <div class="codebox"><div class="codebar"><span>BibTeX &nbsp; / &nbsp; Software</span><button data-copy="bibtex" aria-label="Copy BibTeX"><svg><use href="#copy"/></svg> Copy</button></div>
       <pre tabindex="0"><code id="bibtex">@software{llm2bio,
   author  = {{Code2Bioinformatics}},
-  title   = {{LLM2Bio}: Multimodal evaluation for
-             spatial and single-cell biology},
+  title   = {{LLM2Bio}: Multimodal evaluation in
+             spatiotemporal transcriptomics and single-cell biology},
   version = {0.1.0},
   url     = {https://github.com/<wbr>Code2Bioinformatics/<wbr>LLM2Bio}
 }</code></pre></div>

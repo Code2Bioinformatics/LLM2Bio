@@ -2,7 +2,7 @@
 
 The original eight sections from two donors had 33,317 tissue spots. The
 33,086 labeled spots entered scoring. The allowed five or seven layers
-were supplied in advance, so this task cannot test discovery of layer count.
+were supplied in advance. The task evaluates boundaries given the layer count.
 
 Supply data.xy, data.layers in superficial-to-deep order and one row of
 data.features per spot in this order: PC1 PC2 PC3 MBP CUX2 PCP4 RELN RORB TLE4.

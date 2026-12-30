@@ -23,5 +23,5 @@ can include tissue outside the circular expression regions. T05 shares
 these windows and exposes expression candidates, so run in isolation.
 
 This portable version accepts pre-cropped images and precomputed targets.
-It omits trained controls and within-section permutation testing. The tiny
-synthetic example is for interface checks only.
+It omits trained controls and within-section permutation testing. The
+synthetic example checks the interface.

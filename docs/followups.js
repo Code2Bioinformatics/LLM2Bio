@@ -76,7 +76,7 @@ window.L2B_FOLLOWUPS = [
     "plate": [
       "Cell division forecasting",
       "LFCT · U87 microscopy",
-      "Two targets from the same field appear at three times before the cutoff. The wide views show observed motion and neighboring cell positions. The score uses only future branches from the curated lineage record.",
+      "Two targets from the same field appear at three times before the cutoff. The wide views show observed motion and neighboring cell positions. The curated lineage record gives the branching outcome for the next hour.",
       "Which of two cell tracks will branch in the next hour?"
     ]
   },

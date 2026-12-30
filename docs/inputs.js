@@ -54,7 +54,7 @@
     for (const action of actions) el(action).setAttribute("aria-pressed", String(action === key));
     el("visual").hidden = !isPreview;
     el("text").hidden = isPreview;
-    el("text-label").textContent = isReply ? "Recorded prediction · may contain errors" : "English prompt · " + number(r.packet.english_tokens) + " text tokens";
+    el("text-label").textContent = isReply ? "Recorded model prediction" : "English prompt · " + number(r.packet.english_tokens) + " text tokens";
     el("copy").textContent = isReply ? "Copy answer" : "Copy prompt";
     el("raw").textContent = isPreview ? "" : ex[key];
     el("raw").scrollTo(0,0);
@@ -156,7 +156,7 @@
     el("study").href = "#" + row.id;
     el("data").href = row.source;
     el("spec").textContent = number(p.english_tokens) + " text tokens  ·  " +
-      (n ? n + (n === 1 ? " PNG" : " PNGs") : "Table only") + "  ·  Answer excluded from ZIP";
+      (n ? n + (n === 1 ? " PNG" : " PNGs") : "Text table") + "  ·  Input files in ZIP";
     el("about").textContent = "This English edition keeps the original measurements and image pixels. Instructions were adapted for reuse. " +
       (p.note || "The response is a historical prediction. Scores cover the full evaluation.");
     el("origin").textContent = "Text lengths use o200k_base. The archived text for this example contains " +
@@ -255,7 +255,7 @@
     el("status").textContent = "Preparing " + row.id.toUpperCase() + "…";
     try {
       await window.downloadTaskInput([row], samples, imageURL);
-      if (rows[position] === row) el("status").textContent = "Download ready. The ZIP contains only the input.";
+      if (rows[position] === row) el("status").textContent = "Download ready. The ZIP contains the prompt and any input images.";
     } catch {
       if (rows[position] === row) el("status").textContent = "Download unavailable. Open View files for the prompt and images.";
     } finally { el("zip").disabled = false; }

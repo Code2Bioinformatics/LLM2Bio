@@ -32,7 +32,7 @@ The English prompt contains **1,754 text tokens** using `o200k_base`. The archiv
 
 Spots 01–04 · `["L6","L3","L5","L2"]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 ["L6","L3","L5","L2","L1","L6","L2","L4","L2","L4","L1","L2","WM","L3"]
@@ -49,17 +49,17 @@ The file below contains the model’s historical answer to this example. Individ
 | Generalist model | 0.80433673 |
 | Local logistic | 0.55224553 |
 
-Supervised classification from local features only.
+A logistic classifier used local features.
 
-The model can see the full section. The logistic comparison uses local measurements.
+Map colors represent gene expression only. Circles mark the query spots. The model also saw the spot table. We held out expert layer assignments for scoring.
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t14 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t14 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[CeLEry](https://doi.org/10.1038/s41467-023-39895-3) · Not run, adaptation needed
+[CeLEry](https://doi.org/10.1038/s41467-023-39895-3) · Literature reference, adaptation required for local evaluation
 
 CeLEry reports top-1 and top-2 layer accuracy. T14 scores exact labels on 192 selected spots from two held-out donors.
 

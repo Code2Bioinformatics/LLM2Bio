@@ -34,7 +34,7 @@ This page was read alongside other pages in the original experiment. The example
 
 Window A · eight gene scores · `[7,9,48,56,10,7,49,54]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"01":[[7,9,48,56,10,7,49,54],[65,68,53,45,27,23,2,3],[24,26,26,23,21,15,4,5],[62,65,44,39,44,38,3,4],[38,43,57,50,82,77,2,3],[61,65,27,23,38,30,2,2],[78,80,24,20,51,44,1,2],[38,41,73,68,32,27,4,5]]}
@@ -53,15 +53,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Supervised ensemble of extremely randomized trees.
 
-The score measures relative variation within slides. It does not evaluate recovery of absolute transcript counts.
+The score measures the correlation between predicted and measured expression across windows within each slide.
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t17 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t17 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[ST-Net](https://doi.org/10.1038/s41551-020-0578-x) · Not run, adaptation needed
+[ST-Net](https://doi.org/10.1038/s41551-020-0578-x) · Literature reference, adaptation required for local evaluation
 
 ST-Net predicted expression in a different breast cohort. T17 uses eight genes in 96 windows from six patients.
 

@@ -11,13 +11,13 @@
     t14: {
       question: "Which cortical layer contains each spot?",
       source: "Human DLPFC · 192 spots in 8 sections",
-      inputs: ["Section maps", "Spot table"],
+      inputs: ["Gene expression only", "Spot table"],
       model: "Table + maps", comparison: "Table only",
       output: "Layer labels", key: "Annotated layers",
       metric: "Section macro F1", unit: "8 sections", extent: [0.4,1],
       finding: "Adding the maps corrected 35 spot labels and introduced 8 errors. Macro F1 rose in seven of eight sections.",
-      note: "The five marked spots come from section 151509. The table excerpt shows coordinates and two gene module scores. Both readings used identical text. The maps added information beyond each spot’s neighborhood.",
-      description: "The reader assigned cortical layers from coordinates, gene expression, neighborhood and module scores, with or without section maps. Both sets of predictions were compared with withheld annotations."
+      note: "Map colors show gene expression. Circles mark five query spots in section 151509. Both runs used the same spot table. Expert layer labels were held out for scoring.",
+      description: "The model received the same spot table twice. One run also included maps colored by gene expression. The expert layer annotations were held out until scoring."
     },
     t20: {
       question: "Can the model put shuffled sections in order?",
@@ -26,7 +26,7 @@
       model: "Map reader", comparison: "Path heuristic",
       output: "Section order", key: "Published order",
       metric: "Kendall’s τ", unit: "2 mice", extent: [0.5,1],
-      finding: "The model recovered the overall order closely, but none of its four full sequences was exact.",
+      finding: "Mean Kendall’s τ was 0.9903. Each of the four sequences contained at least one local ordering error.",
       note: "Five map IDs from the first mouse’s first shuffle illustrate relative order. The comparison linked similar normalized densities. We averaged the model’s two shuffles per mouse, then weighted mice equally.",
       description: "The reader ordered preoriented, anonymized cell density maps from front to back. A path heuristic used normalized densities. Both orders were scored against the published sequence."
     },
@@ -37,9 +37,9 @@
       model: "Endpoint maps", comparison: "Endpoint mean",
       output: "Day 10 density", key: "Measured density",
       metric: "Jensen–Shannon distance", unit: "12 day–channel pairs", extent: [0.2,0.4],
-      finding: "The endpoint average had a slightly lower distance. None of the model’s three estimates was closest to its intended day.",
+      finding: "Mean distance was 0.2842 for the model and 0.2839 for the endpoint mean. The true sequence ranked fourth among six possible orders.",
       note: "These 16 × 8 grids show cell density, with more saturated squares indicating a larger share. Scoring covered days 5, 10 and 15 for density and three marker groups. The reader saw endpoint maps and tables.",
-      description: "The model estimated spatial distributions from day 2 and day 20. The comparison averaged the endpoints. The held-out measurements entered only at scoring."
+      description: "The model estimated spatial distributions from day 2 and day 20. The comparison averaged the endpoints. The measured intermediate maps served as the scoring reference."
     }
   };
 

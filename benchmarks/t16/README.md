@@ -30,8 +30,8 @@ choice as A or B. The scorer rejects ARI margins below 0.08. It has no
 coordinates to check smoothness matching or balance. Average accuracy
 across pairs in the balanced design. The baseline
 chooses larger within-region agreement over up to six nearest neighbors,
-breaking ties toward A. The tiny fixture uses a perfect candidate for
-testing, whereas the original alternatives both contained distortions.
+breaking ties toward A. The synthetic test includes one perfect candidate.
+In the original study both candidates contained distortions.
 
 ## Data and scope
 

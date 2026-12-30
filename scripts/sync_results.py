@@ -17,15 +17,16 @@ from llm2bio.results import catalog
 
 def handbook_table(rows):
     lines = [
-        "# Results for 33 tasks", "",
+        "# Archived handbook · 33 tasks", "",
+        "For the current study, see the [38 task inputs](../docs/inputs/) and "
+        "[paired scores](../docs/results-38.csv).", "",
         "[Task handbook](../docs/LLM2Bio-33-Task-Handbook.pdf) · "
         "[Primary scores](../docs/results-33.csv) · "
         "[212 additional comparisons](../docs/comparisons.csv) · "
         "[RNA velocity study](../pipelines/velocity/) · [Original paper table](RESULTS.md)", "",
         "Each task has one selected comparison. The model scored better on 14 tasks, "
         "the comparator on 15, and the unrounded scores tied on four. The arrows show "
-        "the preferred direction. Reused samples, different metrics and unequal training "
-        "data limit what these counts tell us about other tasks.", "",
+        "the preferred direction. Some tasks share samples. Metrics and training data vary by task.", "",
         "Run `llm2bio verify --edition handbook` to recompute both scores in every row. "
         "The task ID opens the corresponding PDF page. The evidence link opens the "
         "paired contributions used by the verifier.", "",
@@ -42,7 +43,7 @@ def handbook_table(rows):
             f"{r['comparison_name']} | [Evidence]({proof}) |"
         )
     lines += [
-        "", "## What changed since the paper", "",
+        "", "## Changes from the first edition", "",
         "All 23 original model scores are unchanged. The handbook changes the selected "
         "comparator in three rows. The paper results and their evidence remain available "
         "through `llm2bio verify`.", "",
@@ -71,8 +72,8 @@ def handbook_table(rows):
         "The handbook records the original research file paths for provenance. "
         "Use the links here for the public evidence. The 212 supplementary rows "
         "and the 87 RNA velocity comparisons include repeated cases and overlapping "
-        "experiments. The verifier for the primary scores does not refit any models.", "",
-        "## Inputs and limits", "",
+        "experiments. The verifier recomputes the primary scores from saved outputs.", "",
+        "## Inputs and evaluation scope", "",
     ]
     for r in rows:
         lines += [f"### {r['id'].upper()} · {r['title']}", "", r["description"], "",
@@ -112,7 +113,9 @@ def render():
         js += f"window.L2B_{name} = {json.dumps(entries, allow_nan=False)};\n"
     yield SITE / "assets" / "results.js", js
     md = [
-        "# Original 23 paper comparisons", "",
+        "# First edition · 23 task comparisons", "",
+        "For the current study, see the [38 task inputs](../docs/inputs/) and "
+        "[paired scores](../docs/results-38.csv).", "",
         "[Expanded handbook](HANDBOOK.md) · "
         "[Full precision CSV](../docs/results.csv) · [Methods](METHODS.md) · "
         "[Sources](../SOURCES.md)", "",
@@ -134,9 +137,10 @@ def render():
             f"[{r['comparison']:.4f}]({pair}) | {r['comparison_name']} ({r['comparison_type']}) |"
         )
     md += ["", "## Interpreting close scores", "",
-           "T06 made the same single error as the centroid classifier. T15 measures only two "
-           "pairing decisions. T18 changes by 0.00011653 on internal regions and reverses "
-           "direction on whole-brain overlap. In T19, the endpoint mean has slightly lower error.",
+           "In T06 the model and the centroid classifier misclassified the same cell. T15 scores "
+           "two pairing decisions. In T18 the model scored 0.00011653 higher on internal regions "
+           "and interpolation scored higher on whole-brain overlap. In T19 mean distance was "
+           "0.2842 for the model and 0.2839 for the endpoint mean.",
            "", "## Evaluation notes", ""]
     for r in rows:
         md += [f"### {r['id'].upper()} · {r['title']}", "",

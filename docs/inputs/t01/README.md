@@ -32,7 +32,7 @@ The English prompt contains **167 text tokens** using `o200k_base`. The archived
 
 Full sequence · `{"order":"ECBAD"}`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"order":"ECBAD"}
@@ -55,7 +55,7 @@ All three shuffles used the same five sections. Total cell count alone also reco
 
 Selected retrospectively from 4 eligible conditions for this endpoint.
 
-Run `llm2bio verify t01 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t01 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

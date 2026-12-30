@@ -32,8 +32,8 @@ labels or reference to the reader. Choose a `mode` for the observation scale.
    The release uses the 145 targets outside the 48-cell pilot, comparing
    mean cosine for the revised global table with a through-origin OLS
    residual scaled by its gene-specific standard deviation. The portable
-   baseline uses a five-level rule. This proxy shares S with the input
-   and cannot validate physical velocity.
+   baseline uses a five-level rule. This reference shares S with the input
+   and measures direction toward a terminal neighborhood.
 2. `simulate(seed)` returns data and a private reference. The original used
    seeds 113487 through 113490, each with 12 targets among 1,200 periodic
    states. Sinusoidal transcription drives two linear stages. Observations

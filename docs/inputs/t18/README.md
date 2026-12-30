@@ -11,7 +11,7 @@ Allen CCFv3, 112 planes · Image + table · Three missing planes in one gap
 1. **Prepare the data.** Keep the section order fixed. Encode one brain hemisphere as 20 rows by 57 columns from the midline outward. Describe the outline and five inner structures with inclusive start and end columns.
 2. **Build the input.** Show maps and occupied intervals at known planes. The first pass estimates 16 midplanes from 17 anchors. The second pass uses these estimates to fill the remaining gaps.
 3. **Request a prediction.** For every missing plane, output a list of intervals for each occupied row and structure. Omit empty rows. In this example plane 6 is an earlier prediction.
-4. **Score the output.** Decode the 112 predicted half-planes, mirror them and stack the masks. Average volumetric Dice over the five internal structures on missing planes only.
+4. **Score the output.** Decode the 112 predicted half-planes, mirror them and stack the masks. On the missing planes, average volumetric Dice across the five internal structures.
 
 ## Try the example
 
@@ -32,7 +32,7 @@ The English prompt contains **587 text tokens** using `o200k_base`. The archived
 
 Plane 3 · brain outline, row 7 · `[5,8]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {
@@ -121,7 +121,7 @@ The input has known order and spacing. The score excludes the outer outline and 
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t18 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t18 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

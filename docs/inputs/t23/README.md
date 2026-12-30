@@ -35,7 +35,7 @@ The English prompt contains **1,316 text tokens** using `o200k_base`. The archiv
 
 Pool 01 · source amounts · `[2,0,15,3]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [
@@ -71,11 +71,11 @@ These are constructed mixtures. Both the prompt and the Poisson comparison have 
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t23 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t23 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[CIBERSORT](https://doi.org/10.1038/nmeth.3337) · Not run, adaptation needed
+[CIBERSORT](https://doi.org/10.1038/nmeth.3337) · Literature reference, adaptation required for local evaluation
 
 CIBERSORT estimates mixture composition from expression signatures. The local pools have four sources, 23 markers and known sizes of 8 or 20 cells.
 

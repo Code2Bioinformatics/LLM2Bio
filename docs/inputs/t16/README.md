@@ -33,7 +33,7 @@ The English prompt contains **150 text tokens** using `o200k_base`. The archived
 
 Two comparisons · `["A","A"]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 ["A","A"]
@@ -56,11 +56,11 @@ The alternatives are constructed perturbations with balanced smoothness. The tas
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t16 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t16 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[SACCELERATOR](https://doi.org/10.1038/s41592-026-03194-8) · Not run, adaptation needed
+[SACCELERATOR](https://doi.org/10.1038/s41592-026-03194-8) · Literature reference, adaptation required for local evaluation
 
 SACCELERATOR evaluates spatial clustering with multiple metrics. T16 forces a choice between two distorted maps without reference labels.
 

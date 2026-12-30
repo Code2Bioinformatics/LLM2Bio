@@ -35,7 +35,7 @@ The English prompt contains **1,326 text tokens** using `o200k_base`. The archiv
 
 Case B01 · first four differences · `[-0.041,-0.097,-0.254,0.037]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"case":"B01","delta":[-0.041,-0.097,-0.254,0.037,0.069,-0.009,-0.068,-0.196,0.007,-0.033,-0.060,0.015,0.041,-0.017,-0.004,0.041,-0.017,-0.133,-0.146,-0.089]}
@@ -52,17 +52,17 @@ The file below contains the model’s historical answer to this example. Individ
 | Generalist model | 0.13365651 |
 | Gene-wise ridge | 0.16957659 |
 
-Fits each feature using only the displayed reference data.
+The control fits each feature using the displayed reference data.
 
 The test concerns missing entries in this table. A same-type reference from other donors achieved lower error.
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t27 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t27 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[scGen](https://doi.org/10.1038/s41592-019-0494-8) · Not run, adaptation needed
+[scGen](https://doi.org/10.1038/s41592-019-0494-8) · Literature reference, adaptation required for local evaluation
 
 scGen models single-cell profiles. T27 estimates differences between two measured aggregates for each donor and cell population.
 

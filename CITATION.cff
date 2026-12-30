@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "Please cite this software and the data sources for the tasks you use."
 type: software
-title: "LLM2Bio: Multimodal evaluation for spatial and single-cell biology"
+title: "LLM2Bio: Multimodal evaluation in spatiotemporal transcriptomics and single-cell biology"
 authors:
   - name: "Code2Bioinformatics"
 version: 0.1.0
 repository-code: "https://github.com/Code2Bioinformatics/LLM2Bio"
 url: "https://code2bioinformatics.github.io/LLM2Bio/"
 keywords:
+  - spatiotemporal transcriptomics
   - spatial transcriptomics
   - single-cell biology
   - multimodal evaluation

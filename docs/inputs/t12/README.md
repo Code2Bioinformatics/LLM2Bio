@@ -34,7 +34,7 @@ The English prompt contains **1,918 text tokens** using `o200k_base`. The archiv
 
 Page X · genes A–D · `[8.5,50.2,39.4,17.7]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"X":[8.5,50.2,39.4,17.7,44.1,9.3,18.1,4.7],"Y":[16.2,67.1,33.6,61.9,13.3,19.5,16.7,3.8],"Z":[12.8,29.3,53.7,46.6,30.5,3.5,55.1,20.2]}
@@ -53,16 +53,16 @@ The file below contains the model’s historical answer to this example. Individ
 
 Variance explained by day at the cell level.
 
-The model saw discovery cells only. These results refer to the second gene panel.
+The model saw summaries from discovery cells. Validation cells supplied the reference ranking for the second gene panel.
 
 Selected retrospectively from 10 eligible conditions for this endpoint.
 
-Run `llm2bio verify t12 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t12 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[tradeSeq](https://doi.org/10.1038/s41467-020-14766-3) · Not run, adaptation needed
+[tradeSeq](https://doi.org/10.1038/s41467-020-14766-3) · Literature reference, adaptation required for local evaluation
 
-The count model requires individual observations. Daily means, standard deviations and detection rates cannot recover those counts.
+The count model uses individual observations. The T12 input summarizes each day with means, standard deviations and detection rates.
 
 [Score evidence](../../../src/llm2bio/data/evidence/selected-t12.json) · [Control evidence](../../../src/llm2bio/data/evidence/t12.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=14)

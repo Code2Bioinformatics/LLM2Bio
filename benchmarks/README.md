@@ -1,12 +1,14 @@
-# Benchmark recipes
+# Synthetic recipes from the first edition
 
-Each task turns observations into a question and evaluates a structured answer.
-The examples are small synthetic fixtures. Their numbers test the software and
-carry no evidence about model performance. Some recipes use numeric arrays
-in place of rendered images, cover a secondary experiment, or provide a
-simpler control. See [Methods](../reports/METHODS.md) for the experimental
-design and [Results](../reports/RESULTS.md) for the selected comparisons.
-Run `llm2bio verify` to check the released scores from saved contributions.
+For all **38 current tasks**, browse the [study inputs](../docs/inputs/) and
+[paired scores](../docs/results-38.csv). Run `llm2bio verify --edition selected`
+to recompute those scores offline.
+
+These 23 synthetic recipes test the prediction and scoring software. Each turns
+observations into a question and evaluates a structured answer. Some recipes use
+numeric arrays, cover a secondary experiment or implement a simpler control.
+The [first-edition methods](../reports/METHODS.md) and [results](../reports/RESULTS.md)
+describe the original studies. Run `llm2bio verify --edition paper` to check them.
 
 ## Run one case
 
@@ -72,8 +74,8 @@ before constructing the case. Assign opaque identifiers and shuffle items
 together with their reference mapping when order is hidden. Check filenames,
 coordinates, row order and metadata for unintended clues. Separate donors,
 clones or sections when the scientific question requires independent samples.
-A clean JSON boundary alone cannot prevent confounding by batch or sampling
-density. Scores from different tasks need separate interpretation.
+Check for confounding by batch or sampling density. Interpret each score
+in the context of its task.
 
 ## Extending the collection
 

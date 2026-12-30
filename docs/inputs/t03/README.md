@@ -19,7 +19,7 @@ Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep 
 
 The English prompt contains **233 text tokens** using `o200k_base`. The archived text for this example contains 236. Both counts exclude images and chat formatting.
 
-The example includes a constructed pair and a real pair. Only real pairs enter the reported score.
+The example includes a constructed pair and a real pair. The reported score covers the six real pairs.
 
 [![Pair 1 · A](01.png)](01.png)
 
@@ -37,7 +37,7 @@ The example includes a constructed pair and a real pair. Only real pairs enter t
 
 Second pair · B to A · `{"angle":0,"scale":1,"dx":-2,"dy":56}`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [
@@ -63,7 +63,7 @@ Four adjacent and two wider-gap pairs came from two donors. The real pair on thi
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t03 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t03 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

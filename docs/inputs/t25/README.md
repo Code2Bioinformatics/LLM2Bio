@@ -33,7 +33,7 @@ The English prompt contains **2,458 text tokens** using `o200k_base`. The archiv
 
 Quartet G01 · `G01,ACDB`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,order
@@ -60,12 +60,12 @@ Every RNA row has exactly one partner among the four candidates.
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t25 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t25 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[MaxFuse](https://doi.org/10.1038/s41587-023-01935-0) · Not run, adaptation needed
+[MaxFuse](https://doi.org/10.1038/s41587-023-01935-0) · Literature reference, adaptation required for local evaluation
 
-MaxFuse matches cells across modalities using neighborhood information. Here each RNA row has just four possible protein profiles.
+MaxFuse matches cells across modalities using neighborhood information. T25 offers four possible protein profiles for each RNA row.
 
 [Score evidence](../../../src/llm2bio/data/evidence/handbook-t25.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=27)

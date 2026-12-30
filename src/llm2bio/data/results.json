@@ -75,7 +75,7 @@
     "units": 8,
     "aggregation": "mean",
     "description": "Outline cortical layers on spatial expression maps. Rasterize the polygons, score each section against its annotations, then average the eight section scores.",
-    "limit": "Layer vocabulary and count are supplied. Sections come from only two donors.",
+    "limit": "The model received the layer names and count. Two donors contributed eight sections.",
     "source": "https://doi.org/10.1038/s41593-020-00787-0",
     "evidence_sha256": "6d469c63cb5e510a4eccb5f4240290ffc48a96309b98325b9e99ec46ba9bdf9d"
   },
@@ -215,7 +215,7 @@
     "units": 64,
     "aggregation": "mean",
     "description": "Choose the gene with the stronger layer-associated effect in held-out donors. Match candidates for expression and detection to reduce abundance shortcuts.",
-    "limit": "The target is a cortical layer effect. The two validation donors agree on only 39 of 64 directions.",
+    "limit": "The target is a cortical layer effect. The two validation donors agreed on 39 of 64 directions.",
     "source": "https://doi.org/10.1038/s41593-020-00787-0",
     "evidence_sha256": "e4e8ac96334f10c6e2b0d402ef2b82279313398c00e13681d06c0eb6559e8d3b"
   },
@@ -235,7 +235,7 @@
     "units": 96,
     "aggregation": "spearman",
     "description": "Use four-day summaries from 32 donors to predict temporal effect ranks in 32 other donors. Reader correlation was 0.8091 with donor summaries.",
-    "limit": "The second gene panel shares the same donors. The target measures association with day. It cannot establish causality.",
+    "limit": "The second gene panel shares the same donors. The score measures the association between expression and collection day.",
     "source": "https://doi.org/10.1038/s41467-020-14457-z",
     "evidence_sha256": "29b2c91669eba3a70e3b31088da0d31ef7f4a4fc6d90875cc69d3fcd760f1cbc"
   },
@@ -275,7 +275,7 @@
     "units": 8,
     "aggregation": "mean",
     "description": "Assign layers at the same spots with identical text in both conditions. Adding a map corrected 35 predictions and introduced eight errors. A separate supervised logistic control scored 0.5522.",
-    "limit": "The map adds whole-section information. Two donors limit generalization.",
+    "limit": "The map adds whole-section information. The study covers eight sections from two donors.",
     "source": "https://doi.org/10.1038/s41593-020-00787-0",
     "evidence_sha256": "c8c153d09eff1eff974373ad11384f497df5bfedf2b75fa1a4baa99b3efd2b64"
   },
@@ -295,7 +295,7 @@
     "units": 2,
     "aggregation": "mean",
     "description": "Recover the two closest disjoint pairs in an anonymous set of four. Score the first permutation per donor, then use two repeats to check stability.",
-    "limit": "Both methods returned the same physical order. Only one of two complete sequences was correct.",
+    "limit": "Both methods returned the same physical order and recovered one of the two complete sequences.",
     "source": "https://doi.org/10.1038/s41593-020-00787-0",
     "evidence_sha256": "da08690ac35274ad1d4c88cd6ead1eed93b1542bbf3c731a4f8832ab5dad26d9"
   },
@@ -335,7 +335,7 @@
     "units": 6,
     "aggregation": "mean",
     "description": "Predict relative expression for eight genes from histology. Score across windows within each patient and gene, then average equally.",
-    "limit": "The windows are shared with retrieval. Only six patients contribute to the mean.",
+    "limit": "The mean covers six patients. The retrieval task uses the same windows.",
     "source": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843",
     "evidence_sha256": "6f6a5725faf963c0617def25d28232a6a32a3c386efc282b04ec8e2e5bf88c41"
   },
@@ -355,7 +355,7 @@
     "units": 5,
     "aggregation": "mean",
     "description": "Keep slice order fixed and predict every missing plane. Estimate intervals on a half-brain grid, mirror and score five internal masks. The distance control sets absent regions to -6 voxels.",
-    "limit": "The two methods differ by just 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.",
+    "limit": "The two methods differ by 0.00011653 on internal structures in one atlas. Interpolation has higher whole-brain Dice.",
     "source": "https://doi.org/10.1016/j.cell.2020.04.007",
     "evidence_sha256": "97bfda4a2e03d6eb9c7218f24ee9f257b46172713ebc79e8a893acca52ebdab2"
   },
@@ -375,7 +375,7 @@
     "units": 12,
     "aggregation": "mean",
     "description": "Use days 2 and 20 to reconstruct days 5, 10 and 15. The correct time assignment ranked fourth of six. Providing measured intermediate density changes the task.",
-    "limit": "One section per day. These frame estimates cannot track the movement of individual cells.",
+    "limit": "Each day comes from a different section. The score measures spatial distributions across days.",
     "source": "https://doi.org/10.1126/science.abp9444",
     "evidence_sha256": "f762010554dd7165130d6284c87d4c9b82c1a0e2fffadadf5ebebef30f94bb29"
   },
@@ -395,7 +395,7 @@
     "units": 2,
     "aggregation": "mean",
     "description": "Recover section order twice per mouse using shuffled density images. Average trials within each mouse, then weight both mice equally.",
-    "limit": "High rank correlation hides broken local adjacencies. This order is never used in T18.",
+    "limit": "The study measures overall rank correlation and local adjacencies separately. T18 starts from a known order.",
     "source": "https://doi.org/10.1038/s41586-023-06808-9",
     "evidence_sha256": "dfb9cc8dbc9aaadd2c607fef985347783e488d0d49becfa5deab907ab72cd422"
   },
@@ -415,7 +415,7 @@
     "units": 4,
     "aggregation": "mean",
     "description": "Allocate four measured totals across a bin using cell area, local positions and eight guide genes. Score error reduction against splitting each total evenly. Duplicate coordinates were removed before rebuilding the bins.",
-    "limit": "Four locations per bin with known totals. This does not recover unknown cells or cell boundaries.",
+    "limit": "Each bin has four known locations and a measured total. The task allocates this total across the four locations.",
     "source": "https://doi.org/10.1038/s41592-018-0175-z",
     "evidence_sha256": "010723f6ed89a3c8b5d5ea965f67143f5e5d4ebdcc1ada37171a55a3a4c1adcd"
   },

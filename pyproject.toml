@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "llm2bio"
 version = "0.1.0"
-description = "Portable evaluations for multimodal spatial and single-cell biology"
+description = "Multimodal evaluation across 38 tasks in spatiotemporal transcriptomics and single-cell biology"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4"]
-keywords = ["spatial transcriptomics", "single-cell", "multimodal", "benchmark"]
+keywords = ["spatiotemporal transcriptomics", "spatial transcriptomics", "single-cell", "multimodal", "benchmark"]
 
 [project.optional-dependencies]
 osmfish = ["h5py>=3.10"]

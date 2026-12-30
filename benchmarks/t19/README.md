@@ -11,8 +11,8 @@ brain regeneration sections (STDS0000056). The experiment retained 46,189
 cells across one section each at days 2, 5, 10, 15 and 20 after injury.
 For each section, scale each coordinate between its 0.5 and 99.5 percentiles,
 clip to the unit interval and bin into 8 rows and 16 columns. Dorsal is up,
-injury is on the right. Hidden observations from independent sections
-are the labels. Relative coordinates do not establish cell trajectories.
+injury is on the right. Each hidden section supplies a reference distribution.
+The score measures spatial patterns at the grid level across sections.
 See [stVCR](https://www.nature.com/articles/s41592-026-03010-3) for related
 work with observed times, a different evaluation design.
 

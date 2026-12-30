@@ -9,8 +9,8 @@ Provide `panels`, an object mapping at least two anonymous string IDs to
 equal-sized cell count matrices. Use finite nonnegative values up to 1e12
 and positive totals. Use a common orientation, origin, bin width and scale.
 Rows run dorsal to ventral and columns lateral to medial. Assign IDs by a
-random permutation independent of position before calling prepare. It sorts
-IDs to discard insertion order but cannot anonymize informative IDs.
+random permutation independent of position before calling prepare. The function
+sorts IDs to remove insertion order and preserves the IDs as supplied.
 
 Prediction and reference each supply `order`, a list of all IDs once.
 Optional `reference.positions_mm` gives increasing axial slots in true

@@ -26,5 +26,5 @@ This portable module version takes preassembled candidates. Its darkness
 control compares negative brightness with mean epithelial and immune signal
 minus adipose signal. It estimates scale from supplied options including
 repeats and resolves ties alphabetically. Use multiple windows for contrast.
-Keep this task separate from T17, which shares images. Same-section matching
-does not establish cross-patient retrieval. The example is synthetic only.
+Keep this task separate from T17, which shares images. The evaluation measures
+matching within a section. The example uses synthetic data.

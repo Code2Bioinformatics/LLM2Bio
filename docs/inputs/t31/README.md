@@ -32,7 +32,7 @@ The English prompt contains **511 text tokens** using `o200k_base`. The archived
 
 Three probabilities for track A · `[0.94,0.63,0.22]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [0.94, 0.63, 0.22]
@@ -55,11 +55,11 @@ Images end 15 minutes before cutoff. Motion extends through cutoff. The logistic
 
 Selected retrospectively from 5 eligible conditions for this endpoint.
 
-Run `llm2bio verify t31 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t31 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[Sequential Bayesian division-time prediction](https://doi.org/10.1038/srep32962) · Context only
+[Sequential Bayesian division-time prediction](https://doi.org/10.1038/srep32962) · Background reference
 
 The cited study models zebrafish cell shape. The selected U87 reader sees microscopy before the cutoff and past motion. The existing fitted comparator sees motion alone.
 

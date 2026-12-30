@@ -33,7 +33,7 @@ The English prompt contains **3,437 text tokens** using `o200k_base`. The archiv
 
 Cell R085 · eight protein scores · `R085,12,8.5,-3,-7,-3,-4,-3,-3`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
@@ -80,11 +80,11 @@ The selected grouping used four pages of 24. Performance depends on grouping and
 
 Selected retrospectively from 11 eligible conditions for this endpoint.
 
-Run `llm2bio verify t24 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t24 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) · Not run, adaptation needed
+[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) · Literature reference, adaptation required for local evaluation
 
 cTP-net learns from paired single cells. The selected display includes development summaries and RNA–ADT density plots from 4,158 cells. It uses four pages of 24 test cells.
 

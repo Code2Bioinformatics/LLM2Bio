@@ -18,10 +18,10 @@ seven-spot B-cell module while preserving rank.
 The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
 provided six eligible breast sections. The release compares the same reader
 with and without H&E on 74 centers from four new patients. To prepare both
-conditions, keep `data.features` fixed and include `data.rgb` in just one.
+conditions, keep `data.features` fixed and add `data.rgb` to the image condition.
 The 40 reused centers from two pilot patients were scored separately.
 Controls included chemokines, B cells and leave-one-patient-out
 image and expression ridge models. This portable version starts after
-marker aggregation and omits trained controls. Balanced sampling and overlapping
-neighborhoods limit prevalence and independence assumptions. The synthetic
-example illustrates ranking only. This is not a diagnostic test.
+marker aggregation and omits trained controls. The sample balances the two classes
+and some neighborhoods overlap. The synthetic example illustrates ranking
+for research use.

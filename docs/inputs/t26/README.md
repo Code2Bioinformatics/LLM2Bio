@@ -35,7 +35,7 @@ The English prompt contains **2,542 text tokens** using `o200k_base`. The archiv
 
 Group A01-01 · eight RNA scores · `A01-01,1,1,0,0,1,0,86,97`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,CD3D,IL7R,CD79A,MS4A1,NKG7,GNLY,LST1,LYZ
@@ -74,11 +74,11 @@ The measurements represent groups of nuclei. Each score is relative to the other
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t26 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t26 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[MultiVI](https://doi.org/10.1038/s41592-023-01909-9) · Not run, adaptation needed
+[MultiVI](https://doi.org/10.1038/s41592-023-01909-9) · Literature reference, adaptation required for local evaluation
 
 MultiVI imputes missing RNA from accessibility at cell level. The reader saw 16 loci summarized for groups of 12 nuclei.
 

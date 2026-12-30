@@ -32,7 +32,7 @@ The English prompt contains **233 text tokens** using `o200k_base`. The archived
 
 First pair · later sample and confidence · `01,A,98`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,late,confidence
@@ -64,11 +64,11 @@ The paper confirms eight individually tracked pairs. The nine archive identifier
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t33 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t33 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[scmap](https://doi.org/10.1038/nmeth.4644) · Not run, adaptation needed
+[scmap](https://doi.org/10.1038/nmeth.4644) · Literature reference, adaptation required for local evaluation
 
 Reference projection gives a label per cell. The task forces a choice within each pair. The source paper confirmed eight pairs by barcode.
 

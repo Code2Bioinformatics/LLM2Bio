@@ -44,7 +44,7 @@ The English prompt contains **1,423 text tokens** using `o200k_base`. The archiv
 
 Boundary Q1 · pA and pInner · `Q1,32,70`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,pA,pInner
@@ -71,11 +71,11 @@ Q8,61,23
 
 Seurat transferred measured antibody levels from 284 reference strips to 512 test strips using RNA anchors.
 
-This uses one section. The endpoint concerns the orientation of a protein product, without evidence of causal signaling.
+The score measures which orientation has the larger PD-L1 × PD-1 product across 128 boundaries in one section. The assay measures spatial co-abundance.
 
 The RNA and H&E design tied the design with extra protein measurements. This version uses fewer assays.
 
-Run `llm2bio verify t36 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t36 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

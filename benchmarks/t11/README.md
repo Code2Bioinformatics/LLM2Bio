@@ -12,8 +12,8 @@ choose one gene. The comparator picked the larger mean six-neighbor Moran's I.
 
 The winning gene has higher validation layer effect size (eta squared),
 the fraction of expression variance explained by layer annotations. The
-two validation donors favored the same gene in only 39 of 64 pairs.
-Layer association captures only one form of spatial variation.
+two validation donors favored the same gene in 39 of 64 pairs.
+This endpoint measures spatial variation associated with cortical layers.
 
 ## Portable ranking recipe
 

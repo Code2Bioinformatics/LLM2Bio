@@ -11,7 +11,7 @@ Mouse brain, 61 block pairs and 3 peaks · Table · 12 directed pairs and 73 exa
 ## RNA differences and paired ion examples
 
 1. **Prepare the data.** Register spatial RNA and MALDI measurements by block. Average log1p RNA panel values per 10,000 counts. Divide each destination-minus-origin change by its development root mean square.
-2. **Build the input.** Provide RNA panel definitions, signed associations and 73 paired examples. A six-row gap separates development and test regions. Give only RNA changes for the randomly oriented query pairs.
+2. **Build the input.** Provide RNA panel definitions, signed associations and 73 paired examples. A six-row gap separates development and test regions. Show the RNA changes for randomly oriented query pairs and hide the ion measurements.
 3. **Request a prediction.** Write U or D for each of three mass peaks to indicate whether relative intensity rises or falls at the destination.
 4. **Score the output.** Average recall of the two directions within each peak. Average those balanced accuracies over three peaks and two complete readings of the same 61 pairs.
 
@@ -37,7 +37,7 @@ The English prompt contains **6,461 text tokens** using `o200k_base`. The archiv
 
 Pair E01 · three peak directions · `E01,U,U,U`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 edge,P1,P2,P3
@@ -72,7 +72,7 @@ The three peak identities are unconfirmed. The original brain panel uses 61 pair
 
 Selected on the original three-peak mouse brain panel, averaging both complete readings. Other peak panels and tissues are separate tests.
 
-Run `llm2bio verify t39 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t39 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

@@ -43,7 +43,7 @@ degrees around (500,500), multiply the centered coordinates by positive
   (`identity`). Median distance, coverage within
   twice the median nearest-neighbor spacing of labeled A and the fraction
   both covered and correct help detect distant matches. Layer agreement
-  is a proxy for alignment and cannot establish true correspondence.
+  measures how often nearest neighbors share a layer after alignment.
 - For a synthetic copy supply all original tissue coordinates in
   `reference.A` and the generating A-to-B transform in `reference.forward`.
   Compare the prediction to its analytic inverse via displacement RMSE in

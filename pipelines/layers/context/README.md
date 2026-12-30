@@ -13,9 +13,8 @@ pass on average. Seven of the eight sections improved. R6 fell by 0.0401.
 This exploratory follow-up draws spots again from the same public DLPFC study.
 The [original experiment](../) used Chinese prompts and reported 0.6739 with
 the table and 0.8043 with the map. The [published example](../../../docs/inputs/t14/)
-covers 14 marked spots. The complete historical pages and barcode list for all
-192 targets are unavailable, so the two experiments cannot be paired spot by
-spot. The paper, handbook and selected-input catalogues retain their own scores.
+covers 14 marked spots. The original 192-spot barcode list is unavailable.
+The follow-up therefore reports its scores separately from the original sample.
 
 ![One measured channel, scores in five conditions and error transitions in all six paired comparisons.](../../../docs/t14-context/overview.png)
 
@@ -23,8 +22,9 @@ spot. The paper, handbook and selected-input catalogues retain their own scores.
 
 Every input included the same local table with coordinates, grid indices, seven
 smoothed module scores, eight expression measurements and their six-neighbour
-means. The reader saw candidate layers and marker associations. Each image
-included a target-position panel. I, J, B and D added information about other
+means. The model saw the layer names and marker associations. Map colors
+encoded gene expression only. Expert layer assignments were held out for scoring.
+Each image included a target-position panel. I, J, B and D added information about other
 locations, covering seven marker modules and three principal components.
 
 | Input | Added to the table | Mean macro F1 | Correct / 576 | Accuracy | Repeat agreement |
@@ -39,23 +39,23 @@ locations, covering seven marker modules and three principal components.
 each page. The I − A differences were +0.0637, +0.0894 and +0.0860 over the
 three passes. Across donors they were +0.0964 and +0.0629. Omitting any one
 section left an improvement of +0.0645 to +0.0968. The range describes
-sensitivity to those sections. It does not measure population uncertainty.
+sensitivity to omitting one of these eight sections.
 
 **What did shuffling disrupt?** A single permutation per section moved intact
 ten-channel vectors among tissue positions. Both pages and all readings reused
 that permutation. The shuffled map scored below the table by 0.0341.
 Consequently the 0.1138 gap between I and J includes both the aligned map's
 gain and the shuffled map's loss. The shuffle also breaks agreement with local
-values in the table. These controls cannot isolate the effect of distant
-measurements or identify how the reader used the image.
+values in the table. This contrast measures the combined change in spatial
+organization and agreement with the table.
 
-**Does the image format win?** B − D was −0.0240, −0.0198 and +0.0159 across
+**How do the two grid formats compare?** B − D was −0.0240, −0.0198 and +0.0159 across
 passes, and −0.0334 and +0.0148 across donors. Digits gave seven more correct
 calls overall. The direction varied, and equivalence remains untested. In the
 submitted files, all 37,700 occupied cells and 3,260 blanks matched across 16
 page presentations. The two pages per section reuse grid values. Both grid
 inputs included extra instructions. Graphical location cues, input lengths and
-effective resolution can still differ.
+effective resolution can differ between formats.
 
 ## Figure guide
 

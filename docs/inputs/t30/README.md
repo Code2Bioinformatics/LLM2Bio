@@ -33,7 +33,7 @@ The English prompt contains **1,092 text tokens** using `o200k_base`. The archiv
 
 Region 1 · CD20 order · `EHLJCDAGBKFI`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 page,CD20,CD3E,CD11c
@@ -57,12 +57,12 @@ The 96 blocks all come from tonsil section B. A spot can contain multiple cell t
 
 Selected retrospectively from 7 eligible conditions for this endpoint.
 
-Run `llm2bio verify t30 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t30 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[DGAT](https://doi.org/10.1038/s41467-026-73114-z) · Not run, adaptation needed
+[DGAT](https://doi.org/10.1038/s41467-026-73114-z) · Literature reference, adaptation required for local evaluation
 
-DGAT includes both tonsil samples but evaluates spatial protein correlations at spot level. T30 ranks blocks within regions of test section B.
+DGAT evaluates spatial protein correlations at the spot level in both tonsil samples. T30 ranks blocks within regions of test section B.
 
 [Score evidence](../../../src/llm2bio/data/evidence/selected-t30.json) · [Control evidence](../../../src/llm2bio/data/evidence/handbook-t30.json) · [Reference data](https://www.10xgenomics.com/datasets/gene-protein-expression-library-of-human-tonsil-cytassist-ffpe-2-standard) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=32)

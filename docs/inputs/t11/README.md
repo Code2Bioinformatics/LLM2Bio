@@ -36,7 +36,7 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 
 Pairs A–D · `["L","R","L","R"]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 ["L", "R", "L", "R", "R", "L", "L", "L"]
@@ -55,15 +55,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Spatial autocorrelation statistic, 49 of 64 correct.
 
-The two validation donors agree on only 39 of the 64 pairs. The prompt includes anatomical markers and capture depth.
+The two validation donors agreed on 39 of 64 pairs. The prompt includes anatomical markers and capture depth.
 
 Selected retrospectively from 4 eligible conditions for this endpoint.
 
-Run `llm2bio verify t11 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t11 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[SpatialDE](https://doi.org/10.1038/nmeth.4636) · Not run, adaptation needed
+[SpatialDE](https://doi.org/10.1038/nmeth.4636) · Literature reference, adaptation required for local evaluation
 
 SpatialDE measures within-section spatial dependence. T11 asks which gene has stronger layer association in other donors. The selected reader also saw anatomical markers.
 

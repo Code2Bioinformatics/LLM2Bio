@@ -32,7 +32,7 @@ The English prompt contains **221 text tokens** using `o200k_base`. The archived
 
 Layer 3 · first three vertices · `[[0,0],[1000,0],[1000,616]]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {
@@ -61,11 +61,11 @@ Layer names and the number of regions were given. The test evaluates boundaries 
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t04 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t04 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[GraphST](https://doi.org/10.1038/s41467-023-36796-3) · Not run, adaptation needed
+[GraphST](https://doi.org/10.1038/s41467-023-36796-3) · Literature reference, adaptation required for local evaluation
 
 GraphST reports a median over 12 sections. T04 averages eight sections with known layer counts and a fixed mask.
 

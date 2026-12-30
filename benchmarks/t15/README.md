@@ -30,7 +30,7 @@ must use A through D exactly once.
 
 Set `reference.order` from the recorded within-donor sequence after
 mapping to the displayed letters. Positions 1-2 and 3-4 are close pairs.
-This convention cannot determine absolute anatomical direction.
+The reference order is relative to the recorded sequence for each donor.
 `score` reports three binary indicators.
 
 - `pair_success` requires both pairs, ignoring pair and member order.

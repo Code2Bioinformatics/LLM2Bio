@@ -36,7 +36,7 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 
 First four cells · percent · `[56,50,56,84]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 [56,50,56,84,39,65,33,60,36,63,32,34]
@@ -55,15 +55,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Extremely randomized trees trained on 262 tracks.
 
-Only completed cycles were evaluated. This endpoint differs from the circular phase in T07.
+T32 measures elapsed time between divisions on 96 complete tracks. T07 measures circular phase.
 
 Selected retrospectively from 4 eligible conditions for this endpoint.
 
-Run `llm2bio verify t32 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t32 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[DeepCycle](https://doi.org/10.15252/msb.20209474) · Not run, adaptation needed
+[DeepCycle](https://doi.org/10.15252/msb.20209474) · Literature reference, adaptation required for local evaluation
 
 DeepCycle estimates cyclic position. T32 estimates elapsed time between divisions with distinct endpoints, using a 25-frame history and five full views.
 

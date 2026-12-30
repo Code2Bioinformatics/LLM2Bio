@@ -32,7 +32,7 @@ The English prompt contains **741 text tokens** using `o200k_base`. The archived
 
 Day 5 · first row · `[0,2,5,14,28,36,10,9,18,36,205,81,588,344,94,10]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {
@@ -82,16 +82,16 @@ The file below contains the model’s historical answer to this example. Individ
 
 Uses the same average of both endpoints on every day.
 
-The score measures 12 spatial distributions. The separate five-date movie illustrates motion and does not provide tracked cell identities.
+The score covers 12 spatial distributions. A separate movie illustrates inferred motion across five independently sampled sections.
 
 Selected retrospectively from 11 eligible conditions for this endpoint.
 
-Run `llm2bio verify t19 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t19 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[stVCR](https://doi.org/10.1038/s41592-026-03010-3) · Not run, adaptation needed
+[stVCR](https://doi.org/10.1038/s41592-026-03010-3) · Literature reference, adaptation required for local evaluation
 
-The stVCR ARTISTA example uses five cell-level snapshots. The selected interpolation test exposes only days 2 and 20 on grids.
+The stVCR ARTISTA example uses five cell-level snapshots. The selected interpolation test provides gridded measurements from days 2 and 20.
 
 [Score evidence](../../../src/llm2bio/data/evidence/t19.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=21)

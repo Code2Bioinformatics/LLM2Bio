@@ -93,8 +93,7 @@ def folder_page(row, response):
     head += [
         "<details>", "<summary>Reveal the recorded model response</summary>", "",
         f"{r['example_scope']} · `{r['example_response']}`", "",
-        "The file below contains the model’s historical answer to this example. "
-        "Individual predictions can be wrong.", "",
+        "This is the model’s recorded answer for the example above. The study scores follow below.", "",
         "```text", response.rstrip(), "```", "", "[Plain text](response.txt)", "", "</details>", "",
         "## Evaluation across the study", "",
         f"| {r['metric']} {arrow} | Value |", "|:---|---:|",
@@ -102,7 +101,7 @@ def folder_page(row, response):
         f"| {r['comparison_name']} | {r['comparison']:.8f} |", "",
         r["control"], "", r["limit"], "", r["selection"], "",
         f"Run `llm2bio verify {code} --edition selected` to recompute both reported "
-        "scores from the saved evidence. The example alone covers only the cases in its prompt.", "",
+        "scores across the full evaluation from the saved evidence.", "",
     ]
     links = [f"[Score evidence]({proof}{r['evidence_file']})"]
     if r.get("comparison_file"):
@@ -121,7 +120,7 @@ def folder_page(row, response):
 
 def guide_index(rows):
     lines = [
-        "# Task tokenization", "",
+        "# Task tokenization for 38 studies", "",
         f"[Browse all formats]({SITE}#inputs) · [Illustrated guide]({SITE}{GUIDE}) "
         "· [All input descriptions](../task-tokenization.csv) · [All results](../results-38.csv)", "",
         "Task tokenization is how we turn a biological measurement into a question that a "
@@ -133,9 +132,9 @@ def guide_index(rows):
         "preparation, visible references, output format, metric and comparison. "
         "There are 17 image-and-table examples, 12 image examples and 9 table examples. "
         "Every example includes written instructions. Values printed inside an image count as part of the image.", "",
-        "The interactive directory lets you search by task or dataset, filter by format and "
-        "download all 38 inputs together. For one example, use its ZIP download in the "
-        "example or run the first command below from the repository root. The second builds the full collection.", "",
+        "Search the directory by task or dataset and filter by input format. Download a single "
+        "example or all 38 inputs as a ZIP. From the repository root, the first command below "
+        "packages T12 and the second packages all 38 tasks.", "",
         "```bash", "python scripts/pack_input.py t12", "python scripts/pack_input.py all", "```", "",
         "| ID | Question | Selected input | PNGs | Text tokens |", "|:---|:---|:---|---:|---:|",
     ]
@@ -153,19 +152,19 @@ def guide_index(rows):
         "The five additional studies use one defined evaluation per question. Repeated "
         "readings of the original T39 panel are averaged. T34 shows the first complete map reading, "
         "with the two later readings reported separately. A tie in T36 favors fewer assays.", "",
-        "These choices are retrospective. Different samples, targets, access to reference data "
-        "and training procedures limit comparisons. A selected format can still lose to its control. "
-        "A score describes the full evaluation for that task. It does not estimate the accuracy of one new prompt.", "",
+        "We chose the formats retrospectively. Scores cover the full evaluation for each task. "
+        "The samples, targets, reference data and training procedures vary across tasks. "
+        "The [results table](../results-38.csv) pairs each model score with its control on the same cases.", "",
         "## Reuse and counts", "",
         "The input files are portable English editions of the research examples. We translated "
         "instructions where needed, removed local paths and execution instructions, and renamed "
         "the images. Numerical observations and image pixels are preserved. A few grouped "
         "sessions are represented by one page. Responses were recorded during the original "
-        "experiments. They are predictions and may contain errors.", "",
+        "experiments and are stored separately from the prompts.", "",
         "Token counts use `o200k_base` on the English prompt file. The CSV also records the sum "
         "over the corresponding original text files. Images, chat wrappers, shared instructions "
         "outside those files, reasoning and responses are excluded. These figures describe "
-        "example text length only. Image costs depend on the model and detail settings.", "",
+        "the length of the prompt text. Image costs depend on the model and detail settings.", "",
         "Use the [source credits](../../SOURCES.md) for dataset terms and provenance. "
         "The [machine-readable catalog](../../src/llm2bio/data/selected.json) includes "
         "file hashes and image sizes. The [23 executable examples](../../benchmarks/) "

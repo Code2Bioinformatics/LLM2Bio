@@ -35,7 +35,7 @@ The English prompt contains **3,834 text tokens** using `o200k_base`. The archiv
 
 Group G01 · `G01,WZYX`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 G01,WZYX
@@ -61,11 +61,11 @@ The features describe signed statistical significance. The task is matching meas
 
 Selected retrospectively from 7 eligible conditions for this endpoint.
 
-Run `llm2bio verify t28 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t28 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[Connectivity Map (L1000)](https://doi.org/10.1016/j.cell.2017.10.049) · Context only
+[Connectivity Map (L1000)](https://doi.org/10.1016/j.cell.2017.10.049) · Background reference
 
 Connectivity Map ranks database signatures against a query. T28 matches anonymous profiles of eight signed significance scores one-to-one in quartets.
 

@@ -37,7 +37,7 @@ This page was read alongside other pages in the original experiment. The example
 
 Second row · monocyte percentage · `62`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"01":[79,62,50,30,50,43,44,19,4,41,35,8,7,71,21,12,33,42,97,50,68]}
@@ -60,11 +60,11 @@ The pages interleave previously sampled and new clones. The outcome describes re
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t09 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t09 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[CoSpar](https://doi.org/10.1038/s41587-022-01209-1) · Not run, adaptation needed
+[CoSpar](https://doi.org/10.1038/s41587-022-01209-1) · Literature reference, adaptation required for local evaluation
 
 The selected reader saw all available early members of each clone. CoSpar learns transitions with lineage information. Later observations of a test clone would reveal its outcome.
 

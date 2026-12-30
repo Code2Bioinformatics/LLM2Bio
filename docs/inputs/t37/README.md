@@ -34,7 +34,7 @@ The English prompt contains **898 text tokens** using `o200k_base`. The archived
 
 Cell Q1 · four future levels · `Q1,99,65,128,75`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 id,A60,B60,A120,B120
@@ -61,11 +61,11 @@ Q8,1020,34,1335,41
 
 The control fitted a separate line to the four observed hours for each channel and extrapolated to both horizons.
 
-Selection requires complete follow-up. When enrollment used only past observations, MAE was 173.7877 versus 144.7176 for a linear trend in recording 233 and 38.7751 versus 52.4470 in recording 223.
+The main sample consists of complete tracks. With enrollment based on past observations, MAE for the model and linear trend was 173.7877 and 144.7176 in recording 233, and 38.7751 and 52.4470 in recording 223.
 
 The primary cohort has 32 complete tracks from four wells. History-based samples are separate checks.
 
-Run `llm2bio verify t37 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t37 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 

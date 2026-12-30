@@ -1,7 +1,7 @@
 # T07 | FUCCI phase on a circle
 
-This portable reference estimates continuous phase from RNA. The tiny
-synthetic example demonstrates the interface only.
+This portable reference estimates continuous phase from RNA. The
+synthetic example demonstrates the interface.
 
 - Supply unique gene symbols in `data.genes`, nonnegative cell-by-gene
   `counts` and full human transcript `library_sizes` per cell. Resolve
@@ -35,5 +35,5 @@ donors. The reader saw the expanded panel with RNA scaling across the
 full cohort. Circular ridge regression fitted sine and cosine of phase
 on the other five donors. Additional comparisons used a five-gene prompt
 and eight labeled phase prototypes. This recipe omits the supervised fits
-and donor bootstrap. A same-cohort comparison cannot establish
-generalization to new donors.
+and donor bootstrap. The evaluation measures performance on new
+cells from the same six donors.

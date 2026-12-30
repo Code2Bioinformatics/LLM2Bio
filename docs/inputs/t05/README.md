@@ -34,7 +34,7 @@ This page was read alongside other pages in the original experiment. The example
 
 Window A · ranked candidates · `DCAB`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"01":["DCAB","DABC","BDCA","ACDB","BADC","CADB","BDCA","BDCA"]}
@@ -57,11 +57,11 @@ This is four-way retrieval within a slide. A candidate may appear in several que
 
 Selected retrospectively from 2 eligible conditions for this endpoint.
 
-Run `llm2bio verify t05 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t05 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[Loki Retrieve (OmiCLIP)](https://doi.org/10.1038/s41592-025-02707-1) · Not run, adaptation needed
+[Loki Retrieve (OmiCLIP)](https://doi.org/10.1038/s41592-025-02707-1) · Literature reference, adaptation required for local evaluation
 
 Loki retrieves ranked gene lists from a large collection. T05 provides four same-slide candidates with eight module scores each.
 

@@ -35,7 +35,7 @@ The English prompt contains **167 text tokens** using `o200k_base`. The archived
 
 One donor · paired sections · `["AB","CD"]`
 
-The file below contains the model’s historical answer to this example. Individual predictions can be wrong.
+This is the model’s recorded answer for the example above. The study scores follow below.
 
 ```text
 {"pairs":["AB","CD"],"order":"ABDC"}
@@ -54,15 +54,15 @@ The file below contains the model’s historical answer to this example. Individ
 
 Geometric image matching, also 2 of 2 sets.
 
-Only two independent donor sets were available. The score concerns adjacency, regardless of the full order.
+Two donors each contributed a set of four sections. The score measures recovery of adjacent pairs in each set.
 
 The register contains one eligible design for this endpoint.
 
-Run `llm2bio verify t15 --edition selected` to recompute both reported scores from the saved evidence. The example alone covers only the cases in its prompt.
+Run `llm2bio verify t15 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
 
 ### Related published method
 
-[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Not run, adaptation needed
+[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Literature reference, adaptation required for local evaluation
 
 VALIS orders histology slides by visual similarity. T15 requires two disjoint pairs from four expression maps per donor.
 

@@ -1,9 +1,8 @@
 # T22 | Hidden RNA detection
 
 Estimate the chance that a measured cell has at least one detected molecule
-of each masked RNA. A zero can reflect technical dropout. This endpoint
-does not establish biological absence. The example is synthetic and carries
-no experimental result.
+of each masked RNA. A zero can reflect technical dropout. The reference
+measures detection in this assay. The example uses synthetic data.
 
 ## Inputs and reference
 

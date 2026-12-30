@@ -8,8 +8,10 @@ uses a synthetic signal forecast to demonstrate the contract. Run it with
    Describe how an outcome was measured, whether it is a proxy and what a reader may see.
 2. Make a new package under `benchmarks/tNN/`. Include `__init__.py`, `recipe.py`,
    `example.json`, `README.md` and `test_recipe.py`. Check the [task index](docs/task-index.csv)
-   before assigning a number. T01–T37 and T39 already have scored studies. T38 is retired.
-   A recipe implementing an existing task should use that task's ID.
+   before assigning a study ID. The 38 studies use T01–T37 and T39. The gallery
+   labels the final study T38 for continuous numbering. Use T39 for its files and
+   commands. Study ID T38 is retired. Use the existing study ID for a new recipe
+   that implements a published task.
    Built-in tasks are discovered automatically. Local prototypes can use a separate
    `Registry` without editing installed files.
 3. Implement `prepare(data)` to return only `prompt` and `inputs`. Build the output
@@ -38,12 +40,13 @@ Use English throughout the repository. Include links to the original data, the
 task definition and the reference method. Document any mismatch with published
 experiments instead of importing an incompatible score.
 
-The [paper catalog](src/llm2bio/data/results.json) preserves the original comparisons.
+The [current catalog](src/llm2bio/data/selected.json) holds the 38 selected evaluations.
+The [first-edition catalog](src/llm2bio/data/results.json) preserves the original comparisons.
 The [handbook](src/llm2bio/data/handbook.json) reuses those records where possible
 and names a separate evidence file for each new or revised comparison. Keep archived
-evidence intact. After editing the catalog, run `llm2bio verify` and
-`llm2bio verify --edition handbook`, then use `python scripts/sync_results.py`
-to refresh the public tables and web data.
+evidence intact. After editing an archived catalog, run `llm2bio verify --edition paper`
+and `llm2bio verify --edition handbook`, then use `python scripts/sync_results.py`
+to refresh the earlier tables and web data.
 
 ## Add a selected task input
 
@@ -56,7 +59,9 @@ to refresh the public tables and web data.
 3. Save de-identified paired evidence under `src/llm2bio/data/evidence/`. Preserve older
    editions. If adding a metric, test its direction, ties, aggregation and invalid inputs.
 4. Add a 1440 × 960 illustration and caption to the gallery. Distinguish an illustration
-   from the input the model saw. Update source credits, task counts, PDFs and the poster.
+   from the input the model saw. Update the README, project page, package description,
+   source credits, PDFs and poster. At release, check the task count in the GitHub
+   **About** description, which GitHub stores separately from the repository files.
 5. Run `python scripts/sync_inputs.py` to regenerate the example pages, browser data
    and CSV tables. Check `python scripts/sync_inputs.py --check`,
    `llm2bio verify --edition selected` and `python -m pytest -q`.

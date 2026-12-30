@@ -10,23 +10,24 @@ use synthetic examples and sometimes implement simpler controls.
 
 The [input index](docs/inputs/) links one example per task. Open an entry to see
 its transformations, reference data and related method paper. The [input table](docs/task-tokenization.csv)
-also records whether each published method was run locally, adapted or included
-only as context. Evidence in the [current catalog](src/llm2bio/data/selected.json)
-can differ from the original figures and controls below. The historical examples
+identifies which methods we ran locally, adapted or cited for context. The
+[current catalog](src/llm2bio/data/selected.json) records the input and comparison
+selected for each of the 38 tasks. The historical examples
 preserve the study images and measured values with reusable English instructions.
 
-## Which comparison was run in the paper?
+## Archived comparisons from the first edition
 
+For the current evaluation, see the [38 task inputs](docs/inputs/) and [score pairs](docs/results-38.csv).
 The table below preserves the [original 23 comparisons](reports/RESULTS.md).
-The [handbook](docs/LLM2Bio-33-Task-Handbook.pdf) adds ten tasks and selects
+The [33-task handbook](docs/LLM2Bio-33-Task-Handbook.pdf) added ten tasks and selected
 three different controls. T08 uses ridge regression on histology and RNA with
 each patient held out. T10 uses deterministic scVelo on the displayed data.
 T14 uses logistic classification on local features. The [full comparison
 list](docs/comparisons.csv) also includes changes to the reader inputs.
 
-Supervised controls learned from labeled examples. T08 and T14 compare two
-inputs to the same type of reader. Tasks that share donors, sections or cells
-cannot serve as independent replications.
+In the first edition, supervised controls learned from labeled examples. T08 and T14
+compared two inputs to the same type of reader. Some tasks share donors, sections
+or cells, making their measurements statistically dependent.
 
 | Task | Data and evaluation set | Comparison run by LLM2Bio |
 | --- | --- | --- |
@@ -84,8 +85,8 @@ from [Peng et al. (2026)](https://doi.org/10.1038/s41592-026-03010-3), retaining
 coordinates, grouped labels and neighborhood colors from those cells.
 The two [moving windows](pipelines/dynamics/paths/) use 936 of these
 locations. Each window retains its original section row indices.
-The independent sections contain no tracking labels. LLM2Bio did not
-run stVCR or use its fitted trajectories.
+Each day represents a different section. The stVCR notebook defines the sampling
+and filtering steps. LLM2Bio supplied the motion estimates and local connections.
 
 ### Differentiation
 
@@ -247,8 +248,8 @@ illustrate four ways to make a prediction. Related examples include spatial
 clustering in [BayesSpace](https://doi.org/10.1038/s41587-021-00935-2),
 learning cell representations in [scGPT](https://doi.org/10.1038/s41592-024-02201-0)
 and agent-led analysis in [CellVoyager](https://doi.org/10.1038/s41592-026-03029-6).
-The three diagrams summarize common workflows. We did not run those three
-systems in T14.
+These three systems illustrate related workflows. The T14 experiments compared
+inputs with and without maps and evaluated a local logistic classifier.
 
 The [interactive example](https://code2bioinformatics.github.io/LLM2Bio/#method)
 shows 14 spots from [human cortical section 151509](#human-cortical-sections).
@@ -258,9 +259,10 @@ the effect of adding the maps across all 192 spots in eight sections.
 
 ## Follow-up tasks
 
-The [33-task index](docs/task-index.csv) links to the score for each task.
-The gallery has nine follow-up illustrations and a text entry for T31.
-Numerical graphics were redrawn from the study measurements and predictions.
+The [38-task index](docs/task-index.csv) links each task to its results and input.
+The [gallery](https://code2bioinformatics.github.io/LLM2Bio/#gallery) illustrates
+all 38 tasks, including 15 follow-ups. T31 shows two cell tracks in microscopy
+images. We drew the quantitative figures from study measurements and predictions.
 
 ### T24 and T25 · Blood RNA and surface proteins
 
@@ -370,8 +372,9 @@ mix several cell types. For each of 72 cross-profile boundaries, the
 larger of the two opposing PD-L1 × PD-1 products defines the observed
 direction. Ribbon color identifies the PD-L1 side, the tip marks the PD-1
 side and width counts boundaries. The full evaluation also includes 56
-within-profile boundaries. Co-abundance alone cannot establish functional
-signaling. The control uses
+within-profile boundaries. The endpoint measures the orientation of protein
+co-abundance across a boundary. Functional signaling would require a separate
+assay. The control uses
 [Seurat anchor transfer](https://doi.org/10.1016/j.cell.2019.05.031).
 
 ### T37 · Reporter forecasting
@@ -382,7 +385,7 @@ supplies separate examples. The illustration displays the four pre-forecast
 levels on a log scale. The table retains both reporters on their measured scale
 multiplied by 10,000. The primary comparison extrapolates a linear trend.
 
-### T39 · Spatial ion gradients
+### T38 in the gallery · Spatial ion gradients (study T39)
 
 [Causer, paired mouse brain Visium and MALDI](https://doi.org/10.5281/zenodo.17246900)
 supplied registered measurements for the RNA and mass-spectrometry contrasts.
@@ -394,8 +397,8 @@ table. [Tangram](https://doi.org/10.1038/s41592-021-01264-7) provided the transf
 
 Cite the original studies and data providers for the resources you use, and
 cite [LLM2Bio](CITATION.cff) for the task designs and measurements. Follow
-the terms of each linked dataset and credit any transformations. The project
-does not relicense third-party data. The [CC BY 4.0] labels above apply to
+the terms of each linked dataset and credit any transformations. Third-party
+data retain their original licenses. The [CC BY 4.0] labels above apply to
 the specific linked releases.
 
 [CC BY 4.0]: https://creativecommons.org/licenses/by/4.0/
