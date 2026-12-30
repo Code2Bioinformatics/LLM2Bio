@@ -53,6 +53,14 @@ endpoints. A different weight is allowed for each spot.
   F1, richer classifiers or the use of other signals. Only B and D received
   this grid. I and J received full maps.
 
+**What happened at the 50 spots still out of reach?** Across three passes,
+both grid formats were correct 84 times, only B was correct 16 times,
+only D was correct 16 times and both missed 34 times. Each format therefore
+got 100 of 150 judgments right where even the relaxed maximum rule could
+never give the reference. These are the `All,blend_l23_miss` rows in
+`marker_readings` and `marker_changes`. The 54 spots below also include
+T114 and the three spots added by the alternative mapping (T115, T132, T145).
+
 ## b · Where did the aligned map change correctness?
 
 The four disjoint groups use the reference label **after** scoring. On 54
@@ -72,6 +80,13 @@ The fraction of errors corrected was 45.3% here and 47.8% elsewhere. Losses
 among previously correct calls were 11.5% and 3.2%, respectively. The raw
 gain alone cannot establish preferential benefit in this group. R6 lost two
 net calls among its five such spots.
+
+We also held the three I passes fixed and tried all six orders for the
+three A passes, using one order for all spots. The correction fraction
+was 33–34 of 75 errors here and 32–36 of 67 elsewhere. The fraction of
+correct calls lost was 9–10 of 87 here and 11–15 of 347 elsewhere.
+The net gains stayed at +24 and +21. These are six pairings of the same
+answers, with no additional observations.
 
 ## c · What repeated at the same spots?
 

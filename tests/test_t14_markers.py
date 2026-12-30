@@ -4,7 +4,7 @@ import csv
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-from itertools import combinations
+from itertools import combinations, permutations
 
 import pytest
 
@@ -91,6 +91,31 @@ def test_exact_bounds_against_all_pairwise_crossings(records, result):
             assert (r["reference"] in reachable) == r["blend_l23" if extra else "blend"]
     assert result["marker_limits"][0] == dict(group="All", spots=192, either=138, blend=139, blend_l23=142)
     assert [r["spot"] for r in records if r["stratum"] == "neither" and r["blend"]] == ["T114"]
+
+
+def test_grid_responses_beyond_the_relaxed_bound(records):
+    remaining = [r for r in records if not r["blend_l23"]]
+    covered = {r["spot"] for r in records if r["stratum"] == "neither" and r["blend_l23"]}
+    assert covered == {"T114", "T115", "T132", "T145"}
+    assert len(remaining) == 50 and all(r["stratum"] == "neither" for r in remaining)
+    calls = Counter((r[f"B{i}"] == r["reference"], r[f"D{i}"] == r["reference"])
+                    for r in remaining for i in analysis.PASSES)
+    assert calls == {(True, True): 84, (True, False): 16, (False, True): 16, (False, False): 34}
+
+
+def test_correction_opportunities_across_pass_pairings(records):
+    neither = [r for r in records if r["stratum"] == "neither"]
+    other = [r for r in records if r["stratum"] != "neither"]
+    for part, wrong, correct, net, gains, losses in (
+        (neither, 75, 87, 24, (33, 34), (9, 10)),
+        (other, 67, 347, 21, (32, 36), (11, 15)),
+    ):
+        results = [analysis.paired(part, "I-A", before=p) for p in permutations(analysis.PASSES)]
+        assert len(results) == 6 and 3 * len(part) == wrong + correct
+        assert all(r["before_correct"] == correct and r["net_correct"] == net for r in results)
+        for field, bounds in (("corrected", gains), ("introduced", losses)):
+            values = [r[field] for r in results]
+            assert (min(values), max(values)) == bounds
 
 
 def test_partitions_recover_the_frozen_calls(records, result):
