@@ -1,8 +1,8 @@
 # T03 | Register cortical sections
 
-The original study used eight human DLPFC Visium sections from two donors
-in the [spatial cortex dataset](https://pmc.ncbi.nlm.nih.gov/articles/PMC8095368/).
-The [section pair design](https://academic.oup.com/bioinformatics/article/37/22/4216/6299384)
+The [T03 study](../../docs/inputs/t03/) used eight human DLPFC Visium sections from two donors
+in the [spatial cortex dataset](https://doi.org/10.1038/s41593-020-00787-0).
+The [section pair design](https://doi.org/10.1093/bioinformatics/btab447)
 gives each donor two pairs of consecutive 10-micrometer sections separated
 by about 300 micrometers. Registration used **three comparisons per donor**.
 With sections numbered in recorded order, align 2 to 1, 3 to 2 and 4 to 3.
@@ -37,7 +37,7 @@ degrees around (500,500), multiply the centered coordinates by positive
   pairs only and corresponding `A_layers` and `B_layers` as parallel lists
   of manual cortical annotations. Null and empty labels are excluded.
   Preserve original row order for ties. Each labeled B spot votes once
-  against its nearest labeled A spot after transformation. The release
+  against its nearest labeled A spot after transformation. The study
   reports `agreement`, the fraction with matching layer names. The original
   protocol also defined `gain` as agreement minus untransformed agreement
   (`identity`). Median distance, coverage within
@@ -48,7 +48,7 @@ degrees around (500,500), multiply the centered coordinates by positive
   `reference.A` and the generating A-to-B transform in `reference.forward`.
   Compare the prediction to its analytic inverse via displacement RMSE in
   display units, circular angle error, absolute scale error and Euclidean
-  shift error. The example uses this mode.
+  shift error. The bundled example uses this mode and scores the inverse transform.
 
 This adapter scores one pair per call. Average agreement over three pairs
 per donor and then equally over the two donors. This gives each real pair

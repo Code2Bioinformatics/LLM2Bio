@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>T14 follow-up | What does a section map add? · LLM2Bio</title>
-  <meta name="description" content="Compare five ways to present gene expression for cortical layer prediction. Explore 192 spots in eight sections, with three runs per input.">
+  <title>T14 spatial controls | What does a section map add? · LLM2Bio</title>
+  <meta name="description" content="Compare five inputs for cortical layer prediction on a separate draw of 192 spots in eight sections, with three readings per input.">
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="context.css">
@@ -25,9 +25,9 @@
 <main id="main">
   <section class="wrap opening">
     <div>
-      <div class="eyebrow"><span class="signal"></span>T14 follow-up &nbsp; / &nbsp; Human cortex</div>
+      <div class="eyebrow"><span class="signal"></span>T14 spatial controls &nbsp; / &nbsp; Human cortex</div>
       <h1>What does a <br><em>section map</em> add?</h1>
-      <p>With the same local table, an aligned map helped the model place <b>15 more spots</b> in the correct cortical layer per pass, on average. Seven of eight sections improved.</p>
+      <p>On a separate draw of 192 spots, adding an aligned map to the local table helped the model place <b>15 more spots</b> in the correct layer per pass, on average. Macro F1 rose in seven of eight sections.</p>
       <div class="actions">
         <a href="#compare" class="btn accent">Explore all six comparisons ↓</a>
         <a href="figures.pdf" class="btn" download="T14-context.pdf">Five figures <small>PDF</small></a>
@@ -156,8 +156,8 @@
     <h2>How to read <em>the evidence.</em></h2>
     <div class="insights">
       <div>
-        <h3>A new draw from the same study</h3>
-        <p>We sampled four spots per available class in each DLPFC section. The exact overlap with the original T14 sample is unknown. That experiment used Chinese prompts and scored 0.6739 with the table and 0.8043 with the map. Its <a class="example-link" href="../#input-t14">English example</a> covers 14 spots.</p>
+        <h3>A separate draw from the same study</h3>
+        <p>We sampled four spots per available class in each DLPFC section. Overlap with the main T14 sample is unknown, so we pair predictions only within this draw. In the <a class="example-link" href="../#input-t14">main T14 study</a>, macro F1 was 0.8043 with the map and table, 0.5522 for local logistic regression and 0.6739 for the table alone. That study used Chinese prompts. Its English example covers 14 spots.</p>
         <p>The client reported <code>gpt-6.3-astra</code> with persistent effort. The exact model snapshot and weights remain unverified. The three passes measure repeatability on the same two donors.</p>
       </div>
       <div>

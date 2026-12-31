@@ -1,23 +1,25 @@
 # T26 · RNA from open chromatin
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t26) · [Data source](https://www.10xgenomics.com/datasets/pbmc-from-a-healthy-donor-no-cell-sorting-3-k-1-standard-2-0-0) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t26) · [Data source](https://www.10xgenomics.com/datasets/pbmc-from-a-healthy-donor-no-cell-sorting-3-k-1-standard-2-0-0) · [Attribution](../../../SOURCES.md)
 
-**Can chromatin accessibility predict the relative abundance of RNA?**
+**Can chromatin accessibility reveal which groups of nuclei have higher RNA expression?**
 
-10x Multiome, 128 groups · Table · 16 groups of 12 nuclei
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 16 groups of 12 nuclei | 10x Multiome, 128 groups |
 
 ## Promoter and flank accessibility
 
-1. **Prepare the data.** Group nuclei by accessibility. Sum peak cuts around the transcription start interval within 2 kb and the remaining flanks out to 25 kb. Divide by group depth and multiply by 100,000.
-2. **Build the input.** Provide normalized promoter/flank pairs and total cut depth for 16 loci. The first table contains eight targets and the second gives eight contextual loci. Keep RNA hidden.
+1. **Prepare the data.** Group nuclei by accessibility. Sum peak cuts across the transcription start interval and 2 kb on either side, then separately over the remaining flanks out to 25 kb. Divide by the total group cut count and multiply by 100,000.
+2. **Build the input.** Show normalized promoter and flank values for 16 loci, plus total cut depth per group. The first table covers eight targets and the second covers eight contextual loci. Keep RNA hidden.
 3. **Request a prediction.** Score relative RNA from 0 to 100 for each target across groups within this page. Allow ties.
 4. **Score the output.** Compute Spearman correlation with measured group RNA separately for each page and gene. Average the 64 correlations covering 128 groups.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t26` from the repository root to package the input.
 
-The English prompt contains **2,542 text tokens** using `o200k_base`. The archived text for this example contains 3,025. Both counts exclude images and chat formatting.
+**2,542 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -31,11 +33,11 @@ The English prompt contains **2,542 text tokens** using `o200k_base`. The archiv
 | A01-06 | 113434 | 0.00/5.29 | 1.76/0.00 | 0.00/10.58 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Group A01-01 · eight RNA scores · `A01-01,1,1,0,0,1,0,86,97`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,CD3D,IL7R,CD79A,MS4A1,NKG7,GNLY,LST1,LYZ
@@ -61,25 +63,23 @@ A01-16,86,80,0,0,9,0,1,2
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Mean Spearman ρ ↑ | Value |
+| Method | Mean Spearman ρ ↑ |
 |:---|---:|
-| Generalist model | 0.59353537 |
-| Normalized ridge | 0.54526177 |
+| Generalist model | 0.5935 |
+| Normalized ridge | 0.5453 |
 
-Supervised ridge regression on normalized inputs.
+Ridge regression predicted RNA from normalized chromatin accessibility features.
 
-The measurements represent groups of nuclei. Each score is relative to the other groups on that page.
+Each RNA score ranks one group of 12 nuclei relative to the other groups on its page. The score cannot establish accuracy for individual nuclei.
 
-Selected retrospectively from 2 eligible conditions for this endpoint.
-
-Run `llm2bio verify t26 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t26` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[MultiVI](https://doi.org/10.1038/s41592-023-01909-9) · Literature reference, adaptation required for local evaluation
+[MultiVI](https://doi.org/10.1038/s41592-023-01909-9) · Literature reference
 
-MultiVI imputes missing RNA from accessibility at cell level. The reader saw 16 loci summarized for groups of 12 nuclei.
+MultiVI imputes missing RNA from accessibility in individual cells. Here the model sees 16 loci summarized for groups of 12 nuclei.
 
-[Score evidence](../../../src/llm2bio/data/evidence/handbook-t26.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=28)
+[Score evidence](../../../src/llm2bio/data/evidence/t26-paired.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=28)

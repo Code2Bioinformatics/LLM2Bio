@@ -4,13 +4,14 @@
   const all = (selector) => Array.from(document.querySelectorAll(selector));
   const root = document.documentElement;
   const repo = "https://github.com/Code2Bioinformatics/LLM2Bio";
-  // Use consecutive gallery numbers while retaining stable scientific record IDs.
-  const rows = window.L2B_INPUTS = window.L2B_INPUTS.map((row, i) => {
-    const id = "t" + String(i + 1).padStart(2, "0");
-    if (row.id !== id) window.L2B_EXAMPLES[id] = window.L2B_EXAMPLES[row.id];
-    return {...row, studyId:row.id, id};
-  });
-  const paperIds = new Set(window.L2B_RESULTS.map(row => row.id));
+  const rows = window.L2B_INPUTS;
+  const recipeIds = new Set(window.L2B_RESULTS.filter(row => row.recipe).map(row => row.id));
+  // Keep bookmarked task, gallery and input links working independently of file names.
+  const taskAliases = new Map(rows.filter(r => r.evidence_id && r.evidence_id !== r.id)
+    .map(r => [r.evidence_id, r.id]));
+  window.l2bTaskHash = hash => hash.toLowerCase().replace(
+    /^(#(?:input-|gallery-)?)(t\d+)$/, (_, prefix, code) => prefix + (taskAliases.get(code) || code)
+  );
   const svgNS = "http://www.w3.org/2000/svg";
   const make = (tag, text = "", className = "") => {
     const item = document.createElement(tag);
@@ -219,7 +220,7 @@
       link("Source",row.source));
     if (row.comparison_file) links.append(link("Control",repo + "/blob/main/src/llm2bio/data/evidence/" + row.comparison_file));
     if (row.paper) links.append(link("Related work",row.paper));
-    if (paperIds.has(row.id)) links.append(link("Synthetic example",repo + "/tree/main/benchmarks/" + row.id));
+    if (recipeIds.has(row.id)) links.append(link("Synthetic example",repo + "/tree/main/benchmarks/" + row.id));
     if (row.id === "t10") links.append(link("Velocity report", $("velocity-report").href));
     const extra = {t18:"atlas", t19:"dynamics", t21:"resolution"}[row.id];
     if (extra) links.append(link("Explore", "#" + extra));
@@ -242,7 +243,7 @@
     const words = $("query").value.trim().toLowerCase().split(/\s+/);
     let n = 0;
     for (const {element,row} of tasks) {
-      const index = [row.id,row.studyId,row.title,row.family,row.sample,row.model_input,row.comparison_name,
+      const index = [row.id,row.evidence_id,row.title,row.family,row.sample,row.model_input,row.comparison_name,
         row.metric,row.description,row.limit,row.comparison_type,row.question,row.mode,row.prepare,row.decode,
         {t11:"SVG",t12:"TVG",t08:"TLS",t10:"velocity",t02:"pseudotime",t23:"deconvolution"}[row.id]]
         .join(" ").toLowerCase();
@@ -258,8 +259,12 @@
   filter();
 
   function goToHash() {
-    const key = location.hash.slice(1).toLowerCase();
-    const current = tasks.find(({row}) => row.id === key || row.studyId === key);
+    const hash = window.l2bTaskHash(location.hash);
+    if (hash !== location.hash.toLowerCase()) {
+      try { history.replaceState(null, "", hash); } catch {}
+    }
+    const key = hash.slice(1);
+    const current = tasks.find(({row}) => row.id === key);
     const tab = tabs.find(t => t.getAttribute("aria-controls") === key);
     if (current) {
       selected = "All"; $("query").value = ""; filter();

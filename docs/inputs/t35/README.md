@@ -1,23 +1,25 @@
 # T35 · Double-positive sort events
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t35) · [Data source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135382) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t35) · [Data source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE135382) · [Attribution](../../../SOURCES.md)
 
-**Which measured events came from the double-positive sorting gate?**
+**Which sorting events fall in the double-positive gate given marker counts at equal sequencing depth?**
 
-PIC-seq, 48 events in replicate 4 · Table · 12 sorting events
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 12 sorting events | PIC-seq, 48 events in replicate 4 |
 
 ## Depth-matched marker counts
 
 1. **Prepare the data.** Subsample the recorded PIC-seq profiles to 700 counts per event. Retain six T-cell markers and six antigen presentation or myeloid markers. Prepare means from the labeled events in replicate 1.
 2. **Build the input.** Put means for the three sorting gates above a table of anonymous events. Use the same 12 columns, including zeros. Hide gate labels for the query rows.
-3. **Request a prediction.** Estimate the chance of the TCRb+ CD11c+ double-positive gate for each event as an integer from 0 to 100.
-4. **Score the output.** Use the recorded gate as the binary label. Calculate AUROC across 48 events in replicate 4. The same format scored 0.8837 on replicate 2.
+3. **Request a prediction.** Estimate the probability that each event came from the TCRb+ CD11c+ double-positive gate. Use integers from 0 to 100.
+4. **Score the output.** Use the recorded gate as the binary label. Calculate AUROC across 48 events in replicate 4.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t35` from the repository root to package the input.
 
-The English prompt contains **796 text tokens** using `o200k_base`. The archived text for this example contains 796. Both counts exclude images and chat formatting.
+**796 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -31,11 +33,11 @@ The English prompt contains **796 text tokens** using `o200k_base`. The archived
 | Q06 | 0 | 1 | 2 | 0 | 0 | 1 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Event Q01 · probability in percent · `Q01,36`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,p_double
@@ -57,25 +59,23 @@ Q12,49
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| AUROC ↑ | Value |
+| Method | AUROC ↑ |
 |:---|---:|
-| Generalist model | 0.89322917 |
-| Scrublet | 0.79340278 |
+| Generalist model | 0.8932 |
+| Scrublet | 0.7934 |
 
-Scrublet 0.2.3 used 1,433 unlabeled eligible wells. Readers saw labeled gate means from replicate 1.
+Scrublet 0.2.3 used 1,433 eligible wells without labels. The generalist model saw labeled gate means from replicate 1.
 
-The reference is the double-positive sorting gate. Physical contact and signaling would require separate measurements.
+The score measures agreement with the sorting gate. Physical contact and signaling would require separate evidence. A separate evaluation in replicate 2 yielded an AUROC of 0.8837.
 
-Replicate 4 is the primary study. Replicate 2 is a separate check using the same marker table.
-
-Run `llm2bio verify t35 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t35` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
 [Scrublet](https://doi.org/10.1016/j.cels.2018.11.005) · Local package run
 
-Scrublet estimates technical doublets. The measured outcome here is a double-positive sort gate.
+Scrublet estimates technical doublets. The measured outcome here is membership in the double-positive sorting gate, and only the generalist model received labeled gate means.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t35.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=37)
+[Score evidence](../../../src/llm2bio/data/evidence/t35-model.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=37)

@@ -1,23 +1,25 @@
 # T18 · Known-order 3D reconstruction
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t18) · [Data source](https://doi.org/10.1016/j.cell.2020.04.007) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t18) · [Data source](https://doi.org/10.1016/j.cell.2020.04.007) · [Attribution](../../../SOURCES.md)
 
-**Can the model fill in missing planes between 17 ordered brain sections?**
+**Can a generalist model reconstruct missing brain structures between 17 ordered atlas planes?**
 
-Allen CCFv3, 112 planes · Image + table · Three missing planes in one gap
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | Three missing planes in one gap | Allen CCFv3, 112 planes |
 
 ## Ordered planes and row intervals
 
 1. **Prepare the data.** Keep the section order fixed. Encode one brain hemisphere as 20 rows by 57 columns from the midline outward. Describe the outline and five inner structures with inclusive start and end columns.
-2. **Build the input.** Show maps and occupied intervals at known planes. The first pass estimates 16 midplanes from 17 anchors. The second pass uses these estimates to fill the remaining gaps.
-3. **Request a prediction.** For every missing plane, output a list of intervals for each occupied row and structure. Omit empty rows. In this example plane 6 is an earlier prediction.
-4. **Score the output.** Decode the 112 predicted half-planes, mirror them and stack the masks. On the missing planes, average volumetric Dice across the five internal structures.
+2. **Build the input.** Show maps and occupied row intervals at known planes. First estimate 16 midplanes from 17 anchors. Then use the anchors and estimated midplanes to fill the remaining gaps in groups of three.
+3. **Request a prediction.** For every missing plane, output inclusive intervals for each occupied row and structure. Omit empty rows and structures. In this example, plane 6 comes from the first pass.
+4. **Score the output.** Decode and mirror 112 predicted half-planes, then stack the masks. Pool voxel counts across missing planes for each internal structure and average the five Dice coefficients.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the image. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t18` from the repository root to package the input.
 
-The English prompt contains **587 text tokens** using `o200k_base`. The archived text for this example contains 632. Both counts exclude images and chat formatting.
+**587 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Planes 2, 6 and 10](01.png)](01.png)
 
@@ -28,11 +30,11 @@ The English prompt contains **587 text tokens** using `o200k_base`. The archived
 | [01.png](01.png) | Planes 2, 6 and 10 | 1750 × 494 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Plane 3 · brain outline, row 7 · `[5,8]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {
@@ -108,25 +110,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Internal Dice ↑ | Value |
+| Method | Internal Dice ↑ |
 |:---|---:|
-| Generalist model | 0.85827577 |
-| Distance fields | 0.85815924 |
+| Generalist model | 0.8583 |
+| Distance fields | 0.8582 |
 
-Signed-distance interpolation with absent regions at −6 voxels.
+Signed-distance interpolation assigned a distance of −6 voxels to regions absent from an anchor plane.
 
-The input has known order and spacing. The score excludes the outer outline and any planes filled by conventional interpolation.
+Order and spacing are known. The five structures come from one atlas. The score excludes the 17 anchors and the outer brain contour.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t18 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t18` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[Shape-based interpolation](https://doi.org/10.1109/42.52980) · Local implementation of principle
+[Shape-based interpolation](https://doi.org/10.1109/42.52980) · Local implementation
 
-The local implementation represents a missing region by a distance of minus six voxels. This convention is a local sensitivity choice.
+The local implementation interpolates signed distances between known contours. The choice of −6 voxels for an absent region affects the result.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t18.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=20)
+[Score evidence](../../../src/llm2bio/data/evidence/t18.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=20)

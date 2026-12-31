@@ -26,14 +26,13 @@ synthetic example demonstrates the interface.
 
 [GSE121265](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE121265)
 provided human iPSC expression and fluorescence-derived phase for 888
-cells from six donors. The [five genes](https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/)
+cells from six donors. The [five genes](https://doi.org/10.1101/gr.247759.118)
 and phase orientation came from this cohort. Module design drew on
-[periodic expression](https://pmc.ncbi.nlm.nih.gov/articles/PMC117619/)
+[periodic expression](https://doi.org/10.1091/mbc.02-02-0030)
 and [cell cycle markers](https://satijalab.org/seurat/articles/cell_cycle_vignette.html).
-The released comparison uses 16 new cells per donor from the six pilot
-donors. The reader saw the expanded panel with RNA scaling across the
-full cohort. Circular ridge regression fitted sine and cosine of phase
-on the other five donors. Additional comparisons used a five-gene prompt
-and eight labeled phase prototypes. This recipe omits the supervised fits
-and donor bootstrap. The evaluation measures performance on new
-cells from the same six donors.
+The [T07 study](../../docs/inputs/t07/) evaluates 16 cells per donor.
+For each donor, the other five supplied eight phase references and the
+scaling for 13 RNA features. The comparison used circular ridge regression
+to fit sine and cosine of phase on those five donors. The teaching recipe
+standardizes the supplied cells and uses fixed module peaks. It omits the
+reference ring, supervised fitting and donor bootstrap.

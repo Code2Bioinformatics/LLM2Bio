@@ -1,23 +1,25 @@
 # T24 · Surface proteins from RNA
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t24) · [Data source](https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-next-gem-3-1-standard-3-1-0) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t24) · [Data source](https://www.10xgenomics.com/datasets/5-k-peripheral-blood-mononuclear-cells-pbm-cs-from-a-healthy-donor-with-cell-surface-proteins-next-gem-3-1-standard-3-1-0) · [Attribution](../../../SOURCES.md)
 
-**How well do RNA profiles predict eight surface protein signals?**
+**How well do a cell’s RNA profile and paired reference data predict its eight surface protein signals?**
 
-10x PBMCs, 96 cells · Image + table · 24 query cells and eight anchors
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | 24 query cells and eight anchors | 10x PBMCs, 96 cells |
 
 ## RNA heatmaps and paired distributions
 
-1. **Prepare the data.** Multiply log1p RNA counts per 10,000 UMI by ten and round. Center log1p ADT within each cell across 29 antibodies, standardize by reference protein and multiply by ten.
-2. **Build the input.** Align 36 RNA features in the queries and eight reference averages. Add exact tables and paired RNA–protein distributions from 4,158 cells in the v3 library. Hide query proteins.
+1. **Prepare the data.** Multiply log1p RNA counts per 10,000 UMI by ten and round. Center log1p antibody-derived tag (ADT) counts within each cell across 29 antibodies, standardize each protein against the reference library and multiply by ten.
+2. **Build the input.** Align the 36 RNA features in query cells and eight reference averages. Add exact tables and paired RNA–protein distributions from 4,158 reference cells. Hide the query proteins.
 3. **Request a prediction.** Estimate eight signed antibody values per Next GEM cell, from CD3 through CD56. A value of ten is one reference SD above the mean.
 4. **Score the output.** Across the 96 cells, rank predictions and measured ADTs separately for each protein. Average the eight Spearman correlations.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t24` from the repository root to package the input.
 
-The English prompt contains **3,437 text tokens** using `o200k_base`. The archived text for this example contains 3,412. Both counts exclude images and chat formatting.
+**3,437 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Queries and anchors](01.png)](01.png)
 
@@ -29,11 +31,11 @@ The English prompt contains **3,437 text tokens** using `o200k_base`. The archiv
 | [02.png](02.png) | Paired reference | 1860 × 1718 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Cell R085 · eight protein scores · `R085,12,8.5,-3,-7,-3,-4,-3,-3`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,CD3,CD4,CD8a,CD14,CD16,CD19,CD20,CD56
@@ -67,25 +69,23 @@ R058,-9,-14,-2,-7,-3,32,34,-2
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Mean Spearman ρ ↑ | Value |
+| Method | Mean Spearman ρ ↑ |
 |:---|---:|
-| Generalist model | 0.52527739 |
-| Prototype match | 0.51051200 |
+| Generalist model | 0.5253 |
+| Prototype match | 0.5105 |
 
-Matches each profile to a labeled RNA prototype.
+The control matched each query RNA profile to a labeled reference prototype.
 
-The selected grouping used four pages of 24. Performance depends on grouping and on the extra paired reference cells.
+The 96 query cells appear on four pages of 24. Page composition and access to paired reference measurements can affect predictions.
 
-Selected retrospectively from 11 eligible conditions for this endpoint.
-
-Run `llm2bio verify t24 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t24` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) · Literature reference, adaptation required for local evaluation
+[cTP-net](https://doi.org/10.1038/s41467-020-14391-0) · Literature reference
 
-cTP-net learns from paired single cells. The selected display includes development summaries and RNA–ADT density plots from 4,158 cells. It uses four pages of 24 test cells.
+cTP-net learns from paired single cells. The generalist model saw eight reference averages and paired RNA–protein distributions from 4,158 cells in another library.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t24.json) · [Control evidence](../../../src/llm2bio/data/evidence/handbook-t24.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=26)
+[Score evidence](../../../src/llm2bio/data/evidence/t24-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t24-control.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=26)

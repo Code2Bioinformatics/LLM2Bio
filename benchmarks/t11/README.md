@@ -1,14 +1,12 @@
 # T11 | Compare cortical layer effects in held-out donors
 
-The original [DLPFC Visium study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8095368/)
-provides anatomical labels. Two discovery sections came from one donor.
-Eight validation sections came from two other donors, four per donor.
-The released comparison excluded the 48 pilot genes and used 128 new genes
-in **64 disjoint pairs**. Each of four expression strata contributed 16 pairs
-matched on mean expression and detection frequency in discovery sections.
-For each pair, the reader saw two maps per gene and curves of standard
-deviation retained after smoothing at multiple scales. The reader had to
-choose one gene. The comparator picked the larger mean six-neighbor Moran's I.
+The [T11 study](../../docs/inputs/t11/) uses [human cortical sections](../../SOURCES.md#human-cortical-sections).
+Two discovery sections came from one donor and eight validation sections
+from two other donors. We matched 128 genes on discovery expression and
+detection frequency, forming 64 disjoint pairs. The model saw cortical
+landmarks, capture depth, expression maps at three smoothing scales and
+directional profiles. It chose one gene per pair. The comparison used
+the larger mean six-neighbor Moran’s I.
 
 The winning gene has higher validation layer effect size (eta squared),
 the fraction of expression variance explained by layer annotations. The

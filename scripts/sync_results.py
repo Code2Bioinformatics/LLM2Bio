@@ -1,154 +1,114 @@
-"""Keep the web explorer, results table and CSV aligned with the verified catalog."""
+"""Verify the paired scores, then publish the results table and web data."""
 
 import argparse
-import csv
 from hashlib import sha256
-import io
 import json
 from pathlib import Path
+from statistics import mean
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "src" / "llm2bio" / "data"
 SITE = ROOT / "docs"
+EVIDENCE = ROOT / "src" / "llm2bio" / "data" / "evidence"
+PROOF = "../src/llm2bio/data/evidence"
 sys.path.insert(0, str(ROOT / "src"))
-from llm2bio.results import catalog
+from llm2bio import catalog, tasks
+from llm2bio.selected import verify_selected
+
+# The slope chart compares two inputs to the same reader. The task table
+# compares that reader with a fitted logistic classifier on the same spots.
+LAYERS_SHA256 = "c8c153d09eff1eff974373ad11384f497df5bfedf2b75fa1a4baa99b3efd2b64"
+WEB_FIELDS = (
+    "id", "title", "sample", "metric", "direction", "model", "comparison",
+    "comparison_name", "model_input",
+)
 
 
-def handbook_table(rows):
+def layer_scores(row):
+    raw = (EVIDENCE / "t14.json").read_bytes()
+    if sha256(raw).hexdigest() != LAYERS_SHA256:
+        raise ValueError("Check the T14 input comparison before publishing")
+    layers = json.loads(raw)
+    paired = json.loads((EVIDENCE / row["evidence_file"]).read_bytes())
+    if layers["model"] != paired["model"] or len(layers["comparison"]) != row["units"]:
+        raise ValueError("The T14 chart and results table must cover the same sections")
+    return layers
+
+
+def results_table(rows, layers):
+    by_id = {r["id"]: r for r in rows}
+    local = mean(layers["comparison"])
+    cortex = by_id["t14"]
+    gains = sum(b > a for a, b in zip(layers["comparison"], layers["model"], strict=True))
     lines = [
-        "# Archived handbook · 33 tasks", "",
-        "For the current study, see the [38 task inputs](../docs/inputs/) and "
-        "[paired scores](../docs/results-38.csv).", "",
-        "[Task handbook](../docs/LLM2Bio-33-Task-Handbook.pdf) · "
-        "[Primary scores](../docs/results-33.csv) · "
-        "[212 additional comparisons](../docs/comparisons.csv) · "
-        "[RNA velocity study](../pipelines/velocity/) · [Original paper table](RESULTS.md)", "",
-        "Each task has one selected comparison. The model scored better on 14 tasks, "
-        "the comparator on 15, and the unrounded scores tied on four. The arrows show "
-        "the preferred direction. Some tasks share samples. Metrics and training data vary by task.", "",
-        "Run `llm2bio verify --edition handbook` to recompute both scores in every row. "
-        "The task ID opens the corresponding PDF page. The evidence link opens the "
-        "paired contributions used by the verifier.", "",
-        "| ID | Task | Sample | Metric | Model | Comparison | Compared with | Data |",
-        "|:---|:---|:---|:---|---:|---:|:---|:---|",
+        f"# Results across {len(rows)} biological tasks", "",
+        "[Model inputs](../docs/inputs/) · [Full-precision scores](../docs/results-38.csv) · "
+        "[Methods](METHODS.md) · [Data sources](../SOURCES.md)", "",
+        "## What does a map add?", "",
+        "Where do 192 spots in human brain tissue fall across six cortical layers and the underlying white matter? "
+        "We gave the model a table of local RNA measurements, then paired the same table "
+        "with a map of gene expression across the section. We withheld the layer labels. "
+        f"With the map, the model improved on [{gains} of {cortex['units']} sections]({PROOF}/t14.json). "
+        f"Mean macro F1 rose from **{local:.4f}** to **{cortex['model']:.4f}**.", "",
+        "The table answers a related question for T14. How well did a logistic classifier "
+        "perform with local measurements alone? It scored "
+        f"{cortex['comparison']:.4f} on the same spots.", "",
+        "## Task scores", "",
+        "Open a task ID for the input, evaluation design and data source. Each number links to "
+        "the evidence used to compute it. The arrow shows whether higher (↑) or lower (↓) "
+        "values indicate better performance.", "",
+        "Both methods in a row address the same cases. Their inputs and training data can differ. "
+        "In T10, scVelo used RNA measurements from the cells on the page. The generalist used "
+        "spliced RNA and a coexpression atlas. In T31, the generalist received microscopy images and motion "
+        "histories, while logistic regression used motion alone. The [methods](METHODS.md) "
+        "explain how the study summarizes experiments with multiple representations.", "",
+        "| Task and sample | Model input | Metric | Model | Comparison | Comparison method |",
+        "|:---|:---|:---|---:|---:|:---|",
     ]
-    for r in rows:
-        page = f"../docs/LLM2Bio-33-Task-Handbook.pdf#page={r['handbook_page']}"
-        proof = "../src/llm2bio/data/evidence/" + r["evidence_file"]
-        arrow = "↑" if r["direction"] == "higher" else "↓"
+    for row in rows:
+        key = row["id"]
+        arrow = {"higher": "↑", "lower": "↓"}[row["direction"]]
+        model = row["evidence_file"]
+        comparison = row.get("comparison_file") or model
         lines.append(
-            f"| [{r['id'].upper()}]({page}) | {r['title']} | {r['sample']} | "
-            f"{r['metric']} {arrow} | {r['model']:.4f} | {r['comparison']:.4f} | "
-            f"{r['comparison_name']} | [Evidence]({proof}) |"
+            f"| [{key.upper()}](../docs/inputs/{key}/) {row['title']}<br>{row['sample']} "
+            f"| {row['model_input']} | {row['metric']} {arrow} "
+            f"| [{row['model']:.4f}]({PROOF}/{model}) "
+            f"| [{row['comparison']:.4f}]({PROOF}/{comparison}) | {row['comparison_name']} |"
         )
     lines += [
-        "", "## Changes from the first edition", "",
-        "All 23 original model scores are unchanged. The handbook changes the selected "
-        "comparator in three rows. The paper results and their evidence remain available "
-        "through `llm2bio verify`.", "",
-        "| Task | Paper comparator | Handbook comparator |",
-        "|:---|:---|:---|",
+        "", "## Recompute the scores", "",
+        "After [installing the package](../README.md), run the first command for every task "
+        "or the second for a single task.", "",
+        "```bash", "llm2bio verify", "llm2bio verify t14", "```", "",
+        "The verifier checks file hashes and recomputes both scores from saved predictions "
+        "or group contributions. It runs offline. When both scores link to the same file, "
+        "that file contains both sets of contributions. When the links differ, the verifier "
+        "reads the model and comparison separately.", "",
+        "The table rounds scores to four decimal places. In T36, for example, the model "
+        "correctly identified which orientation gave the larger PD-L1 × PD-1 product at "
+        "100 of 128 tissue boundaries. Seurat identified 98. The [CSV](../docs/results-38.csv) preserves the "
+        "unrounded values.", "",
     ]
-    original = {r["id"]: r for r in catalog()}
-    for r in rows:
-        old = original.get(r["id"])
-        if old and r["comparison"] != old["comparison"]:
-            lines.append(
-                f"| {r['id'].upper()} | {old['comparison_name']} {old['comparison']:.4f} "
-                f"| {r['comparison_name']} {r['comparison']:.4f} |"
-            )
-    lines += [
-        "", "## Reading the evidence", "",
-        "T24 averages eight per-protein correlations. T25 and T28 average matching "
-        "accuracy over equally sized groups of four. T26 and T30 average rank correlations "
-        "for each page and target. T27 takes the square root of the mean squared error "
-        "over 32 equal pages. T29 divides total squared error by the summed errors of "
-        "the development mean, then subtracts this ratio from one.", "",
-        "T31 uses the open LFCT U87 evaluation. Each pair contains exactly one track "
-        "that branches within an hour. The evidence also contains field numbers, binary "
-        "outcomes and estimates for track A. T32 gives absolute errors in percentage "
-        "points. T33 gives credit per public pair identifier.", "",
-        "The handbook records the original research file paths for provenance. "
-        "Use the links here for the public evidence. The 212 supplementary rows "
-        "and the 87 RNA velocity comparisons include repeated cases and overlapping "
-        "experiments. The verifier recomputes the primary scores from saved outputs.", "",
-        "## Inputs and evaluation scope", "",
-    ]
-    for r in rows:
-        lines += [f"### {r['id'].upper()} · {r['title']}", "", r["description"], "",
-                  r["limit"], "", f"[Source]({r['source']})", ""]
     return "\n".join(lines)
 
 
 def render():
     rows = catalog()
-    handbook = catalog(edition="handbook")
-    if not rows or len(set(r["id"] for r in rows)) != len(rows):
-        raise ValueError("Expected one release record per task")
-    pieces = {}
+    if [r["id"] for r in rows] != [f"t{i:02}" for i in range(1, len(rows) + 1)]:
+        raise ValueError("Expected consecutive public task IDs in display order")
+    recipes = set(tasks)
+    scores = []
     for row in rows:
-        task = row["id"]
-        body = (DATA / "evidence" / (task + ".json")).read_bytes()
-        if sha256(body).hexdigest() != row["evidence_sha256"]:
-            raise ValueError("Review evidence changes in " + task)
-        pieces[task] = json.loads(body)
-    fp = io.StringIO()
-    writer = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    yield SITE / "results.csv", fp.getvalue()
-    for row in handbook:
-        body = (DATA / "evidence" / row["evidence_file"]).read_bytes()
-        if sha256(body).hexdigest() != row["evidence_sha256"]:
-            raise ValueError("Review handbook evidence for " + row["id"])
-    fp = io.StringIO()
-    writer = csv.DictWriter(fp, fieldnames=list(handbook[0]), lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(handbook)
-    yield SITE / "results-33.csv", fp.getvalue()
-    yield ROOT / "reports" / "HANDBOOK.md", handbook_table(handbook)
-    js = "// Generated by scripts/sync_results.py from the release catalog.\n"
-    for name, entries in [("RESULTS", rows), ("LAYERS", pieces["t14"]), ("HANDBOOK", handbook)]:
-        js += f"window.L2B_{name} = {json.dumps(entries, allow_nan=False)};\n"
+        verify_selected(row)
+        scores.append({**{k: row[k] for k in WEB_FIELDS}, "recipe": row["id"] in recipes})
+    layers = layer_scores(next(r for r in rows if r["id"] == "t14"))
+    js = "// Generated by scripts/sync_results.py from the verified study catalog.\n"
+    for name, entries in [("RESULTS", scores), ("LAYERS", layers)]:
+        payload = json.dumps(entries, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        js += f"window.L2B_{name} = " + payload.replace("<", "\\u003c") + ";\n"
     yield SITE / "assets" / "results.js", js
-    md = [
-        "# First edition · 23 task comparisons", "",
-        "For the current study, see the [38 task inputs](../docs/inputs/) and "
-        "[paired scores](../docs/results-38.csv).", "",
-        "[Expanded handbook](HANDBOOK.md) · "
-        "[Full precision CSV](../docs/results.csv) · [Methods](METHODS.md) · "
-        "[Sources](../SOURCES.md)", "",
-        "Each row shows one selected evaluation and a comparison on the same cases. "
-        "The arrow marks the preferred direction. Metrics, supervision and sampling units "
-        "differ across rows. An input ablation compares two versions of the same reader.", "",
-        "Run " + chr(96) + "llm2bio verify" + chr(96) + " to recompute the numbers. "
-        "The task link opens a portable example. The two scores link to their shared evidence.", "",
-        "| Task | Evaluation sample | Metric | Model | Comparison | Compared with |",
-        "| :--- | :--- | :--- | ---: | ---: | :--- |",
-    ]
-    for r in rows:
-        key = r["id"]
-        pair = f"../src/llm2bio/data/evidence/{key}.json"
-        arrow = "↑" if r["direction"] == "higher" else "↓"
-        md.append(
-            f"| [{key.upper()}](../benchmarks/{key}) {r['title']} | {r['sample']} | "
-            f"{r['metric']} {arrow} | [{r['model']:.4f}]({pair}) | "
-            f"[{r['comparison']:.4f}]({pair}) | {r['comparison_name']} ({r['comparison_type']}) |"
-        )
-    md += ["", "## Interpreting close scores", "",
-           "In T06 the model and the centroid classifier misclassified the same cell. T15 scores "
-           "two pairing decisions. In T18 the model scored 0.00011653 higher on internal regions "
-           "and interpolation scored higher on whole-brain overlap. In T19 mean distance was "
-           "0.2842 for the model and 0.2839 for the endpoint mean.",
-           "", "## Evaluation notes", ""]
-    for r in rows:
-        md += [f"### {r['id'].upper()} · {r['title']}", "",
-               r["description"], "",
-               r["limit"], "",
-               f"[Related source]({r['source']}) · [Score contributions]"
-               f"(../src/llm2bio/data/evidence/{r['id']}.json)", ""]
-    yield ROOT / "reports" / "RESULTS.md", "\n".join(md)
+    yield ROOT / "reports" / "RESULTS.md", results_table(rows, layers)
 
 
 def main():
@@ -166,7 +126,7 @@ def main():
             path.write_bytes(data)
     if stale:
         parser.error("Stale generated outputs: " + ", ".join(stale))
-    print("Results table, CSV and web data are in sync.")
+    print("Paired scores, results table and web data agree.")
 
 
 if __name__ == "__main__":

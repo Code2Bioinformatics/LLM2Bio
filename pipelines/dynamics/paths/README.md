@@ -1,7 +1,7 @@
 # Hypothetical cell paths in two moving windows
 
 Five independent [ARTISTA forebrain sections](../../../SOURCES.md#artista)
-supply **936 measured positions**. The model inferred 658 direct
+supply **936 measured positions**. The model proposed 658 direct
 continuations, 102 branches and 64 exits between sections. Each day comes
 from a different section, so these counts describe the animation. Individual
 cell identities and lineage across days remain unknown.
@@ -37,7 +37,7 @@ after scaling the window width to 1,000 and placing its center at (500, 500).
 Each window has four pairs of headerless integer CSVs. The filename suffix
 gives the starting day. Ticks count tenths of a day from injury.
 
-- The eight original `path*.csv` files contain `early_id,late_id,tick,x,y,bend`.
+- The eight `path*.csv` files contain `early_id,late_id,tick,x,y,bend`.
   Two nonzero IDs define a piecewise cubic continuation through (x, y) at
   the given tick. A zero late ID marks an exit at that time and position.
   A zero early ID preserves a provisional independent start.
@@ -61,7 +61,7 @@ fraction. The replay reproduces every measured endpoint at the stored display
 precision. The 24 fps film samples three frames per tick, including a final
 frame on day 20. These 541 frames use the same curves as the interactive view.
 
-Run the [replay and checks](../paths.py) from the repository root.
+Verify the [path endpoints and branches](../paths.py) from the repository root.
 
 ```sh
 python pipelines/dynamics/paths.py

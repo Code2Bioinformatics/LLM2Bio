@@ -1,16 +1,18 @@
-"""Recompute T14 paired spot transitions and equal-section macro F1."""
+"""Check T14 against local logistic regression and measure the map ablation."""
 
 from collections import Counter
 import csv
+from importlib.resources import files
 import json
+from math import isclose
 from pathlib import Path
 from statistics import mean
 
 from sklearn.metrics import f1_score
+from llm2bio import catalog, verify
 
 
 HERE = Path(__file__).resolve().parent
-SCORES = HERE.parents[1] / "src" / "llm2bio" / "data" / "evidence" / "t14.json"
 METHODS = ["table", "map_table", "outline", "marker", "logistic"]
 
 
@@ -38,20 +40,25 @@ def replay():
     with (HERE / "labels.csv").open(encoding="ascii", newline="") as f:
         spots = list(csv.DictReader(f))
     names = sorted({s["section"] for s in spots})
-    if len(spots) != 192 or len(names) != 8:
+    if len(spots) != 192 or names != [f"S{i}" for i in range(1, 9)]:
         raise ValueError("Expected 192 spots across eight sections")
     summary = [section_scores([s for s in spots if s["section"] == name]) for name in names]
-    ref = json.loads(SCORES.read_text(encoding="utf-8"))
-    for field, method in [("model", "map_table"), ("comparison", "table")]:
-        if any(abs(row[method] - x) > 1e-12
+    verify("t14")
+    task = next(item for item in catalog() if item["id"] == "t14")
+    evidence = files("llm2bio").joinpath("data", "evidence", task["evidence_file"])
+    ref = json.loads(evidence.read_bytes())
+    for field, method in [("model", "map_table"), ("comparison", "logistic")]:
+        if any(not isclose(row[method], x, abs_tol=1e-12, rel_tol=0)
                for row, x in zip(summary, ref[field], strict=True)):
-            raise ValueError("Section scores differ from the release catalog")
+            raise ValueError(f"T14 {method} section scores differ from the catalog")
     delta = [row["map_table"] - row["table"] for row in summary]
     leave_one_out = [mean(delta[:i] + delta[i+1:]) for i in range(len(delta))]
     print("Section   " + "   ".join(f"{name:>10}" for name in METHODS))
     for name, row in zip(names, summary, strict=True):
         print(f"{name:<10}" + "   ".join(f"{row[k]:10.8f}" for k in METHODS))
     print("Mean      " + "   ".join(f"{mean(row[k] for row in summary):10.8f}" for k in METHODS))
+    print("Main comparison | map_table vs logistic")
+    print("Map ablation | table to map_table")
     for desc, subset in [
         ("All", spots), ("Boundary", [s for s in spots if s["boundary"] == "1"]),
         ("Interior", [s for s in spots if s["boundary"] == "0"]),

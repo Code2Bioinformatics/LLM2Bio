@@ -1,23 +1,25 @@
 # T09 · Clone fate bias
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t09) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7608074/) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t09) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7608074/) · [Attribution](../../../SOURCES.md)
 
-**What fraction of a clone’s later monocytes and neutrophils will be monocytes?**
+**How well do early RNA profiles predict the monocyte fraction among a clone’s later monocytes and neutrophils?**
 
-LARRY, 96 clones · Table · 21 clone profiles
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 21 clone profiles | LARRY, 96 clones |
 
 ## Early clone expression and detection
 
 1. **Prepare the data.** For each clone, average log1p expression over all its undifferentiated day-2 members. Compute nonzero rates for seven monocyte and seven neutrophil markers separately.
 2. **Build the input.** One row contains 14 named expression means, two detection percentages and the number of early cells. Later lineage counts are hidden.
 3. **Request a prediction.** Estimate the later proportion of monocytes among monocytes and neutrophils as an integer percentage. Ties are allowed.
-4. **Score the output.** Use lineage barcodes to pool the two lineages on days 4 and 6. Compute Spearman correlation for 96 new clones from the mixed pages.
+4. **Score the output.** Use lineage barcodes to pool monocytes and neutrophils on days 4 and 6. Compute Spearman’s ρ between estimated and measured monocyte fractions for the 96 evaluation clones.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t09` from the repository root to package the input.
 
-The English prompt contains **1,196 text tokens** using `o200k_base`. The archived text for this example contains 1,211. Both counts exclude images and chat formatting.
+**1,196 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 This page was read alongside other pages in the original experiment. The example contains one page and its corresponding answer.
 
@@ -33,11 +35,11 @@ This page was read alongside other pages in the original experiment. The example
 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Second row · monocyte percentage · `62`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {"01":[79,62,50,30,50,43,44,19,4,41,35,8,7,71,21,12,33,42,97,50,68]}
@@ -47,25 +49,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Spearman rho ↑ | Value |
+| Method | Spearman rho ↑ |
 |:---|---:|
-| Generalist model | 0.44422916 |
-| Ridge score | 0.40067976 |
+| Generalist model | 0.4442 |
+| Ridge score | 0.4007 |
 
-The fit used 203 other eligible clones.
+Ridge regression used one early cell per clone and was fitted on 203 other eligible clones.
 
-The pages interleave previously sampled and new clones. The outcome describes relatives in two lineages, without tracking one cell through time.
+The pages mix evaluation clones with other clones. The outcome describes sampled relatives from two lineages. The fate of any individual early cell remains unknown.
 
-Selected retrospectively from 2 eligible conditions for this endpoint.
-
-Run `llm2bio verify t09 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t09` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[CoSpar](https://doi.org/10.1038/s41587-022-01209-1) · Literature reference, adaptation required for local evaluation
+[CoSpar](https://doi.org/10.1038/s41587-022-01209-1) · Literature reference
 
-The selected reader saw all available early members of each clone. CoSpar learns transitions with lineage information. Later observations of a test clone would reveal its outcome.
+CoSpar learns transitions with lineage information. The generalist model saw averages over all available early members of each clone, with later lineage counts hidden.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t09.json) · [Control evidence](../../../src/llm2bio/data/evidence/t09.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=11)
+[Score evidence](../../../src/llm2bio/data/evidence/t09-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t09.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=11)

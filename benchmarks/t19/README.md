@@ -24,7 +24,7 @@ Use the three objects in [example.json](example.json) separately.
   strings. Each frame has mass, a grid of cell counts or sums of per-cell
   mean log1p marker counts. All grids have the same even width and shape.
 - In mass mode visible grids are scaled to 10,000 by largest remainders.
-  The original scenarios show days 2 and 20 (A), add 10 (B), or show days
+  The three scenarios show days 2 and 20 (A), add 10 (B), or show days
   2 through 15 and forecast 20 (C). Targets are the remaining days.
 - E and H use marker channels, endpoints 2 and 20, and additional cells
   grids of observed counts in each frame. Visible rates divide the local
@@ -40,16 +40,19 @@ Use the three objects in [example.json](example.json) separately.
 
 ## Evaluation and controls
 
-The release uses mass mode with anchors at days 2 and 20 (scenario A).
+The [T19 study](../../docs/inputs/t19/) uses mass mode with anchors at days 2 and 20 (scenario A).
 Run each of the four channels separately and average `mean.js_distance`
 across channels. This weights the 12 day-by-channel distances equally.
-The selected comparator is `baseline(data, method="mean")`, the equally
-weighted mean of the visible distributions. The default method weights
-the two endpoints by elapsed time.
+The study comparison uses `baseline(data, method="mean")`, the equally
+weighted mean of the visible distributions. The bundled example instead uses
+mode `H`, with target cell counts and one signal. Its default baseline
+weights the two endpoints by elapsed time.
 
 Both E and H multiply predicted rates by **observed target counts** at
-scoring time. These separate follow-ups test rates conditional on tissue
-geometry. Per-day metrics compare normalized mass.
+scoring time. These [density controls](../../pipelines/dynamics/) test how
+well predicted expression rates recover the spatial distribution when
+tissue geometry is known. Only H supplies this geometry to the model.
+Per-day metrics compare normalized mass.
 Base-2 Jensen-Shannon distance is primary. Other metrics cover total
 variation, Pearson and Spearman correlation, expected hotspot overlap
 (top tenth rounded up, fractional boundary ties), unit-square centroid
@@ -63,10 +66,10 @@ RMSE. No common bins or zero change leaves corresponding metrics undefined.
 
 Call baseline(data) for time-weighted linear interpolation or clipped
 extrapolation. Other methods are "nearest", "mean" and, for rates,
-"constant" (100). The original mass study also used interpolated cell
-density as a marker proxy. The conditional follow-up compared three reads
-per channel and a median, pooled timing across markers and separately
-tested inferred density for E. This adapter scores single reads and
+"constant" (100). The mass interpolation study also used interpolated cell
+density as a marker proxy. The density controls compared three readings
+per channel and their binwise median, pooled timing across markers and
+tested inferred density separately for E. This adapter scores single reads and
 channels independently, accepts numeric grids instead of integer-only
 answers and supports smaller synthetic grids. Different scenarios reuse
 sections and are not independent replications.

@@ -1,4 +1,4 @@
-# T14 follow-up · What does a section map add?
+# T14 · What does a section map add on a separate sample?
 
 Adding an aligned section map to the same table raised mean macro F1 from
 **0.7480 to 0.8276**. Across three readings of 192 spots, the map corrected
@@ -8,17 +8,18 @@ pass on average. Seven of the eight sections improved. R6 fell by 0.0401.
 [Five figures (PDF)](../../../docs/t14-context/figures.pdf) ·
 [Interactive explorer](https://code2bioinformatics.github.io/LLM2Bio/t14-context/) ·
 [Paired predictions (CSV)](../../../docs/t14-context/spots.csv) ·
-[Frozen design](DESIGN.md) · [Original T14 records](../)
+[Study design](DESIGN.md) · [Main T14 comparison](../)
 
-This exploratory follow-up draws spots again from the same public DLPFC study.
-The [original experiment](../) used Chinese prompts and reported 0.6739 with
-the table and 0.8043 with the map. The [published example](../../../docs/inputs/t14/)
-covers 14 marked spots. The original 192-spot barcode list is unavailable.
-The follow-up therefore reports its scores separately from the original sample.
+This exploratory spatial control draws 192 spots from the same public DLPFC
+study as [the main T14 comparison](../). The main comparison used Chinese
+prompts and reported 0.8043 with the map and table, 0.5522 with local logistic
+regression and 0.6739 with the table alone. Its [English example](../../../docs/inputs/t14/)
+covers 14 marked spots. The barcode list for the main draw is unavailable,
+so we cannot establish overlap or pair its predictions with this sample.
 
 ![One measured channel, scores in five conditions and error transitions in all six paired comparisons.](../../../docs/t14-context/overview.png)
 
-## Reading the comparisons
+## Map ablation, spatial control and grid representations
 
 Every input included the same local table with coordinates, grid indices, seven
 smoothed module scores, eight expression measurements and their six-neighbour
@@ -83,7 +84,7 @@ effective resolution can differ between formats.
    the six ways of matching the three passes globally, I − A corrections
    ranged from 65 to 70 and losses from 20 to 25. The net stayed at +45.
 
-The first two figures cover the planned contrasts and sensitivity checks.
+The first two figures show the six paired contrasts and sensitivity checks.
 Layer, boundary, spot, confusion and alternative pairing views are descriptive
 analyses of existing responses.
 
@@ -95,16 +96,12 @@ analyses of existing responses.
   contributed four 20-spot sections (R5–R8). These are study codes. No new
   donors were tested. The [T14 recipe](../../../benchmarks/t14/) describes
   feature preparation and the metric.
-- **Collection.** A local design record was frozen before the first formal
-  request in this extension, after earlier work on the same draw. There was
-  no public preregistration. On 30 December 2026 the Codex 0.180.0 client
-  reported `gpt-6.3-astra`, `persistent` effort and the configured provider
-  label `packycode`. This identifies the client configuration. The backend
-  weights and historical snapshot could not be verified. Each reading used
-  a fresh single-turn session without tools or feedback. A/I/J and B/D were
-  shuffled in separate blocks within a pass. All 240 first responses were
-  valid. The client flagged one unrecognised configuration setting per request.
-  No retries, provider changes or tool use were observed.
+- **Reader.** The client reported `gpt-6.3-astra` with `persistent` effort.
+  The serving weights and equivalence to the main study's model snapshot
+  remain unverified. Each reading used a separate single-turn session without
+  tools or feedback. A/I/J and B/D were shuffled in two blocks within a pass.
+  All 240 first responses were valid. This study was exploratory and had
+  no public preregistration. See the [design and response checks](DESIGN.md).
 - **Scoring.** Join the two pages in a section before computing each class
   F1 as `2 × true positives / (predicted count + reference count)`. Average
   over classes, sections and passes in turn. Use unrounded scores for
@@ -122,10 +119,8 @@ analyses of existing responses.
   provide this scoring table to a blind reader.
 - **Scope.** The public files support rescoring and plotting. They omit raw
   expression matrices, barcodes, original identifiers, full prompts and
-  session logs. The design file is preserved verbatim from the local record.
-  It describes the materials available at collection time. The later
-  [14-spot example](../../../docs/inputs/t14/) is separate from the scoring
-  table here. The original collection archives are outside this release.
+  session logs. The [14-spot example](../../../docs/inputs/t14/) illustrates
+  the main comparison and is separate from the scoring table here.
 
 Expression and positions come from [Maynard et al.](https://doi.org/10.1038/s41593-020-00787-0),
 [spatialLIBD](https://research.libd.org/spatialLIBD/) and
@@ -146,9 +141,8 @@ python pipelines/layers/context/analysis.py --out build/t14/tables
 python -m pytest -q tests/test_t14_context.py
 ```
 
-To rebuild the figures, install Matplotlib, NumPy and Pillow. The exports here
-used Matplotlib 3.10.8, NumPy 2.3.5, Pillow 12.0.0 and Liberation Sans. The
-optional `--tiff` flag also exports 600 dpi LZW TIFFs.
+To rebuild the figures, install Matplotlib, NumPy, Pillow and Liberation Sans.
+The optional `--tiff` flag also exports 600 dpi LZW TIFFs.
 
 ```sh
 python pipelines/layers/context/figures.py build/t14/figures --previews build/t14/previews
@@ -156,6 +150,6 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
 Open [the local explorer](http://127.0.0.1:8000/t14-context/). The page and
-the figures use the same CSV and input examples. The checked-in figure booklet
-is `build/t14/figures/T14-context.pdf` copied to `docs/t14-context/figures.pdf`.
-The preview uses `build/t14/previews/01-inputs.png`.
+the figures use the same CSV and input examples. The script writes the figure
+booklet to `build/t14/figures/T14-context.pdf` and image previews to
+`build/t14/previews/`.

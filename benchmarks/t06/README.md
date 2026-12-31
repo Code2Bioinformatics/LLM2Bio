@@ -9,7 +9,7 @@ Supply the same `tissue` and ordered `labels` in the reference. Predict
 `{"labels": [...]}` in input order.
 
 - **Islet** uses RPKM. Labels are alpha, beta, delta and PP. The fixed
-  [marker panel](https://pmc.ncbi.nlm.nih.gov/articles/PMC8476939/)
+  [marker panel](https://doi.org/10.1210/endrev/bnab010)
   excludes the four signature hormones. Each variable marker is standardized
   across supplied cells after log1p, clipped to +/-3 and rounded to two
   decimals. The prompt includes group means. Supply a diverse cohort with
@@ -29,19 +29,14 @@ or wrong lengths raise ValueError.
 ## Experimental context
 
 [GSE81608](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE81608)
-provided expression-derived annotations. The released islet comparison
-uses 96 cells, 24 per class. They are distinct from the 96 pilot cells
-and share all 17 represented donors. The reader saw 32 markers and group
-means after normalization over the full 1,600-cell cohort. A separate
-condition showed the 20 most abundant unmasked genes. The portable recipe
-normalizes and displays every supplied row, so supplying only the 96 test
-cells changes the normalization.
+provided expression-derived annotations. The [T06 study](../../docs/inputs/t06/)
+uses 96 cells, 24 per class. It presents 32 individual marker columns in
+shuffled order after normalization across 1,600 cells. The model receives
+the class names without marker groups or class quotas. The study compares
+macro F1 with a nearest-centroid classifier trained on other donors.
 
-The original plan emphasized accuracy. The release reports macro F1 against
-a supervised nearest-centroid classifier that estimated normalization and
-class centroids using other donors. Both methods made the same single
-error. Macro F1 (0.98957881) and accuracy (95/96) round to the same four
-decimal places. The reference labels identify expression-based cell types.
+The synthetic islet recipe includes group means and normalizes over the
+supplied rows. The resulting features depend on the input cohort.
 
 The immune extension used 64 cells from each purified 10x library
 ([B](https://cf.10xgenomics.com/samples/cell-exp/1.1.0/b_cells/b_cells_filtered_gene_bc_matrices.tar.gz),

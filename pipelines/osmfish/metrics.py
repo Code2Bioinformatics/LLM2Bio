@@ -1,4 +1,4 @@
-"""Controls and scoring for allocation and detection on the same locations."""
+"""Eight-guide ablations and spatial baselines on the same osmFISH locations."""
 import numpy as np
 from scipy.stats import pearsonr
 from sklearn.linear_model import LogisticRegression, Ridge
@@ -22,8 +22,9 @@ def features(data):
 def fit_predict(x, y, test, detection):
     """Fit on training locations only. Rows are cells and columns are genes."""
     if detection:
+        penalty = "alpha" if "alpha" in LogisticRegression().get_params() else "C"
         return np.column_stack([
-            make_pipeline(StandardScaler(), LogisticRegression(C=1, max_iter=2000))
+            make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, **{penalty: 1.0}))
             .fit(x, col > 0).predict_proba(test)[:, 1] for col in y.T
         ])
     model = make_pipeline(StandardScaler(), Ridge(alpha=10))

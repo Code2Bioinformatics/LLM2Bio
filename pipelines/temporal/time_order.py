@@ -6,45 +6,60 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import kendalltau, spearmanr
 
-from replay_io import integers, interval, multiplicities, records, require, validate_ranks
+from .replay_io import (
+    integers, interval, multiplicities, records, require, task_summary, validate_ranks,
+)
 
 EXPERIMENTS = "ABCDEFGH"
 DAYS = range(4)
-METHODS = (
-    "C00", "C07", "HVG_PC1", "legacy_stage", "legacy_stage_sm",
-    "wide_stage", "wide_stage_sm", "page_Avg", "page_Avg_int",
-)
+MAIN = "marker_day_references"
+MODULES = "smoothed_module_table"
+BARS = "marker_bars_16"
+HEATMAPS = "marker_heatmaps"
+PAIRED_BARS = "paired_module_bars"
+DISPLAYS = {
+    MAIN: "summary", MODULES: "control", PAIRED_BARS: "representation",
+    HEATMAPS: "extension", BARS: "control",
+}
+BASELINES = ("HVG_PC1", "stage_3", "stage_3_sm", "stage_4", "stage_4_sm",
+             "page_mean", "page_mean_int")
+METHODS = (*DISPLAYS, *BASELINES)
 SMOOTHING = (
-    ("legacy_stage_sm", "legacy_stage"),
-    ("wide_stage_sm", "wide_stage"),
-    ("wide_stage_sm", "legacy_stage"),
+    ("stage_3_sm", "stage_3"),
+    ("stage_4_sm", "stage_4"),
+    ("stage_4_sm", "stage_3"),
 )
 
 
-def load_orders():
+def load_orders(replication=False):
     """Each list is sorted independently. Sorted positions do not identify cells."""
+    methods = (HEATMAPS, MODULES) if replication else METHODS
     groups = {}
-    for row in records("time_orders.csv"):
+    for row in records("time_replication.csv" if replication else "time_orders.csv"):
         key = row["experiment"], int(row["day"]), row["method"]
         ranks = integers(row["ordered_ranks"])
         require(key not in groups and np.all(np.diff(ranks) >= 0), "Invalid rank list")
         groups[key] = ranks
-    require(len(groups) == len(EXPERIMENTS) * len(DAYS) * len(METHODS), "Missing groups")
+    require(len(groups) == len(EXPERIMENTS) * len(DAYS) * len(methods), "Missing groups")
 
     days, blocks = [], []
-    values = {method: [] for method in METHODS}
+    values = {method: [] for method in methods}
     for block, name in enumerate(EXPERIMENTS):
-        size = len(groups[name, 0, "C00"])
         for day in DAYS:
-            for method in METHODS:
+            size = len(groups[name, day, MODULES])
+            if not replication:
+                require(size == len(groups[name, 0, MODULES]), "Unbalanced experiment")
+            for method in methods:
                 ranks = groups[name, day, method]
                 require(len(ranks) == size > 0, "Experiment counts disagree")
                 values[method].extend(ranks)
             days.extend([day] * size)
             blocks.extend([block] * size)
     values = {key: np.asarray(v) for key, v in values.items()}
+    expected = [48, 54, 44, 46] if replication else [96] * 4
+    require(np.bincount(days).tolist() == expected, "Unexpected day counts")
     for ranks in values.values():
-        validate_ranks(ranks, 384)
+        validate_ranks(ranks, sum(expected))
     return np.asarray(days), np.asarray(blocks), values
 
 
@@ -88,12 +103,17 @@ def tau_kernel(day, score, block):
     return evaluate
 
 
-def score():
-    day, block, estimates = load_orders()
+def score_sample(replication):
+    day, block, estimates = load_orders(replication)
     n = len(day)
     total = n * (n - 1) // 2
     k = len(EXPERIMENTS)
-    weights = multiplicities(5000, k, 396453)
+    # Keep the study's two resampling designs separate. The display comparisons
+    # use 2,000 draws and the marker-panel and smoothing controls use 5,000.
+    displays = multiplicities(2000, k, 855531)
+    weights = displays if replication else np.vstack([displays, multiplicities(5000, k, 396453)])
+    display_draws = slice(0, len(displays))
+    control_draws = slice(len(displays), None)
     unit = np.eye(k, dtype=int)
     by_method, draws, within, omitted = {}, {}, {}, {}
     metrics, pairs, block_rows, changes, gains = [], [], [], [], []
@@ -123,10 +143,13 @@ def score():
             check = kendalltau(day[ix], v[ix], variant="b").statistic
             np.testing.assert_allclose(draws[name][j], check, rtol=0, atol=1e-13)
 
-        lo, hi = interval(draws[name])
+        display = replication or name in (MAIN, HEATMAPS, PAIRED_BARS)
+        sample = draws[name][display_draws if display else control_draws]
+        lo, hi = interval(sample)
         immediate = [row["accuracy"] for row in all_days if row["adjacent"]]
         metrics.append(dict(
-            method=name, n=n, tau=tau, rho=spearmanr(day, v).statistic,
+            method=name, n=n, role="replication" if replication else DISPLAYS.get(name, "baseline"),
+            tau=tau, rho=spearmanr(day, v).statistic, draws=len(sample),
             low=lo, high=hi, cross_pairs=cross, correct=right, reversed=wrong,
             cross_ties=tied, same_day_ties=score_ties - tied,
             distinct_scores=len(np.unique(v)), pair_accuracy=(right + tied / 2) / cross,
@@ -148,25 +171,32 @@ def score():
             ))
         adjacent[name] = np.asarray(adjacent[name])
 
-    comparisons = [("C07", name) for name in METHODS if name != "C07"]
-    comparisons += [("C00", name) for name in METHODS if name not in ("C00", "C07")]
-    for left, right in comparisons:
+    comparisons = [(HEATMAPS, MODULES, display_draws)]
+    if not replication:
+        comparisons.extend((MAIN, name, display_draws) for name in METHODS if name != MAIN)
+        comparisons.extend([(PAIRED_BARS, MODULES, display_draws),
+                            (HEATMAPS, PAIRED_BARS, display_draws),
+                            (MODULES, BARS, control_draws)])
+        comparisons.extend((method, name, control_draws)
+                           for method in (MODULES, BARS) for name in BASELINES)
+    for left, right, draw_range in comparisons:
         diff = within[left] - within[right]
         leave = omitted[left] - omitted[right]
-        lo, hi = interval(draws[left] - draws[right])
+        difference = (draws[left] - draws[right])[draw_range]
+        lo, hi = interval(difference)
         changes.append(dict(
-            left=left, right=right, delta=by_method[left] - by_method[right],
+            left=left, right=right, delta=by_method[left] - by_method[right], draws=len(difference),
             low=lo, high=hi, within_mean=diff.mean(), within_median=np.median(diff),
             within_min=diff.min(), within_max=diff.max(), wins=(diff > 1e-12).sum(),
             ties=(abs(diff) <= 1e-12).sum(), losses=(diff < -1e-12).sum(),
             omit_min=leave.min(), omit_max=leave.max(),
         ))
 
-    model_gain = by_method["C07"] - by_method["C00"]
-    model_draws = draws["C07"] - draws["C00"]
-    for left, right in SMOOTHING:
+    for left, right in (() if replication else SMOOTHING):
+        model_gain = by_method[MODULES] - by_method[BARS]
+        model_draws = (draws[MODULES] - draws[BARS])[control_draws]
         direct = by_method[left] - by_method[right]
-        change = draws[left] - draws[right]
+        change = (draws[left] - draws[right])[control_draws]
         lo, hi = interval(change)
         net_lo, net_hi = interval(model_draws - change)
         gains.append(dict(
@@ -178,25 +208,48 @@ def score():
     adjacent_rows = []
     for name, u in adjacent.items():
         for day0 in range(3):
-            diff = adjacent["C07"][:, day0] - u[:, day0]
+            diff = adjacent[MODULES][:, day0] - u[:, day0]
             scores = u[:, day0]
             adjacent_rows.append(dict(
                 method=name, earlier=day0, later=day0 + 1, experiment_mean=scores.mean(),
                 minimum=scores.min(), maximum=scores.max(), below_half=(scores < 0.5).sum(),
-                c07_delta_mean=diff.mean(), c07_wins=(diff > 1e-12).sum(),
-                tied=(abs(diff) <= 1e-12).sum(), c07_losses=(diff < -1e-12).sum(),
+                module_delta_mean=diff.mean(), module_wins=(diff > 1e-12).sum(),
+                tied=(abs(diff) <= 1e-12).sum(), module_losses=(diff < -1e-12).sum(),
             ))
 
-    revision = []
-    for current, prior in zip(pooled["C07"], pooled["C00"], strict=True):
-        points = current["correct"] - prior["correct"] + (current["tied"] - prior["tied"]) / 2
-        revision.append(dict(
-            earlier=current["earlier"], later=current["later"], n_pairs=current["n_pairs"],
-            C00=prior["accuracy"], C07=current["accuracy"], net_pair_points=points,
-        ))
-    return {
-        "time_scores": metrics, "time_deltas": changes, "time_preprocessing": gains,
+    credits = []
+    contrasts = [(HEATMAPS, MODULES)] if replication else [(MAIN, MODULES), (MODULES, BARS)]
+    for left, right in contrasts:
+        for a, b in zip(pooled[left], pooled[right], strict=True):
+            points = a["correct"] - b["correct"] + (a["tied"] - b["tied"]) / 2
+            credits.append(dict(
+                left=left, right=right, earlier=a["earlier"], later=a["later"],
+                n_pairs=a["n_pairs"], left_accuracy=a["accuracy"],
+                right_accuracy=b["accuracy"], net_pair_points=points,
+            ))
+    tables = {
+        "time_scores": metrics, "time_deltas": changes,
         "time_blocks": block_rows, "time_day_pairs": pairs,
-        "time_adjacent": adjacent_rows, "time_revision": revision,
+        "time_adjacent": adjacent_rows, "time_pair_gains": credits,
     }
+    for rows in tables.values():
+        for row in rows:
+            row["n"] = n
+    if not replication:
+        tables["time_preprocessing"] = gains
+        tables["summary"] = [task_summary(
+            "t02", MAIN, day, estimates[MAIN], estimates["HVG_PC1"], kendalltau,
+        )]
+        tables["representations"] = [
+            dict(task="T02", condition=r["method"], role=r["role"], readings=1, score=r["tau"])
+            for r in metrics if r["method"] in DISPLAYS
+        ]
+    return tables
+
+
+def score():
+    tables = score_sample(replication=False)
+    for name, rows in score_sample(replication=True).items():
+        tables[name].extend(rows)
+    return tables
 

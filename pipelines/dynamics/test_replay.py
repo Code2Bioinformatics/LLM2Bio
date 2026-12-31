@@ -1,11 +1,13 @@
-"""Regression tests for the archived T19 grids and the two timing definitions."""
+"""Regression tests for the T19 endpoint maps and the two timing definitions."""
 
 from itertools import permutations
+from importlib.resources import files
 import json
 import unittest
 
 import numpy as np
 
+from llm2bio import catalog
 from pipelines.dynamics import replay
 
 
@@ -14,10 +16,11 @@ class DynamicsReplayTests(unittest.TestCase):
     def setUpClass(cls):
         cls.results = replay.replay(include_conditional=True)
         cls.direct = cls.results["scenario_a"]
-        cls.follow = cls.results["rate_follow_up"]
+        cls.rates = cls.results["rate_follow_up"]
 
     def test_all_published_contributions(self):
-        evidence = replay.DATA.parents[2] / "src/llm2bio/data/evidence/t19.json"
+        task = next(item for item in catalog() if item["id"] == "t19")
+        evidence = files("llm2bio").joinpath("data", "evidence", task["evidence_file"])
         expected = json.loads(evidence.read_text(encoding="ascii"))
         for method, key in (("reader", "model"), ("mean", "comparison")):
             actual = np.ravel(self.direct[method]["js_by_day_channel"])
@@ -72,8 +75,8 @@ class DynamicsReplayTests(unittest.TestCase):
         default = replay.replay()
         self.assertNotIn("rate_follow_up", default)
         self.assertEqual(self.direct, default["scenario_a"])
-        measured = self.follow["measured_density_js"]
-        estimated = self.follow["predicted_density_js"]
+        measured = self.rates["measured_density_js"]
+        estimated = self.rates["predicted_density_js"]
         self.assertFalse(any(name.startswith("H") for name in estimated))
         self.assertAlmostEqual(measured["E_average"], 0.15244792878118638, places=12)
         self.assertAlmostEqual(measured["H_average"], 0.13610401877721945, places=12)
@@ -82,8 +85,8 @@ class DynamicsReplayTests(unittest.TestCase):
         self.assertAlmostEqual(estimated["mean"], 0.29437707449797706, places=12)
 
     def test_conditional_clock_uses_rates_on_common_bins(self):
-        self.assertEqual(self.follow["common_bins"], 83)
-        clocks = self.follow["rate_rmse_timing"]
+        self.assertEqual(self.rates["common_bins"], 83)
+        clocks = self.rates["rate_rmse_timing"]
         for suffix in ("1", "2", "3", "_median"):
             self.assertEqual(clocks["E" + suffix]["true_rank"], 2)
             self.assertEqual(clocks["H" + suffix]["true_rank"], 1)

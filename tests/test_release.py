@@ -3,16 +3,45 @@ from pathlib import Path
 
 import pytest
 
-from llm2bio import Registry, catalog, tasks, verify
+from llm2bio import Registry, canonical_id, catalog, tasks, verify
 from llm2bio.cli import load, main
 from llm2bio.results import _aggregate
 
 
 def test_all_public_evidence():
     scores = verify()
-    assert len(scores) == 23
-    assert {r["id"] for r in scores} == {r["id"] for r in catalog()}
-    assert all(r["id"] in tasks for r in scores)
+    codes = [f"t{i:02}" for i in range(1, 39)]
+    assert [r["id"] for r in scores] == codes
+    assert [r["id"] for r in catalog()] == codes
+    assert set(tasks) <= set(codes)
+
+
+def test_catalog_and_recipes_have_separate_indexes(capsys):
+    for args, codes in [
+        (["list"], [r["id"] for r in catalog()]),
+        (["list", "--recipes"], list(tasks)),
+    ]:
+        assert main(args) == 0
+        assert [line.split()[0].lower() for line in capsys.readouterr().out.splitlines()] == codes
+
+
+def test_console_defaults_and_ion_study_alias(capsys):
+    expected = catalog()
+    assert main(["results"]) == 0
+    assert json.loads(capsys.readouterr().out) == expected
+    assert main(["verify"]) == 0
+    report = capsys.readouterr().out
+    assert "Verified 38 paired endpoints." in report
+    assert report.count("  OK  ") == len(expected)
+    for key in ("T38", "t38", "T39", "t39"):
+        assert canonical_id(key) == "t38"
+        assert main(["results", key]) == 0
+        assert json.loads(capsys.readouterr().out) == expected[-1:]
+        assert main(["verify", key]) == 0
+        assert capsys.readouterr().out.startswith("T38  OK  ")
+    for cmd in ("verify", "results", "inputs"):
+        with pytest.raises(SystemExit):
+            main([cmd, "t99"])
 
 
 def test_real_and_rounded_ties():

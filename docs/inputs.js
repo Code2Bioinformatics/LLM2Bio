@@ -24,7 +24,7 @@
   function showSheet(i) {
     const row = rows[position], data = row.packet.images[i];
     el("sheets").selectedIndex = i;
-    el("image").src = imageURL(row.studyId, i);
+    el("image").src = imageURL(row.id, i);
     el("image").alt = row.id.toUpperCase() + " · " + data.label + ". " + row.display;
     el("dimensions").textContent = data.width + " × " + data.height;
   }
@@ -54,7 +54,7 @@
     for (const action of actions) el(action).setAttribute("aria-pressed", String(action === key));
     el("visual").hidden = !isPreview;
     el("text").hidden = isPreview;
-    el("text-label").textContent = isReply ? "Recorded model prediction" : "English prompt · " + number(r.packet.english_tokens) + " text tokens";
+    el("text-label").textContent = isReply ? "Recorded research response" : "English prompt · " + number(r.packet.english_tokens) + " text tokens";
     el("copy").textContent = isReply ? "Copy answer" : "Copy prompt";
     el("raw").textContent = isPreview ? "" : ex[key];
     el("raw").scrollTo(0,0);
@@ -76,7 +76,7 @@
     const numbers = cell("span",number(r.packet.english_tokens));
     entry.append(label, cell("span",r.model_input), cell("span",r.mode), numbers, cell("span","↗"));
     list.append(entry);
-    return {row:r, entry, text:[r.id,r.studyId,r.question,r.title,r.model_input,r.topic,r.mode,r.sample,r.reference_method,
+    return {row:r, entry, text:[r.id,r.evidence_id,r.question,r.title,r.model_input,r.topic,r.mode,r.sample,r.reference_method,
       r.comparison_name,synonyms[r.id],r.display,r.prepare].join(" ").toLowerCase()};
   });
   function filterDirectory() {
@@ -148,19 +148,20 @@
     el("sample").textContent = row.sample;
     el("format").textContent = row.model_input;
     el("unit").textContent = row.packet_unit;
-    for (const key of ["prepare","display","answer","decode","limit","selection"]) el(key).textContent = row[key];
+    for (const key of ["prepare","display","answer","decode","limit"]) el(key).textContent = row[key];
+    el("selection").textContent = row.control;
     el("metric").textContent = row.metric + "  ·  " + row.direction + " is better";
     el("llm").textContent = "LLM " + row.model_display;
     el("control").textContent = row.comparison_name + " " + row.comparison_display;
-    el("github").href = "https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs/" + row.studyId;
+    el("github").href = "https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/docs/inputs/" + row.id;
     el("study").href = "#" + row.id;
     el("data").href = row.source;
     el("spec").textContent = number(p.english_tokens) + " text tokens  ·  " +
       (n ? n + (n === 1 ? " PNG" : " PNGs") : "Text table") + "  ·  Input files in ZIP";
-    el("about").textContent = "This English edition keeps the original measurements and image pixels. Instructions were adapted for reuse. " +
-      (p.note || "The response is a historical prediction. Scores cover the full evaluation.");
-    el("origin").textContent = "Text lengths use o200k_base. The archived text for this example contains " +
-      number(p.historical_text_tokens) + " tokens. Both counts exclude images, chat formatting and any instructions outside these files.";
+    el("about").textContent = "We adapted the instructions for reuse in English and kept the measurements and images intact. The response comes from the research session. Scores cover the full study." +
+      (p.note ? " " + p.note : "");
+    el("origin").textContent = "We counted the prompt text with o200k_base. The source prompt contains " +
+      number(p.historical_text_tokens) + " tokens. Both counts exclude images, chat formatting and instructions outside the files.";
     modal.querySelector("details").open = false;
     el("sheet").hidden = !n;
     el("table").hidden = !!n;
@@ -186,9 +187,9 @@
   }
 
   function indexForHash() {
-    const key = location.hash.toLowerCase();
+    const key = window.l2bTaskHash(location.hash);
     if (key === "#inputs") return rows.length;
-    return rows.findIndex(r => key === "#input-" + r.id || key === "#input-" + r.studyId);
+    return rows.findIndex(r => key === "#input-" + r.id);
   }
   function replace(hash) {
     try { history.replaceState(null, "", hash || location.pathname + location.search); }

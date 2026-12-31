@@ -1,15 +1,16 @@
-"""Package one or all examples without historical responses or scoring evidence."""
+"""Package only the English prompts and input images for one task or all tasks."""
 import argparse
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo
 
 from sync_inputs import input_files, selected_catalog
+from llm2bio import canonical_id
 
 
 def main():
     choices = {r["id"]: r for r in selected_catalog()}
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task", choices=[*choices, "all"], type=str.lower)
+    parser.add_argument("task", choices=[*choices, "all"], type=canonical_id)
     parser.add_argument("--out", type=Path, help="Directory to receive the ZIP")
     args = parser.parse_args()
     output_dir = args.out or Path.cwd()
@@ -26,7 +27,11 @@ def main():
     try:
         with ZipFile(name, "x") as archive:
             for filename, data in payload:
-                archive.writestr(ZipInfo(filename), data)
+                # Match the browser ZIP byte for byte, regardless of the host OS.
+                info = ZipInfo(filename)
+                info.create_system = 3
+                info.external_attr = 0o600 << 16
+                archive.writestr(info, data)
     except FileExistsError:
         parser.error(f"{name} already exists. Choose another directory with --out.")
     print(f"{name} · {prompts} prompt file(s) and {len(payload) - prompts} images")

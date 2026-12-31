@@ -1,4 +1,4 @@
-"""Generate English questions and validate recorded or replacement answers."""
+"""Generate and validate the five text-only osmFISH ablation conditions."""
 import json
 import math
 from pathlib import Path

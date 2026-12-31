@@ -1,23 +1,25 @@
 # T33 · Live-seq pair ordering
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t33) · [Data source](https://www.nature.com/articles/s41586-022-05046-9) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t33) · [Data source](https://www.nature.com/articles/s41586-022-05046-9) · [Attribution](../../../SOURCES.md)
 
-**Which of two paired RNA records was collected later?**
+**Which RNA sample in each pair was collected later, given a heatmap of early and day-2 references?**
 
-Live-seq, 9 pair IDs · Image · Nine pairs and 25 references
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image | Nine pairs and 25 references | Live-seq, 9 pair IDs |
 
 ## Paired columns with stage references
 
-1. **Prepare the data.** Choose 48 genes by the reference-stage contrast. Take log1p counts per 10,000, standardize by reference means and SDs, round twice each z-score and clip to ±4.
-2. **Build the input.** Shuffle and anonymize genes. Show twelve early and thirteen day-2 references on the left of the heatmap. Show both columns A and B of each query pair on the right.
+1. **Prepare the data.** Choose 48 genes by the contrast between reference stages. Take log1p counts per 10,000, standardize each gene against its reference mean and standard deviation, then double each z-score, round and clip to ±4.
+2. **Build the input.** Shuffle the anonymous gene rows. Show 12 early and 13 day-2 reference samples on the left of the heatmap and the A and B columns for each query pair on the right.
 3. **Request a prediction.** Choose the later sample in each pair and give confidence from 50 to 100. Do not impose a quota on A or B.
-4. **Score the output.** Check the chosen column against the recorded stage and sampling order. Score accuracy over the nine archive pair identifiers.
+4. **Score the output.** Compare each choice with the recorded stage and sampling order. Compute accuracy across the nine pair identifiers in the data.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the image. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t33` from the repository root to package the input.
 
-The English prompt contains **233 text tokens** using `o200k_base`. The archived text for this example contains 498. Both counts exclude images and chat formatting.
+**233 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![References and pairs](01.png)](01.png)
 
@@ -28,11 +30,11 @@ The English prompt contains **233 text tokens** using `o200k_base`. The archived
 | [01.png](01.png) | References and pairs | 1512 × 1404 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 First pair · later sample and confidence · `01,A,98`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,late,confidence
@@ -51,25 +53,23 @@ id,late,confidence
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Pair accuracy ↑ | Value |
+| Method | Pair accuracy ↑ |
 |:---|---:|
-| Generalist model | 1.00000000 |
-| Stage centroid | 1.00000000 |
+| Generalist model | 1.0000 |
+| Stage centroid | 1.0000 |
 
-Nearest stage centroid, 9 of 9 correct.
+The stage-centroid rule identified the later sample for all nine pair identifiers.
 
-The paper confirms eight individually tracked pairs. The nine archive identifiers are the evaluation units here.
+The source paper confirms eight individually tracked pairs by barcode. Their correspondence to the nine scored identifiers is unresolved. The score therefore measures sample ordering without establishing nine same-cell trajectories.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t33 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t33` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[scmap](https://doi.org/10.1038/nmeth.4644) · Literature reference, adaptation required for local evaluation
+[scmap](https://doi.org/10.1038/nmeth.4644) · Literature reference
 
-Reference projection gives a label per cell. The task forces a choice within each pair. The source paper confirmed eight pairs by barcode.
+scmap projects individual cells onto reference labels. Here each pair requires one later sample. The source paper reports eight barcode-confirmed pairs, while the data provide nine pair identifiers for scoring.
 
-[Score evidence](../../../src/llm2bio/data/evidence/handbook-t33.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=35)
+[Score evidence](../../../src/llm2bio/data/evidence/t33-paired.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=35)

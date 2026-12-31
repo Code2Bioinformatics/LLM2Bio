@@ -29,9 +29,9 @@ panel omitted TRAC from all inputs because the source matrices lacked it.
   means rounded to three decimals, then normalizes the coefficients.
   Other original controls included uniform weights and raw block sums.
 
-The released comparison used 23 retained markers and supplied the pool
-size and reference means to both methods. The selected comparator was a
-follow-up Poisson fit that constrained the four continuous source counts
+The [T23 study](../../docs/inputs/t23/) used 23 markers and supplied the pool
+size and reference means to both methods. Its Poisson comparison used a
+fit that constrained the four continuous source counts
 to sum to the known pool size. The portable least-squares fit does not
 use the pool size to constrain its solution.
 

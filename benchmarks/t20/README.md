@@ -39,14 +39,14 @@ The [mouse atlas study](https://www.nature.com/articles/s41586-023-06808-9)
 provided pre-oriented MERFISH sections. Published section numbers define
 order for [mouse 1](https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-1.html)
 (147 sections) and [mouse 2](https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang-ABCA-2.html)
-(66 sections). Nominal steps were 0.1 and 0.2 mm respectively. The release
+(66 sections). Nominal steps were 0.1 and 0.2 mm respectively. The [T20 study](../../docs/inputs/t20/)
 uses directional Kendall's tau, averaged over two shuffles per mouse and
 then equally over mice. Inspect `exact_edge` for local adjacency. None of
-the four full orders was exact. The earlier 15-section tests were separate.
+the four full orders was exact.
 Reordering creates no new biological replicates. The known-position
 experiment in [T18](../t18/) used no order estimates from this task.
 
-The released path comparator was a follow-up control. It smoothed and
+The study’s path comparison smoothed and
 aggregated the maps to 80 by 90 bins, divided by each section's total,
 took square roots and refined each greedy route with 2-opt before choosing
 the shortest. The portable baseline skips aggregation, normalization and

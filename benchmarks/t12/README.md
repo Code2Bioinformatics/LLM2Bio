@@ -1,10 +1,11 @@
 # T12 - Temporal gene ranking
 
-The released [iPSC differentiation](https://www.nature.com/articles/s41467-020-14457-z)
-comparison used 32 discovery and 32 validation donors from disjoint
+The [T12 study](../../docs/inputs/t12/) of [iPSC differentiation](https://doi.org/10.1038/s41467-020-14457-z)
+used 32 discovery and 32 validation donors from disjoint
 differentiation experiments. The second 96-gene panel used the same donors
-as the first, with different genes. The reader saw daily means, standard
-deviations and detection fractions across discovery cells. The comparator
+as the first, with different genes. The model saw four-day
+curves and exact daily means, sample standard deviations and detection
+fractions across discovery cells. The comparator
 used single-cell time effects (eta squared). Both were ranked against
 time effects computed from donor-level profiles in validation.
 
@@ -14,7 +15,7 @@ across repetitions. Controls included Kruskal-Wallis, Friedman and cell
 versus donor aggregation.
 
 Supply `data.expression` as observations by anonymous genes (at least two
-columns) and `data.time` as numeric stages. For the released comparison,
+columns) and `data.time` as numeric stages. To distinguish discovery features from validation targets,
 prepare the two sides separately.
 
 1. For discovery, normalize each cell to 10,000 over its full library,
@@ -25,7 +26,7 @@ prepare the two sides separately.
    in `blocks`, one observation per donor per day. This triggers within-donor
    centering before `eta2` computes the validation target.
 
-The portable view omits detection fractions. Its sample sizes, means and
+The teaching recipe omits the curves and detection fractions. Its sample sizes, means and
 population standard deviations suffice to recover discovery eta squared,
 the baseline. Generate `reference.eta2` by calling `eta2` on the validation
 data in the same gene order. Constant genes receive zero.

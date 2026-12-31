@@ -1,23 +1,25 @@
 # T19 · Spatial dynamics
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t19) · [Data source](https://doi.org/10.1126/science.abp9444) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t19) · [Data source](https://doi.org/10.1126/science.abp9444) · [Attribution](../../../SOURCES.md)
 
-**What do the spatial distributions look like on the missing days?**
+**Can maps from days 2 and 20 recover spatial patterns on days 5, 10 and 15 after brain injury?**
 
-ARTISTA, 3 hidden days · Image + table · One signal at two observed dates
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | One signal at two observed dates | ARTISTA, 3 hidden days |
 
 ## Endpoint heatmaps and integer grids
 
-1. **Prepare the data.** Align orientation, trim coordinate ranges to percentiles 0.5–99.5 and bin into an 8 × 16 grid. Sum cells or the mean log1p signal of a three-gene group. Scale each observed grid to 10,000 mass units.
+1. **Prepare the data.** Orient each section consistently, trim the coordinate ranges to percentiles 0.5–99.5 and divide the field into an 8 × 16 grid. In each bin, count cells or sum their mean log1p expression over a three-gene group. Scale each observed grid to 10,000 units.
 2. **Build the input.** Show days 2 and 20 as heatmaps with their exact grids. Days 5, 10 and 15 stay hidden. The example uses ATF3, TNC and S100A10.
 3. **Request a prediction.** Supply one 8 × 16 grid of nonnegative integer weights per missing day. The evaluator normalizes each predicted grid separately.
-4. **Score the output.** Compare each grid with the measured distribution using base-2 Jensen–Shannon distance. Average across three days and four signals.
+4. **Score the output.** Compute base-2 Jensen–Shannon distance from each measured distribution. Average 12 distances across three missing days and four signals covering cell density and three marker groups.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the image. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t19` from the repository root to package the input.
 
-The English prompt contains **741 text tokens** using `o200k_base`. The archived text for this example contains 775. Both counts exclude images and chat formatting.
+**741 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Observed days](01.png)](01.png)
 
@@ -28,11 +30,11 @@ The English prompt contains **741 text tokens** using `o200k_base`. The archived
 | [01.png](01.png) | Observed days | 1440 × 375 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Day 5 · first row · `[0,2,5,14,28,36,10,9,18,36,205,81,588,344,94,10]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {
@@ -73,25 +75,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| JS distance ↓ | Value |
+| Method | JS distance ↓ |
 |:---|---:|
-| Generalist model | 0.28415239 |
-| Endpoint mean | 0.28385891 |
+| Generalist model | 0.2842 |
+| Endpoint mean | 0.2839 |
 
-Uses the same average of both endpoints on every day.
+The control used the unweighted mean of the two endpoint distributions for every missing day.
 
-The score covers 12 spatial distributions. A separate movie illustrates inferred motion across five independently sampled sections.
+Each day comes from a different tissue section. The separate animation illustrates inferred motion and contributes no score. The measurements cannot establish individual cell trajectories.
 
-Selected retrospectively from 11 eligible conditions for this endpoint.
-
-Run `llm2bio verify t19 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t19` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[stVCR](https://doi.org/10.1038/s41592-026-03010-3) · Literature reference, adaptation required for local evaluation
+[stVCR](https://doi.org/10.1038/s41592-026-03010-3) · Literature reference
 
-The stVCR ARTISTA example uses five cell-level snapshots. The selected interpolation test provides gridded measurements from days 2 and 20.
+The stVCR example uses five cell-level snapshots from ARTISTA. Here only gridded measurements from days 2 and 20 are visible.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t19.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=21)
+[Score evidence](../../../src/llm2bio/data/evidence/t19.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=21)

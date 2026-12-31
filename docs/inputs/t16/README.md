@@ -1,10 +1,12 @@
 # T16 · Segmentation quality control
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t16) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t16) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
 
-**Which of two maps better matches the reference layers?**
+**Which of two candidate layer maps agrees more closely with the hidden cortical annotation?**
 
-DLPFC, 16 comparisons · Image · Two independent comparisons
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image | Two independent comparisons | DLPFC, 16 comparisons |
 
 ## Two candidate maps beside expression
 
@@ -13,11 +15,11 @@ DLPFC, 16 comparisons · Image · Two independent comparisons
 3. **Request a prediction.** Choose A or B in each image based on the agreement with expression and tissue anatomy.
 4. **Score the output.** Score the choice against the candidate with the higher adjusted Rand index relative to expert layers. Report accuracy over 16 comparisons.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t16` from the repository root to package the input.
 
-The English prompt contains **150 text tokens** using `o200k_base`. The archived text for this example contains 191. Both counts exclude images and chat formatting.
+**150 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![First comparison](01.png)](01.png)
 
@@ -29,11 +31,11 @@ The English prompt contains **150 text tokens** using `o200k_base`. The archived
 | [02.png](02.png) | Second comparison | 1250 × 1290 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Two comparisons · `["A","A"]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 ["A","A"]
@@ -43,25 +45,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Pair accuracy ↑ | Value |
+| Method | Pair accuracy ↑ |
 |:---|---:|
-| Generalist model | 0.81250000 |
-| Smoothness | 0.50000000 |
+| Generalist model | 0.8125 |
+| Smoothness | 0.5000 |
 
-The smoother candidate was correct in 8 of 16 by design.
+The smoother candidate agreed better with the annotation in exactly eight of 16 comparisons by design.
 
-The alternatives are constructed perturbations with balanced smoothness. The task measures selection between two candidates.
+Each candidate is a synthetic distortion of an annotated map. The score measures discrimination between these paired errors, whose frequency in real segmentation pipelines is unknown.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t16 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t16` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[SACCELERATOR](https://doi.org/10.1038/s41592-026-03194-8) · Literature reference, adaptation required for local evaluation
+[SACCELERATOR](https://doi.org/10.1038/s41592-026-03194-8) · Literature reference
 
-SACCELERATOR evaluates spatial clustering with multiple metrics. T16 forces a choice between two distorted maps without reference labels.
+SACCELERATOR evaluates spatial clustering with several metrics. This task asks for a choice between two distorted maps with similar smoothness.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t16.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=18)
+[Score evidence](../../../src/llm2bio/data/evidence/t16.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=18)

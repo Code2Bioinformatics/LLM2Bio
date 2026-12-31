@@ -1,10 +1,12 @@
 # T21 | Spatial super-resolution
 
-This portable recipe redistributes measured totals. The release uses
-**mode C with guide genes** and compares the reader with ridge regression
-holding out one of five contiguous spatial bands at a time. The synthetic
-example illustrates C only and contains no study results. Use one mode per
-call. All arrays have a leading case dimension. The following shapes omit it.
+The [T21 study](../../docs/inputs/t21/) redistributes measured osmFISH
+totals among four cells per bin. It shows 29 guide genes, spatial maps and
+count summaries from 302 reference cells. The comparison used ridge
+regression with one of five contiguous spatial bands held out at a time.
+
+The synthetic example uses mode C with eight guide genes. The recipe
+accepts one mode per call. All arrays have a leading case dimension. The following shapes omit it.
 
 * **A, grid.** From [ARTISTA](https://db.cngb.org/stomics/artista/), the study
   used 60 coarse bins across five regeneration times. A 16 by 32 count map
@@ -53,7 +55,7 @@ totals. Missing weights and shape errors raise ValueError. The caller must
 ensure reference sums match the supplied totals. Each row is normalized
 (uniform if zero) and multiplied by its reference total.
 
-Skill is one minus SSE divided by uniform SSE. The released endpoint is
+Skill is one minus SSE divided by uniform SSE. The study metric is
 `macro_genes.skill`, averaging the four gene-specific reductions after
 summing squared errors across all evaluated locations for each gene.
 Direction scores unequal
@@ -63,4 +65,4 @@ correlation removes row means. Undefined statistics are null. Gene macros
 average defined values over the last four channels. Pooled metrics combine
 their rows. Inspect the first per-target entry separately for cells or UMI.
 This compact implementation omits section and spatial-band analyses,
-the supplementary area table condition and supervised ridge controls.
+the 29-gene maps, the reference summaries and supervised ridge controls.

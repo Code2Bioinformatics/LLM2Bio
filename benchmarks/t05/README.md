@@ -9,15 +9,15 @@ standardizing each module across all regions in the section. Keep the true
 region's letter in reference.answers. Supply prediction.rankings as complete
 four-letter permutations. Missing or malformed rankings raise ValueError.
 Accuracy and mean reciprocal rank weight each question equally within
-the section. The release averages top-1 accuracy equally across patients.
+the section. The [T05 study](../../docs/inputs/t05/) averages top-1 accuracy equally across patients.
 
-The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
+The [Visium data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843)
 provided six sections selected for both tertiary lymphoid structures and
 ordinary lymphoid aggregates. The experiment used 16 disjoint expression
 regions per section
 (radius 3.5 array pitches, at least 30 spots), three random distractors per
 question and balanced correct positions. Square H&E crops could overlap,
-and candidates could recur. The release compares module-profile retrieval
+and candidates could recur. The study compares module-profile retrieval
 with ridge regression trained on image color and texture from the other
 five patients. That control ranked candidates by cosine similarity.
 Other comparisons included top-15 gene lists, chance and darkness.

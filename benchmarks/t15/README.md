@@ -1,8 +1,8 @@
 # T15 | Recover close pairs and serial order
 
-The original study used eight human DLPFC Visium sections from two donors
-in the [spatial cortex dataset](https://pmc.ncbi.nlm.nih.gov/articles/PMC8095368/).
-The [section pair design](https://academic.oup.com/bioinformatics/article/37/22/4216/6299384)
+The [T15 study](../../docs/inputs/t15/) used eight human DLPFC Visium sections from two donors
+in the [spatial cortex dataset](https://doi.org/10.1038/s41593-020-00787-0).
+The [section pair design](https://doi.org/10.1093/bioinformatics/btab447)
 gives two pairs per donor. Adjacent sections are 10 micrometers apart and
 the gap between pairs is about 300 micrometers.
 

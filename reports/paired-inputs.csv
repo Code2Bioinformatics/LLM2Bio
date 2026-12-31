@@ -1,0 +1,9 @@
+task,comparison,first_input,second_input,unit,n,first_correct,second_correct,both_correct,corrected,new_errors,both_wrong,changed_predictions
+T06,marker panel,20 most abundant remaining genes,32 standardized markers with group means,cell,96,53,95,52,43,1,0,44
+T14,spatial context,local table and coordinates,same table with section maps,spot,192,129,156,121,35,8,28,45
+T31,microscopy added with reversed labels,motion and neighbors,same layout with microscopy,pair,60,31,51,27,24,4,5,28
+T28,matched display,table in shared shuffled order,same table with curves and sign strips,profile,80,68,68,66,2,2,10,4
+T06,grouping and order,32 standardized markers with group means,shuffled marker columns without group headings or means,cell,96,95,95,95,0,0,1,0
+T31,reversal and reordering,microscopy and motion,microscopy and motion with reversed labels and shuffled order,pair,60,51,51,50,1,1,8,2
+T31,different layouts with reversed labels,microscopy alone,microscopy and motion,pair,60,46,51,45,6,1,8,7
+T28,different instructions and group counts per session,table with two quartets per session,table and plots with four quartets per session,profile,80,65,70,65,5,0,10,5

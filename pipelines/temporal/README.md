@@ -1,150 +1,116 @@
-# Temporal ordering and gene ranking in the Cuomo cohort
+# T02 and T12 · Ordering cells and ranking genes
 
-This offline analysis replays two evaluations from saved model predictions and
-ranked statistical summaries. T02 asks whether scores order cells by collection
-day. T12 asks whether scores rank genes by the strength of their time effect in
-a held-out group of donors. Both use the same differentiation study.
+[Cell input](../../docs/inputs/t02/) · [Gene input](../../docs/inputs/t12/) · [Data sources](../../SOURCES.md#differentiation) · [Task results](../../reports/RESULTS.md)
 
-## Run and verify
+How well does a model order cells by collection day? Can it rank genes by
+the size of their time effect in other donors? The two questions use the
+same differentiation study but different biological units and metrics.
 
-Start in the repository root with Python 3.11 or later, NumPy 1.26 or later and
-SciPy 1.11 or later installed. The script reads the four CSV files beside it in
-`data/`. It needs no model, network access, project installation or downloads.
+| Task and input | Model | Numerical comparison | Score | Model minus comparison |
+| --- | ---: | --- | ---: | ---: |
+| T02 · Marker traces and day references, Kendall’s τ-b | 0.784139 | First principal component of highly variable genes | 0.785138 | −0.000999 |
+| T12 · Curves and daily values, Spearman’s ρ | 0.853941 | Cell-level η² | 0.852103 | +0.001839 |
+
+Both gaps are small. The interval for each gap includes zero when
+resampling validation experiments. These displays come from exploratory
+comparisons on the same cases within each task.
+
+## Run offline
+
+From the repository root, use Python 3.11 or later with NumPy 1.26 or
+later and SciPy 1.11 or later. This command checks the two comparisons,
+[ARTISTA section ordering](../sections/) and all **19 input conditions**
+in these three tasks.
 
 ```sh
-python -B pipelines/temporal/run.py --check
+python -B pipelines/temporal/run.py --check --with-sections
 ```
 
-The command prints both analyses and runs 99 numeric checks against the study
-results. It also checks rank continuity, group sizes, resampling coverage,
-the original targets recovered from the resampling tables and agreement with
-SciPy. Omit `--check` to skip the 99 reference checks. Neither command writes
-results by default. To save all 11 tables, choose a fresh directory.
+Omit `--with-sections` to run only T02 and T12. Add `--output-dir runs/temporal`
+to export 13 CSV files to a fresh directory. The script refuses to overwrite
+results. It writes no files by default.
 
-```sh
-python -B pipelines/temporal/run.py --check --output-dir runs/temporal
-```
+The replay checks input checksums, validates ranks and compares each endpoint
+with `llm2bio.verify`. It locates the model and comparison files through
+`llm2bio.catalog`. The two sides can use different anonymous row orders, so
+the script checks the joint distribution of prediction and target ranks
+separately for each side. The `--check` option also checks every condition
+against the [representation table](../../reports/representations.csv) and
+tests numerical controls and resampling results.
 
-The exporter refuses to replace existing result files. For input preparation
-on your own data, see the separate portable examples for
-[T02](../../benchmarks/t02/README.md) and [T12](../../benchmarks/t12/README.md).
+## Study design
 
-## Source and scope
+[Cuomo et al.](https://doi.org/10.1038/s41467-020-14457-z) sampled different
+cells during differentiation of human induced pluripotent stem cells toward
+definitive endoderm on days 0, 1, 2 and 3. The study inputs came from
+[Zenodo 3625024](https://zenodo.org/records/3625024)
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and the paper’s
+Supplementary Data 2. Discovery used 32 donors in seven experiments. Validation
+used 32 other donors in eight other experiments. Each group contributed
+12 cells per donor per day, or 1,536 cells.
 
-[Cuomo, Seaton, McCarthy et al. (2020)](https://doi.org/10.1038/s41467-020-14457-z)
-sampled induced pluripotent stem cells during differentiation toward definitive
-endoderm. The upstream analysis used `raw_counts.csv.zip` and
-`cell_metadata_cols.tsv` from [Zenodo 3625024](https://zenodo.org/records/3625024)
-([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) and the paper's
-Supplementary Data 2. This release transforms the resulting study records into
-anonymous ranks, sampling days and experiment multiplicities.
+### T02 · Single-cell ordering
 
-Days 0, 1, 2 and 3 correspond to baseline and 24, 48 and 72 hours. Different
-cells were sampled each day. Collection day is a proxy for developmental
-progress. The balanced subset has 12 cells per donor per day. Discovery used
-32 donors in seven experiments and validation used 32 other donors in eight
-other experiments. Each side contains 1,536 cells.
+The task scores 384 validation cells, three per donor per day. Collection
+day approximates developmental progress. The model assigned each cell a
+score from 0 to 100. The comparison used the first principal component of
+1,500 highly variable genes across the 1,536 validation cells. A late-minus-early
+marker contrast oriented the component.
 
-The CLI reads only the following files. Ranks start at 1, increase with score
-and preserve ties. A vector field contains space-separated integers.
+| Display on 384 cells | τ-b | Days 2–3 accuracy |
+| --- | ---: | ---: |
+| Marker traces, four day references and module values | 0.784139 | 0.824110 |
+| Two marker heatmaps with day references | 0.780605 | 0.828830 |
+| Paired intensity and detection bars with the table | 0.771645 | 0.798123 |
+| Smoothed module table | 0.767142 | 0.777615 |
+| Bars for 16 markers | 0.729419 | 0.660373 |
+| Highly variable gene PC1 | 0.785138 | 0.844510 |
 
-| File | Rows | Contents |
-| --- | ---: | --- |
-| [time_orders.csv](data/time_orders.csv) | 288 | T02 global ranks, sorted separately within each method, anonymous experiment A-H and day |
-| [panel_ranks.csv](data/panel_ranks.csv) | 192 | T12 model, control and reference ranks for two 96-gene panels, with discovery abundance strata 1-4 |
-| [validation_ranks.csv](data/validation_ranks.csv) | 1,427 | Distinct eight-experiment resampling counts and the two corresponding pooled validation target rankings |
-| [discovery_ranks.csv](data/discovery_ranks.csv) | 916 | Distinct seven-experiment resampling counts and the corresponding discovery cell and pooled statistic rankings for each panel |
+The module table groups 32 markers into four developmental programs.
+Positive values become within-gene percentiles and zeros stay zero.
+Intensity averages the query and 14 neighbors in an embedding built from
+the unlabeled validation cells. Detection uses the query alone. The traces
+also show individual genes and four labeled averages from discovery donors.
+The difference from the module table combines new information, layout and
+instructions. It does not isolate a plotting effect.
 
-For T02 the study team ranked the recorded predictions and numerical controls
-before sorting the lists. Positions in different lists cannot be matched to
-individual cells. T12 keeps a common anonymous gene order within each panel
-across its three files. The two resampling files store only the order of
-aggregate effects for experiment combinations used by the study. They let the
-script reconstruct the seeded draws and recompute paired correlations. A count
-of two gives an experiment double weight. Each stored combination contains at
-least two distinct experiments.
+**Preprocessing controls.** Three- and four-group stage estimates weight
+positions `(0, .4, 1)` and `(0, .3, .55, 1)` by mean percentiles plus 0.02.
+The suffix `_sm` denotes smoothing. The `page_mean` rule uses displayed
+intensity values, and `page_mean_int` rounds the result. Smoothing alone
+raised the three-group rule’s τ-b by 0.04084. The module table gained
+0.03772 over marker bars. Days 2–3 contributed 1,080.5 of the 1,122.5 net
+pair points in that comparison.
 
-No source identifiers, expression profiles, raw measurements, input pages or
-model transcripts are included. The rank tables support scoring and the
-specified sensitivity analyses. They cannot reconstruct the original data
-processing, generate new model answers, recover absolute score calibration or
-supply T12 effects for arbitrary new experiment combinations.
+**Replication on additional cells.** A separate sample of 192 cells
+excludes all 384 queries and shares their donors, experiments and smoothing
+population. The heatmap and module table scored 0.781745 and 0.772030.
+The difference was +0.009715 with a paired 95% interval of
+[−0.020558, +0.042477].
 
-## T02 | Ordering by collection day
+**Scoring.** Kendall’s τ-b adjusts for ties in days and predicted scores.
+Cross-day accuracy gives ties half credit. The replay evaluates all six
+day pairs and weights adjacent pairs equally in `adjacent_mean`.
+Experiment intervals use the same eight resampled blocks for both
+methods and both members of each cell pair. Display comparisons use 2,000
+draws with seed 855531. Marker-panel and smoothing controls use 5,000
+draws with seed 396453. The `draws` column identifies the design. Omitting
+an experiment keeps the embedding and predictions fixed.
 
-The scored subset has three cells per validation donor per day, or 384 cells.
-The original preprocessing used all 1,536 validation cells as unlabeled
-context. C07 was selected during development on
-[H9](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75748) before the
-Cuomo comparison. The two model runs returned integer scores from 0 to 100.
+### T12 · Time-variable genes
 
-- **C00** used a bar display for individual markers in three ordered groups.
-  Each positive value was ranked among positive values for that marker. Zeros
-  stayed zero.
-- **C07** used four groups of eight markers. Each group supplied the average
-  percentile after smoothing over the cell and its 14 nearest neighbors in a
-  20-component embedding, plus the unsmoothed fraction of detected markers.
-  Both fields appeared as integer percentages.
-- **HVG_PC1** used the first principal component of 1,500 highly variable
-  genes. Its sign was chosen to agree with the late-minus-early contrast
-  from the unsmoothed four-group panel.
-- **legacy_stage** and **wide_stage** use a weighted mean of stage positions
-  `(0, 0.4, 1)` and `(0, 0.3, 0.55, 1)`, respectively. The weight of each
-  group is its mean percentile on the unit scale plus 0.02. The suffix
-  `_sm` indicates smoothed percentiles.
-- **page_Avg** uses only the displayed C07 average percentages plus 2 as
-  weights for positions `(0, 30, 55, 100)`. **page_Avg_int** rounds that
-  estimate to the nearest integer before ranking.
+Panel 2 contains the 96 genes in the task summary. Panel 1 tests another
+96 genes from the same donors. Each panel contains 24 genes per discovery
+abundance quartile. Curves show centered means and detection across four
+days. The accompanying table gives daily means, sample standard deviations
+and detection rates from 384 discovery cells per day.
 
-### Paired results
-
-| Method | Kendall tau-b | C07 minus method | Paired 95% interval | Days 2-3 accuracy |
-| --- | ---: | ---: | --- | ---: |
-| C00 | 0.72941889 | +0.03772290 | [+0.01780631, +0.06228528] | 0.66037326 |
-| C07 | 0.76714179 | - | - | 0.77761502 |
-| HVG_PC1 | 0.78513807 | -0.01799628 | [-0.04362447, +0.00256642] | 0.84450955 |
-| legacy_stage_sm | 0.76716643 | -0.00002464 | [-0.01382203, +0.01508024] | 0.79318576 |
-
-C07 improved on C00 within six of eight experiments. Days 2-3 contributed
-1,080.5 of the 1,122.5 net pair points gained. Smoothing the fixed three-group
-rule alone increased tau-b by 0.04083609. The C07 revision changed the
-markers, display and smoothing together. The gain measures their combined
-effect in the revised workflow.
-
-The near tie between C07 and `legacy_stage_sm` hides different errors. Among
-55,296 cross-day pairs, C07 reversed 3,362 and tied 147. It also had 1,329
-same-day score ties. The smoothed rule reversed 3,188 with no ties. Tau-b
-divides concordant minus discordant pairs by the geometric mean of the
-number of cross-day pairs and the number of pairs with different scores.
-Using all pairs in place of the second count gives the sensitivity metric
-`fixed_denominator`, 0.75940381 for C07 and 0.76716643 for the smoothed rule.
-
-All six day pairs are evaluated, with half credit for tied predictions.
-`adjacent_mean` weights the three adjacent comparisons equally. For each of
-5,000 draws (seed 396453), eight whole experiments are sampled with replacement.
-The same multiplicities apply to both methods and to both members of every
-cell pair, including pairs across experiments. Intervals are the 2.5th and
-97.5th percentiles of the resulting paired differences. The within-experiment
-and leave-one-experiment-out results keep scores fixed. Neighbors may span
-experiments, so omission does not refit the embedding or smoothing.
-
-The seven output tables are `time_scores.csv`, `time_deltas.csv`,
-`time_preprocessing.csv`, `time_blocks.csv`, `time_day_pairs.csv`,
-`time_adjacent.csv` and `time_revision.csv`.
-
-## T12 | Ranking time-variable genes
-
-Each panel samples 24 genes per discovery abundance quartile from eligible
-unique symbols detected in at least 10% of pooled observations. The second
-panel excludes the first panel's genes. The input comparison was added after
-the initial panel analysis. Both panels reuse the same donors and experiments.
-
-The target ranks the validation time effect after pooling 12 cells per donor
-and day, normalizing to 10,000 counts, applying `log1p` and subtracting each
-donor's four-day mean. The effect is the share of total variation explained
-by day. It captures nonmonotonic changes as well as increasing or decreasing
-trends. For daily means `m`, sample standard deviations `s` and equal daily
-sample size `n`, the direct statistic is
+The target pools 12 validation cells per donor and day, normalizes each
+pool to 10,000 counts, applies `log1p` and subtracts each donor’s four-day
+mean. The target ranks genes by the fraction of variation explained by day.
+The comparison estimates the same fraction using individual discovery
+cells. For daily means `m`, sample standard deviations `s` and equal daily
+sample size `n`, the statistic is
 
 ```text
 between = n * sum((m - mean(m)) ** 2)
@@ -152,68 +118,65 @@ within  = (n - 1) * sum(s ** 2)
 eta2    = between / (between + within)
 ```
 
-**P** saw daily means and sample standard deviations from centered discovery
-pools (32 per day). **C** saw daily means, sample standard deviations and
-detection percentages from individually normalized cells (384 per day).
-**D** saw both summaries. The target always uses the held-out donor pools.
-
-**partial** and **cell_eta** rank the corresponding full-precision discovery
-statistics. **page_P** and **page_C** rank direct calculations from the
-displayed means and sample standard deviations rounded to four decimals.
-The study team computed these statistics before export. The script combines
-their midranks to obtain **mean_rank** from the full-precision pair and
-**page_D** from the displayed pair. Other controls rank the discovery
-detection effect, Friedman statistic, cell-level Kruskal-Wallis statistic
-and mean pooled abundance. `validation_cell` supplies an alternative target
-for a separate sensitivity check.
-
-### Spearman correlation with the held-out target
-
-| Ranking | Panel 1 | Panel 2 |
+| Input or control | Panel 2 ρ | Panel 1 ρ |
 | --- | ---: | ---: |
-| P | 0.83696087 | 0.80905758 |
-| C | 0.86777877 | 0.84366670 |
-| D | 0.85741707 | 0.81631352 |
-| partial | 0.82797070 | 0.80755562 |
-| cell_eta | 0.87399620 | 0.85210255 |
-| mean_rank | 0.85859347 | 0.83302245 |
-| page_P | 0.82814704 | 0.80755562 |
-| page_C | 0.87417254 | 0.85210255 |
-| page_D | 0.85880953 | 0.83302245 |
+| Curves and daily values | 0.853941 | — |
+| Daily cell table | 0.843667 | 0.867779 |
+| Cell strips and donor bars | 0.830232 | 0.858863 |
+| Same strip and donor values as text | 0.819771 | 0.847678 |
+| Strips with gene names | 0.836961 | 0.851947 |
+| Named strips with lineage and time | 0.825002 | 0.864985 |
+| Names and lineage without expression | 0.059547 | 0.191283 |
+| Sequential tiles, mean of two readings | 0.847303 | — |
+| Diverging tiles, mean of two readings | 0.845757 | — |
+| Curves and table with donor heatmaps | 0.819226 | — |
+| Cell-level η² | 0.852103 | 0.873996 |
+| Donor-level η² | 0.807556 | 0.827971 |
 
-| Panel | C minus P | Gene interval | Validation experiment interval | page_C minus page_P |
-| --- | ---: | --- | --- | ---: |
-| 1 | +0.03081790 | [+0.00024474, +0.06700299] | [+0.01348524, +0.04665629] | +0.04602550 |
-| 2 | +0.03460912 | [+0.00245173, +0.07617568] | [+0.01046046, +0.05613228] | +0.04454693 |
+**Interpretation.** Curves and values scored 0.010275 above the cell table.
+The gene interval was [−0.009823, +0.034088] and the validation experiment
+interval was [+0.000776, +0.020517]. Page composition and instructions also
+changed. The prespecified donor-heatmap extension scored 0.024441 below the
+table. The task summary uses the exploratory curves condition. Its top-ten
+overlap was seven genes, compared with eight for cell-level η².
 
-The model gain fell short of the direct gain by 0.01520760 and 0.00993782.
-The direct cell statistic exceeded C on both panels. On panel 2 all three
-model runs recovered eight of the top ten and 15 of the top 20, yet C and P
-differed at 90 of 96 rank positions. On that panel the three displayed
-arithmetic controls have exactly the same rankings as their full-precision
-counterparts. On panel 1, rounding changed two ranks for the cell statistic.
+**Controls.** The model also received donor-pool summaries and a combined
+cell and donor table. Arithmetic controls include η² computed from full
+precision or displayed statistics, the mean of their cell and donor ranks,
+detection, Friedman, Kruskal–Wallis and abundance. On panel 2 the direct
+cell-minus-donor gain was 0.044547. The corresponding model gain was
+0.034609. Top-set overlaps split ties at the cutoff. The tile results
+average the two correlations after ranking each reading separately.
 
-### Uncertainty and resampling
+**Sensitivity.** The replay uses 3,000 within-quartile gene resamples
+and 5,000 permutations per panel with seed 300116. Genes may be coexpressed.
+Validation intervals vary the pooled target across 2,000 draws of eight
+experiments with seed 66173. A separate analysis varies the arithmetic
+controls across 2,000 draws of seven discovery experiments with seed 204516.
+On panel 2 the cell-minus-donor difference was positive in 1,884 of 2,000
+joint draws. All intervals use the 2.5th and 97.5th percentiles and keep
+model answers fixed. They do not measure variation across readers.
 
-- Spearman correlation uses midranks. Top-set overlap gives fractional
-  membership to ties at the cutoff. Local comparisons sort by discovery
-  abundance, then compare ranks in groups of eight and direction in
-  nonoverlapping adjacent pairs.
-- Each panel uses seed 300116. For each stratum the code draws 5,000
-  permutations and then 3,000 bootstrap samples of 24 genes. The one-sided
-  permutation probability is `(1 + exceedances) / 5001`, counting ties.
-  The gene intervals describe sensitivity to which genes were selected.
-  Genes can be correlated and are not independent biological replicates.
-- Validation intervals use 2,000 draws of eight experiments (seed 66173),
-  holding predictions fixed and varying the target. The same draws enter
-  both sides of each difference. All intervals use percentile endpoints.
-- A separate sensitivity analysis uses 2,000 draws of seven discovery
-  experiments (seed 204516). Only the full-precision arithmetic controls
-  were refit upstream. Their rankings are evaluated against either the
-  original target or the corresponding validation draw. For panel 2 the
-  cell-minus-pooled difference was positive in 1,884 of 2,000 joint draws,
-  with interval [-0.00835662, +0.10375848]. Reader variability is unmeasured.
+## Anonymous rank files and outputs
 
-The four output tables are `panel_scores.csv`, `panel_deltas.csv`,
-`panel_input_gains.csv` and `panel_resampling.csv`.
+| File | Rows | Contents |
+| --- | ---: | --- |
+| [time_orders.csv](data/time_orders.csv) | 384 | Five displays and seven numerical methods for 384 cells, by experiment and day |
+| [time_replication.csv](data/time_replication.csv) | 64 | Two displays for 192 additional cells, by experiment and day |
+| [panel_ranks.csv](data/panel_ranks.csv) | 192 | Two gene panels with prediction, reference and control ranks and abundance strata |
+| [panel_displays.csv](data/panel_displays.csv) | 16 | Separate display readings in each panel’s anonymous gene order |
+| [validation_ranks.csv](data/validation_ranks.csv) | 1,427 | Experiment multiplicities and corresponding validation target ranks |
+| [discovery_ranks.csv](data/discovery_ranks.csv) | 916 | Multiplicities and discovery statistics for the two panels |
 
+Ranks start at one and preserve ties. T02 sorts each method’s list separately
+within an experiment and day. Positions cannot link individual cells across
+methods. T12 preserves a common anonymous gene order per panel. Resampling
+files hold the distinct experiment combinations used for the specified draws.
+A multiplicity of two gives one experiment double weight.
+
+The export includes `summary.csv`, `representations.csv`, seven `time_*.csv`
+tables and four `panel_*.csv` tables. Use `n` to separate T02 samples and
+`panel` to separate T12 gene sets. The replay scores saved ranks. It cannot
+reconstruct raw expression, refit smoothing or generate new model answers.
+For portable examples see the [T02](../../benchmarks/t02/) and
+[T12](../../benchmarks/t12/) recipes.

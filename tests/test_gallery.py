@@ -55,56 +55,87 @@ class PageAssets(HTMLParser):
 class GalleryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rows = json.loads(read(DATA / "results.json"))
+        cls.rows = json.loads(read(DATA / "selected.json"))
         cls.tasks = {row["id"]: row for row in cls.rows}
 
     def test_browser_and_csv_publish_the_complete_catalog(self):
-        self.assertEqual([row["id"] for row in self.rows], [f"t{i:02}" for i in range(1, 24)])
+        self.assertEqual([row["id"] for row in self.rows], [f"t{i:02}" for i in range(1, 39)])
         results = SITE / "assets/results.js"
-        self.assertEqual(js_data(results, "L2B_RESULTS"), self.rows)
+        published = js_data(results, "L2B_RESULTS")
+        inputs = js_data(SITE / "assets/inputs.js", "L2B_INPUTS")
+        examples = js_data(SITE / "assets/inputs.js", "L2B_EXAMPLES")
+        self.assertEqual(list(examples), list(self.tasks))
         layers = json.loads(read(DATA / "evidence/t14.json"))
         self.assertEqual(js_data(results, "L2B_LAYERS"), layers)
-        with (SITE / "results.csv").open(encoding="utf-8", newline="") as stream:
+        with (SITE / "results-38.csv").open(encoding="utf-8", newline="") as stream:
             exported = list(csv.DictReader(stream))
-        for row, record in zip(self.rows, exported, strict=True):
+        for row, entry, packet, record in zip(self.rows, published, inputs, exported, strict=True):
             with self.subTest(task=row["id"]):
-                self.assertEqual(record, {key: str(value) for key, value in row.items()})
+                code = row["id"]
+                recipe = ROOT / "benchmarks" / code / "README.md"
+                fields = ("id", "title", "sample", "metric", "direction", "model",
+                          "comparison", "comparison_name", "model_input")
+                self.assertEqual(entry, {**{k: row[k] for k in fields}, "recipe": recipe.is_file()})
+                self.assertEqual(record["task"], code.upper())
+                for key in fields[1:] + ("control", "limit", "source", "comparison_type"):
+                    self.assertEqual(record[key], str(row[key]))
+                for key in ("model", "comparison"):
+                    self.assertEqual(packet[key + "_display"], format(row[key], ".4f"))
+                for key in ("id", "evidence_id", "question", "packet", "control", "source"):
+                    self.assertEqual(packet[key], row[key])
+                for kind in ("prompt", "response"):
+                    self.assertEqual(examples[code][kind], read(SITE / "inputs" / code / (kind + ".txt")))
+                for side, key in (("evidence", "evidence_file"), ("comparison_evidence", "comparison_file")):
+                    filename = row.get(key, row["evidence_file"])
+                    self.assertTrue(record[side].endswith("/src/llm2bio/data/evidence/" + filename))
+                    self.assertTrue((DATA / "evidence" / filename).is_file())
 
-    def test_task_guides_link_each_recipe_once(self):
-        for relative in ("SOURCES.md", "benchmarks/README.md", "reports/RESULTS.md"):
+    def test_task_guides_link_each_input_and_teaching_recipe(self):
+        for relative, directory in (("reports/RESULTS.md", SITE / "inputs"),
+                                    ("docs/inputs/README.md", SITE / "inputs"),
+                                    ("benchmarks/README.md", ROOT / "benchmarks")):
             guide = ROOT / relative
-            links = re.findall(r"\[(T\d{2})\]\(([^)]+)\)", read(guide))
-            self.assertCountEqual([task.lower() for task, _ in links], self.tasks, relative)
+            table = read(guide)
+            if relative == "docs/inputs/README.md":
+                # The introduction links to examples that also appear in the full index.
+                table = table.split("| ID |", 1)[1]
+            links = re.findall(r"^\|\s*\[(T\d{2})\]\(([^)]+)\)", table, re.MULTILINE)
+            expected = {p.parent.name for p in directory.glob("t[0-9][0-9]/README.md")}
+            if directory == SITE / "inputs":
+                self.assertEqual(expected, set(self.tasks))
+            self.assertTrue(expected)
+            self.assertCountEqual([task.lower() for task, _ in links], expected, relative)
             for task, href in links:
                 with self.subTest(guide=relative, task=task):
-                    recipe = ROOT / "benchmarks" / task.lower()
-                    self.assertEqual((guide.parent / href).resolve(), recipe)
-                    self.assertTrue((recipe / "README.md").is_file())
+                    self.assertEqual((guide.parent / href).resolve(), directory / task.lower())
 
     def test_reports_cover_the_same_tasks_and_scores(self):
-        expected = [(r["id"].upper(), r["title"]) for r in self.rows]
-        for report in ("METHODS.md", "RESULTS.md"):
-            text = read(ROOT / "reports" / report)
-            headings = re.findall(r"^#+ +(T\d{2}) +(?:· +)?(.+)$", text, re.MULTILINE)
-            self.assertCountEqual(headings, expected, report)
         results = read(ROOT / "reports/RESULTS.md")
+        self.assertIn("](METHODS.md)", results)
+        self.assertIn("](../SOURCES.md)", results)
         for task, row in self.tasks.items():
             with self.subTest(task=task):
                 line = next(s for s in results.splitlines() if f"[{task.upper()}](" in s)
                 direction = {"higher": "↑", "lower": "↓"}[row["direction"]]
+                for field in ("title", "sample", "model_input", "comparison_name"):
+                    self.assertIn(row[field], line)
                 self.assertIn(f"{row['metric']} {direction}", line)
                 scores = re.findall(r"\[(-?[\d.]+)\]\(([^)]+)\)", line)
-                evidence = DATA / f"evidence/{task}.json"
                 for (score, href), key in zip(scores, ("model", "comparison"), strict=True):
-                    self.assertAlmostEqual(float(score), row[key], delta=0.00005)
+                    filename = row["evidence_file"]
+                    if key == "comparison":
+                        filename = row.get("comparison_file", filename)
+                    evidence = DATA / "evidence" / filename
+                    self.assertEqual(score, format(row[key], ".4f"))
                     self.assertEqual((ROOT / "reports" / href).resolve(), evidence)
 
     def test_local_assets_are_available_offline(self):
         page = PageAssets()
         page.feed(read(SITE / "index.html"))
         page.close()
-        self.assertIn(Path("results.csv"), page.paths)
+        self.assertIn(Path("results-38.csv"), page.paths)
         self.assertIn(Path("assets/results.js"), page.paths)
+        self.assertIn(Path("assets/inputs.js"), page.paths)
         for path in page.paths:
             with self.subTest(asset=str(path)):
                 self.assertTrue((SITE / path).is_file())
@@ -158,14 +189,19 @@ class GalleryTests(unittest.TestCase):
             self.assertTrue((SITE / name).is_file())
         self.assertNotIn(doi, read(SITE / "LLM2Bio-software.bib"))
 
-    def test_paper_and_brief_survive_page_rebuilds(self):
+    def test_current_research_documents_and_persistent_preprint_link(self):
         page = PageAssets()
-        page.feed(read(SITE / "index.html"))
+        source = read(SITE / "index.html")
+        page.feed(source)
         page.close()
-        for name in ("manuscript.pdf", "LLM2Bio-38-Main.pdf", "LLM2Bio-38-Highlights.pdf",
-                     "LLM2Bio-23-Manuscript.pdf", "LLM2Bio-brief.pdf", "LLM2Bio-33-Task-Handbook.pdf",
-                     "LLM2Bio-Single-Cell-Velocity.pdf", "LLM2Bio-Task-Tokenization.pdf",
-                     "LLM2Bio-38-Research-Report.pdf"):
+        doi = re.search(r'doi\s*=\s*\{([^}]+)\}', read(SITE / "LLM2Bio.bib"))[1]
+        for ident in ("manuscript-link", "view-paper"):
+            self.assertIn(f'id="{ident}" href="https://doi.org/{doi}"', source)
+        self.assertNotIn("#page=", read(SITE / "gallery.js"))
+        documents = {"LLM2Bio-Single-Cell-Velocity.pdf", "LLM2Bio-Task-Tokenization.pdf",
+                     "LLM2Bio-38-Research-Report.pdf"}
+        self.assertEqual({p.name for p in page.paths if p.suffix == ".pdf"}, documents)
+        for name in documents:
             with self.subTest(document=name):
                 self.assertIn(Path(name), page.paths)
                 self.assertIn("https://code2bioinformatics.github.io/LLM2Bio/" + name,
@@ -178,46 +214,40 @@ class GalleryTests(unittest.TestCase):
     def test_illustrations_and_captions_follow_catalog_order(self):
         script = SITE / "gallery.js"
         plates = js_data(script, "plates")
-        additional = js_data(SITE / "followups.js", "L2B_FOLLOWUPS")
-        self.assertEqual([row["id"] for row in additional],
-                         [f"t{i}" for i in (*range(24, 38), 39)])
-        ids = [*self.tasks, *(row["id"] for row in additional)]
-        self.assertCountEqual([p.stem for p in GALLERY.glob("t[0-9][0-9].webp")], ids)
+        self.assertEqual(list(plates), list(self.tasks))
+        self.assertCountEqual([p.stem for p in GALLERY.glob("t[0-9][0-9].webp")], self.tasks)
         images = set()
-        rows = [*self.rows, *additional]
-        for row, plate in zip(rows, plates + [a["plate"] for a in additional], strict=True):
+        for row in self.rows:
             with self.subTest(task=row["id"]):
-                title, source, caption, note = plate
+                title, source, caption, note = plates[row["id"]]
                 self.assertTrue(title.strip() and source.strip())
                 self.assertTrue(caption.strip() and note.strip())
-                if row["id"] in self.tasks:
-                    # Gallery titles may be shorter than the benchmark titles.
-                    dataset = row["sample"].split(",")[0]
-                    self.assertTrue(terms(dataset) & terms(source), source)
-                    self.assertTrue(terms(title) & terms(row["title"]), title)
-                else:
-                    self.assertTrue(row["source"].startswith("https://"))
-                    self.assertNotIn("model", row)
-                    self.assertTrue(note.endswith("?"))
+                # Gallery titles may be shorter than the benchmark titles.
+                dataset = row["sample"].split(",")[0]
+                self.assertTrue(terms(dataset) & terms(source), source)
+                self.assertTrue(terms(title) & terms(row["title"]), title)
+                self.assertTrue(row["source"].startswith("https://"))
                 image = (GALLERY / f"{row['id']}.webp").read_bytes()
                 self.assertEqual(image[:4] + image[8:12], b"RIFFWEBP")
                 self.assertEqual(int.from_bytes(image[4:8], "little") + 8, len(image))
                 images.add(sha256(image).digest())
-        self.assertEqual(len(images), len(ids), "Two tasks share the same illustration")
+        self.assertEqual(len(images), len(self.rows), "Two tasks share the same illustration")
 
     def test_public_index_and_filters_agree_with_the_task_board(self):
         with (SITE / "task-index.csv").open(encoding="utf-8", newline="") as stream:
             tasks = list(csv.DictReader(stream))
-        self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in (*range(1, 38), 39)])
+        self.assertEqual([item["task"] for item in tasks], [f"T{i:02}" for i in range(1, 39)])
         self.assertEqual({r["availability"] for r in tasks}, {"Example and benchmark"})
         self.assertEqual(tasks[30]["title"], "Cell division forecasting")
         self.assertNotIn("internal-validation", read(SITE / "index.html"))
         script = SITE / "gallery.js"
         colors = js_data(script, "colors")
         selected = js_data(SITE / "assets/inputs.js", "L2B_INPUTS")
-        filters = js_data(script, "filters")
-        self.assertEqual(filters[:3], ["All 38", "Highlights", "Follow-ups"])
-        self.assertEqual(filters[3:], list(colors))
+        self.assertEqual(list(colors), ["Space and time", "Cell states and fates", "Tissue structure",
+                                        "Gene expression", "Linked assays"])
+        highlights = js_data(script, "highlight")
+        self.assertEqual(len(set(highlights)), len(highlights))
+        self.assertLess(set(highlights), set(self.tasks))
         self.assertEqual([sum(r["topic"] == k for r in selected) for k in colors], [6, 11, 8, 6, 7])
         for item, entry in zip(tasks, selected, strict=True):
             code = item["task"].lower()
@@ -227,7 +257,7 @@ class GalleryTests(unittest.TestCase):
             self.assertTrue(item["link"].endswith("#" + code))
             self.assertTrue(item["example"].endswith("#input-" + code))
             self.assertTrue(item["question"].endswith("?"))
-        for name in ("LLM2Bio-38-tasks.png", "LLM2Bio-33-tasks.png", "LLM2Bio-method.png"):
+        for name in ("LLM2Bio-38-tasks.png", "LLM2Bio-method.png"):
             with (SITE / "assets" / name).open("rb") as stream:
                 header = stream.read(24)
             self.assertEqual(header[:8], b"\x89PNG\r\n\x1a\n")
@@ -299,7 +329,7 @@ class GalleryTests(unittest.TestCase):
         for name in ["targets", *genes[1:]]:
             self.assertTrue((GALLERY / f"osm-{name}.webp").is_file())
         self.assertIn(f"{len(bins)} bins", self.tasks["t21"]["sample"])
-        self.assertIn(f"{len(bins) * 4} locations", self.tasks["t22"]["sample"])
+        self.assertIn(f"{len(bins) * 4} cells", self.tasks["t22"]["sample"])
         for index, item in enumerate(bins):
             self.assertEqual(len(item["measured"]), self.tasks["t21"]["units"])
             groups = zip(item["measured"], item["model"], item["ridge"], strict=True)

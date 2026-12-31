@@ -1,7 +1,7 @@
 # T18 | Known-position section reconstruction
 
 Use aligned coronal sections to predict missing planes at specified axial
-positions. The release scores **atlas masks**. The synthetic example
+positions. The [T18 study](../../docs/inputs/t18/) scores **atlas masks**. The synthetic example
 illustrates a separate MERFISH count experiment. Both modes assume known
 order, orientation and spacing and use no predictions from [T20](../t20/).
 
@@ -41,17 +41,16 @@ annotation supplied Brain, OLF, STR, HPF, TH and CB masks. Of 129 planes at
 0.1 mm spacing, 17 anchors were visible, spaced 0.8 mm apart. The reader
 estimated 16 midpoints first. For each interval it then used both anchors
 and its own midpoint to predict the other six planes in groups of three.
-The release evaluates **112 reader-predicted planes** against a distance
-field control using -6 voxels for absent regions. The earlier hybrid
-condition interpolated 96 planes from anchors and predicted midpoints.
-It is scored separately.
+The study evaluates **112 predicted planes** against a signed-distance
+field control using −6 voxels for absent regions. See the [Allen Institute
+credit and terms of use](../../SOURCES.md#allen-mouse-brain-ccfv3).
 
 The original decoder expanded row intervals from a 20 by 57 half-brain
 grid, mirrored the hemispheres and clipped internal regions to the predicted
 brain outline. The portable recipe takes dense masks at a common resolution.
 It omits that decoding, the staged requests and surface measurements.
 
-[Zhuang-ABCA-1 and 2](https://alleninstitute.github.io/abc_atlas_access/descriptions/Zhuang_dataset.html)
+[Zhuang-ABCA-1 and 2](../../SOURCES.md#mouse-brain-merfish)
 provided oriented MERFISH coordinates. Each mouse contributed 16 anchors and
 15 held-out sections. Truth counted retained cells on 16 by 18 grids of
 0.5 mm bins. Original controls included nearest, simple mean and linear

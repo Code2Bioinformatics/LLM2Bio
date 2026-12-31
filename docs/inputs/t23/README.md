@@ -1,23 +1,25 @@
 # T23 · Cell mixture proportions
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t23) · [Data source](https://doi.org/10.1038/ncomms14049) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t23) · [Data source](https://doi.org/10.1038/ncomms14049) · [Attribution](../../../SOURCES.md)
 
-**Which cell types contributed to a pooled sample, and in what proportions?**
+**What proportions of four blood cell types produced each pooled RNA profile?**
 
-Zheng PBMCs, 120 pools · Table · 12 artificial blood pools
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 12 artificial blood pools | Zheng PBMCs, 120 pools |
 
 ## Pooled marker counts and source means
 
 1. **Prepare the data.** Mix cells from four sorted populations. Sum raw UMI counts for 23 markers and retain the pool size. Estimate source means from 512 separate reference cells per population.
-2. **Build the input.** Group marker columns by B cell, monocyte, helper T cell and NK cell. Put mean single-cell UMI above the pooled totals, keeping the same column order.
+2. **Build the input.** Group markers by B cell, monocyte, helper T cell and natural killer cell. Place each source’s mean single-cell UMI counts above the pooled totals, keeping the column order fixed.
 3. **Request a prediction.** Return four nonnegative amounts in B, M, T, N order per pool. A cell type may be absent.
 4. **Score the output.** Normalize each row to fractions. Compute RMSE across the 120 pools and four sources against the recorded mixing fractions.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t23` from the repository root to package the input.
 
-The English prompt contains **1,316 text tokens** using `o200k_base`. The archived text for this example contains 1,401. Both counts exclude images and chat formatting.
+**1,316 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -31,11 +33,11 @@ The English prompt contains **1,316 text tokens** using `o200k_base`. The archiv
 | 06 | 20 | 40 | 15 | 29 | 195 | 41 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Pool 01 · source amounts · `[2,0,15,3]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 [
@@ -58,25 +60,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Proportion RMSE ↓ | Value |
+| Method | Proportion RMSE ↓ |
 |:---|---:|
-| Generalist model | 0.06892024 |
-| Poisson with fixed n | 0.08522330 |
+| Generalist model | 0.0689 |
+| Poisson with fixed n | 0.0852 |
 
-The Poisson model also knew the exact pool size.
+The Poisson fit used the same rounded reference means and constrained the four source counts to sum to the known pool size.
 
-These are constructed mixtures. Both the prompt and the Poisson comparison have access to pool size.
+These mixtures combine measured cells from four enriched libraries. Both methods know how many cells each pool contains.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t23 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t23` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[CIBERSORT](https://doi.org/10.1038/nmeth.3337) · Literature reference, adaptation required for local evaluation
+[CIBERSORT](https://doi.org/10.1038/nmeth.3337) · Literature reference
 
-CIBERSORT estimates mixture composition from expression signatures. The local pools have four sources, 23 markers and known sizes of 8 or 20 cells.
+CIBERSORT estimates mixture composition from expression signatures. These constructed pools have four sources, 23 markers and known sizes of 8 or 20 cells.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t23.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=25)
+[Score evidence](../../../src/llm2bio/data/evidence/t23.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=25)

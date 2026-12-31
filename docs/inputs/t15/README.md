@@ -1,23 +1,25 @@
 # T15 · Neighbor pair recovery
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t15) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t15) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
 
-**Which two pairs of sections were neighbors?**
+**Which of four cortical sections were consecutive in the original series?**
 
-DLPFC, 2 sets of 4 · Image · Four sections from one donor
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image | Four sections from one donor | DLPFC, 2 sets of 4 |
 
 ## Four anonymous marker sheets
 
 1. **Prepare the data.** Use unsmoothed log1p counts per 10,000 UMI and cap each gene at its pooled 99.5th percentile. Center sections separately and scale each long edge to 940 units.
-2. **Build the input.** Present the same four markers for sections A–D. Hide acquisition indices. Explain that two neighboring pairs are separated by a larger gap.
+2. **Build the input.** Show the same four markers for sections A–D and hide the acquisition indices. Explain that a larger gap separates two pairs of consecutive sections.
 3. **Request a prediction.** Group the four letters into two disjoint pairs. Also supply a plausible order, allowing reversal of the anatomical axis.
-4. **Score the output.** Require both pairs to match the acquisition record in each donor’s first presentation. Two additional shuffles per donor check consistency.
+4. **Score the output.** Score the first shuffle from each donor as correct only if both pairs match the acquisition record. Ignore order within and between pairs.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t15` from the repository root to package the input.
 
-The English prompt contains **167 text tokens** using `o200k_base`. The archived text for this example contains 183. Both counts exclude images and chat formatting.
+**167 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Section A](01.png)](01.png)
 
@@ -31,11 +33,11 @@ The English prompt contains **167 text tokens** using `o200k_base`. The archived
 | [04.png](04.png) | Section D | 1200 × 1240 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 One donor · paired sections · `["AB","CD"]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {"pairs":["AB","CD"],"order":"ABDC"}
@@ -45,25 +47,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Perfect pairing ↑ | Value |
+| Method | Perfect pairing ↑ |
 |:---|---:|
-| Generalist model | 1.00000000 |
-| Grid matching | 1.00000000 |
+| Generalist model | 1.0000 |
+| Grid matching | 1.0000 |
 
-Geometric image matching, also 2 of 2 sets.
+Grid matching chose the two pairs with the lowest total registration cost across both alignment directions.
 
-Two donors each contributed a set of four sections. The score measures recovery of adjacent pairs in each set.
+Two donors each supplied four sections. Correct pairing leaves the full sequence ambiguous. The extra shuffles test consistency on those same sections.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t15 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t15` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Literature reference, adaptation required for local evaluation
+[VALIS](https://doi.org/10.1038/s41467-023-40218-9) · Literature reference
 
-VALIS orders histology slides by visual similarity. T15 requires two disjoint pairs from four expression maps per donor.
+VALIS orders histology slides by visual similarity. This task asks for two disjoint pairs from four gene expression maps per donor.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t15.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=17)
+[Score evidence](../../../src/llm2bio/data/evidence/t15.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=17)

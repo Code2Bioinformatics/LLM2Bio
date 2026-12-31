@@ -1,6 +1,6 @@
 # T04 | Cortical domain outlines
 
-The original eight sections from two donors had 33,317 tissue spots. The
+The [T04 study](../../docs/inputs/t04/) used eight sections from two donors with 33,317 tissue spots. The
 33,086 labeled spots entered scoring. The allowed five or seven layers
 were supplied in advance. The task evaluates boundaries given the layer count.
 
@@ -15,11 +15,10 @@ or null for unannotated spots). Prediction maps each name to an ordered
 polygon. Even-odd fill includes edges. First listed layer wins overlaps.
 Uncovered spots share an extra class. Primary adjusted Rand index (ARI)
 ignores class names, so also inspect named accuracy, coverage and counts.
-The release averages section ARIs equally and compares the polygons with
-a follow-up Ward clustering control that used additional smoothing and
-a spatial neighbor graph. Earlier k-means controls clustered coordinates,
-30 PCs or standardized panel channels. `panel_control(data, reference)`
-runs the last with a fixed seed on numeric channels. `baseline(data)`
+The study averages section ARIs equally and compares the polygons with
+Ward clustering on smoothed expression and a spatial neighbor graph.
+In the recipe, `panel_control(data, reference)` runs k-means with a fixed
+seed on standardized panel channels. `baseline(data)`
 draws equal-depth bands oriented by MBP and assumes roughly horizontal
 layers. Neither portable control fits the Ward model.
 

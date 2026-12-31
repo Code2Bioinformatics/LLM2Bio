@@ -15,13 +15,12 @@ invalid scores and single-class sections raise ValueError. Average AUROC
 and average precision equally across sections. The baseline rescales the
 seven-spot B-cell module while preserving rank.
 
-The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
-provided six eligible breast sections. The release compares the same reader
-with and without H&E on 74 centers from four new patients. To prepare both
-conditions, keep `data.features` fixed and add `data.rgb` to the image condition.
-The 40 reused centers from two pilot patients were scored separately.
-Controls included chemokines, B cells and leave-one-patient-out
-image and expression ridge models. This portable version starts after
-marker aggregation and omits trained controls. The sample balances the two classes
-and some neighborhoods overlap. The synthetic example illustrates ranking
-for research use.
+The [T08 study](../../docs/inputs/t08/) uses [breast Visium images](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843)
+and [pathology annotations](../../SOURCES.md#breast-visium). The model saw
+H&E and RNA at three spatial scales for 74 centers from four patients.
+The comparison used ridge regression on histology and RNA, holding out
+one patient at a time. The study reports mean AUROC across patients.
+
+The synthetic example starts with module summaries alone. To compare
+presentations, keep `data.features` fixed and add `data.rgb` for the
+image condition. The recipe baseline uses only the seven-spot B-cell score.

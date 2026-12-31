@@ -1,23 +1,25 @@
 # T21 · Expression super-resolution
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t21) · [Data source](https://doi.org/10.1038/s41592-018-0175-z) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t21) · [Data source](https://doi.org/10.1038/s41592-018-0175-z) · [Attribution](../../../SOURCES.md)
 
-**How should the four pooled gene counts be divided among the cells in each bin?**
+**Given the total count for each target gene, how should a generalist model divide it among four cells?**
 
-osmFISH, 217 bins · Image + table · 31 bins with four cells each
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | 31 bins with four cells each | osmFISH, 217 bins |
 
-## Whole section, local fields and totals
+## Guide maps, reference counts and bin totals
 
 1. **Prepare the data.** Deduplicate positions and select 40 µm squares with four cells. Keep cell coordinates, areas and 29 guide counts. Pool Gad2, Aldoc, Plp1 and Tbr1 within each square, hiding the individual counts.
-2. **Build the input.** Combine a section overview, four detail sheets and a count reference from 302 spatially separated cells. Show 120 µm neighborhoods, cell tables and the four target totals for each bin.
-3. **Request a prediction.** Write four groups per bin, one per gene. Supply four nonnegative cell weights A–D within each group. Use zeros for an empty total.
-4. **Score the output.** Rescale weights to the measured totals over 217 bins. For each gene compute 1 − SSE / SSE of an equal split, then average the four reductions.
+2. **Build the input.** Combine a section overview and local maps of eight guide genes with exact counts for 29 guides. Include target summaries from 302 spatially separated reference cells and the four target totals for each bin.
+3. **Request a prediction.** Write one group of four nonnegative cell weights per gene in A–D order. Use at least one positive weight for a positive total and four zeros for a zero total.
+4. **Score the output.** Rescale weights to the measured totals in 217 bins. For each gene, divide the sum of squared errors by the error from splitting each total equally and subtract the ratio from one. Average the four reductions.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t21` from the repository root to package the input.
 
-The English prompt contains **15,886 text tokens** using `o200k_base`. The archived text for this example contains 15,836. Both counts exclude images and chat formatting.
+**15,886 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 Start with the instructions in prompt.txt. The preview opens on a query sheet. All reference sheets are included.
 
@@ -35,11 +37,11 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 | [06.png](06.png) | Reference counts | 1690 × 1140 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Bin 01 · Gad2 weights A–D · `4 6 8 5`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 01 4 6 8 5 | 2 6 10 3 | 2 4 2 3 | 14 6 26 18
@@ -79,25 +81,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| SSE reduction ↑ | Value |
+| Method | SSE reduction ↑ |
 |:---|---:|
-| Generalist model | 0.57598437 |
-| Blocked ridge | 0.54364420 |
+| Generalist model | 0.5760 |
+| Blocked ridge | 0.5436 |
 
-Trains on other spatial bands with single-cell labels.
+Ridge regression used cell area and eight guide genes, holding out one spatial band at a time. Its predictions were rescaled to the measured totals.
 
-Cell locations and bin totals are known. The reference cells provide extra information from the same section.
+Cell positions and bin totals are known. The model also sees summaries from 302 cells in the same section. This task tests allocation under those constraints.
 
-Selected retrospectively from 9 eligible conditions for this endpoint.
-
-Run `llm2bio verify t21 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t21` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[Thor](https://doi.org/10.1038/s41467-025-62593-1) · Literature reference, adaptation required for local evaluation
+[Thor](https://doi.org/10.1038/s41467-025-62593-1) · Literature reference
 
-Thor uses spot RNA and histology. T21 supplies 29 RNA guides, known cell locations, target totals and summaries from 302 reference cells, without histology.
+Thor uses spot RNA and histology. This task supplies known cell locations, 29 guide genes, target totals and summaries from 302 reference cells in the same section.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t21.json) · [Control evidence](../../../src/llm2bio/data/evidence/t21.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=23)
+[Score evidence](../../../src/llm2bio/data/evidence/t21-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t21.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=23)

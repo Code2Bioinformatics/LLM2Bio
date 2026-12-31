@@ -7,6 +7,7 @@ import sys
 
 from .registry import tasks
 from .results import catalog, verify
+from .selected import canonical_id
 
 
 def _unique(pairs):
@@ -32,13 +33,13 @@ def load(path):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="llm2bio", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("list", help="List installed synthetic task recipes")
+    p = sub.add_parser("list", help="List the research tasks")
+    p.add_argument("--recipes", action="store_true", help="List installed synthetic examples")
     for name in ("results", "verify"):
         p = sub.add_parser(name, help="Read the catalog" if name == "results"
-                           else "Recompute paired headline scores")
+                           else "Recompute the model and comparison scores")
         p.add_argument("task", nargs="?")
-        p.add_argument("--edition", choices=("paper", "handbook", "selected"), default="paper",
-                       help="Use selected for the current 38 tasks, handbook for the earlier 33 or paper for the original 23 (default)")
+        p.add_argument("--edition", choices=("selected",), default="selected", help=argparse.SUPPRESS)
     p = sub.add_parser("inputs", help="List the 38 current input formats or describe one task")
     p.add_argument("task", nargs="?")
     for name, help_text in (
@@ -59,23 +60,27 @@ def main(argv=None):
     try:
         if args.cmd == "list":
             names = {x["id"]: x["title"] for x in catalog()}
-            for key in tasks:
+            keys = tasks if args.recipes else names
+            for key in keys:
                 print(f"{key.upper()}  {names.get(key, 'Local task')}")
             return 0
         if args.cmd == "inputs":
-            entries = catalog(edition="selected")
-            if not args.task:
+            entries = catalog()
+            if args.task is None:
                 for r in entries:
                     print(f"{r['id'].upper()}  {r['title']}  /  {r['model_input']}")
                 return 0
-            result = next((r for r in entries if r["id"] == args.task.lower()), None)
+            task = canonical_id(args.task)
+            result = next((r for r in entries if r["id"] == task), None)
             if result is None:
                 raise ValueError("No matching input. Run llm2bio inputs for the full index.")
         elif args.cmd == "results":
-            result = [r for r in catalog(edition=args.edition)
-                      if not args.task or r["id"] == args.task.lower()]
+            result = catalog(edition=args.edition)
+            if args.task is not None:
+                task = canonical_id(args.task)
+                result = [r for r in result if r["id"] == task]
             if not result:
-                raise ValueError("No result in this edition. Run llm2bio inputs for the current tasks.")
+                raise ValueError("No matching result. Run llm2bio list for the full index.")
         elif args.cmd == "verify":
             result = verify(args.task, edition=args.edition)
             for row in result:

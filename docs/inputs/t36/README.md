@@ -1,23 +1,25 @@
 # T36 · Protein orientation across a boundary
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t36) · [Data source](https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t36) · [Data source](https://www.10xgenomics.com/datasets/visium-cytassist-gene-and-protein-expression-library-of-human-tonsil-with-add-on-antibodies-h-e-6-5-mm-ffpe-2-standard) · [Attribution](../../../SOURCES.md)
 
-**Which side of the tissue boundary has the stronger PD-L1 × PD-1 orientation?**
+**Which orientation across a tonsil boundary gives the larger product of PD-L1 and PD-1 antibody signals?**
 
-Tonsil, 128 boundaries in one section · Image + table · Eight boundaries with four strips each
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | Eight boundaries with four strips each | Tonsil, 128 boundaries in one section |
 
-## Twelve RNA maps and aligned histology
+## Twelve RNA maps, strip counts and aligned histology
 
 1. **Prepare the data.** Orient each boundary as Ao, Ai, Bi, Bo. Ai and Bi meet in the center. Each strip covers eight measured spots. Keep individual spot values unsmoothed and pool RNA counts per million by strip.
-2. **Build the input.** Give one full-section map and aligned enlargements per gene, a matching H&E sheet and an exact RNA table. Hide all antibody measurements.
-3. **Request a prediction.** Score the chance that PD-L1 on Ai times PD-1 on Bi exceeds the opposite product. Report pA and a separate inner-versus-outer probability pInner from 0 to 100.
-4. **Score the output.** For pA, choose the more likely orientation and give half credit at 50. Compare with measured antibody products at 128 disjoint sites. The model got 100 right and Seurat got 98. The primary score excludes pInner.
+2. **Build the input.** Show a whole-section view and aligned enlargements for each gene, a matching H&E sheet and a table of rounded RNA counts per million. Hide the antibody measurements.
+3. **Request a prediction.** Report pA, the probability that PD-L1(Ai) × PD-1(Bi) exceeds PD-L1(Bi) × PD-1(Ai). Also estimate pInner, the probability that the sum of both inner products exceeds the corresponding outer sum. Use 0–100 for each.
+4. **Score the output.** Score pA against the larger of the two measured antibody products at each of 128 disjoint boundaries. Give half credit at 50. The model identified 100 orientations correctly and Seurat identified 98. Exclude pInner from the primary score.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t36` from the repository root to package the input.
 
-The English prompt contains **1,423 text tokens** using `o200k_base`. The archived text for this example contains 1,324. Both counts exclude images and chat formatting.
+**1,423 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![CD274](01.png)](01.png)
 
@@ -40,11 +42,11 @@ The English prompt contains **1,423 text tokens** using `o200k_base`. The archiv
 | [13.png](13.png) | H&E | 1488 × 1432 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Boundary Q1 · pA and pInner · `Q1,32,70`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,pA,pInner
@@ -62,25 +64,23 @@ Q8,61,23
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Accuracy ↑ | Value |
+| Method | Accuracy ↑ |
 |:---|---:|
-| Generalist model | 0.78125000 |
-| Seurat | 0.76562500 |
+| Generalist model | 0.7812 |
+| Seurat | 0.7656 |
 
-Seurat transferred measured antibody levels from 284 reference strips to 512 test strips using RNA anchors.
+Seurat used RNA anchors to transfer antibody measurements from 284 reference strips to 512 test strips.
 
-The score measures which orientation has the larger PD-L1 × PD-1 product across 128 boundaries in one section. The assay measures spatial co-abundance.
+The score measures the orientation of spatial co-abundance across boundaries in one section. Antibody products alone cannot establish cell contact, receptor activation or cell–cell communication.
 
-The RNA and H&E design tied the design with extra protein measurements. This version uses fewer assays.
-
-Run `llm2bio verify t36 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t36` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
 [Seurat](https://doi.org/10.1016/j.cell.2019.05.031) · Local anchor transfer
 
-Seurat uses reference antibody measurements. The selected reader also saw histology. CellChat scored 0.6289 using RNA.
+Seurat used antibody measurements from reference strips. The generalist model received RNA maps, pooled RNA values and aligned histology. A separate RNA-based CellChat analysis scored 0.6289.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t36.json) · [Reference data](https://www.10xgenomics.com/datasets/gene-protein-expression-library-of-human-tonsil-cytassist-ffpe-2-standard) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=38)
+[Score evidence](../../../src/llm2bio/data/evidence/t36-model.json) · [Reference data](https://www.10xgenomics.com/datasets/gene-protein-expression-library-of-human-tonsil-cytassist-ffpe-2-standard) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=38)

@@ -12,13 +12,14 @@ raises ValueError. Module Pearson uses adjacent gene-pair means and returns
 null if all target pairs are constant. Average each metric over eligible
 sections with equal weights. The baseline uses darkness for every gene.
 
-The [Visium study](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351850)
+The [Visium data](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE351843)
 supplied six sections selected for immune annotation coverage. Each had 16
 windows of radius 3.5 spot pitches covering at least 30 spots each. The
-release compares the original crops with an Extra Trees regression control
+[T17 study](../../docs/inputs/t17/) compares predictions from resized crops
+with an Extra Trees regression control
 trained on image features from the other five patients. Other comparisons
 included ridge regression, darkness and images downsampled to 25 x 25 pixels.
-The original crops measured 49 to 141 pixels across. Their square outlines
+We resized the original 49–141 pixel crops to 294 pixels per side. Their square outlines
 can include tissue outside the circular expression regions. T05 shares
 these windows and exposes expression candidates, so run in isolation.
 

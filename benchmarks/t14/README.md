@@ -1,14 +1,12 @@
 # T14 | Assign layers to selected spots
 
-The released comparison used eight sections from two donors distinct from
-the earlier 112-spot study. Four spots per available class gave 28 targets
-on each seven-class section and 20 on each five-class section, 192 in all.
-Each section was split into two pages. Both conditions used identical text
-with target coordinates, expression, module scores and allowed layer names.
-One condition added whole-section maps of principal components and gene
-modules. Colors encode gene expression only. Circles mark the query spots.
-Expert assignments were held out for scoring. Adding the maps changed both
-the visual format and the coverage of expression outside each neighborhood.
+The [T14 study](../../docs/inputs/t14/) covers 192 spots across eight
+sections from two donors. Each page contains local expression, coordinates,
+module scores and allowed layers, alongside a map of the whole section.
+The colors encode expression. Expert labels stay hidden during prediction.
+The study compares the model with logistic regression on local features.
+A [separate input comparison](../../reports/REPRESENTATIONS.md) measures
+how adding the map affects the same model on the same spots.
 
 Provide data.xy for at least seven tissue spots, data.expression as log1p
 counts per 10,000 in recipe.GENES order (21 genes), data.layers as the
@@ -25,11 +23,9 @@ and the mean of the six nearest other tissue spots.
 Reference contains layers and target labels in target order. Predict labels
 in that order. Combine both pages before scoring each section, then average
 macro-F1 equally across sections. Absent classes with no predictions get
-zero F1. The original also examined paired changes, boundaries, prior
-outlines and logistic regression trained on 112 earlier targets.
-The portable `baseline` uses the strongest allowed module in the original
-mapping (L4, WM, L1, L5, L2, L6, L3). Its predictions are independent of
-`data.pcs`. The released comparator is the reader with the table alone.
+zero F1. The teaching baseline uses the strongest allowed
+module in the order L4, WM, L1, L5, L2, L6, L3. Its predictions are
+independent of `data.pcs`.
 
 ## Data and scope
 

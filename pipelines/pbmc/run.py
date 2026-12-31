@@ -1,4 +1,4 @@
-"""Rebuild the real-data T06B and T23 experiments from four pinned 10x archives."""
+"""Estimate T23 blood-cell mixtures and test the T06 extension to immune cells."""
 import argparse
 import csv
 import json
@@ -68,7 +68,8 @@ def write_results(folder, tables):
             writer = csv.DictWriter(fp, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
-    for task, key, metric in (("T06B", "S_summary", "macro_f1"), ("T23", "mix_summary", "rmse")):
+    for task, key, metric in (("T23 mixtures", "mix_summary", "rmse"),
+                              ("T06 immune-cell extension", "S_summary", "macro_f1")):
         print(f"{task} {metric}")
         for row in tables[key]:
             if row["subset"] == "all":
@@ -82,12 +83,13 @@ def run(args):
     source = out / "raw" if args.download else args.source.expanduser()
     paths, sources = archives(source, args.download)
     data = prepare(paths)
-    print("Verified the original split and all ten design arrays.")
+    print("Verified disjoint reference cells, single cells and mixtures, and ten design arrays.")
     keys = ("genes", "groups", "order", "singles", "mx", "n", "means")
     write_pages(out / "prompts", **{key: data[key] for key in keys})
     manifest = dict(
         sources=sources, split_seed=SEED, split_sha256=SPLIT_SHA, design_sha256=DESIGN_SHA,
-        prompts="English adaptations of the original Chinese prompts",
+        prompts="English adaptations of the Chinese prompts",
+        analyses={"T23": "Mixture fractions", "T06 extension": "Immune-cell identification"},
         answers="none", versions=dict(python=sys.version.split()[0], numpy=np.__version__,
                                       scipy=scipy.__version__, sklearn=sklearn.__version__),
     )

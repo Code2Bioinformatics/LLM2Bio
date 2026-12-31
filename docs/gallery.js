@@ -2,10 +2,9 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const benchmarks = window.L2B_RESULTS;
-  const followups = window.L2B_FOLLOWUPS;
   const data = window.L2B_INPUTS;
   const base = "assets/gallery/";
+  const asset = (path, version = "") => typeof l2bAsset === "function" ? l2bAsset(path) : path + version;
   const make = (tag, text, className) => {
     const el = document.createElement(tag);
     if (text) el.textContent = text;
@@ -16,101 +15,149 @@
     "Space and time":"#76d2ff", "Cell states and fates":"#86eddb", "Tissue structure":"#bfacff",
     "Gene expression":"#ffb691", "Linked assays":"#f5aaca"
   };
-  const topics = new Map(data.map(r => [r.id, r.topic]));
-  const plates = [
-    ["Section time ordering","ARTISTA · Axolotl forebrain",
-      "Three measured sections from days 2, 10 and 20 appear from top to bottom. Each point marks a cell. Warm, blue and green light encode neighborhood expression of injury, progenitor and neuronal marker groups. The selected ordering input uses cell density alone.",
-      "The model recovered the five sampling days in all three shuffles. Sorting the same sections by cell count gave the same order."],
-    ["Single-cell time ordering","Cuomo · Human endoderm",
-      "Each ridge shows the original paper’s progress scores for 96 cells collected on that day. Small ticks mark observed scores and the dot marks the median. Each curve is scaled to its own peak.",
-      "Scores overlap on the later days. Collection day sets the reference order, and each ridge shows the range of predicted states within a day."],
-    ["Section registration","DLPFC · Human cortex",
-      "Two sections carry the same PCP4 marker, rendered in cyan and coral. At left they retain their starting positions. At right the model has rotated, translated and rescaled one section. Pale areas show overlap.",
-      "The two pairs with wider gaps accounted for most of the difference from grid search. The score measures layer agreement after registration."],
-    ["Cortical segmentation","DLPFC · Human cortex",
-      "The model drew seven regions on this section. Its outlines and assignments appear at left. The two maps at right show the spatial expression of MBP above PCP4.",
-      "The model received the layer names and region count, then drew the boundaries on the section."],
-    ["Histology matching","Visium · Breast tissue",
-      "A thread follows the rank of the correct expression profile for one histology window. The same four candidates were described using top genes on the left and modules on the right.",
-      "Module summaries moved more correct profiles into first place. Some questions share candidates from the same slide."],
-    ["Cell-type annotation","Xin · Human islets",
-      "Each wheel represents a reference class. Every sector is one cell. Inner rings show marker summaries for alpha, beta, delta and PP cells. The outer ring shows the model’s prediction.",
-      "The highlighted alpha cell was called PP. The nearest-centroid control made the same error."],
-    ["Cell-cycle phase","FUCCI · Human stem cells",
-      "In the original study, lines connect the fluorescence-based phase on the outer ring to the model’s RNA estimate on the inside. Color follows the measured phase. Phase advances clockwise and wraps around at the top.",
-      "A supervised circular regression tracked the measured cycle more closely on these cells."],
-    ["Lymphoid structures","Visium · Breast tissue",
-      "Blue shows measured library depth. Mint marks pathology-labeled tertiary lymphoid structures, coral marks other aggregates and white rims locate the scored centers. The four sections are displayed at independent scales.",
-      "Joint image and RNA input helped in some sections. Pathology annotations by van der Leij and Swarbrick, adapted under CC BY 4.0."],
-    ["Clone fate bias","LARRY · Mouse blood development",
-      "In this earlier experiment, ribbons connect an estimate from one early cell to the monocyte fraction among later monocytes and neutrophils in its clone. Each interval spans 20 percentage points. The width counts clones and color follows the observed fraction.",
-      "A shared barcode links each early cell to its later relatives. Each ribbon summarizes the outcome of a group of clones."],
-    ["RNA velocity","Mouse pancreas · 3,696 cells",
-      "Each dot is a cell, colored by cell type or developmental stage. The box marks the region enlarged at right. White curves trace the local average of RNA velocity directions predicted for 145 pre-endocrine cells.",
-      "We scored the eight-gene predictions before projecting them onto the UMAP. Arrowheads show the direction of expression change. Curve lengths reflect the plotting scale."],
-    ["Spatially variable genes","DLPFC · Human cortex",
-      "Each column pairs genes with similar abundance and detection. Brighter colors indicate stronger smoothed expression. The model saw the maps without gene names.",
-      "The model predicted which gene would show a stronger layer pattern in other donors. The two validation donors agreed on 39 of 64 pairs."],
-    ["Time-variable genes","Cuomo · Human endoderm",
-      "Each column follows one gene over four days. Discovery and validation cohorts use the same 96 columns, ordered by discovery peak day. Color shows the daily donor-level mean standardized within each cohort and gene.",
-      "The model received four-day curves and numerical summaries from the discovery cells. The validation cohort supplied the reference ranking."],
-    ["RNA localization","Bento · Subcellular imaging",
-      "Each panel shows measured RNA molecules for one gene relative to a cell outline and its blue nucleus. Compare the edge-associated CBL pattern with the nuclear enrichment of MALAT1.",
-      "Several localization patterns can coexist in one cell. We scored five labels independently across 380 distinct cell–gene views."],
-    ["Spot layer assignment","DLPFC · Human cortex",
-      "Seven expression modules color the section. The two enlargements show a spot and its six neighbors. The upper call changed from correct to incorrect when the map was added. The lower call was corrected.",
-      "The whole-section view helped on seven of eight sections. It also provided expression information beyond the local neighborhood."],
-    ["Section neighbors","DLPFC · Human cortex",
-      "Four measured sections from one donor appear in recorded order. The two close pairs are grouped together. Color combines MBP, CUX2 and PCP4 expression. The gaps are schematic.",
-      "The model identified both pairs for each of two donors and recovered the full sequence for one donor."],
-    ["Segmentation quality","DLPFC · Human cortex",
-      "Two synthetic partitions of the same tissue are compared against white reference contours. Coral marks disagreement with the annotated layers. The closer fit is on the left.",
-      "The experiment tests sensitivity to controlled errors. The smoothest option was more accurate in exactly half the cases."],
-    ["Expression from histology","Visium · Breast tissue",
-      "The upper heatmap shows measured expression. The lower one shows model estimates from histology. Each section has 16 windows in matching order. Violet indicates lower expression and mint indicates higher expression.",
-      "We standardized each gene within each section. Colors show relative expression across windows."],
-    ["3D brain reconstruction","Allen CCFv3 · Mouse brain",
-      "A point rendering of the model reconstruction. The translucent outer shell surrounds five internal regions. The reader supplied masks for 112 missing planes from 17 ordered anchors.",
-      "Order and spacing were known. The interactive lab lets you compare the model, atlas and geometric interpolation on each plane."],
-    ["Spatial dynamics","ARTISTA · Axolotl forebrain",
-      "This measured day 10 section was hidden from the reader. Color blends local injury, progenitor and neuronal marker expression. Open the two-endpoint comparison below the movie to compare the estimates with the measured maps.",
-      "The reader saw days 2 and 20. The reference sequence ranked fourth among six possible assignments of the intermediate predictions."],
-    ["Serial section ordering","MERFISH · Mouse brain",
-      "Nine measured sections from the first mouse appear in anatomical order. Color encodes local cell density from blue to warm yellow. The maps show mainly one hemisphere and are fitted separately for viewing.",
-      "Global order was close even when local neighbors changed. This experiment is independent of the known-order reconstruction."],
-    ["Gene super-resolution","osmFISH · Mouse cortex",
-      "The overview colors each position by its strongest scaled signal among four genes. The outlined region contains 15 tested bins. The paper’s enlargements compare measured counts and predicted allocations at 60 locations.",
-      "The model knew the four-cell totals and cell positions. This evaluates how well it assigns counts within a bin."],
-    ["Masked gene detection","osmFISH · Mouse cortex",
-      "The same section appears four times. In the paper, larger, brighter points denote higher predicted detection probabilities at the 868 test locations. Dim points show the rest of the tissue.",
-      "The model estimated the probability of detecting each hidden gene from the visible genes. The assay recorded whether it detected a molecule."],
-    ["Cell mixture fractions","Purified PBMC · Human blood",
-      "Every circle is one of 120 mixtures of real cell profiles. The outer ring records known source proportions and the inner disk shows the model estimate. Mismatched arcs reveal allocation errors.",
-      "These pools were constructed from four purified libraries. The source of a cell and its type are linked in this design."]
-  ];
-  plates.push(...followups.map(row => row.plate));
-  if (plates.length !== data.length) throw new Error("Missing illustration");
+  // Key the illustration to the task so reordering the catalog cannot change the caption.
+  const plates = {
+    "t01": ["Section time ordering", "ARTISTA · Axolotl forebrain",
+      "Three sections show the injury response on days 2, 10 and 20, from top to bottom. Warm, blue and green tones mark local expression of injury, progenitor and neuronal genes.",
+      "The model saw cell-density maps without gene labels. Both the model and a control that sorted sections by cell count recovered the order of all five sections in three shuffles."],
+    "t02": ["Single-cell time ordering", "Cuomo · Human endoderm",
+      "Each ridge shows progress estimates for 96 cells collected on one day. Ticks represent individual cells and dots mark medians. Cells sampled on consecutive days can occupy overlapping states.",
+      "These ridges illustrate estimates from expression profiles. The linked experiment adds daily reference profiles from separate donors and measures agreement with sampling day."],
+    "t03": ["Section registration", "DLPFC · Human cortex",
+      "Cyan and coral show PCP4 expression on neighboring sections. Pale areas mark overlap. At right, one section has moved according to the model’s rotation, scale and translation.",
+      "Four gene maps per section supplied landmarks. We measured how often cortical layers agreed across six section pairs."],
+    "t04": ["Cortical segmentation", "DLPFC · Human cortex",
+      "The model traced seven regions on the section at left. The two maps on the right show MBP expression above PCP4 expression.",
+      "Given the layer names and region count, the model used expression maps to locate the boundaries."],
+    "t05": ["Histology matching", "Visium · Breast tissue",
+      "Follow each line to see the rank of the correct RNA profile for one tissue image. The four candidates stayed the same. The left view lists abundant genes and the right groups genes by function.",
+      "The model placed more correct profiles first with grouped signals. It compared each image with RNA measured on the same slide."],
+    "t06": ["Cell-type annotation", "Xin · Human islets",
+      "Each wheel represents a known cell type and each sector a cell. Inner rings summarize marker expression. The outer ring shows the model’s prediction. The highlighted alpha cell was called PP.",
+      "With four hormone genes hidden, the model identified 53 of 96 cells from their 20 most abundant transcripts and 95 from a 32-marker panel."],
+    "t07": ["Cell-cycle phase", "FUCCI · Human iPSCs",
+      "Lines connect each cell’s fluorescence phase on the outer ring to its RNA-based estimate on the inner ring. Color follows the measured phase. The cycle runs clockwise.",
+      "Fluorescence provides an independent measure of phase. The input example shows how 13 RNA features and eight reference profiles place a cell on the cycle."],
+    "t08": ["Lymphoid structures", "Visium · Breast tissue",
+      "Blue shows sequencing depth. Mint marks tertiary lymphoid structures, coral marks other aggregates and white circles mark the sites evaluated. Each section has its own scale.",
+      "The model used histology and RNA from three neighborhood sizes. Pathology annotations by van der Leij and Swarbrick, adapted under CC BY 4.0."],
+    "t09": ["Clone fate bias", "LARRY · Mouse blood development",
+      "Ribbons connect estimates from one cell per clone on day 2 to the measured monocyte fraction among monocytes and neutrophils on days 4 and 6. Width shows the number of clones in each 20-point band.",
+      "The input example summarizes all sampled undifferentiated cells in each clone on day 2. A shared barcode links the cells across sampling days."],
+    "t10": ["RNA velocity direction", "Mouse pancreas · 3,696 cells",
+      "Each dot is a cell, colored by cell type or developmental stage. White curves show the local average of predicted RNA changes for 145 pre-endocrine cells. The right view enlarges the boxed region.",
+      "We scored direction against an eight-gene proxy before projection onto the map. Arrow length sets the display scale."],
+    "t11": ["Spatially variable genes", "DLPFC · Human cortex",
+      "Each column pairs genes with similar abundance and detection. Brighter colors indicate stronger local expression. The model saw anonymous candidate genes alongside six anatomical markers.",
+      "Which gene varies more across cortical layers in other donors? The model and Moran’s I each matched the reference in 49 of 64 pairs."],
+    "t12": ["Temporally variable genes", "Cuomo · Human endoderm",
+      "Each column follows one gene across four days. The two cohorts share the same 96 columns, ordered by the day of peak expression in the discovery cohort. Color shows standardized daily expression.",
+      "The model ranked time effects using four-day curves and a numerical table. A separate set of donors supplied the reference ranking."],
+    "t13": ["RNA localization", "Bento · Subcellular imaging",
+      "Each panel shows molecules of one gene inside a cell outline with its nucleus in blue. Compare the edge-associated pattern of CBL with the nuclear concentration of MALAT1.",
+      "One gene can occupy several compartments. We scored five labels independently across 380 cell–gene pairs."],
+    "t14": ["Spot layer assignment", "DLPFC · Human cortex",
+      "Colors show seven gene expression modules. Each close-up shows one spot and six neighbors. With the whole-section map, the model misclassified the upper spot and corrected its prediction for the lower spot.",
+      "The model assigned 129 of 192 spots correctly from the local table and 156 with the map. We used the expert labels only for scoring."],
+    "t15": ["Section neighbors", "DLPFC · Human cortex",
+      "Four sections from one donor appear in anatomical order. The larger gap separates two adjacent pairs. Color combines MBP, CUX2 and PCP4 expression. The spacing is schematic.",
+      "From anonymous marker maps, the model recovered both neighboring pairs for each of two donors and the full sequence for one."],
+    "t16": ["Segmentation quality", "DLPFC · Human cortex",
+      "White contours show the reference layers. Coral marks disagreement with two synthetic partitions of the same tissue. The closer fit appears on the left.",
+      "The model saw expression and two candidate maps. We hid the reference outlines and tested whether the model could identify the closer fit."],
+    "t17": ["Expression from histology", "Visium · Breast tissue",
+      "The upper heatmap shows measured gene expression. The lower one shows estimates from stained tissue images. Each section has 16 windows in the same order. Violet indicates lower expression and mint higher expression.",
+      "We compared relative expression across windows within each section. The model received histology and the names of eight genes."],
+    "t18": ["3D brain reconstruction", "Allen CCFv3 · Mouse brain",
+      "The translucent shell encloses five internal regions. The model filled 112 missing planes from 17 anchors at known positions in an ordered stack.",
+      "The score measures overlap within the five regions. Explore individual planes in the 3D viewer to compare the reconstruction with the atlas and geometric interpolation."],
+    "t19": ["Spatial dynamics", "ARTISTA · Axolotl forebrain",
+      "This measured day 10 section was hidden during prediction. Color combines local expression of injury, progenitor and neuronal markers.",
+      "From days 2 and 20, the model estimated maps for days 5, 10 and 15. The separate animation illustrates motion inferred from all five sections."],
+    "t20": ["Serial section ordering", "MERFISH · Mouse brain",
+      "Nine sections from one mouse appear in anatomical order. Blue to warm yellow encodes increasing local cell density. The model saw shuffled density maps for each of two brains.",
+      "The model ordered 10,678 of 10,731 pairs correctly in the first shuffle of 147 sections. The other mouse contributed 66 sections. Mean Kendall’s τ was 0.9903 across two shuffles per mouse."],
+    "t21": ["Expression super-resolution", "osmFISH · Mouse cortex",
+      "Each position takes the color of its strongest scaled signal among four genes. The outlined region spans 15 bins. Enlargements show measurements and estimates for 60 cells in the eight-guide example.",
+      "The linked input combines 29 guide genes with 302 reference cells. Each prediction divides a known gene count among four cells."],
+    "t22": ["Masked gene detection", "osmFISH · Mouse cortex",
+      "Each view shows one of four masked genes in the same section. Brighter, larger points mark higher detection probabilities in the eight-guide example. Dim points give the surrounding tissue context.",
+      "The linked input uses 29 guide genes and 302 reference cells. The target is RNA detection at each of 868 locations, with bin totals hidden."],
+    "t23": ["Cell mixture proportions", "Zheng PBMCs · Human blood",
+      "Each circle represents a pool of cells from four purified populations. The outer ring records source proportions and the inner disk shows the model estimate. Mismatched arcs reveal errors.",
+      "The model received pooled marker counts, pool size and average profiles for the four sources. We tested 120 constructed mixtures."],
+    "t24": ["Surface proteins from RNA", "10x CITE-seq · Human blood",
+      "Each dot marks a measured antibody profile for one of 96 cells. Lines connect the dots to model estimates shown as rings. Colors identify broad RNA profiles.",
+      "This view illustrates prediction with reference profiles. The linked input adds paired RNA and protein distributions from 4,158 cells in another library."],
+    "t25": ["RNA–protein matching", "10x CITE-seq · Human blood",
+      "Lines pair RNA profiles on the left with antibody measurements on the right. Larger teal dots show more RNA. Antibody values run from purple to red. Teal links mark correct matches and orange links mark errors.",
+      "Each group held four cells with shuffled antibody profiles. The model and ridge matching each recovered 74 of 96 pairings."],
+    "t26": ["RNA from open chromatin", "10x Multiome · Human blood",
+      "Each pair of tracks shows the same gene in two donors. Blue bars mark accessible chromatin near the transcription start site. Teal bars mark flanking peaks. The eight genes share a distance scale.",
+      "The model used promoter and flanking accessibility to estimate relative RNA abundance across groups of nuclei."],
+    "t27": ["Blood cell responses", "Kang et al. · Human blood",
+      "Each point compares a measured expression change on the horizontal axis with the model estimate on the vertical axis. Orange marks CD4 T cells and blue marks CD14-positive monocytes. The dashed line marks agreement.",
+      "The model saw the starting level and four paired references for each anonymous feature. It estimated the missing change in expression."],
+    "t28": ["Expression signature matching", "Open Problems · Human blood",
+      "The left grid shows measurements in a fourth cell population and the right shows estimates. Blue marks negative values and warm colors mark positive values. Larger dots indicate stronger changes.",
+      "The model matched 65 of 80 profiles with tables and 70 with tables plus plots. Instructions and group counts per session also differed. With identical instructions and shuffled order, both formats yielded 68 of 80."],
+    "t29": ["Clonal RNA prediction", "LARRY · Mouse blood development",
+      "Lines connect measured day 6 Ngp expression in each clone (cyan) with estimates from day 2 cells (orange). The 96 clones are sorted by the estimate. Small cyan dots mark zero expression.",
+      "This view illustrates one gene. The model predicted mean day 6 expression for eight genes per clone using day 2 profiles and a reference set of clones."],
+    "t30": ["Tonsil protein mapping", "Visium · Human tonsil",
+      "The 96 blocks at left retain their positions within one tissue section. Dots at right show measured CD3E abundance ranked within groups of 12. Colors range from slate blue at the low end to violet at the high end.",
+      "The model paired RNA maps with histology to rank blocks by CD20, CD3E and CD11c abundance."],
+    "t31": ["Cell division forecasting", "LFCT · U87 microscopy",
+      "Two cells in the same field appear at three times before the cutoff. Wider views show their motion and nearby cells. The lineage record reveals which track branched over the next hour.",
+      "In the microscopy ablation, the model identified the dividing cell in 31 of 60 pairs from motion and neighborhood data and in 51 with images. Both inputs used the same layout and reversed A/B labels."],
+    "t32": ["Cell cycle from microscopy", "RPE1 · Leger et al. · Microscopy",
+      "Each row follows one cell for two hours. The three frames are one hour apart. Light teal to deep blue encodes increasing nuclear H2B fluorescence.",
+      "The model estimated the fraction of time between two divisions. The linked input also includes radial summaries from 25 frames spanning the same interval."],
+    "t33": ["Live-seq pair ordering", "Live-seq · Mouse cells",
+      "Each group represents one gene. Lines connect early RNA readings in blue to day 2 readings in orange. Pink follows one pair across all four genes.",
+      "The model identified the day 2 sample for all nine anonymized pair IDs. The source paper documents eight barcode-confirmed pairs. Their correspondence to the nine IDs is unresolved."],
+    "t34": ["Regional RNA change", "Drosophila · Early embryo",
+      "Each dot represents one early observation. The upper map shows spliced lola RNA and the lower map shows unspliced lola RNA.",
+      "The model estimated changes in ten genes across tissue bands. Measurements at the next developmental stage came from a different embryo."],
+    "t35": ["Double-positive sort events", "PIC-seq · Mouse lymph node",
+      "The twelve rows correspond to sorting events. Circle size encodes observed marker counts. Mint and coral distinguish the two marker groups.",
+      "Given the counts and three gate averages, the model estimated the probability that each event came from the double-positive sorting gate."],
+    "t36": ["PD-L1 and PD-1 orientation", "Visium · Human tonsil",
+      "Predictions appear at left and protein measurements at right. Ribbons run from the PD-L1 side to the PD-1 side of the stronger cross-boundary product. Width counts boundaries between distinct RNA profiles.",
+      "The rings show 72 boundaries between profiles. With 56 more within profiles, the model matched 100 of 128 orientations of spatial protein co-abundance."],
+    "t37": ["Fluorescence forecasting", "MCF7 · Live imaging",
+      "Each pair of traces follows Cdt1 in mint and Geminin in coral in one cell. The plot uses a logarithmic scale. The table gives the measured intensities.",
+      "From four hourly readings, the model forecast each reporter one and two hours ahead. The evaluation uses 32 complete cell tracks."],
+    "t38": ["Spatial ion direction", "MALDI · Mouse brain",
+      "Each row links two neighboring brain regions. Bar length shows the size of the change in RNA signal between them. Mint marks an increase and violet a decrease.",
+      "Given RNA differences and 73 paired examples, the model predicted whether each of three ion peaks rose or fell across 61 pairs of regions. The score averages two readings of the same pairs."]
+  };
+  if (Object.keys(plates).length !== data.length || data.some(row => !plates[row.id])) {
+    throw new Error("Each task requires a gallery illustration");
+  }
   const highlight = ["t04","t13","t21","t07","t14","t20","t25","t30"];
   const order = data.map((r,i) => i);
-  const filters = ["All 38","Highlights","Follow-ups","Space and time","Cell states and fates","Tissue structure","Gene expression","Linked assays"];
-  const [all, featured, recent] = filters;
+  const all = "All " + data.length, featured = "Highlights";
+  const filters = [all, featured, ...Object.keys(colors)];
   let active = order;
   const overlay = $("viewer"), board = $("board");
   const pool = data.map((row,i) => {
     const card = make("button", "", "plate-card");
     const art = make("div","","plate-art");
     const code = row.id.toUpperCase();
+    const [title, source] = plates[row.id];
     const pic = make("img");
     pic.loading = "lazy";
     card.dataset.task = row.id;
     pic.decoding = "async"; pic.width = 1440; pic.height = 960;
-    pic.alt = plates[i][1] + ". " + plates[i][0]; pic.dataset.file = base + row.studyId + ".webp" + (["t10","t36"].includes(row.id) ? "?v=flow36" : "");
+    pic.alt = source + ". " + title;
+    pic.dataset.file = asset(base + row.id + ".webp", ["t10","t36"].includes(row.id) ? "?v=flow36" : "");
     const lens = make("span", "↗", "pop");
     art.append(pic,lens);
     const bottom = make("div","","card-name");
-    bottom.append(make("span",code,"plate-id"),make("strong",plates[i][0]));
+    bottom.append(make("span",code,"plate-id"),make("strong",title));
     card.style.setProperty("--cat",colors[row.topic]);
-    card.setAttribute("aria-label","Open " + code + ", " + plates[i][0]);
+    card.setAttribute("aria-label","Open " + code + ", " + title);
     card.append(art,bottom);
     card.onclick = () => openPlate(i);
     const tile = make("div", "", "input-tile");
@@ -124,7 +171,7 @@
   });
   function choose(name, focus = false) {
     active = name === all ? order : order.filter(i => name === featured ? highlight.includes(data[i].id)
-      : name === recent ? i >= benchmarks.length : topics.get(data[i].id) === name);
+      : data[i].topic === name);
     for (const btn of $("lens").children) btn.setAttribute("aria-pressed",btn.dataset.filter === name);
     $("plates").replaceChildren(...active.map(i => pool[i]));
     $("gallery-count").textContent = active.length + " illustrations and input examples";
@@ -132,7 +179,7 @@
       const pic = pool[i].querySelector("img");
       if (!pic.getAttribute("src")) pic.src = pic.dataset.file;
     }
-    $("show-all").firstChild.textContent = name === all ? "View highlights " : "View all 38 tasks ";
+    $("show-all").firstChild.textContent = name === all ? "View highlights " : "View all " + data.length + " tasks ";
     $("show-all").onclick = () => choose(name === all ? featured : all, true);
     if (focus) {
       $("gallery").scrollIntoView();
@@ -146,32 +193,26 @@
     $("lens").append(button);
   }
   choose(all);
-  // First task page in the manuscript. The RNA velocity gallery uses the E67 atlas.
-  const paperSections = ["S8","S16","S31","S27","S37","S12","S14","S38","S21","E67","S34","S20","S40","S28","S11","S33","S36","S42","S46","S9","S50","S52","S53","S54","S55","S56","S57","S58","S23","S39","S59","S15","S19","E61","E51","E52","E53","E55"];
+  const paper = $("view-paper");
+  paper.href = $("manuscript-link").href;
+  paper.textContent = "Preprint ↗";
+  paper.hidden = false;
   let current = 0;
   function openPlate(i) {
     current = i;
-    const row=data[current], [name,src,caption,note]=plates[current];
-    const extra = i >= benchmarks.length;
+    const row=data[current], [name,src,caption,note]=plates[row.id];
     const position = active.indexOf(i);
     overlay.dataset.code = row.id;
     overlay.dataset.count = active.length;
     $("folio").textContent=row.id.toUpperCase()+"   /   "+src;
     $("view-name").textContent=name;
-    $("view-caption").textContent=extra ? note : caption;
-    $("view-result").textContent=extra ? caption : note;
+    $("view-caption").textContent=caption;
+    $("view-result").textContent=note;
     $("view-data").href=row.source;
     $("view-img").src=pool[i].querySelector("img").dataset.file;
     $("view-img").alt=caption;
     $("view-input").href="#input-"+row.id;
     $("view-study").href="#"+row.id;
-    const section = paperSections[i], paper = $("view-paper");
-    paper.hidden = !section;
-    if (section) {
-      const page = (section.startsWith("E") ? 76 : 15) + Number(section.slice(1));
-      paper.href = $("manuscript-link").href + "#page=" + page;
-      paper.textContent = "Paper · " + section + " ↗";
-    }
     $("view-study").onclick=()=>{ overlay.close(); reveal(); };
     $("current-view").textContent=String(position+1).padStart(2,"0")+"  /  "+active.length;
     if (!overlay.open) overlay.showModal();
@@ -179,6 +220,9 @@
   function stepPlate(delta) {
     const n=active.length;
     openPlate(active[(active.indexOf(current)+delta+n)%n]);
+    if (location.hash.toLowerCase().startsWith("#gallery-t")) {
+      try { history.replaceState(null, "", "#gallery-" + data[current].id); } catch {}
+    }
   }
   $("view-close").onclick=()=>overlay.close();
   $("view-prev").onclick=()=>stepPlate(-1);
@@ -190,7 +234,7 @@
   };
   function showBoard() {
     if (!board.open) {
-      $("poster-pic").src="assets/LLM2Bio-38-tasks.png?v=flow36";board.showModal();
+      $("poster-pic").src=asset("assets/LLM2Bio-38-tasks.png","?v=flow36");board.showModal();
     }
   }
   $("open-board").onclick=showBoard;
@@ -223,7 +267,7 @@
   let inView = false, timer;
   const obs=days.map((t,i)=>{
     const img=make("img");img.alt="Day "+t+" tissue";img.width=1080;img.height=880;
-    img.src=base+"day-"+t+".webp";$("tissues").append(img);
+    img.src=asset(base+"day-"+t+".webp");$("tissues").append(img);
     const step=make("button","Day "+t);
     step.onclick=()=>{day=i;playing=false;update();};
     $("daystrip").append(step);
@@ -264,7 +308,7 @@
     const b=make("button",g);
     b.onclick=()=>{
       for(const k of $("marker-list").children)k.setAttribute("aria-pressed",String(k===b));
-      $("marker-image").src=base+"osm-"+(g==="Combined"?"targets":g)+".webp";
+      $("marker-image").src=asset(base+"osm-"+(g==="Combined"?"targets":g)+".webp");
       $("marker-image").alt=g+" expression across 4,363 distinct cell positions";
     };
     $("marker-list").append(b);
@@ -278,12 +322,13 @@
     if ($("score-list").hidden) reveal();
     else {$("score-list").hidden=true;$("reveal").setAttribute("aria-expanded","false");$("reveal").textContent="View all scores";}
   };
-  const resultLinks = new Set(data.flatMap(row => ["#" + row.id, "#" + row.studyId]));
+  const resultLinks = new Set(data.map(row => "#" + row.id));
   function linkTarget(){
-    const h=location.hash.toLowerCase();
+    const h=window.l2bTaskHash(location.hash);
+    if (overlay.open && !h.startsWith("#gallery-t")) overlay.close();
+    if (board.open && h !== "#board") board.close();
     if (resultLinks.has(h)) reveal();
     if(h==="#all-tasks") choose(all,true);
-    if(h==="#follow-ups") choose(recent,true);
     if(h==="#board") showBoard();
     if (h.startsWith("#gallery-t")) {
       const i = data.findIndex(r => h === "#gallery-" + r.id);
@@ -295,10 +340,16 @@
   }
   document.addEventListener("click",e=>{
     const link=e.target.closest('a[href^="#"]');
-    if(link && resultLinks.has(link.hash.toLowerCase())) reveal();
+    if(link && resultLinks.has(window.l2bTaskHash(link.hash))) reveal();
   });
   overlay.addEventListener("close", () => {
-    if (location.hash.startsWith("#gallery-t")) history.replaceState(null, "", "#gallery");
+    // A close event can arrive after navigation to a different task.
+    if (!overlay.open && window.l2bTaskHash(location.hash) === "#gallery-" + overlay.dataset.code) {
+      history.replaceState(null, "", "#gallery");
+    }
+  });
+  board.addEventListener("close", () => {
+    if (location.hash.toLowerCase() === "#board") history.replaceState(null, "", "#gallery");
   });
   window.addEventListener("hashchange",linkTarget);
   linkTarget();

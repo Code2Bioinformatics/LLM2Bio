@@ -1,4 +1,7 @@
-"""Rebuild T21C allocation and T22 masked detection from the osmFISH loom file."""
+"""Rebuild the eight-guide osmFISH ablations and fit the spatial baselines.
+
+Use pipelines/osmfish/replay.py for the T21 and T22 comparisons with 29 guides.
+"""
 import argparse
 import csv
 import hashlib
@@ -15,15 +18,6 @@ if __name__ == "__main__":
 import numpy as np
 import scipy
 import sklearn
-
-try:
-    import h5py
-except ImportError as exc:
-    raise SystemExit("Install h5py to read the osmFISH loom file.") from exc
-
-from metrics import evaluate
-from pages import load_answers, write_pages
-from rebuild import DESIGN_SHA, FILENAME, SEED, SOURCE_SHA, URL, digest, prepare, read_source
 
 
 def output_directory(path):
@@ -46,22 +40,34 @@ def write_scores(folder, tables):
             writer.writeheader()
             writer.writerows(rows)
     for task, field in [("T21C", "skill"), ("T22", "auc")]:
-        print(f"{task} {field}")
+        print(f"{task} | eight-guide controls and ablations | {field}")
         for row in tables[task + "_summary"]:
             print(f"  {row['method']:<16} {row[field]:.8f}")
 
 
 def run(args):
+    try:
+        import h5py
+    except ImportError as exc:
+        raise ValueError("Install the osmfish extra to read the loom file. "
+                         "For the main scores use pipelines/osmfish/replay.py.") from exc
+    from metrics import evaluate
+    from pages import load_answers, write_pages
+    from rebuild import DESIGN_SHA, FILENAME, SEED, SOURCE_SHA, URL, digest, prepare, read_source
+
     out = output_directory(args.out)
     source = out / "raw" / FILENAME if args.download else args.source.expanduser()
     data = prepare(*read_source(source, args.download))
-    print("Verified 217 bins, 868 locations and 3,495 reference positions.")
+    print("Eight-guide ablations | 217 bins, 868 locations and 3,495 other positions.")
+    print("For the 29-guide comparisons, use python pipelines/osmfish/replay.py")
     answers = None if args.prepare_only else load_answers(
         data["grid"]["total"], args.answers.expanduser() if args.answers else None)
     write_pages(out / "prompts", **data)
     manifest = dict(
         source=URL, source_sha256=SOURCE_SHA, design_sha256=DESIGN_SHA,
         seed=SEED, prompts="English adaptations", answers="none",
+        analysis="Eight-guide ablations and spatial controls",
+        area_reference_cells=len(data["reference"]["area"]),
         versions=dict(python=sys.version.split()[0], numpy=np.__version__,
                       h5py=h5py.__version__, scipy=scipy.__version__, sklearn=sklearn.__version__),
     )
@@ -82,7 +88,7 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--source", type=Path, help="Original local loom file or its directory")
+    source.add_argument("--source", type=Path, help="Local osmFISH loom file or its directory")
     source.add_argument("--download", action="store_true",
                         help="Download the pinned loom from Linnarsson Lab to OUT/raw")
     parser.add_argument("--out", type=Path, required=True,

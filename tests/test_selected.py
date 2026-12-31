@@ -1,4 +1,4 @@
-"""Regression tests for the selected input catalog and its shareable examples."""
+"""Regression tests for the research catalog and its shareable examples."""
 from collections import Counter
 import csv
 from hashlib import sha256
@@ -17,8 +17,8 @@ from llm2bio.selected import reduce_group
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
-ROWS = catalog(edition="selected")
-CODES = [f"t{i:02}" for i in (*range(1, 38), 39)]
+ROWS = catalog()
+CODES = [f"t{i:02}" for i in range(1, 39)]
 
 
 def test_one_record_per_study():
@@ -26,15 +26,15 @@ def test_one_record_per_study():
     assert Counter(r["mode"] for r in ROWS) == {"Image": 12, "Image + table": 17, "Table": 9}
     assert sum(len(r["packet"]["images"]) for r in ROWS) == 95
     assert sum(r["selection_count"] for r in ROWS) == 143
-    assert sum(r["selection_count"] for r in ROWS[:33]) == 126
-    assert sum(r["reuse_handbook"] for r in ROWS) == 17
-    assert [r["id"] for r in ROWS[:33] if not r["reuse_handbook"]] == [
+    assert sum(r["selection_count"] > 1 for r in ROWS) == 25
+    assert [r["id"] for r in ROWS if "comparison_file" in r] == [
         f"t{i:02}" for i in (1, 2, 7, 9, 10, 11, 12, 13, 21, 22, 24, 28, 29, 30, 31, 32)
     ]
+    assert [r["evidence_id"] for r in ROWS] == CODES[:-1] + ["t39"]
 
 
-def test_all_paired_results_and_archives():
-    checks = verify(edition="selected")
+def test_all_paired_results():
+    checks = verify()
     assert [r["id"] for r in checks] == CODES
     outcomes = Counter()
     for r, checked in zip(ROWS, checks, strict=True):
@@ -44,16 +44,16 @@ def test_all_paired_results_and_archives():
         gap = (r["model"] - r["comparison"]) * (1 if r["direction"] == "higher" else -1)
         outcomes["tie" if abs(gap) < 1e-10 else "model" if gap > 0 else "control"] += 1
     assert outcomes == {"model": 26, "tie": 6, "control": 6}
-    assert len(catalog()) == 23 and len(catalog(edition="handbook")) == 33
+    assert catalog(edition="selected") == ROWS
     assert [r["comparison_name"] for r in ROWS[-5:]] == [
         "U/S residual", "Scrublet", "Seurat", "Linear trend", "Tangram"
     ]
     assert [round(r["model"], 6) for r in ROWS[-5:]] == [
         0.334813, 0.893229, 0.781250, 94.791679, 0.648137
     ]
-    assert verify("T39", edition="selected") == [checks[-1]]
+    assert verify("T39", edition="selected") == verify("T38") == [checks[-1]]
     with pytest.raises(ValueError):
-        verify("t38", edition="selected")
+        verify("t99")
 
 
 @pytest.mark.parametrize("r", ROWS, ids=CODES)
@@ -62,7 +62,7 @@ def test_portable_example(r):
     folder, packet = DOCS / "inputs" / code, r["packet"]
     assert all(r[k].strip() for k in [
         "question", "prepare", "display", "answer", "decode", "model_input", "limit",
-        "selection", "packet_unit", "reference_method", "reference_status", "reference_gap"
+        "condition", "packet_unit", "reference_method", "reference_status", "reference_gap"
     ])
     assert r["source"].startswith("https://") and r["paper"].startswith("https://")
     assert packet["english_tokens"] > 0 and packet["historical_text_tokens"] > 0
@@ -99,6 +99,7 @@ def test_csv_and_browser_views():
     for row, exported in zip(ROWS, data, strict=True):
         assert exported["task"] == row["id"].upper()
         assert all(exported[k] == str(row[k]) for k in ("metric", "model", "comparison", "direction"))
+        assert int(exported["recorded_conditions"]) == row["selection_count"]
     subprocess.run([sys.executable, str(ROOT / "scripts/sync_inputs.py"), "--check"], check=True)
 
 
@@ -109,14 +110,17 @@ def test_cli_inputs(capsys):
     assert json.loads(capsys.readouterr().out) == ROWS[11]
     assert main(["verify", "t02", "--edition", "selected"]) == 0
     assert "model 0.78413886" in capsys.readouterr().out
-    with pytest.raises(SystemExit):
-        main(["inputs", "t38"])
+    for key in ("t38", "T39"):
+        assert main(["inputs", key]) == 0
+        assert json.loads(capsys.readouterr().out) == ROWS[-1]
 
 
-@pytest.mark.parametrize("key", ("t02", "t37", "t36"))
+@pytest.mark.parametrize("key", ("t02", "t37", "t36", "t38", "t39"))
 def test_zip_only_contains_the_input(tmp_path, key):
     subprocess.run([sys.executable, str(ROOT / "scripts/pack_input.py"), key, "--out", str(tmp_path)],
                    check=True)
+    if key == "t39":
+        key = "t38"
     folder = DOCS / "inputs" / key
     with ZipFile(tmp_path / f"LLM2Bio-{key.upper()}-input.zip") as archive:
         assert archive.testzip() is None

@@ -4,16 +4,32 @@ from __future__ import annotations
 import numpy as np
 from scipy.stats import rankdata, spearmanr
 
-from replay_io import integers, interval, multiplicities, records, require, validate_ranks
+from .replay_io import (
+    integers, interval, multiplicities, records, require, task_summary, validate_ranks,
+)
 
 DRAWS = 2000
 WIDTH = 96
+MAIN = "curves_table"
+CELL = "daily_cell_table"
+DONOR = "daily_donor_table"
+SHARED = {
+    CELL: "control", "cell_donor_strips": "extension", "cell_donor_table": "representation",
+    "named_strips": "extension", "named_strips_lineage": "extension",
+    "gene_symbols_lineage": "ablation",
+}
+TILES = ("sequential_tiles", "diverging_tiles")
+DISPLAYS = {MAIN: "summary", **SHARED, "donor_heatmaps": "extension",
+            **dict.fromkeys(TILES, "representation")}
 CONTRASTS = (
-    ("C", "P"), ("C", "D"), ("C", "cell_eta"), ("P", "partial"),
-    ("D", "mean_rank"), ("cell_eta", "partial"), ("C", "page_C"),
-    ("P", "page_P"), ("D", "page_D"), ("page_C", "page_P"),
-    ("page_C", "cell_eta"), ("page_P", "partial"), ("page_D", "mean_rank"),
+    (CELL, DONOR), (CELL, "combined_table"), (CELL, "cell_eta"), (DONOR, "donor_eta"),
+    ("combined_table", "mean_rank"), ("cell_eta", "donor_eta"), (CELL, "page_cell_eta"),
+    (DONOR, "page_donor_eta"), ("combined_table", "page_mean_rank"), ("page_cell_eta", "page_donor_eta"),
+    ("page_cell_eta", "cell_eta"), ("page_donor_eta", "donor_eta"), ("page_mean_rank", "mean_rank"),
+    ("cell_donor_strips", "cell_donor_table"), ("named_strips", "cell_donor_strips"),
+    ("named_strips_lineage", "named_strips"), ("named_strips_lineage", "gene_symbols_lineage"),
 )
+PANEL_TWO = ((MAIN, "cell_eta"), (MAIN, CELL), ("donor_heatmaps", CELL))
 
 
 def experiment_ranks(filename, columns, n_blocks, seed):
@@ -56,8 +72,8 @@ def rho(a, b):
 def top_weights(x, count):
     threshold = np.sort(x)[-count]
     tied = x == threshold
-    selected = x > threshold
-    return selected.astype(float) + tied * ((count - selected.sum()) / tied.sum())
+    above = x > threshold
+    return above.astype(float) + tied * ((count - above.sum()) / tied.sum())
 
 
 def gene_samples(strata):
@@ -91,11 +107,11 @@ def matched_order(values, target, abundance):
 
 
 def panel_data(rows, panel):
-    selected = [r for r in rows if int(r["panel"]) == panel]
-    require(len(selected) == WIDTH, "Incomplete panel")
+    subset = [r for r in rows if int(r["panel"]) == panel]
+    require(len(subset) == WIDTH, "Incomplete panel")
     columns = {
-        key: np.array([int(row[key]) for row in selected])
-        for key in selected[0] if key != "panel"
+        key: np.array([int(row[key]) for row in subset])
+        for key in subset[0] if key != "panel"
     }
     strata = columns.pop("stratum")
     for ranks in columns.values():
@@ -103,19 +119,41 @@ def panel_data(rows, panel):
     target = columns.pop("target")
     validation_cell = columns.pop("validation_cell")
     for name, c, p in (
-        ("mean_rank", "cell_eta", "partial"), ("page_D", "page_C", "page_P")
+        ("mean_rank", "cell_eta", "donor_eta"), ("page_mean_rank", "page_cell_eta", "page_donor_eta")
     ):
         columns[name] = (rankdata(columns[c]) + rankdata(columns[p])) / 2
     return columns, target, validation_cell, strata
 
 
 def additive_gain(scores):
-    return (scores["C"] - scores["P"]) - (scores["page_C"] - scores["page_P"])
+    return (scores[CELL] - scores[DONOR]) - (scores["page_cell_eta"] - scores["page_donor_eta"])
+
+
+def display_ranks(rows, panel):
+    """Keep distinct readings of a tile display separate until after scoring."""
+    methods = DISPLAYS if panel == 2 else SHARED
+    expected = {(name, reading) for name in methods if name != CELL
+                for reading in ((1, 2) if name in TILES else (1,))}
+    result = {}
+    for row in rows:
+        if int(row["panel"]) != panel:
+            continue
+        method, reading = row["method"], int(row["reading"])
+        require((method, reading) in expected, "Unexpected or repeated panel reading")
+        expected.remove((method, reading))
+        ranks = integers(row["ranks"])
+        validate_ranks(ranks, WIDTH)
+        name = f"{method}_{reading}" if method in TILES else method
+        result[name] = ranks
+    require(not expected, "Missing panel reading")
+    return result
 
 
 def score():
     panels = records("panel_ranks.csv")
+    displays = records("panel_displays.csv")
     require(len(panels) == 2 * WIDTH, "Expected two panels")
+    require(all(r["panel"] in ("1", "2") for r in displays), "Unknown gene panel")
     validation, full_target = experiment_ranks(
         "validation_ranks.csv", ["panel_1", "panel_2"], 8, 66173,
     )
@@ -123,13 +161,16 @@ def score():
         "discovery_ranks.csv", ["cell_1", "pooled_1", "cell_2", "pooled_2"], 7, 204516,
     )
 
-    results, differences, gains, sensitivity = [], [], [], []
-    for panel in (1, 2):
+    results, differences, gains, sensitivity, representations = [], [], [], [], []
+    for panel in (2, 1):
         scores, target, cell, strata = panel_data(panels, panel)
+        scores.update(display_ranks(displays, panel))
+        if panel == 2:
+            summary = task_summary("t12", MAIN, target, scores[MAIN], scores["cell_eta"], spearmanr)
         j = panel - 1
         np.testing.assert_array_equal(full_target[j], target)
         np.testing.assert_array_equal(full_discovery[2 * j], scores["cell_eta"])
-        np.testing.assert_array_equal(full_discovery[2 * j + 1], scores["partial"])
+        np.testing.assert_array_equal(full_discovery[2 * j + 1], scores["donor_eta"])
         gene_ix, perm_ix = gene_samples(strata)
         gene_target = unit_ranks(target[gene_ix])
         perm_target = unit_ranks(target)[perm_ix]
@@ -160,7 +201,13 @@ def score():
                 **matched_order(v, target, scores["abundance"]),
             ))
 
-        for left, right in CONTRASTS:
+        if panel == 2:
+            for name, role in DISPLAYS.items():
+                readings = [point[f"{name}_{i}"] for i in (1, 2)] if name in TILES else [point[name]]
+                representations.append(dict(task="T12", condition=name, role=role,
+                                            readings=len(readings), score=np.mean(readings)))
+
+        for left, right in CONTRASTS + (PANEL_TWO if panel == 2 else ()):
             x, y = scores[left], scores[right]
             gl, gh = interval(sample_rho[left] - sample_rho[right])
             bl, bh = interval(block_rho[left] - block_rho[right])
@@ -176,8 +223,8 @@ def score():
         gl, gh = interval(additive_gain(sample_rho))
         bl, bh = interval(additive_gain(block_rho))
         gains.append(dict(
-            panel=panel, model_gain=point["C"] - point["P"],
-            direct_gain=point["page_C"] - point["page_P"],
+            panel=panel, model_gain=point[CELL] - point[DONOR],
+            direct_gain=point["page_cell_eta"] - point["page_donor_eta"],
             model_minus_direct=additive_gain(point), gene_low=gl, gene_high=gh,
             validation_low=bl, validation_high=bh,
         ))
@@ -190,12 +237,13 @@ def score():
             low, high = interval(delta)
             sensitivity.append(dict(
                 panel=panel, resampled=label, draws=len(delta),
-                observed=point["cell_eta"] - point["partial"],
+                observed=point["cell_eta"] - point["donor_eta"],
                 median_cell=np.median(rc), median_pooled=np.median(rp),
                 median_delta=np.median(delta), low=low, high=high, positive=(delta > 0).sum(),
             ))
 
     return {
+        "summary": [summary], "representations": representations,
         "panel_scores": results, "panel_deltas": differences,
         "panel_input_gains": gains, "panel_resampling": sensitivity,
     }

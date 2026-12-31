@@ -10,7 +10,7 @@ The original [osmFISH mouse cortex data](https://linnarssonlab.org/osmFISH/avail
 were filtered for valid cells and deduplicated by exact xy after checking
 areas and expression. Of 4,363 unique positions, 868 came from 217 bins
 with exactly four cells each. Use the [shared split helper](../t21/README.md)
-to obtain the shuffled detection set. T21C uses the same cells and reveals
+to obtain the shuffled detection set. The T21 study uses the same cells and reveals
 totals, so keep the challenges separate.
 
 * `data.area` is a vector of positive cell areas in square micrometers.
@@ -18,8 +18,8 @@ totals, so keep the challenges separate.
   Mfge8, Sox10, Pdgfra, Hexb order. Coordinates and totals are withheld.
 * Optional `data.table` contains three ascending area cutoffs in `threshold`
   and four rows of four detection rates in `probability`. Upper boundaries
-  are inclusive. Compute these on disjoint observations only. The study
-  used the remaining 3,495 cells and also gave mean counts and sample sizes.
+  are inclusive. Compute these on disjoint observations only. This optional
+  table groups rates by area alone.
 * `reference.counts` contains hidden raw counts for Gad2, Aldoc, Plp1,
   Tbr1 in that order. `prediction.probabilities` uses the same shape and
   order with independent values from 0 to 1. Divide original percentages
@@ -27,10 +27,11 @@ totals, so keep the challenges separate.
 
 ## Evaluation and controls
 
-The release compares the reader using area and eight guide genes, without
-`data.table`, with logistic regression holding out one of five contiguous
-spatial bands at a time. Evaluate all 868 locations together and use
-`macro.auc`. The optional table belongs to a separate follow-up.
+The [T22 study](../../docs/inputs/t22/) supplies 29 guide genes, spatial
+maps and detection summaries from 302 spatially separated reference cells.
+The comparison uses logistic regression with one of five contiguous spatial
+bands held out at a time. Evaluate all 868 locations together and use
+`macro.auc`. The synthetic example uses eight guides and no reference table.
 
 `score` thresholds counts at one and reports ROC AUC, average precision,
 prevalence, Brier loss and positive counts per target. AUC needs both

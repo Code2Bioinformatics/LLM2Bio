@@ -1,4 +1,4 @@
-"""Read the pinned loom matrix and rebuild both osmFISH experiments in memory."""
+"""Read the pinned loom matrix for the eight-guide controls and ablations."""
 import hashlib
 import io
 import json

@@ -1,6 +1,6 @@
 # T16 | Choose the better of two cortical segmentations
 
-The study generated 144 candidate distortions per section from manual
+The [T16 study](../../docs/inputs/t16/) generated 144 candidate distortions per section from manual
 labels on 33,086 annotated spots across eight sections and two donors.
 In each of 16 questions, **both candidates were distorted**. The correct
 choice had the higher adjusted Rand index (ARI) against the hidden labels.
@@ -10,7 +10,7 @@ label. The absolute smoothness gap was positive and at most 0.002.
 
 Each section supplied two pairs with no candidate reused. The smoother
 candidate won once and lost once, giving the smoothness control 8/16 by
-design. These synthetic comparisons provide no estimate of how often
+design. These distortions of measured data provide no estimate of how often
 segmentation pipelines fail on new tissue. Restricting the display to
 annotated spots also reveals the extent of the annotation.
 
@@ -31,7 +31,7 @@ coordinates to check smoothness matching or balance. Average accuracy
 across pairs in the balanced design. The baseline
 chooses larger within-region agreement over up to six nearest neighbors,
 breaking ties toward A. The synthetic test includes one perfect candidate.
-In the original study both candidates contained distortions.
+In the study both candidates contained distortions.
 
 ## Data and scope
 

@@ -33,5 +33,5 @@ llm2bio = ["data/*.json", "data/evidence/*.json"]
 "*" = ["example.json", "README.md"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "benchmarks", "pipelines/dynamics", "pipelines/sections"]
+testpaths = ["tests", "benchmarks", "pipelines"]
 addopts = "--strict-markers -ra"

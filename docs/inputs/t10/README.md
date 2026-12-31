@@ -1,23 +1,25 @@
 # T10 · RNA velocity direction
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t10) · [Data source](https://doi.org/10.1038/s41587-020-0591-3) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t10) · [Data source](https://doi.org/10.1038/s41587-020-0591-3) · [Attribution](../../../SOURCES.md)
 
-**How closely do predicted RNA changes agree with a proxy for direction?**
+**Do RNA changes inferred from spliced expression and a population atlas point toward a terminal cell state?**
 
-Pancreas, 145 cells · Image + table · 25 cells on this page
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | 25 cells on this page | Pancreas, 145 cells |
 
-## Spliced RNA and a coexpression atlas
+## Spliced RNA for 16 genes and a coexpression atlas
 
-1. **Prepare the data.** Express locally averaged spliced counts relative to each gene’s library mean, set to 100. Keep eight target genes and eight contextual markers. Reserve 3,392 other cells for the background.
-2. **Build the input.** Show query rows, gene distributions and coexpression plots with query cells highlighted. The text repeats all 16 spliced values. This selected design uses no unspliced counts.
+1. **Prepare the data.** Scale locally averaged spliced counts so each gene’s library mean is 100. Include eight target genes and eight contextual markers. Build the atlas from 3,392 other cells in the same library.
+2. **Build the input.** Show spliced RNA for 16 genes as a cell-by-gene image and a table. Highlight the queries on coexpression plots against the reference population. Withhold unspliced counts from the model.
 3. **Request a prediction.** Give eight signed grades from −2 to +2 per cell, in target order from Gcg to Syt13. Zero means stable or uncertain.
-4. **Score the output.** Compare each eight-dimensional vector with expression displacement toward a terminal neighborhood. Average cosine similarity over the same 145 pancreas cells.
+4. **Score the output.** For each of 145 pancreatic cells, compare the eight signed grades with the expression displacement toward a nearby terminal population. Average the cosine similarities.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t10` from the repository root to package the input.
 
-The English prompt contains **1,765 text tokens** using `o200k_base`. The archived text for this example contains 1,738. Both counts exclude images and chat formatting.
+**1,765 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Spliced RNA](01.png)](01.png)
 
@@ -29,11 +31,11 @@ The English prompt contains **1,765 text tokens** using `o200k_base`. The archiv
 | [02.png](02.png) | Coexpression atlas | 1840 × 1224 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Query 01 · eight signed grades · `Q01,0,1,1,2,0,1,0,1`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 Q01,0,1,1,2,0,1,0,1
@@ -67,25 +69,23 @@ Q25,0,1,1,2,-1,1,0,1
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Mean cosine ↑ | Value |
+| Method | Mean cosine ↑ |
 |:---|---:|
-| Generalist model | 0.44704108 |
-| Same-page scVelo | 0.17759137 |
+| Generalist model | 0.4470 |
+| Page-wise scVelo | 0.1776 |
 
-Official scVelo 0.3.4, deterministic mode, same page.
+Deterministic scVelo used rounded spliced and unspliced values for eight genes on each page.
 
-This is a directional proxy. The reader received an extra population atlas. The archived scVelo control used the original on-page data.
+The two methods received different inputs. The target is a direction inferred from other cells in the same snapshot. No later measurement of the query cell establishes its actual velocity.
 
-Selected retrospectively from 8 eligible conditions for this endpoint.
-
-Run `llm2bio verify t10 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t10` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[scVelo (deterministic)](https://doi.org/10.1038/s41587-020-0591-3) · Local implementation, deterministic mode
+[scVelo (deterministic)](https://doi.org/10.1038/s41587-020-0591-3) · Local package run
 
-Local deterministic scVelo estimates steady-state residuals. The selected reader used named spliced RNA and a same-library atlas. Both methods used a directional proxy derived from cell populations.
+Both methods scored the same 145 cells. The generalist model saw six pages of spliced RNA for 16 named genes and an atlas of 3,392 other cells. Deterministic scVelo fitted eight genes separately on each of four pages using rounded spliced and unspliced values.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t10.json) · [Control evidence](../../../src/llm2bio/data/evidence/handbook-t10.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=12)
+[Score evidence](../../../src/llm2bio/data/evidence/t10-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t10-control.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=12)

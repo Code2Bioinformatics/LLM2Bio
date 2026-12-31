@@ -1,23 +1,25 @@
 # T22 · Masked gene detection
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t22) · [Data source](https://doi.org/10.1038/s41592-018-0175-z) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t22) · [Data source](https://doi.org/10.1038/s41592-018-0175-z) · [Attribution](../../../SOURCES.md)
 
-**Which cells have at least one measured molecule of a hidden gene?**
+**Can a generalist model predict which cells have detectable RNA for four hidden genes without knowing any target totals?**
 
-osmFISH, 868 cells · Image + table · 31 fields with four cells each
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | 31 fields with four cells each | osmFISH, 868 cells |
 
-## Masked fields and detection references
+## Guide maps and reference detection rates
 
-1. **Prepare the data.** Start from the same deduplicated osmFISH positions. Keep 29 guides and cell areas. Hide Gad2, Aldoc, Plp1 and Tbr1 everywhere in the query, including every field total.
-2. **Build the input.** Combine a whole-section map, four local field sheets and detection summaries from 302 spatially separated reference cells. Supply exact guide counts for each query cell.
+1. **Prepare the data.** Deduplicate osmFISH positions and keep cell areas and counts for 29 guide genes. Hide Gad2, Aldoc, Plp1 and Tbr1 throughout the query fields, including every field total.
+2. **Build the input.** Show a section overview and local maps of eight guide genes alongside counts for all 29 guides. Include target detection rates from 302 spatially separated reference cells.
 3. **Request a prediction.** Write one group per cell A–D. Within each group, give four independent detection scores from 0 to 100 in gene order. Keep the same scale across fields.
 4. **Score the output.** A measured count of at least one molecule is positive. Calculate AUROC across 868 cells per gene and average the four AUROCs.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t22` from the repository root to package the input.
 
-The English prompt contains **15,188 text tokens** using `o200k_base`. The archived text for this example contains 15,138. Both counts exclude images and chat formatting.
+**15,188 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 Start with the instructions in prompt.txt. The preview opens on a query sheet. All reference sheets are included.
 
@@ -35,11 +37,11 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 | [06.png](06.png) | Detection rates | 1690 × 1140 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Field 01 · cell A, four genes · `94 82 40 99`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 01 94 82 40 99 | 98 99 62 97 | 97 98 56 100 | 97 90 55 100
@@ -79,25 +81,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Macro AUROC ↑ | Value |
+| Method | Macro AUROC ↑ |
 |:---|---:|
-| Generalist model | 0.81157392 |
-| Blocked logistic | 0.76855939 |
+| Generalist model | 0.8116 |
+| Blocked logistic | 0.7686 |
 
-Logistic regression evaluated by spatial block.
+Logistic regression used cell area and eight guide genes, with spatial blocks held out for evaluation.
 
-This tests assay detection. The reference cells are from the same section. No target total is given for a query field.
+Nondetection can reflect assay sensitivity. All query and reference cells come from one section. No target totals are available for the query fields.
 
-Selected retrospectively from 6 eligible conditions for this endpoint.
-
-Run `llm2bio verify t22 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t22` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[scProjection](https://doi.org/10.1038/s41467-023-40744-6) · Literature reference, adaptation required for local evaluation
+[scProjection](https://doi.org/10.1038/s41467-023-40744-6) · Literature reference
 
-The paper masks one of 33 osmFISH genes using a separate atlas. The selected reader uses 29 guides and 302 reference cells while four target genes are hidden together.
+scProjection masks one of 33 osmFISH genes using a separate atlas. Here four genes are hidden together, with 29 guide genes and 302 reference cells from the same section.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t22.json) · [Control evidence](../../../src/llm2bio/data/evidence/t22.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=24)
+[Score evidence](../../../src/llm2bio/data/evidence/t22-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t22.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=24)

@@ -1,23 +1,25 @@
 # T07 · Cell-cycle phase
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t07) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t07) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7197478/) · [Attribution](../../../SOURCES.md)
 
-**Where is a cell in its cycle, based on RNA alone?**
+**Where is a cell in its cycle given its RNA profile and eight phase references?**
 
-FUCCI, 96 iPSCs · Image + table · 16 cells and 8 reference bins
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | 16 cells and 8 reference bins | FUCCI, 96 iPSCs |
 
 ## Phase ring and 13 RNA features
 
-1. **Prepare the data.** From 32 genes, retain five individual markers and the means and detection fractions of four eight-gene modules. Standardize the 13 features using the five other donors.
-2. **Build the input.** Arrange the eight donor-derived phase averages on a clockwise ring. Pair each heatmap row with its exact values and reference curves. Each query provides RNA measurements with the fluorescence labels held out.
+1. **Prepare the data.** Summarize 32 genes as five individual markers plus the mean and detection fraction of each of four eight-gene modules. Standardize the 13 features using the five other donors.
+2. **Build the input.** Arrange eight phase averages clockwise on a ring. Pair each query heatmap row with its numerical values and the reference curves. Hide the fluorescence labels for the query cells.
 3. **Request a prediction.** Predict a position from 0 to 1 turn for each cell. Positions near zero and one are neighbors.
-4. **Score the output.** Compare with FUCCI fluorescence in 96 held-out cells. Average the shorter of the two arcs separating each prediction and its reference.
+4. **Score the output.** Measure the shorter arc between each prediction and its FUCCI fluorescence reference. Average the error in turns over 96 cells from six donors.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the image. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t07` from the repository root to package the input.
 
-The English prompt contains **1,904 text tokens** using `o200k_base`. The archived text for this example contains 1,949. Both counts exclude images and chat formatting.
+**1,904 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Phase reference and cells](01.png)](01.png)
 
@@ -28,11 +30,11 @@ The English prompt contains **1,904 text tokens** using `o200k_base`. The archiv
 | [01.png](01.png) | Phase reference and cells | 1640 × 1579 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Query 01 · turns · `01,0.421`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 01,0.421
@@ -57,25 +59,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Circular MAE ↓ | Value |
+| Method | Circular MAE ↓ |
 |:---|---:|
-| Generalist model | 0.15335838 |
-| Circular ridge | 0.13788686 |
+| Generalist model | 0.1534 |
+| Circular ridge | 0.1379 |
 
-A supervised model evaluated on held-out donors.
+Circular ridge regression learned phase from labeled cells in other donors and predicted phase for each held-out donor.
 
-The reference profiles carry phase labels. A quarter-turn error corresponds to one fourth of a cycle.
+The eight reference profiles supply phase labels. Phase wraps at one turn, so positions just below one and just above zero are close.
 
-Selected retrospectively from 4 eligible conditions for this endpoint.
-
-Run `llm2bio verify t07 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t07` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[peco](https://doi.org/10.1101/gr.247759.118) · Literature reference, adaptation required for local evaluation
+[peco](https://doi.org/10.1101/gr.247759.118) · Literature reference
 
-The 96-cell test spans six donors. The selected display includes eight phase summaries from other donors. The 144-cell, five-gene transfer test is separate.
+peco estimates cell-cycle position from expression. Here the model saw 13 RNA features and eight phase averages from the other five donors in each evaluation.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t07.json) · [Control evidence](../../../src/llm2bio/data/evidence/t07.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=9)
+[Score evidence](../../../src/llm2bio/data/evidence/t07-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t07.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=9)

@@ -1,20 +1,18 @@
 # T02 | Single-cell developmental timing
 
-The original study ranked cells by annotated sampling time or developmental
-stage. Human cohorts included [H9](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE75748)
-(180 exploratory and 578 internal review cells) and
-[Cuomo iPS cells](https://zenodo.org/records/3625024) (384 validation
-cells from 32 donors in eight experiments). Mouse embryo panels used
-[Goolam](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-3321)
-and [Deng](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45719).
-Collection stage is a proxy for biological progression.
+The [T02 study](../../docs/inputs/t02/) ranks 384 cells from the
+[Cuomo iPSC cohort](https://zenodo.org/records/3625024) by collection day,
+a proxy for developmental progress. A group of 32 discovery donors supplied
+four labeled daily profiles. A disjoint set of 32 donors from eight other
+experiments supplied the validation cells. Expression smoothing used
+1,536 unlabeled validation cells as context.
 
-The Cuomo design separated discovery and validation by donor and experiment.
-The planned comparison tested four smoothed groups of eight markers (C07)
-against an earlier three-group panel (C00). The release reports Kendall
-tau-b for C07 against the first principal component of highly variable
-genes, oriented by a late-minus-early marker contrast. All 384 scored
-cells used unscored neighbors from the 1,536-cell validation cohort.
+The model saw marker traces, intensity and detection bars, daily references
+and a table of module values. The study compared Kendall’s τ-b with the
+first principal component of highly variable genes, oriented by a
+late-minus-early marker contrast. The teaching recipe works with numerical
+module summaries and a marker-weighted stage estimate. See the
+[data notes](../../SOURCES.md#differentiation) for related cohorts.
 
 ## Portable module recipe
 

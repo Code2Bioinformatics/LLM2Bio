@@ -1,29 +1,73 @@
-# T14 • five paired conditions with the published model identifier
+# T14 · How much spatial context helps assign cortical layers?
 
-This local record precedes the first biological inference in this extension. It follows the earlier public draw, three open-model analyses, and two synthetic image transport checks. It is exploratory. It has no public registration. Keep all results, including unfavorable comparisons. This is a new experiment on the public draw. The original prompts, 192 barcodes and backend snapshot are unavailable.
+This exploratory study compares five inputs on a separate draw from the
+[human cortical sections](../../../SOURCES.md#human-cortical-sections).
+The design was documented locally after exploratory work on the same draw.
+There was no public preregistration. The main T14 barcode list is unavailable,
+so overlap with the [main sample](../) is unknown. All paired comparisons
+below use only the 192 spots in [this sample](../../../docs/t14-context/spots.csv).
 
-## Targets and contrasts
+## Sample and pairing
 
-Use all 192 primary targets from eight sections and two donors of the frozen public draw, seed 29122026. Use precisely the 16 primary pages and their existing English questions from T14_fixed_text.zip (A, I, J) and T14_questions.zip (B, D). Exclude the third donor from this test. Both pages in a section share a feature field. Retain the same targets and row order throughout.
+The draw used seed `29122026` and sampled four spots per available reference
+class from each of eight sections in two donors. Each section contributed
+two pages sharing one feature field, for a total of 16 pages. The targets
+and row order stayed fixed across all five inputs and all three readings.
 
-* A supplies the original coordinate and local feature table, including smoothed module scores.
-* I adds the aligned full section image to the exact A wording.
-* J adds the corresponding permuted image to the exact A wording. It moves intact ten-channel vectors across all tissue locations in a section. The footprint and target positions stay fixed. Use the existing one permutation per section for both pages and all three repeats.
-* B supplies the same table with a numbered 16 by 16 grid image of ten channels.
-* D gives those same grid integers and masks as text with the same table. B also shows target positions graphically. D includes their coordinates and grid indices. The source values match, while modality, token count, target display and effective resolution may differ.
+| Input | Information supplied | Scientific role |
+| --- | --- | --- |
+| A | Coordinates, local and neighboring expression, and smoothed module scores | Table-only baseline for the map ablation |
+| I | A plus the aligned full-section expression map | Spatial context |
+| J | A plus the spatially shuffled full-section map | Spatial alignment control |
+| B | A plus a numbered 16 × 16 grid image for each of ten channels | Grid representation |
+| D | A plus the same grid values and masks as text | Matched numerical representation |
 
-The main question asks whether the aligned full map outperforms both the table (I minus A) and its spatial shuffle (I minus J). Report both estimates, even if their signs differ. Include J minus A to distinguish the cost of a disrupted map. The secondary question compares B minus D at matched source values. Include B minus A and D minus A. A fall under shuffling can reflect disrupted agreement with local measurements, not necessarily reasoning about global anatomy. No claim of general superiority of images follows from a single encoding.
+A, I and J used identical English wording within a page. For J, one
+permutation per section moved intact ten-channel vectors among tissue
+locations. The tissue footprint and marked targets stayed fixed. Both
+pages and all three readings reused that permutation.
 
-## Inference
+## Which differences answer each question?
 
-Request gpt-6.3-astra at persistent effort through the configured Codex client. Require provider identifier packycode, matching requested and client-reported model and effort, no provider fallback, and no model redirection. These are client-side designations. They cannot authenticate the actual serving weights or establish identical historical conditions. The original study used the same model identifier and effort label in Codex. Here each item is a fresh, isolated, ephemeral, single-turn text-and-optional-image request. Use a fixed generic reader instruction and no environment, tools, memory, external search, examples, answer feedback or preceding conversation. Verify each user input echoed by the client. Supply lossless PNG bytes at high detail with no filename. No reference, barcode, page code, donor ID or condition ID is supplied to the reader. The provider may preprocess the image or cache prompt prefixes.
+- **Map ablation.** I − A measures what adding the aligned map contributes
+  beyond the table. The map adds information about other locations.
+- **Spatial control.** I − J compares aligned and shuffled maps. J − A
+  measures the effect of showing a disrupted map. Shuffling changes both
+  spatial organization and agreement with the local measurements.
+- **Representation.** B − D compares an image with text at matched grid
+  values. B showed target positions graphically and D gave coordinates and
+  indices. Token counts and effective resolution can differ. B − A and D − A
+  measure each grid's contribution beyond the table.
 
-Use three blocks labelled 311, 607 and 911. Block identifiers retain the original blind mapping. They are not backend random seeds. Each block has 48 shuffled A/I/J calls followed by 32 shuffled B/D calls. Use existing shuffled question IDs within each set, with no tuning after viewing answers. Submit a fresh request even when the prompt repeats. Record client version, UTC time, input and response hashes, anonymized request identifiers, duration, token usage when available and the exact final message. No hidden reasoning or credentials belong in these records. The client does not expose a fixed decoding seed or sampling temperature in this mode. Bounded parallel requests may finish out of order.
+## Reader and response checks
 
-## Missingness and analysis
+The client reported `gpt-6.3-astra` with `persistent` effort and the provider
+label `packycode`. Those labels describe the client configuration. The serving
+weights and equivalence to the main study's model snapshot remain unverified.
 
-Use the first completed response. No sampling to improve compliance or correctness. Split the entire final answer on ASCII commas, allowing surrounding whitespace. Require one permitted ASCII digit for each row in order. A completed response with a malformed list, no answer or a disallowed code counts the whole page as incorrect. Keep that page and its raw answer. No partial credit or hand repair. Report coverage. Transport failures without a completed response can be retried with identical inputs, retaining an incident record. Do not silently substitute another model, count a service failure as a prediction, or double-count interrupted submissions. Stop on a changed model, failed isolation, altered echo or tools. Recover missing files only. A complete prespecified block is the minimum unit for interim reporting. Never mix incomplete arms into a primary estimate.
+Each reading used a separate single-turn request with a generic instruction.
+The model had no tools, earlier conversation, examples, answer feedback,
+reference labels, barcodes or donor identifiers. Images were lossless PNGs
+supplied at high detail. The service could preprocess them. Within a pass,
+the 48 A/I/J requests and 32 B/D requests were shuffled in two separate
+blocks. The pass identifiers 311, 607 and 911 describe the pairing. The
+backend supplied no decoding seed.
 
-Score within section after joining both pages. Compute each available class F1 as twice the true positives divided by the sum of predicted and reference counts, then average classes, sections and blocks equally. Preserve invalid calls as false negatives. Accuracy weights targets equally. For each contrast report paired differences, changes from incorrect to correct and the reverse, both donors, all sections and all repeats. Also check leave-one-section-out means and repeat agreement. Use the original T14 and fixed-text scorers for independent validation when their full answer assumptions hold. The three passes repeat 192 targets. Do not treat the 576 calls as independent biological observations. Do not use spot-independent significance tests, select the best repeat or infer population effects from two donors.
+We used the first completed response to each request. A valid answer gave
+one permitted digit per target in order, separated by commas. An invalid
+answer would count as an error for every target on the page, without partial
+credit or repair. All 240 pages had valid answers.
 
-The prior LLM2Bio table and map results are a separate historical comparison. Published predictions cannot be paired to the new draw. Changes in wording, sampling, model service and inference mode limit comparisons with both the historical work and the earlier local masked-decoding experiment.
+## Scoring and repeatability
+
+Join each section's two pages before computing F1 for every available class.
+For a class, divide twice the true positives by the sum of predicted and
+reference counts. Average equally over classes, sections and readings.
+Accuracy weights targets equally. For each contrast, examine paired changes
+in correctness, each section, each donor and each reading. Repeat agreement
+compares predictions across all three pairs of readings at each spot.
+
+The three readings yield 576 judgments per input on 192 spots from two
+donors. They measure repeatability on the sampled spots. Omitting one
+section at a time assesses sensitivity to section composition. Neither
+analysis establishes effects in a donor population.

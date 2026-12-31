@@ -1,8 +1,8 @@
-# Axolotl forebrain motion fields
+# How do regional displacements illustrate changes across forebrain sections?
 
-[Open the viewer](https://code2bioinformatics.github.io/LLM2Bio/#whole) · [Download the 4K film](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [Data source](../../../SOURCES.md#artista)
+[Open the viewer](https://code2bioinformatics.github.io/LLM2Bio/#motion) · [Download the 4K film](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [Data source](../../../SOURCES.md#artista)
 
-This film reconstructs motion from five independently sampled sections. The separate [T19 experiment](../README.md) scores predictions for the three intermediate dates using the two endpoints.
+This film illustrates a possible motion pattern across five independently sampled sections. No cell was tracked across days. The separate [T19 experiment](../README.md) scores predictions for the three intermediate dates using the two endpoints.
 
 ## What the multimodal reader saw
 
@@ -26,7 +26,7 @@ Read across x = 180, 350, 650, 820 at each of y = 170, 400, 630, in that order. 
 
 The [display data](../../../docs/assets/particles.js) contain rounded plot coordinates, nine annotation groups, four quantized colors and a copy of the response rows. Each point has a fixed set of weights across the 12 controls. They are proportional to a Gaussian with horizontal and vertical scales of 100 and 135 plot units. Divide by the sum of the weights at that point.
 
-The [current renderer](../whole.py) reserves the points from both [moving windows](../paths/) first. Those paths and their split times come directly from the reader. The renderer projects them into section coordinates using the moving window centers. It connects other points with a deterministic drawing rule. The reader supplied regional motion for those points and did not assign their individual parents.
+The [whole-section renderer](../whole.py) reserves the points from both [moving windows](../paths/) first. Those paths and their split times come directly from the reader. The renderer projects them into section coordinates using the moving window centers. It connects other points with a deterministic drawing rule. The reader supplied regional motion for those points and did not assign their individual parents.
 
 1. Apply the final displacement to the earlier points. For each remaining target, find the 48 closest displaced sources. Visit candidate pairs in order of distance and link free endpoints. A source without a continuation exits.
 2. Give each remaining target a continuing parent with an unused branch slot, processing the most distant targets first. Search the same neighborhood, then all eligible parents if needed. A parent continues and can have one additional branch per interval. This constraint can produce long moves in regions where the number of sampled cells changes sharply.
@@ -42,11 +42,11 @@ The [browser table](../../../docs/assets/whole-data.js) stores one row per earli
 | 10–15 | 7,357 | 2,306 | 2,079 |
 | 15–20 | 8,307 | 3,009 | 1,356 |
 
-These counts describe how the renderer connects points across independent sections, including both local windows. Division, differentiation and death remain unobserved. The [original field replay](../particles.py) retains the two-layer blending convention for comparison.
+These counts describe how the renderer connects points across independent sections, including both local windows. Division, differentiation and death remain unobserved. The [field-only renderer](../particles.py) retains the two-layer blending convention for comparison.
 
 The color options show the source annotation group, neighborhood density or one of three marker groups. We use the 21 nearest measured locations including the query. Density is proportional to the inverse squared distance to the last neighbor. The marker channels summarize the mean of log-transformed counts for ATF3/TNC/S100A10, SOX2/NES/SLC1A3 and DCX/GAP43/NPTX1. Channels are clipped at their pooled 98th percentiles and quantized for display. The viewer uses a square-root color scale. The labels and marker values travel with their source points. They are not predictions of expression at unobserved times.
 
-## Check the replay
+## Check the measured positions and illustrated paths
 
 Run the following from the repository root.
 
@@ -61,4 +61,4 @@ Run `python pipelines/dynamics/whole.py --build` to regenerate the browser table
 
 ## Attribution
 
-[Wei et al., Science (2022)](https://doi.org/10.1126/science.abp9444) released ARTISTA. We followed the sampling days in [Peng, Zhou and Li's ARTISTA tutorial](https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/tutorial/03_ARTISTA_dynamics.ipynb) and the 0.1-day display step in their [video code](https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/src/stvcr/downstream/video.py). Their [published method](https://doi.org/10.1038/s41592-026-03010-3) models growth and velocity with learned functions. LLM2Bio used the sampling convention and ran its own readers.
+[Wei et al., Science (2022)](https://doi.org/10.1126/science.abp9444) released ARTISTA. We followed the sampling days in [Peng, Zhou and Li's ARTISTA tutorial](https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/tutorial/03_ARTISTA_dynamics.ipynb) and the 0.1-day display step in their [video code](https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/src/stvcr/downstream/video.py). Their [published method](https://doi.org/10.1038/s41592-026-03010-3) models growth and velocity with learned functions. LLM2Bio uses this sampling convention with displacements supplied by the multimodal reader.

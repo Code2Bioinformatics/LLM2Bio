@@ -9,9 +9,9 @@
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/icons/gallery.svg" width="17" height="17" alt="" align="absmiddle"> <strong>38 tasks</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Paper · 144 pages</strong></a>
+  <a href="https://doi.org/10.13140/RG.2.2.24864.42240"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Preprint</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Input guide · 40 pages</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Input guide</strong></a>
   <br>
   <a href="https://code2bioinformatics.github.io/LLM2Bio/#results"><img src="docs/assets/icons/results.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Results</strong></a>
   &nbsp; &nbsp; &nbsp;
@@ -47,98 +47,92 @@
 
 </details>
 
-# LLM2Bio
+# LLM2Bio · A generalist model in spatiotemporal transcriptomics
 
-How far can a generalist model go in spatiotemporal transcriptomics? **LLM2Bio** tests a general-purpose multimodal model on [38 tasks in spatiotemporal transcriptomics and single-cell biology](docs/inputs/). Given figures and tables, the model orders brain sections, ranks genes by how their expression changes over time and forecasts fluorescence in living cells. Each task includes an example input, a recorded answer and a comparison on the same cases.
+**Can a multimodal language model put brain sections in anatomical order from cell density alone?** We shuffled 147 sections from one mouse and showed the model [ten sheets of cell-density maps](docs/inputs/t20/) in a common orientation. We withheld gene expression and section numbers. In the first shuffle, the model placed **10,678 of 10,731 pairs (99.5%)** in the correct anterior-to-posterior order. Across two mice and two shuffles per mouse, mean Kendall’s τ was **0.9903**.
 
-[**Preprint DOI** · 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [**Read the article** · 15 pages](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Main.pdf) · [Full manuscript and appendices · 144 pages](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=r31) · [Seven selected plates](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Highlights.pdf)
+LLM2Bio studies what a generalist model can infer about cells, tissues and biological change across [38 single-cell, spatial and spatiotemporal tasks](#the-38-tasks). We also examine how **biological data representation** shapes those predictions. A list of abundant transcripts, a marker profile and a tissue map reveal different properties of the same cell.
 
-## Task tokenization
+[Explore the inputs](https://code2bioinformatics.github.io/LLM2Bio/#inputs) · [Compare representations](reports/REPRESENTATIONS.md) · [Inspect all 38 results](reports/RESULTS.md) · [Verify the scores](#verify-the-scores)
 
-A model can read the same experiment in different ways. We call the choice of visible measurements, representation and answer format **task tokenization**. Each task has one selected format, one reusable English example and a separate recorded prediction.
+## How biological data representation shapes the answer
 
-| Start with a question | What the model receives | What it returns |
+Can the model identify an islet cell type without its signature hormone gene? We masked *INS*, *GCG*, *SST* and *PPY* in [96 human islet cells](docs/inputs/t06/). The model assigned the correct type to **53 of 96** cells from the 20 most abundant remaining transcripts. With standardized expression values for 32 markers from the literature, it classified **95 of 96** correctly.
+
+The two inputs differed in gene identity, panel size and expression scale. In a control, we shuffled the 32 marker columns and removed group labels and averages. All 96 predictions stayed the same.
+
+We use **task tokenization** to describe how we turn measurements into a question. It specifies which observations the model receives, how we present them and what form the answer takes.
+
+| Question | What changed for the same cases? | Correct answers |
 |:---|:---|:---|
-| [T02 · How far has each cell progressed?](docs/inputs/t02/) | Daily reference profiles and 48 cells on three sheets | A progress score per cell |
-| [T11 · Which gene follows a spatial pattern?](docs/inputs/t11/) | Two cortex sections, six anatomical markers and anonymous gene pairs | One gene per pair |
-| [T12 · Which genes vary with time?](docs/inputs/t12/) | Four-day expression and detection curves with exact values | A time-effect score per gene |
-| [T18 · What lies between two known planes?](docs/inputs/t18/) | Ordered brain sections and row intervals | Occupied intervals for missing planes |
-| [T37 · How will fluorescence change?](docs/inputs/t37/) | Four hourly readings of two reporters and four examples | Both levels one and two hours later |
+| [T14 · Which cortical layer contains a spot?](docs/inputs/t14/) | **Spatial context.** We compared a local table alone with the same table plus whole-section expression maps. Expert labels stayed hidden. | **129 → 156** of 192 spots |
+| [T28 · Which profiles match across cell populations?](docs/inputs/t28/) | **Representation.** We displayed the same values as a table alone or with curves and sign strips. Both formats used identical instructions and the same shuffled order. | **68 → 68** of 80 profiles |
+| [T31 · Which cell will divide in the next hour?](docs/inputs/t31/) | **Microscopy ablation.** We compared motion and neighborhood data alone with the same data plus microscopy. The page layout and reversed A/B labels stayed fixed. | **31 → 51** of 60 pairs |
 
-[**Explore all 38 inputs**](https://code2bioinformatics.github.io/LLM2Bio/#inputs) · [Browse example files](docs/inputs/) · [Download the input table](docs/task-tokenization.csv) · [Read the 40-page guide](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf)
+In [T28](reports/REPRESENTATIONS.md#how-stable-are-the-differences-across-readings), the plots corrected two matches and introduced two errors under the shared shuffle. In a separate comparison, the model matched 65 of 80 profiles with tables and 70 with tables and plots. The instructions also differed, and each session covered two groups with tables alone and four with plots.
 
-Filter the [input directory](https://code2bioinformatics.github.io/LLM2Bio/#inputs) by format or search by dataset. Choose **All 38 inputs ZIP** for the complete collection. Open a task and choose **Download input ZIP** to get its prompt and any required images. There are 17 examples with images and tables, 12 with images, and nine with tables. All include written instructions. The original measurements and image pixels are preserved. The English instructions have been adapted for reuse.
-
-The [38-task research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) and [full-precision scores](docs/results-38.csv) cover the current evaluation. The gallery runs from T01 to T38. The last task, [spatial ion direction](docs/inputs/t39/), uses study ID T39 in the manuscript, data files and command line.
-
-For [cortical layer assignment](docs/inputs/t14/), adding a section map to the same table corrected **35** labels and introduced **8** errors across 192 spots. Mean macro F1 rose from **0.6739** to **0.8043**. For [spatial dynamics](docs/inputs/t19/), mean Jensen–Shannon distance across 12 maps was **0.2842** for the model and **0.2839** for the average of the two endpoints.
-
-[Rotate the mouse brain](https://code2bioinformatics.github.io/LLM2Bio/#volume) · [Watch tissue dynamics](https://code2bioinformatics.github.io/LLM2Bio/#motion) · [Inspect the 217 spatial bins](https://code2bioinformatics.github.io/LLM2Bio/#resolution)
-
-[Explore ten panels from the five main figures](https://code2bioinformatics.github.io/LLM2Bio/#figures) at full resolution, or [follow three experiments](https://code2bioinformatics.github.io/LLM2Bio/#workflow) from the maps and tables the model saw to the measurements used for scoring.
-
-<sub>Cover and motion study derived from [ARTISTA](SOURCES.md#artista), [Wei et al., Science](https://doi.org/10.1126/science.abp9444). Each sampling day uses a different section.</sub>
+[Explore the paired analyses](reports/REPRESENTATIONS.md) · [Check the paired counts](reports/paired-inputs.csv) · [Compare the six study designs](reports/METHODS.md#biological-data-representations)
 
 ## Who makes the prediction?
 
-We used **GPT-6.3-Astra** as our multimodal language model. The [experiment rules](https://code2bioinformatics.github.io/LLM2Bio/#protocol) required the model to reason over supplied figures and tables and generate its own predictions offline.
+We used **GPT-6.3-Astra** in OpenAI Codex as the primary multimodal model. Given a brief question and an answer format, the model refined its own prompts and made predictions directly from the supplied material. We used no task-specific training, dedicated biological foundation model or bioinformatics agent.
 
-- **Input preparation** used preprocessing, statistical analysis and visualization.
-- **Prediction** relied on the model’s own reasoning. The protocol prohibited web searches and external lookups to prevent answer leakage. It also prohibited calls to other models, specialist tools and existing open-source methods or code for solving the task.
-- **Evaluation** used separate runs of the comparison methods. We kept their outputs hidden during prediction.
+1. **Prepare the evidence.** We used preprocessing, statistical analysis and visualization to construct maps, profiles and tables. We withheld the target measurements or labels.
+2. **Ask the model.** The [offline protocol](https://code2bioinformatics.github.io/LLM2Bio/#protocol) prohibited web searches, external lookups, access to the underlying datasets and use of other models, specialist tools, scripts or open-source solvers to generate answers.
+3. **Evaluate predictions.** We withheld accuracy feedback and ran the [comparison methods](reports/METHODS.md#comparison-methods) separately. We scored both sets of predictions on the same cases with the same metric.
 
-A [separate five-model study](https://code2bioinformatics.github.io/LLM2Bio/#five-models) repeated three text-only tasks ten times per model. Across the repeated runs, the models made **394/400** correct cell-type calls and **400/400** correct brain-region calls. They ordered **724/750** time pairs correctly and recovered the complete six-stage sequence in **24/50** runs. [Figure](docs/assets/five-models/figure.png) · [Scores](docs/assets/five-models/scores.csv) · [Study design](SOURCES.md#five-models-on-three-text-only-tasks)
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#method"><img src="docs/assets/LLM2Bio-method.png" width="100%" alt="Four approaches to assigning a cortical layer. A classifier uses local features, a biological foundation model encodes expression, an agent runs tools and LLM2Bio answers from supplied maps and a table."></a>
 
-<a href="https://code2bioinformatics.github.io/LLM2Bio/#method"><img src="docs/assets/LLM2Bio-method.png" width="100%" alt="Four approaches to assigning a cortical layer. A traditional classifier uses features, a biological foundation model encodes expression, a bioinformatics agent runs tools and LLM2Bio gives a direct answer from the supplied maps and table."></a>
-
-The diagram compares four ways to assign a cortical layer. In [T14](https://code2bioinformatics.github.io/LLM2Bio/#workflow), map colors encode **gene expression only**. Circles mark the query spots. We held out the expert layer labels for scoring. We compared answers from the same table with and without the maps, then compared the map-assisted predictions with a local logistic classifier.
-
-[Inspect 14 spots in human cortex](https://code2bioinformatics.github.io/LLM2Bio/#method) · [Download the 4K diagram](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-method.png) · [Read the method references](SOURCES.md#four-approaches-to-cortical-layer-assignment)
-
-An [interactive T14 follow-up](https://code2bioinformatics.github.io/LLM2Bio/t14-context/) compares the table, aligned and shuffled maps, and two ways to show the same grid values. [Study code](pipelines/layers/context/) · [Five figures](docs/t14-context/figures.pdf)
-
-## A cell-level view of brain regeneration
-
-The tissue map and enlarged view share one timeline. Watch a new path separate from its moving parent in the [medial wall](https://code2bioinformatics.github.io/LLM2Bio/#motion) or [outer rim](https://code2bioinformatics.github.io/LLM2Bio/#rim). In these two windows, the multimodal model supplied the individual connections, parent choices and split times. Select a dot to inspect its path.
-
-Zoom out to the [whole section](https://code2bioinformatics.github.io/LLM2Bio/#whole) for **46,189 measured locations** across five sampling days. Outside the two windows, the renderer connects nearby points using model-supplied motion fields at 0.1-day intervals. Each day comes from a different section. Branches show how the model connects nearby observations under a continuity assumption. These paths are inferred across sections.
-
-| View | Films | Reproducible inputs |
-| --- | --- | --- |
-| Two moving windows | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths-4k.mp4) | [Paths and parent choices](pipelines/dynamics/paths/) |
-| Whole section | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [GIF](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.gif) | [Motion fields and rendering rules](pipelines/dynamics/fields/) |
-
-The separate T19 test hides three of these sections. Its score measures how well the reader reconstructed their spatial distributions from the two endpoints.
+In [T14](https://code2bioinformatics.github.io/LLM2Bio/#workflow), map colors encode **gene expression only**. Circles identify the query spots. Adding the maps to the local table corrected 35 assignments and introduced eight errors. Mean section-level macro F1 rose from 0.6739 to 0.8043. [Inspect the spot labels](pipelines/layers/labels.csv) or [compare five views of a separate sample](https://code2bioinformatics.github.io/LLM2Bio/t14-context/).
 
 ## The 38 tasks
 
-<a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/LLM2Bio-38-tasks.png" width="100%" alt="38 illustrated tasks in five topics. Each has a separate example input."></a>
+<a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/LLM2Bio-38-tasks.png" width="100%" alt="Illustrated atlas of 38 tasks, each with a separate example input."></a>
 
-[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-38-tasks.png) · [Browse the task index](docs/task-index.csv) · [Image credits and data terms](SOURCES.md)
+[Open the visual atlas](https://code2bioinformatics.github.io/LLM2Bio/#gallery) · [Download the 4K poster](https://code2bioinformatics.github.io/LLM2Bio/assets/LLM2Bio-38-tasks.png) · [Browse the task index](docs/task-index.csv) · [Inspect input formats](docs/task-tokenization.csv)
 
-## Selected findings
+| Try a question | What the model receives | What it returns |
+|:---|:---|:---|
+| [T02 · How far has each cell progressed?](docs/inputs/t02/) | Daily reference profiles and marker measurements for individual cells | A differentiation score for each cell |
+| [T11 · Which gene follows a spatial pattern?](docs/inputs/t11/) | Two cortex sections, six anatomical markers and anonymous gene pairs | A prediction of which gene varies more by layer in new donors |
+| [T12 · Which genes vary with time?](docs/inputs/t12/) | Expression and detection curves over four days with their numerical values | A time-effect score per gene |
+| [T18 · What lies between two known planes?](docs/inputs/t18/) | Ordered brain sections and row intervals | Occupied intervals for missing planes |
+| [T37 · How will fluorescence change?](docs/inputs/t37/) | Four hourly readings of two reporters and four examples | Both reporter levels one and two hours ahead |
+| [T38 · Which ion signals rise or fall?](docs/inputs/t38/) | RNA differences between neighboring blocks and 73 paired examples | A direction for each of three mass peaks |
 
-| Task | Evaluation | Model | Control | Comparison and scope |
-| :--- | :--- | ---: | ---: | :--- |
-| [T02 · Single-cell time ordering](docs/inputs/t02/) | Kendall tau-b ↑ | 0.7841 | 0.7851 | First principal component on 384 held-out cells |
-| [T10 · RNA velocity direction](docs/inputs/t10/) | Mean cosine ↑ | 0.4470 | 0.1776 | The model saw a spliced RNA atlas. The scVelo control used the original on-page data |
-| [T12 · Temporally variable genes](docs/inputs/t12/) | Spearman rho ↑ | 0.8539 | 0.8521 | Cell-level time effect on the second 96-gene panel |
-| [T14 · Spot layer assignment](docs/inputs/t14/) | Section macro F1 ↑ | 0.8043 | 0.5522 | Local logistic classifier on 192 spots. The model also saw the section map |
-| [T18 · Known-order 3D reconstruction](docs/inputs/t18/) | Internal Dice ↑ | 0.8583 | 0.8582 | Distance interpolation on 112 hidden planes |
-| [T19 · Spatial dynamics](docs/inputs/t19/) | JS distance ↓ | 0.2842 | 0.2839 | Endpoint mean over three hidden days |
-| [T21 · Expression super-resolution](docs/inputs/t21/) | SSE reduction ↑ | 0.5760 | 0.5436 | Blocked ridge. The model received 29 guides and extra reference summaries |
-| [T31 · Cell division forecasting](docs/inputs/t31/) | Pair accuracy ↑ | 0.8500 | 0.6000 | The reader saw images and motion. The held-out-field logistic model used motion |
-| [T34 · Regional RNA change](docs/inputs/t34/) | Mean cosine ↑ | 0.3348 | 0.1831 | Unspliced RNA residual. The first map reading is shown. Two further readings averaged 0.2860 |
-| [T35 · Double-positive sort events](docs/inputs/t35/) | AUROC ↑ | 0.8932 | 0.7934 | Scrublet on replicate 4. The label is the sorting gate |
-| [T36 · Protein orientation across a boundary](docs/inputs/t36/) | Accuracy ↑ | 0.7812 | 0.7656 | Seurat anchor transfer. The two approaches got 100 and 98 orientations right out of 128 |
-| [T37 · Fluorescence forecasting](docs/inputs/t37/) | Scaled MAE ↓ | 94.7917 | 101.7356 | Linear trend on 32 complete tracks from acquisition 233. History-based sampling reversed the difference |
-| [T38 · Ion direction from spatial RNA (study T39)](docs/inputs/t39/) | Macro balanced accuracy ↑ | 0.6481 | 0.6312 | Tangram transfer on the original three-peak panel. The model score averages two readings |
+### From tissue sections to a moving view of regeneration
 
-The arrows show which direction indicates a better score. We retrospectively selected one input per task from 143 recorded conditions. Across the [38 comparisons](docs/results-38.csv), the model scored better on 26 tasks, the control on six, and six scores tied. Several tasks share samples. The reference data and training labels available to each method vary by task.
+The model planned the [LLM2Bio animation](https://code2bioinformatics.github.io/LLM2Bio/#motion) from five independently sampled axolotl forebrain sections. In two close-ups it proposed individual connections, parents and branch times. Across the whole section it supplied motion fields at 0.1-day intervals. The renderer used these fields to connect nearby locations. Each path depicts a hypothesis about movement between samples.
 
-**What the scores measure** depends on the biological question. T02 uses collection day as a proxy for cell state. In T18, the model’s mean Dice across five internal regions exceeded interpolation by 0.00011653. Interpolation scored higher on whole-brain Dice. T21 measures how well the model distributes a known bin total among cells at known locations.
+| View | Films | Model output |
+|:---|:---|:---|
+| Two moving windows | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-paths-4k.mp4) | [Paths and parent choices](pipelines/dynamics/paths/) |
+| Whole section | [1080p](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.mp4) · [4K](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight-4k.mp4) · [GIF](https://code2bioinformatics.github.io/LLM2Bio/assets/cell-flight.gif) | [Motion fields and rendering rules](pipelines/dynamics/fields/) |
 
-## Run a check in minutes
+The [T19 prediction test](docs/inputs/t19/) showed days 2 and 20 and asked for spatial distributions on days 5, 10 and 15. The score covers 12 maps across those three hidden days. The cover and animation use [ARTISTA data](https://doi.org/10.1126/science.abp9444) from Wei et al.
+
+## Reading the results
+
+Each row compares the model with a baseline or control on the same cases. Arrows indicate whether higher or lower values are preferable. The methods can differ in the measurements and reference data available to them.
+
+| Task | Metric | Model | Comparison | Evidence and comparison method |
+|:---|:---|---:|---:|:---|
+| [T02 · Cell ordering](docs/inputs/t02/) | Kendall’s τ-b ↑ | 0.7841 | 0.7851 | Collection day served as a proxy for progress in 384 cells. The model used 32 markers and daily reference profiles. The first principal component used a larger gene set. |
+| [T10 · RNA velocity direction](docs/inputs/t10/) | Mean cosine ↑ | 0.4470 | 0.1776 | The model saw spliced RNA for 16 genes and an atlas of 3,392 other cells. The scVelo baseline used spliced and unspliced RNA for eight genes on each of four pages. Both methods used the same eight-gene displacement proxy for scoring. |
+| [T14 · Cortical layers](docs/inputs/t14/) | Section macro F1 ↑ | 0.8043 | 0.5522 | The model saw local measurements and whole-section maps. Logistic regression used local features and learned from 112 labeled spots in a separate donor. |
+| [T18 · 3D reconstruction](docs/inputs/t18/) | Internal Dice ↑ | 0.8583 | 0.8582 | Both methods knew the section order. Signed-distance interpolation and the model differed by 0.00012 across five regions on 112 hidden planes. |
+| [T19 · Spatial dynamics](docs/inputs/t19/) | JS distance ↓ | 0.2842 | 0.2839 | The control used the mean of the two visible endpoint maps for every hidden day. |
+| [T21 · Expression super-resolution](docs/inputs/t21/) | SSE reduction ↑ | 0.5760 | 0.5436 | Both methods received the target totals for 217 bins. The model saw 29 guide genes and summaries from 302 reference cells. Ridge regression used eight guides and cell area, holding out each spatial band in turn. |
+
+The generalist model performed better on 26 tasks, the comparison method performed better on six and the two tied on six. Across the [143 input conditions](reports/representations.csv), 13 tasks had one condition and 25 had multiple conditions. The [methods](reports/METHODS.md#task-level-summaries) explain how we summarized performance across conditions for each task. A [sensitivity analysis](reports/controls.csv) holds the model scores fixed and changes the comparison method for 14 tasks.
+
+[All 38 comparisons](reports/RESULTS.md) · [Full-precision CSV](docs/results-38.csv) · [Research report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-38-Research-Report.pdf) · [RNA velocity study](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf)
+
+### How consistent were five models?
+
+In a [repeatability study](https://code2bioinformatics.github.io/LLM2Bio/#five-model-results), each of five models answered two fixed text prompts ten times. The prompts covered three tasks with the same examples in every run. Across 50 runs, the models correctly classified **394/400** islet cells and **400/400** cortical regions. They ordered **724/750** pairs of time points correctly and recovered the full six-stage sequence in **24/50** runs. [Figure](docs/assets/five-models/figure.png) · [Scores](docs/assets/five-models/scores.csv)
+
+## Verify the scores
 
 Use Python 3.11 or newer in a fresh environment.
 
@@ -146,100 +140,37 @@ Use Python 3.11 or newer in a fresh environment.
 git clone https://github.com/Code2Bioinformatics/LLM2Bio.git
 cd LLM2Bio
 python -m pip install -e .
-llm2bio verify --edition selected
-llm2bio results t14 --edition selected
+llm2bio list
+llm2bio verify
+llm2bio results t14
+```
+
+After installation, these commands run offline without credentials. `llm2bio verify` recomputes **76 scores** from [recorded predictions, ranks, errors or group summaries](src/llm2bio/data/evidence/). To check a single pair of scores, run `llm2bio verify t14`. Verification makes no model calls.
+
+### Try an input
+
+The [input directory](https://code2bioinformatics.github.io/LLM2Bio/#inputs) contains **38 English examples and 95 images**. Each example includes a prompt. Seventeen combine images and tables, twelve use images and nine use tables. We adapted instructions for reuse and kept the recorded responses separate. An example can cover one page of a larger evaluation.
+
+```sh
 llm2bio inputs t12
 python scripts/pack_input.py t12
-llm2bio demo t14
+python scripts/pack_input.py all
 ```
 
-After installation, these commands work offline without credentials.
+The first command describes the task. The next two create ZIP files with the prompt and any numbered images for T12 or all 38 examples. Send the contents of one task’s input ZIP to the model in file order. Keep the study response, metadata and scores out of the request.
 
-- `llm2bio verify --edition selected` recomputes **76 scores** across the 38 selected tasks. Some tasks use saved group-level contributions.
-- `llm2bio results t14 --edition selected` shows the current T14 sample, metric, model score, control and evidence file.
-- `llm2bio inputs` lists all 38 input formats. `llm2bio inputs t12` shows the design, reference method, evaluation scope and example checksums.
-- `python scripts/pack_input.py t12` creates `LLM2Bio-T12-input.zip` in the current folder from the prompt and numbered PNGs. Use `python scripts/pack_input.py all` to package all 38 examples in separate folders. Keep historical predictions out of the reader context.
-- `python pipelines/velocity/verify.py` checks the 87 T10 comparisons against 10,945 vector records and 720 direct answers.
-- `llm2bio demo t14` prepares a **synthetic** question and scores a fixed example answer and a small local baseline. It makes no model call.
+### Build a new spatial or virtual-cell task
 
-## Study editions
+Use `llm2bio list --recipes` to see the [synthetic teaching examples](benchmarks/). Run `llm2bio demo t14` to prepare a question and score a fixed answer and a local comparison. The [virtual-cell example](examples/virtual_cell.py) illustrates how to register a new prediction task. [Contributing guide](CONTRIBUTING.md)
 
-Use `--edition selected` for the current study. The `results` and `verify` commands default to the original `paper` edition for compatibility.
+## Outlook
 
-| Edition | Tasks | Scores | Verification command |
-| :--- | ---: | ---: | :--- |
-| [Current evaluation](docs/inputs/) | 38 | 76 | `llm2bio verify --edition selected` |
-| [Archived handbook](reports/HANDBOOK.md) | 33 | 66 | `llm2bio verify --edition handbook` |
-| [Original paper](reports/RESULTS.md) | 23 | 46 | `llm2bio verify --edition paper` |
-
-The [71-page manuscript](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-23-Manuscript.pdf) and [brief](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-brief.pdf) describe the [first 23 tasks](reports/RESULTS.md). The [54-page handbook](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-33-Task-Handbook.pdf) covers [33 earlier comparisons](reports/HANDBOOK.md). The project also preserves [212 supplementary comparisons](docs/comparisons.csv) and a [velocity report](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Single-Cell-Velocity.pdf) with [87 paired comparisons](docs/velocity.csv). The current release updates 16 of those 33 input designs and adds five new questions.
-
-## Replay a study
-
-The [archived methods](reports/METHODS.md) explain the first edition. The pipelines below reconstruct experiments from earlier editions. Use the selected verifier above for the current scores.
-
-| Pipeline | What it reconstructs | Starting point |
-| :--- | :--- | :--- |
-| [Section ordering](pipelines/sections/) | T01, exact ordering and pairwise accuracy across six study cohorts | 145 reader responses and 39 diagnostic rule outputs |
-| [Temporal ordering and genes](pipelines/temporal/) | T02 and T12, paired comparisons and experiment resampling | Anonymous ranks and recorded resampling combinations |
-| [Cortical layers](pipelines/layers/) | T14, all spot transitions, boundary errors and section means | 192 paired label records |
-| [Atlas](pipelines/atlas/) | T18, volumetric Dice for each brain region | Three volumes of six binary masks |
-| [Tissue dynamics](pipelines/dynamics/) | T19, spatial errors and day assignment | Spatial grids and recorded predictions |
-| [Mouse cortex](pipelines/osmfish/) | T21 and T22, known-total allocation and masked detection | Public osmFISH file and recorded answers |
-| [Purified blood](pipelines/pbmc/) | T06B and T23, sample splits, predictions and fitted controls | Four public 10x archives and recorded answers |
-| [RNA velocity](pipelines/velocity/) | T10, human and mouse cell directions and calibrated simulation | Bundled vectors and 720 direct answers |
-
-```sh
-python pipelines/sections/replay.py
-python pipelines/temporal/run.py --check
-python pipelines/layers/replay.py
-python pipelines/atlas/replay.py
-python pipelines/dynamics/replay.py
-python pipelines/dynamics/particles.py
-python pipelines/dynamics/paths.py
-python pipelines/dynamics/whole.py
-```
-
-For an end-to-end example, the following command downloads four filtered 10x archives (63.3 MB), checks their hashes, builds the original splits, writes 28 English input pages and compares the recorded predictions with local controls. Choose a fresh output folder outside the checkout.
-
-```sh
-python pipelines/pbmc/run.py --download --out ../pbmc-replay
-```
-
-## Evaluate another reader
-
-Each of the [23 synthetic recipes](benchmarks/) from the first edition defines what a reader sees, how an answer is formatted, a portable baseline and a scoring rule. The examples use simplified inputs. The research runs sometimes used additional images, preprocessing or stronger comparisons.
-
-```sh
-python examples/read_one.py t14 runs/t14
-llm2bio score t14 runs/t14/reference.json runs/t14/example_answer.json
-llm2bio baseline t14 runs/t14/data.json
-```
-
-Send `runs/t14/question.json` to the reader. Save its answer to a different file and use that path in the scoring command. Keep the reference, task notes and prior answers out of the reader context. The experiments ran in Codex without task-specific fine-tuning. Later sessions recorded GPT-6.3-Astra. The exact version is unspecified for some early sessions and the latest RNA velocity experiments.
-
-## Add a spatial or virtual-cell task
-
-The [virtual-cell example](examples/virtual_cell.py) registers a synthetic forecast using the same interface. A recipe provides `prepare`, `baseline`, `score` and `example`. Built-in packages under `benchmarks/tNN/` are discovered automatically. New research results enter the release catalog separately.
-
-```sh
-python -m pip install -e ".[test]"
-python examples/virtual_cell.py
-python -m pytest -q
-python scripts/sync_results.py --check
-python scripts/sync_inputs.py --check
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the package layout, evaluation checklist and data boundary.
+Designing how to present biological evidence may become as important as designing a model. We believe that advances in generalist models could eventually remove the need to build or train dedicated spatial transcriptomics models.
 
 ## Citation
 
 Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang and Wen Zhang (2026). **[General-purpose multimodal LLMs directly tackle diverse spatiotemporal transcriptomics tasks](https://doi.org/10.13140/RG.2.2.24864.42240).** ResearchGate preprint.
 
-[DOI 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [Copy BibTeX](https://code2bioinformatics.github.io/LLM2Bio/#cite) · [Download BibTeX](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio.bib) · [Software citation](docs/LLM2Bio-software.bib)
-
-## Attribution and scope
-
-We computed the comparison scores on the study samples. The [current input catalog](docs/inputs/) documents each task’s data, prediction format and scoring rule. The verifier recomputes scores from [saved predictions, ranks, errors or group summaries](src/llm2bio/data/evidence/). The [first-edition methods](reports/METHODS.md) describe the original controls and follow-up analyses.
+[DOI 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [Copy BibTeX](https://code2bioinformatics.github.io/LLM2Bio/#cite) · [Download BibTeX](docs/LLM2Bio.bib) · [Software citation](docs/LLM2Bio-software.bib)
 
 Please cite the [original data and methods](SOURCES.md) relevant to your analysis. [Citation metadata](CITATION.cff) covers the project and its preprint. Third-party materials retain their own terms.

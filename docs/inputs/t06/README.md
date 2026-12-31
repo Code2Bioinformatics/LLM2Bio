@@ -1,23 +1,25 @@
 # T06 · Cell-type annotation
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t06) · [Data source](https://pubmed.ncbi.nlm.nih.gov/27667665/) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t06) · [Data source](https://pubmed.ncbi.nlm.nih.gov/27667665/) · [Attribution](../../../SOURCES.md)
 
-**Which of four endocrine cell types does each RNA profile represent?**
+**Can a generalist model identify islet cell types from 32 RNA markers when the four major hormone genes are hidden?**
 
-Xin islets, 96 cells · Table · 24 islet cells
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 24 islet cells | Xin islets, 96 cells |
 
 ## Ungrouped marker table
 
 1. **Prepare the data.** Compute gene-wise z-scores of log1p RPKM across 1,600 unlabeled cells. Clip to ±3 and round to two decimals. Mask GCG, INS, PPY, SST and their aliases.
-2. **Build the input.** Show 32 named marker columns in shuffled order. Each row represents one cell. The reader receives four class names and no class quotas.
+2. **Build the input.** Show one cell per row and 32 named marker genes in shuffled columns. Supply four possible cell types without specifying class frequencies.
 3. **Request a prediction.** Return one of alpha, beta, delta or PP for each cell in the original row order.
 4. **Score the output.** Compare with the published expression-based annotation. Average the four class F1 scores over 96 cells.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t06` from the repository root to package the input.
 
-The English prompt contains **3,856 text tokens** using `o200k_base`. The archived text for this example contains 3,860. Both counts exclude images and chat formatting.
+**3,856 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -31,11 +33,11 @@ The English prompt contains **3,856 text tokens** using `o200k_base`. The archiv
 | 06 | 1.73 | -1.11 | -1.19 | -0.92 | 1.32 | -0.67 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 First four rows · `["PP","beta","PP","alpha"]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 ["PP","beta","PP","alpha","PP","delta","delta","delta","alpha","beta","delta","delta","beta","PP","PP","alpha","PP","delta","alpha","alpha","delta","beta","PP","PP"]
@@ -45,25 +47,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Macro F1 ↑ | Value |
+| Method | Macro F1 ↑ |
 |:---|---:|
-| Generalist model | 0.98957881 |
-| Nearest centroid | 0.98957881 |
+| Generalist model | 0.9896 |
+| Nearest centroid | 0.9896 |
 
-Centroids used labels from the other donors.
+The nearest-centroid classifier used labeled cells from the other donors to estimate a mean profile for each type.
 
-Both methods made the same single error. The reference labels themselves were based on expression.
+The model and the classifier misclassified the same cell. The published cell types were themselves assigned from gene expression.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t06 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t06` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[SingleR](https://doi.org/10.1038/s41590-018-0276-y) · Literature reference, adaptation required for local evaluation
+[SingleR](https://doi.org/10.1038/s41590-018-0276-y) · Literature reference
 
 SingleR annotates cells from reference transcriptomes. Published tests used different references and feature panels.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t06.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=8)
+[Score evidence](../../../src/llm2bio/data/evidence/t06.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=8)

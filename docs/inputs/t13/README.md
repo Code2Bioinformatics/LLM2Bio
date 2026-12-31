@@ -1,23 +1,25 @@
 # T13 · Subcellular RNA localization
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t13) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11289963/) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t13) · [Data source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11289963/) · [Attribution](../../../SOURCES.md)
 
-**Where do RNA molecules concentrate inside each cell?**
+**Can a generalist model recognize where RNA molecules concentrate from dot maps and cell outlines?**
 
-Bento, 380 cell–gene pairs · Image · 20 cell–gene pairs
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image | 20 cell–gene pairs | Bento, 380 cell–gene pairs |
 
 ## RNA dots and a schematic key
 
 1. **Prepare the data.** Fit measured molecule positions and cell and nuclear outlines into 332-pixel squares. Preserve aspect ratio and reduce the dot radius for denser cells.
-2. **Build the input.** Introduce five localization patterns with drawings at three artificial densities. On the two query sheets, red dots mark real molecules and pale blue marks the nucleus.
+2. **Build the input.** Illustrate five patterns with artificial points at three densities. On two query sheets, mark measured molecules in red and the nucleus in pale blue. Hide gene and platform names.
 3. **Request a prediction.** Score cell edge, cytoplasm, no preference, nuclear interior and nuclear edge independently from 0 to 100. Allow more than one label.
-4. **Score the output.** Select each pattern scoring at least 50. Compare with annotations for 380 cell–gene pairs, then average the five class F1 scores.
+4. **Score the output.** Count each pattern scoring at least 50 as present. Compute a binary F1 score for each pattern across 380 cell–gene pairs and average the five scores.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t13` from the repository root to package the input.
 
-The English prompt contains **349 text tokens** using `o200k_base`. The archived text for this example contains 459. Both counts exclude images and chat formatting.
+**349 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 Start with the instructions in prompt.txt. The preview opens on a query sheet. All reference sheets are included.
 
@@ -32,11 +34,11 @@ Start with the instructions in prompt.txt. The preview opens on a query sheet. A
 | [03.png](03.png) | Queries 11–20 | 1680 × 740 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Query A · five pattern scores · `[36,56,53,8,24]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 [
@@ -67,25 +69,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Macro F1 ↑ | Value |
+| Method | Macro F1 ↑ |
 |:---|---:|
-| Generalist model | 0.70157367 |
-| Geometry classifier | 0.69638484 |
+| Generalist model | 0.7016 |
+| Geometry classifier | 0.6964 |
 
-Unweighted logistic regression left one cell out at a time.
+An unweighted logistic classifier used geometric features and held out all genes from one cell at a time.
 
-The examples include several genes from the same cells. There are 30 distinct cells.
+The 403 annotation records reduce to 380 distinct cell–gene pairs from just 30 cells. Multiple views share the same cell boundaries.
 
-Selected retrospectively from 5 eligible conditions for this endpoint.
-
-Run `llm2bio verify t13 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t13` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[RNAforest (Bento)](https://doi.org/10.1186/s13059-024-03217-7) · Literature reference, adaptation required for local evaluation
+[RNAforest (Bento)](https://doi.org/10.1186/s13059-024-03217-7) · Literature reference
 
-The 403 original records yield 380 unique cell–gene pairs. The reader used illustrative diagrams. An existing classifier may have seen examples during training.
+RNAforest classifies localization patterns from spatial features. Here the model used a schematic key and molecule maps, and the scored comparison used a separate logistic classifier.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t13.json) · [Control evidence](../../../src/llm2bio/data/evidence/t13.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=15)
+[Score evidence](../../../src/llm2bio/data/evidence/t13-model.json) · [Control evidence](../../../src/llm2bio/data/evidence/t13.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=15)

@@ -1,0 +1,65 @@
+experiment,day,method,ordered_ranks
+A,0,marker_heatmaps,1 1 1 1 2
+A,0,smoothed_module_table,2 3 4 4 6
+A,1,marker_heatmaps,22 23 23 25 27
+A,1,smoothed_module_table,24 28 28 29 32
+A,2,marker_heatmaps,37 39 41
+A,2,smoothed_module_table,51 56 58
+A,3,marker_heatmaps,54 66 67
+A,3,smoothed_module_table,61 77 78
+B,0,marker_heatmaps,2 2 2 3 3 5
+B,0,smoothed_module_table,5 5 5 5 6 6
+B,1,marker_heatmaps,28 29 31 33 33
+B,1,smoothed_module_table,34 35 36 37 39
+B,2,marker_heatmaps,40 40 43 47 48 49 51 56 59
+B,2,smoothed_module_table,56 60 66 70 71 71 72 75 75
+B,3,marker_heatmaps,57 66 68 68
+B,3,smoothed_module_table,67 80 80 82
+C,0,marker_heatmaps,2 2 2 6 8
+C,0,smoothed_module_table,3 4 5 10 12
+C,1,marker_heatmaps,17 18 21 24 24 24
+C,1,smoothed_module_table,19 21 25 26 27 27
+C,2,marker_heatmaps,12 35 36
+C,2,smoothed_module_table,15 43 46
+C,3,marker_heatmaps,38 38 51 54 55 66 67
+C,3,smoothed_module_table,47 49 57 61 65 76 78
+D,0,marker_heatmaps,2 3 3 3 4
+D,0,smoothed_module_table,4 6 7 7 7
+D,1,marker_heatmaps,7 10 14 16 17 20 20 21
+D,1,smoothed_module_table,11 13 19 19 21 22 23 25
+D,2,marker_heatmaps,9 11 13 34 35 35 36 37
+D,2,smoothed_module_table,10 14 17 41 42 45 46 46
+D,3,marker_heatmaps,8 15 47 66 66
+D,3,smoothed_module_table,11 18 65 80 81
+E,0,marker_heatmaps,1 1 1 1 3
+E,0,smoothed_module_table,3 3 4 5 6
+E,1,marker_heatmaps,22 22 22 26 27 28 30 31 31 32
+E,1,smoothed_module_table,23 27 28 33 34 34 37 37 38 39
+E,2,marker_heatmaps,42 46 49 49 51 62 64 68
+E,2,smoothed_module_table,59 62 63 63 66 67 68 79
+E,3,marker_heatmaps,56 56 60 60 63 68 68 68 68 68
+E,3,smoothed_module_table,58 62 64 64 71 75 76 79 80 81
+F,0,marker_heatmaps,4
+F,0,smoothed_module_table,7
+F,1,marker_heatmaps,18
+F,1,smoothed_module_table,20
+F,2,marker_heatmaps,38 41
+F,2,smoothed_module_table,48 53
+F,3,marker_heatmaps,64 65
+F,3,smoothed_module_table,72 78
+G,0,marker_heatmaps,1 1 1 1 1 4 5 6 6 50
+G,0,smoothed_module_table,1 1 1 2 2 5 7 8 9 11
+G,1,marker_heatmaps,16 22 24 25 25 28 28 29 30 31 47
+G,1,smoothed_module_table,25 25 28 29 30 31 32 33 38 40 44
+G,2,marker_heatmaps,43 45 45 47 51 63 64
+G,2,smoothed_module_table,52 53 55 60 68 69 73
+G,3,marker_heatmaps,51 53 56 58 65 67 68 68 68
+G,3,smoothed_module_table,59 64 65 66 71 76 77 77 78
+H,0,marker_heatmaps,1 1 1 1 1 2 2 2 2 2 3
+H,0,smoothed_module_table,3 3 3 3 3 3 4 4 5 5 5
+H,1,marker_heatmaps,14 19 20 21 21 21 22 26
+H,1,smoothed_module_table,16 21 22 23 24 25 29 38
+H,2,marker_heatmaps,38 39 40 44
+H,2,smoothed_module_table,48 50 51 62
+H,3,marker_heatmaps,42 47 52 61 64 66
+H,3,smoothed_module_table,54 55 62 71 74 75

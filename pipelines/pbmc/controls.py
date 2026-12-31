@@ -17,7 +17,7 @@ def single_controls(x, groups, means, reference):
     """Use the training cells only for scaling and fitting the logistic classifier."""
     labels = np.repeat(np.arange(4), 512)
     scale = StandardScaler().fit(np.log1p(reference))
-    # The original C=1 is equivalent to alpha=1 on versions that expose alpha.
+    # Unit regularization is equivalent under the alpha and C conventions.
     penalty = "alpha" if "alpha" in LogisticRegression().get_params() else "C"
     clf = LogisticRegression(max_iter=3000, **{penalty: 1.0})
     clf.fit(scale.transform(np.log1p(reference)), labels)

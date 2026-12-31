@@ -1,4 +1,4 @@
-"""Replay T19 from aggregate grids and recorded predictions, entirely offline."""
+"""Score T19 endpoint interpolation and test the contribution of cell density."""
 
 from __future__ import annotations
 
@@ -120,7 +120,7 @@ def score_maps(predicted: np.ndarray, target: np.ndarray) -> dict:
 
 
 def score_rates(data: dict, hidden: np.ndarray, estimated_density: np.ndarray) -> dict:
-    """Replay the later expression-rate experiment with a separate timing metric."""
+    """Evaluate relative expression rates with predicted or measured density."""
     mask = np.asarray(data["common_mask"])
     if mask.dtype.kind != "b" or mask.shape != (8, 16) or mask.sum() != 83:
         raise ValueError("Expected the 83-bin timing mask")
@@ -185,7 +185,7 @@ def replay(*, include_conditional: bool = False, data_dir: Path = DATA) -> dict:
 
 
 def report(result: dict) -> None:
-    print("T19 scenario A | Four-channel distributions from days 2 and 20")
+    print("T19 | Four-channel distributions from days 2 and 20")
     print("Method      Mean JS distance    True rank    Tied best    Closest dates")
     for name, row in result["scenario_a"].items():
         clock = row["timing"]
@@ -199,23 +199,24 @@ def report(result: dict) -> None:
         label = "  observed order" if item["days"] == list(DAYS) else ""
         print(f"{str(item['days']):<14}  {item['cost']:.12f}{label}")
     if "rate_follow_up" in result:
-        follow = result["rate_follow_up"]
-        measured = follow["measured_density_js"]
-        inferred = follow["predicted_density_js"]
-        print("\nRate follow-up | Three marker groups, mean JS over three readings")
+        rates = result["rate_follow_up"]
+        measured = rates["measured_density_js"]
+        inferred = rates["predicted_density_js"]
+        print("\nDensity control | Three marker groups, mean JS over three readings")
         print(f"E with predicted density   {inferred['E_average']:.12f}")
         print(f"E with measured density    {measured['E_average']:.12f}")
         print(f"H with measured density    {measured['H_average']:.12f}")
         print("H also received measured intermediate density as input.")
         for condition in ("E", "H"):
-            rows = follow["rate_rmse_timing"]
+            rows = rates["rate_rmse_timing"]
             ranks = [rows[condition + str(i)]["true_rank"] for i in (1, 2, 3)]
             print(f"{condition} rate RMSE ranks across three readings   {ranks}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--conditional", action="store_true", help="Include the E/H rate follow-up")
+    parser.add_argument("--conditional", action="store_true",
+                        help="Include the density control for expression-rate estimates")
     parser.add_argument("--json", action="store_true", help="Print all distances and assignments")
     args = parser.parse_args()
     result = replay(include_conditional=args.conditional)

@@ -1,4 +1,4 @@
-"""Recompute the T14 follow-up from the public paired predictions. No model calls."""
+"""Score the T14 map ablation and spatial controls on a separate draw of spots."""
 
 import argparse
 import csv

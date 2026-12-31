@@ -12,8 +12,7 @@ labels or reference to the reader. Choose a `mode` for the observation scale.
 
 - `global` (default) divides each layer by its gene-specific mean over all
   rows, including zeros and targets, and multiplies by 100. Each mean must
-  be positive. This follows an exploratory re-reading of the same
-  observations with changed prompts and fields.
+  be positive. The synthetic example uses this mode.
 - `local` shows global midrank percentiles of S and U, the U midrank
   percentile among the closest 5% by S (minimum one, include cutoff ties),
   and quartiles of global U percentiles in this neighborhood.
@@ -29,11 +28,14 @@ labels or reference to the reader. Choose a `mode` for the observation scale.
    For eligible Pre-endocrine targets, `terminal_reference(data, labels)`
    finds the more numerous Alpha or Beta group among 30 nearest other rows
    in standardized S and subtracts target S from its standardized centroid.
-   The release uses the 145 targets outside the 48-cell pilot, comparing
-   mean cosine for the revised global table with a through-origin OLS
-   residual scaled by its gene-specific standard deviation. The portable
-   baseline uses a five-level rule. This reference shares S with the input
-   and measures direction toward a terminal neighborhood.
+   The [T10 study](../../docs/inputs/t10/) scores 145 pre-endocrine cells
+   against this displacement proxy. Spliced expression contributes to
+   the input and the reference direction. The model saw 16 spliced
+   measurements per cell and a coexpression atlas of 3,392 other cells.
+   Deterministic scVelo used spliced and unspliced measurements from
+   each query page. The teaching recipe uses anonymous tables with both
+   layers and a five-level baseline. See the [velocity study](../../reports/VELOCITY.md)
+   for the other input and reference designs.
 2. `simulate(seed)` returns data and a private reference. The original used
    seeds 113487 through 113490, each with 12 targets among 1,200 periodic
    states. Sinusoidal transcription drives two linear stages. Observations

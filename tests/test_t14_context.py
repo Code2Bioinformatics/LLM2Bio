@@ -1,4 +1,4 @@
-"""Checks for the independent T14 resample, outside both scored catalogues."""
+"""Checks for the T14 spatial controls on a separate draw from the same study."""
 
 import csv
 from collections import Counter
@@ -64,7 +64,7 @@ def test_five_conditions_and_confusion_counts(result):
         assert sum(v[k] for v in sub for k in study["LAYERS"]) == 576
 
 
-def test_all_planned_comparisons_and_sensitivity(result):
+def test_all_paired_comparisons_and_sensitivity(result):
     expected = {
         "I-A": (0.0797, 66, 21), "I-J": (0.1138, 90, 23), "J-A": (-0.0341, 37, 59),
         "B-D": (-0.0093, 29, 36), "B-A": (0.0916, 72, 25), "D-A": (0.1009, 79, 25),

@@ -1,4 +1,4 @@
-"""Score recorded T01 section orders with tied reference stages."""
+"""Recompute the ARTISTA density-map comparison and section-order controls."""
 
 from __future__ import annotations
 
@@ -12,19 +12,25 @@ from math import comb, sqrt
 from pathlib import Path
 from statistics import correlation, fmean
 from string import ascii_uppercase
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from llm2bio import catalog, verify
 
 
 SOURCE = Path(__file__).with_name("trials.csv")
-CHECKSUM = "c286a7bfe08d2c97506114d270571c84037ecad915014a535e8e1433a7e59e8f"
+CHECKSUM = "d4a69284200f92ef439177ffd23443da657c35cd45a3e71ad33bb003d62bb56c"
 FIELDS = (
     "trial", "kind", "cohort", "experiment", "condition", "display",
-    "phase", "display_stages", "answer",
+    "role", "display_stages", "answer",
 )
 COUNTS = {
-    "reader": {"chick": 30, "mouse": 49, "stroke_follow_up": 42,
-               "artista": 9, "artista_follow_up": 15},
-    "rule": {"chick": 5, "mouse": 7, "stroke_follow_up": 24, "artista": 3},
+    "reader": {"chick": 30, "mouse": 49, "stroke_planes": 42,
+               "artista": 15, "artista_geometry": 15},
+    "rule": {"chick": 5, "mouse": 7, "stroke_planes": 24, "artista": 3},
 }
+CONDITIONS = ("density_maps", "expression_modules", "density_modules",
+              "density_modules_equal_counts")
 
 
 def score(stages: list[int], answer: str) -> dict:
@@ -62,7 +68,7 @@ def trials() -> list[dict]:
     """Load only the released anonymous records and verify the expected coverage."""
     text = SOURCE.read_text(encoding="ascii")
     if sha256(text.encode("ascii")).hexdigest() != CHECKSUM:
-        raise ValueError("The archived trial table has changed")
+        raise ValueError("The trial table checksum does not match")
     table = csv.DictReader(text.splitlines())
     if tuple(table.fieldnames or ()) != FIELDS:
         raise ValueError("Unexpected trial columns")
@@ -99,32 +105,69 @@ def summarize(rows: list[dict]) -> dict:
     }
 
 
+def main_comparison(rows: list[dict]) -> dict:
+    """Apply the single count ordering to the three shuffled density displays."""
+    task = next(r for r in catalog() if r["id"] == "t01")
+    verified, = verify("t01")
+    displays = [r for r in rows if r["role"] == "summary"]
+    count, = [r for r in rows if r["condition"] == "total_count"]
+    if (task["condition"] != "density_maps" or len(displays) != 3
+            or any(r["condition"] != task["condition"] for r in displays)):
+        raise ValueError("Expected three ARTISTA density maps")
+    stages = count["display_stages"].split()
+    count_order = [stages[ascii_uppercase.index(letter)] for letter in count["answer"]]
+    matches = []
+    for row in displays:
+        shown = row["display_stages"].split()
+        answer = "".join(ascii_uppercase[shown.index(stage)] for stage in count_order)
+        matches.append(score(list(map(int, shown)), answer)["exact"])
+    model = fmean(r["exact"] for r in displays)
+    comparison = fmean(matches)
+    if (model, comparison) != (verified["model"], verified["comparison"]):
+        raise ValueError("T01 trial scores disagree with the task evidence")
+    return dict(task="T01", condition=task["condition"], metric=task["metric"],
+                n=len(displays), model=model, comparison_name=task["comparison_name"],
+                comparison=comparison, delta=model - comparison)
+
+
 def replay() -> dict:
     rows = trials()
-    result = {}
+    result = {"summary": main_comparison(rows)}
     for kind in COUNTS:
         subset = [r for r in rows if r["kind"] == kind]
         groups = defaultdict(list)
         for row in subset:
             groups[row["experiment"], row["condition"]].append(row)
         summaries = [
-            {"experiment": experiment, "condition": condition, **summarize(group)}
+            {"experiment": experiment, "condition": condition, "role": group[0]["role"],
+             **summarize(group)}
             for (experiment, condition), group in groups.items()
         ]
         result[kind] = {"trials": subset, "summaries": summaries}
+    result["representations"] = [
+        dict(task="T01", condition=r["condition"], role=r["role"], readings=r["trials"],
+             score=r["exact"] / r["trials"])
+        for r in result["reader"]["summaries"] if r["condition"] in CONDITIONS
+    ]
     return result
 
 
 def report(results: dict) -> None:
+    summary = results["summary"]
+    print(f"T01  ARTISTA | {summary['metric']} across three shuffles of five sections")
+    print(f"{summary['condition']} {summary['model']:.4f}  "
+          f"{summary['comparison_name']} {summary['comparison']:.4f}")
+    print("The same count ordering applies to every shuffle.")
     for kind, label in (("reader", "Reader responses"), ("rule", "Diagnostic rule outputs")):
         data = results[kind]
         print(f"\n{label} ({len(data['trials'])})")
-        print(f"{'Experiment':<20}{'Condition':<25}{'Exact':>7}{'Pairs':>9}"
+        print(f"{'Experiment':<18}{'Role':<13}{'Condition':<30}{'Exact':>7}{'Pairs':>9}"
               f"{'Pair acc':>10}{'Tau-b':>9}{'Rho':>9}")
         for row in data["summaries"]:
             exact = f"{row['exact']}/{row['trials']}"
             pairs = f"{row['correct_pairs']}/{row['total_pairs']}"
-            print(f"{row['experiment']:<20}{row['condition']:<25}{exact:>7}{pairs:>9}"
+            print(f"{row['experiment']:<18}{row['role']:<13}{row['condition']:<30}"
+                  f"{exact:>7}{pairs:>9}"
                   f"{row['pair_accuracy']:>10.4f}{row['mean_tau_b']:>9.4f}"
                   f"{row['mean_rho']:>9.4f}")
 

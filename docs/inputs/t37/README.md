@@ -1,23 +1,25 @@
 # T37 · Fluorescence forecasting
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t37) · [Data source](https://doi.org/10.5281/zenodo.8143826) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t37) · [Data source](https://doi.org/10.5281/zenodo.8143826) · [Attribution](../../../SOURCES.md)
 
-**What will two fluorescence reporters read one and two hours later?**
+**Can four hourly measurements predict two fluorescence signals in the same cell one and two hours later?**
 
-MCF7, 32 complete tracks in recording 233 · Table · Eight cells and four worked examples
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | Eight cells and four worked examples | MCF7, 32 complete tracks in recording 233 |
 
 ## Two-reporter time series
 
 1. **Prepare the data.** Use the last four hourly observations of nuclear Cdt1 and Geminin in each cell. Keep a fixed 0–10,000 scale without per-cell rescaling. Select tracks with complete measurements through both forecast horizons.
-2. **Build the input.** Show four complete examples from a different experiment. For each query, give the two readings at −180, −120, −60 and 0 minutes. Withhold both future observations.
+2. **Build the input.** Show four complete examples from recording 230. For each query in recording 233, give the two readings at −180, −120, −60 and 0 minutes. Withhold the readings at both future times.
 3. **Request a prediction.** Forecast the two levels at +60 and +120 minutes, in A60, B60, A120, B120 order. Keep predictions within the measurement range.
 4. **Score the output.** Compare with the two later observations of the same cell. Average absolute error across all four values for each of the 32 complete tracks in recording 233.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t37` from the repository root to package the input.
 
-The English prompt contains **898 text tokens** using `o200k_base`. The archived text for this example contains 898. Both counts exclude images and chat formatting.
+**898 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -30,11 +32,11 @@ The English prompt contains **898 text tokens** using `o200k_base`. The archived
 | Q5 | 2244.35, 19.48 | 2359.85, 16.28 | 2264.71, 16.31 | 2387.23, 17.11 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Cell Q1 · four future levels · `Q1,99,65,128,75`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 id,A60,B60,A120,B120
@@ -52,25 +54,23 @@ Q8,1020,34,1335,41
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Scaled MAE ↓ | Value |
+| Method | Scaled MAE ↓ |
 |:---|---:|
-| Generalist model | 94.79167878 |
-| Linear trend | 101.73555967 |
+| Generalist model | 94.7917 |
+| Linear trend | 101.7356 |
 
-The control fitted a separate line to the four observed hours for each channel and extrapolated to both horizons.
+For each reporter, the control fitted a line to the four observed values and extrapolated to both forecast times.
 
-The main sample consists of complete tracks. With enrollment based on past observations, MAE for the model and linear trend was 173.7877 and 144.7176 in recording 233, and 38.7751 and 52.4470 in recording 223.
+The main score requires complete tracks. When eligibility depended only on past observations, mean absolute errors for the model and linear trend were 173.7877 and 144.7176 in recording 233, and 38.7751 and 52.4470 in recording 223.
 
-The primary cohort has 32 complete tracks from four wells. History-based samples are separate checks.
-
-Run `llm2bio verify t37 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t37` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
 [Damped Holt](https://doi.org/10.1287/mnsc.31.10.1237) · Local forecasting fit
 
-Damped Holt scored 104.9872 on these 32 tracks. Its trend settings were fixed using development histories.
+The paired control extrapolates a linear trend. A separate damped Holt forecast with settings fixed on development histories had a mean absolute error of 104.9872 on these 32 tracks.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t37.json) · [Reference data](https://doi.org/10.5281/zenodo.8143692) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=39)
+[Score evidence](../../../src/llm2bio/data/evidence/t37-model.json) · [Reference data](https://doi.org/10.5281/zenodo.8143826) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=39)

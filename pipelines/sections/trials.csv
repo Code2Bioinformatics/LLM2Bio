@@ -1,185 +1,191 @@
-trial,kind,cohort,experiment,condition,display,phase,display_stages,answer
-R001,reader,chick_heart,chick,marker_maps,set_4,initial,4 3 2 1,DCBA
-R002,reader,chick_heart,chick,spatial_shuffle,set_5,initial,2 3 1 4,CABD
-R003,reader,chick_heart,chick,spatial_shuffle,set_2,initial,3 4 2 1,DCAB
-R004,reader,chick_heart,chick,spatial_shuffle,set_3,initial,4 1 2 3,BCDA
-R005,reader,chick_heart,chick,matched_genes,set_4,initial,4 3 2 1,DCBA
-R006,reader,chick_heart,chick,outline,set_1,initial,2 4 3 1,DABC
-R007,reader,chick_heart,chick,matched_genes,set_1,initial,2 4 3 1,DACB
-R008,reader,chick_heart,chick,marker_maps,set_1,initial,2 4 3 1,DACB
-R009,reader,chick_heart,chick,marker_maps,set_3,initial,4 1 2 3,BCDA
-R010,reader,chick_heart,chick,matched_genes,set_5,initial,2 3 1 4,CABD
-R011,reader,chick_heart,chick,outline,set_5,initial,2 3 1 4,CADB
-R012,reader,chick_heart,chick,matched_genes,set_3,initial,4 1 2 3,BCDA
-R013,reader,chick_heart,chick,outline,set_4,initial,4 3 2 1,DCAB
-R014,reader,chick_heart,chick,outline,set_2,initial,3 4 2 1,DCBA
-R015,reader,chick_heart,chick,matched_genes,set_2,initial,3 4 2 1,DCAB
-R016,reader,chick_heart,chick,marker_maps,set_5,initial,2 3 1 4,CABD
-R017,reader,chick_heart,chick,marker_maps,set_2,initial,3 4 2 1,DCAB
-R018,reader,chick_heart,chick,outline,set_3,initial,4 1 2 3,BCAD
-R019,reader,chick_heart,chick,spatial_shuffle,set_1,initial,2 4 3 1,DACB
-R020,reader,chick_heart,chick,spatial_shuffle,set_4,initial,4 3 2 1,DCBA
-R021,reader,chick_heart,chick,mean_expression,set_1,follow_up,4 2 3 1,DBCA
-R022,reader,chick_heart,chick,hundred_spots,set_1,follow_up,4 2 3 1,DBCA
-R023,reader,chick_heart,chick,mean_expression,set_2,follow_up,2 3 1 4,CABD
-R024,reader,chick_heart,chick,hundred_spots,set_2,follow_up,2 3 1 4,CABD
-R025,reader,chick_heart,chick,mean_expression,set_3,follow_up,3 2 4 1,DBAC
-R026,reader,chick_heart,chick,hundred_spots,set_3,follow_up,3 2 4 1,DBAC
-R027,reader,chick_heart,chick,mean_expression,set_4,follow_up,2 1 4 3,BADC
-R028,reader,chick_heart,chick,hundred_spots,set_4,follow_up,2 1 4 3,BADC
-R029,reader,chick_heart,chick,mean_expression,set_5,follow_up,1 2 3 4,ABCD
-R030,reader,chick_heart,chick,hundred_spots,set_5,follow_up,1 2 3 4,ABCD
-R031,reader,mouse_infarction,mouse,marker_maps,initial,initial,1 2 3 4,ABCD
-R032,reader,mouse_infarction,mouse,marker_maps,shuffle_1,initial,3 4 1 2,CDAB
-R033,reader,mouse_infarction,mouse,marker_maps,shuffle_2,initial,2 1 4 3,BADC
-R034,reader,mouse_infarction,mouse,spatial_shuffle,initial,initial,1 2 3 4,ABDC
-R035,reader,mouse_infarction,mouse,matched_genes,panel_1,initial,1 2 3 4,ABCD
-R036,reader,mouse_infarction,mouse,mean_expression,initial,initial,1 2 3 4,ABCD
-R037,reader,mouse_infarction,mouse,outline,initial,initial,1 2 3 4,CDBA
-R038,reader,mouse_infarction,mouse,hidden_gene_names,initial,follow_up,1 2 3 4,ABCD
-R039,reader,mouse_infarction,mouse,within_section_ranks,initial,follow_up,1 2 3 4,ABDC
-R040,reader,mouse_infarction,mouse,matched_genes,panel_2,follow_up,1 2 3 4,ABDC
-R041,reader,mouse_infarction,mouse,matched_genes,panel_3,follow_up,1 2 3 4,ABDC
-R042,reader,mouse_stroke,mouse,marker_maps,initial,initial,1 2 4 3,ABDC
-R043,reader,mouse_stroke,mouse,marker_maps,shuffle_1,initial,2 3 4 1,DABC
-R044,reader,mouse_stroke,mouse,marker_maps,shuffle_2,initial,4 1 3 2,BDCA
-R045,reader,mouse_stroke,mouse,spatial_shuffle,initial,initial,1 2 4 3,ABDC
-R046,reader,mouse_stroke,mouse,matched_genes,panel_1,initial,1 2 4 3,ABDC
-R047,reader,mouse_stroke,mouse,mean_expression,initial,initial,1 2 4 3,ABDC
-R048,reader,mouse_stroke,mouse,outline,initial,initial,1 2 4 3,CDBA
-R049,reader,mouse_stroke,mouse,stroke_replacement,initial,initial,4 1 2 3,BACD
-R050,reader,mouse_stroke,mouse,hidden_gene_names,initial,follow_up,1 2 4 3,ABDC
-R051,reader,mouse_stroke,mouse,within_section_ranks,initial,follow_up,1 2 4 3,ABDC
-R052,reader,mouse_stroke,mouse,matched_genes,panel_2,follow_up,1 2 4 3,ACBD
-R053,reader,mouse_stroke,mouse,matched_genes,panel_3,follow_up,1 2 4 3,ACBD
-R054,reader,mouse_stroke,mouse,stroke_replacement,shuffle_1,follow_up,1 2 3 4,ADBC
-R055,reader,mouse_stroke,mouse,stroke_replacement,shuffle_2,follow_up,2 3 4 1,DCAB
-R056,reader,mouse_muscle,mouse,marker_maps,initial,initial,2 1 3,BAC
-R057,reader,mouse_muscle,mouse,marker_maps,shuffle_1,initial,1 3 2,ACB
-R058,reader,mouse_muscle,mouse,marker_maps,shuffle_2,initial,3 2 1,CBA
-R059,reader,mouse_muscle,mouse,spatial_shuffle,initial,initial,2 1 3,BAC
-R060,reader,mouse_muscle,mouse,matched_genes,panel_1,initial,2 1 3,BAC
-R061,reader,mouse_muscle,mouse,mean_expression,initial,initial,2 1 3,BCA
-R062,reader,mouse_muscle,mouse,outline,initial,initial,2 1 3,BCA
-R063,reader,mouse_muscle,mouse,hidden_gene_names,initial,follow_up,2 1 3,BCA
-R064,reader,mouse_muscle,mouse,within_section_ranks,initial,follow_up,2 1 3,BAC
-R065,reader,mouse_muscle,mouse,matched_genes,panel_2,follow_up,2 1 3,BAC
-R066,reader,mouse_muscle,mouse,matched_genes,panel_3,follow_up,2 1 3,BAC
-R067,reader,mouse_brain_age,mouse,marker_maps,initial,initial,1 1 2 3 2 3,ABCEDF
-R068,reader,mouse_brain_age,mouse,marker_maps,shuffle_1,initial,1 2 3 1 3 2,ADBFCE
-R069,reader,mouse_brain_age,mouse,marker_maps,shuffle_2,initial,1 2 2 1 3 3,ADBCEF
-R070,reader,mouse_brain_age,mouse,spatial_shuffle,initial,initial,1 1 2 3 2 3,ABCEDF
-R071,reader,mouse_brain_age,mouse,matched_genes,panel_1,initial,1 1 2 3 2 3,ABCEDF
-R072,reader,mouse_brain_age,mouse,mean_expression,initial,initial,1 1 2 3 2 3,ABECDF
-R073,reader,mouse_brain_age,mouse,outline,initial,initial,1 1 2 3 2 3,DFCEAB
-R074,reader,mouse_brain_age,mouse,age_subset,subset_1,initial,1 2 3,ABC
-R075,reader,mouse_brain_age,mouse,age_subset,subset_2,initial,2 3 1,CAB
-R076,reader,mouse_brain_age,mouse,hidden_gene_names,initial,follow_up,1 1 2 3 2 3,ABCEDF
-R077,reader,mouse_brain_age,mouse,within_section_ranks,initial,follow_up,1 1 2 3 2 3,ABCEDF
-R078,reader,mouse_brain_age,mouse,matched_genes,panel_2,follow_up,1 1 2 3 2 3,ABCEDF
-R079,reader,mouse_brain_age,mouse,matched_genes,panel_3,follow_up,1 1 2 3 2 3,ABDFCE
-R080,reader,mouse_stroke,stroke_follow_up,smoothed_markers,both_1,follow_up,4 1 4 2 3,BDCAE
-R081,reader,mouse_stroke,stroke_follow_up,smoothed_markers,both_2,follow_up,4 4 3 2 1,EDBAC
-R082,reader,mouse_stroke,stroke_follow_up,smoothed_markers,original_only,follow_up,3 1 2 4,BCAD
-R083,reader,mouse_stroke,stroke_follow_up,smoothed_markers,replacement_only,follow_up,3 1 2 4,BDCA
-R084,reader,mouse_stroke,stroke_follow_up,unsmoothed_markers,both_1,follow_up,4 1 4 2 3,BCDAE
-R085,reader,mouse_stroke,stroke_follow_up,unsmoothed_markers,both_2,follow_up,4 4 3 2 1,EDBAC
-R086,reader,mouse_stroke,stroke_follow_up,filtered_markers,both_1,follow_up,4 1 4 2 3,BDCEA
-R087,reader,mouse_stroke,stroke_follow_up,filtered_markers,both_2,follow_up,4 4 3 2 1,EDBCA
-R088,reader,mouse_stroke,stroke_follow_up,depth_residuals,both_1,follow_up,4 1 4 2 3,BDCEA
-R089,reader,mouse_stroke,stroke_follow_up,depth_residuals,both_2,follow_up,4 4 3 2 1,EDBCA
-R090,reader,mouse_stroke,stroke_follow_up,within_section_ranks,both_1,follow_up,4 1 4 2 3,BDCAE
-R091,reader,mouse_stroke,stroke_follow_up,within_section_ranks,both_2,follow_up,4 4 3 2 1,EDBAC
-R092,reader,mouse_stroke,stroke_follow_up,image_orientation,both_1,follow_up,4 1 4 2 3,BDEAC
-R093,reader,mouse_stroke,stroke_follow_up,image_orientation,both_2,follow_up,4 4 3 2 1,EDCAB
-R094,reader,mouse_stroke,stroke_follow_up,image_orientation,original_only,follow_up,3 1 2 4,BCAD
-R095,reader,mouse_stroke,stroke_follow_up,image_orientation,replacement_only,follow_up,3 1 2 4,BCDA
-R096,reader,mouse_stroke,stroke_follow_up,four_statistics,both_1,follow_up,4 1 4 2 3,BCDAE
-R097,reader,mouse_stroke,stroke_follow_up,four_statistics,both_2,follow_up,4 4 3 2 1,EDBAC
-R098,reader,mouse_stroke,stroke_follow_up,four_statistics,original_only,follow_up,3 1 2 4,BCAD
-R099,reader,mouse_stroke,stroke_follow_up,four_statistics,replacement_only,follow_up,3 1 2 4,BCDA
-R100,reader,mouse_stroke,stroke_follow_up,regional_summary,both_1,follow_up,4 1 4 2 3,BDCAE
-R101,reader,mouse_stroke,stroke_follow_up,regional_summary,both_2,follow_up,4 4 3 2 1,EDBAC
-R102,reader,mouse_stroke,stroke_follow_up,four_module_maps,both_1,follow_up,4 1 4 2 3,BDEAC
-R103,reader,mouse_stroke,stroke_follow_up,four_module_maps,both_2,follow_up,4 4 3 2 1,EDCAB
-R104,reader,mouse_stroke,stroke_follow_up,four_module_maps,original_only,follow_up,3 1 2 4,BCAD
-R105,reader,mouse_stroke,stroke_follow_up,four_module_maps,replacement_only,follow_up,3 1 2 4,BCAD
-R106,reader,mouse_stroke,stroke_follow_up,means_24,both_1,follow_up,4 1 4 2 3,BDEAC
-R107,reader,mouse_stroke,stroke_follow_up,means_24,both_2,follow_up,4 4 3 2 1,EDCAB
-R108,reader,mouse_stroke,stroke_follow_up,means_24,original_only,follow_up,3 1 2 4,BCAD
-R109,reader,mouse_stroke,stroke_follow_up,means_24,replacement_only,follow_up,3 1 2 4,BCAD
-R110,reader,mouse_stroke,stroke_follow_up,means_24_reordered,both_1,follow_up,4 1 4 2 3,BDEAC
-R111,reader,mouse_stroke,stroke_follow_up,means_24_reordered,both_2,follow_up,4 4 3 2 1,EDCAB
-R112,reader,mouse_stroke,stroke_follow_up,means_24_reordered,original_only,follow_up,3 1 2 4,BCAD
-R113,reader,mouse_stroke,stroke_follow_up,means_24_reordered,replacement_only,follow_up,3 1 2 4,BCAD
-R114,reader,mouse_stroke,stroke_follow_up,means_8,both_1,follow_up,4 1 4 2 3,BDEAC
-R115,reader,mouse_stroke,stroke_follow_up,means_8,both_2,follow_up,4 4 3 2 1,EDCAB
-R116,reader,mouse_stroke,stroke_follow_up,means_8,original_only,follow_up,3 1 2 4,BCAD
-R117,reader,mouse_stroke,stroke_follow_up,means_8,replacement_only,follow_up,3 1 2 4,BCAD
-R118,reader,mouse_stroke,stroke_follow_up,means_6,both_1,follow_up,4 1 4 2 3,BDCAE
-R119,reader,mouse_stroke,stroke_follow_up,means_6,both_2,follow_up,4 4 3 2 1,EBDAC
-R120,reader,mouse_stroke,stroke_follow_up,means_6,original_only,follow_up,3 1 2 4,BCAD
-R121,reader,mouse_stroke,stroke_follow_up,means_6,replacement_only,follow_up,3 1 2 4,BCDA
-R122,reader,axolotl,artista,density_map,round_1,initial,4 3 2 5 1,ECBAD
-R123,reader,axolotl,artista,density_map,round_2,initial,4 3 1 2 5,CDBAE
-R124,reader,axolotl,artista,density_map,round_3,initial,5 2 1 3 4,CBDEA
-R125,reader,axolotl,artista,expression_maps,round_1,initial,2 1 5 3 4,BADEC
-R126,reader,axolotl,artista,expression_maps,round_2,initial,5 4 2 3 1,DECBA
-R127,reader,axolotl,artista,expression_maps,round_3,initial,2 5 3 4 1,AECDB
-R128,reader,axolotl,artista,hemisphere_summary,round_1,initial,1 5 4 3 2,CDEAB
-R129,reader,axolotl,artista,hemisphere_summary,round_2,initial,3 4 1 2 5,CBADE
-R130,reader,axolotl,artista,hemisphere_summary,round_3,initial,2 1 3 4 5,DCABE
-R131,reader,axolotl,artista_follow_up,equal_points,round_1,follow_up,4 2 3 1 5,BDCAE
-R132,reader,axolotl,artista_follow_up,equal_points,round_2,follow_up,3 1 5 2 4,DBEAC
-R133,reader,axolotl,artista_follow_up,equal_points,round_3,follow_up,4 1 3 2 5,BDACE
-R134,reader,axolotl,artista_follow_up,equal_points,round_4,follow_up,4 3 5 2 1,EDBAC
-R135,reader,axolotl,artista_follow_up,equal_points,round_5,follow_up,2 3 4 1 5,ADBCE
-R136,reader,axolotl,artista_follow_up,matched_bounds,round_1,follow_up,3 1 4 5 2,BECAD
-R137,reader,axolotl,artista_follow_up,matched_bounds,round_2,follow_up,1 5 3 4 2,AEDCB
-R138,reader,axolotl,artista_follow_up,matched_bounds,round_3,follow_up,1 2 4 5 3,ABECD
-R139,reader,axolotl,artista_follow_up,matched_bounds,round_4,follow_up,4 3 2 5 1,CEBAD
-R140,reader,axolotl,artista_follow_up,matched_bounds,round_5,follow_up,5 4 2 1 3,DCEBA
-R141,reader,axolotl,artista_follow_up,equal_area_shape,round_1,follow_up,5 4 3 1 2,EDCBA
-R142,reader,axolotl,artista_follow_up,equal_area_shape,round_2,follow_up,4 2 1 5 3,BCEAD
-R143,reader,axolotl,artista_follow_up,equal_area_shape,round_3,follow_up,4 2 5 1 3,BDEAC
-R144,reader,axolotl,artista_follow_up,equal_area_shape,round_4,follow_up,3 2 4 1 5,BDACE
-R145,reader,axolotl,artista_follow_up,equal_area_shape,round_5,follow_up,5 2 3 4 1,BECDA
-D001,rule,chick_heart,chick,marker_contrast,set_1,follow_up,4 2 3 1,DBCA
-D002,rule,chick_heart,chick,marker_contrast,set_2,follow_up,2 3 1 4,CABD
-D003,rule,chick_heart,chick,marker_contrast,set_3,follow_up,3 2 4 1,DBAC
-D004,rule,chick_heart,chick,marker_contrast,set_4,follow_up,2 1 4 3,BADC
-D005,rule,chick_heart,chick,marker_contrast,set_5,follow_up,1 2 3 4,ABCD
-D006,rule,mouse_infarction,mouse,early_late_contrast,initial,initial,1 2 3 4,ABCD
-D007,rule,mouse_stroke,mouse,early_late_contrast,initial,initial,1 2 4 3,ABCD
-D008,rule,mouse_stroke,mouse,stroke_replacement,initial,initial,4 1 2 3,BACD
-D009,rule,mouse_muscle,mouse,early_late_contrast,initial,initial,2 1 3,BCA
-D010,rule,mouse_brain_age,mouse,early_late_contrast,initial,initial,1 1 2 3 2 3,BAECFD
-D011,rule,mouse_brain_age,mouse,age_subset,subset_1,initial,1 2 3,ABC
-D012,rule,mouse_brain_age,mouse,age_subset,subset_2,initial,2 3 1,CAB
-D013,rule,mouse_stroke,stroke_follow_up,6_marker_contrast,both_1,follow_up,4 1 4 2 3,BCDAE
-D014,rule,mouse_stroke,stroke_follow_up,4_module_assignment,both_1,follow_up,4 1 4 2 3,BDCAE
-D015,rule,mouse_stroke,stroke_follow_up,24_marker_peaks,both_1,follow_up,4 1 4 2 3,BDEAC
-D016,rule,mouse_stroke,stroke_follow_up,24_mean_assignment,both_1,follow_up,4 1 4 2 3,BDEAC
-D017,rule,mouse_stroke,stroke_follow_up,8_marker_peaks,both_1,follow_up,4 1 4 2 3,BDEAC
-D018,rule,mouse_stroke,stroke_follow_up,8_mean_assignment,both_1,follow_up,4 1 4 2 3,BDEAC
-D019,rule,mouse_stroke,stroke_follow_up,6_marker_contrast,both_2,follow_up,4 4 3 2 1,EBDAC
-D020,rule,mouse_stroke,stroke_follow_up,4_module_assignment,both_2,follow_up,4 4 3 2 1,EDBAC
-D021,rule,mouse_stroke,stroke_follow_up,24_marker_peaks,both_2,follow_up,4 4 3 2 1,EDCAB
-D022,rule,mouse_stroke,stroke_follow_up,24_mean_assignment,both_2,follow_up,4 4 3 2 1,EDCAB
-D023,rule,mouse_stroke,stroke_follow_up,8_marker_peaks,both_2,follow_up,4 4 3 2 1,EDCAB
-D024,rule,mouse_stroke,stroke_follow_up,8_mean_assignment,both_2,follow_up,4 4 3 2 1,EDCAB
-D025,rule,mouse_stroke,stroke_follow_up,6_marker_contrast,original_only,follow_up,3 1 2 4,BCDA
-D026,rule,mouse_stroke,stroke_follow_up,4_module_assignment,original_only,follow_up,3 1 2 4,BCAD
-D027,rule,mouse_stroke,stroke_follow_up,24_marker_peaks,original_only,follow_up,3 1 2 4,BCAD
-D028,rule,mouse_stroke,stroke_follow_up,24_mean_assignment,original_only,follow_up,3 1 2 4,BCAD
-D029,rule,mouse_stroke,stroke_follow_up,8_marker_peaks,original_only,follow_up,3 1 2 4,BCAD
-D030,rule,mouse_stroke,stroke_follow_up,8_mean_assignment,original_only,follow_up,3 1 2 4,BCAD
-D031,rule,mouse_stroke,stroke_follow_up,6_marker_contrast,replacement_only,follow_up,3 1 2 4,BDCA
-D032,rule,mouse_stroke,stroke_follow_up,4_module_assignment,replacement_only,follow_up,3 1 2 4,BCDA
-D033,rule,mouse_stroke,stroke_follow_up,24_marker_peaks,replacement_only,follow_up,3 1 2 4,BCAD
-D034,rule,mouse_stroke,stroke_follow_up,24_mean_assignment,replacement_only,follow_up,3 1 2 4,BCAD
-D035,rule,mouse_stroke,stroke_follow_up,8_marker_peaks,replacement_only,follow_up,3 1 2 4,BCAD
-D036,rule,mouse_stroke,stroke_follow_up,8_mean_assignment,replacement_only,follow_up,3 1 2 4,BCAD
-D037,rule,axolotl,artista,expression_contrast,fixed,initial,1 2 3 4 5,DCBAE
-D038,rule,axolotl,artista,hemisphere_distance,fixed,initial,1 2 3 4 5,DACBE
-D039,rule,axolotl,artista,total_count,fixed,diagnostic,1 2 3 4 5,ABCDE
+trial,kind,cohort,experiment,condition,display,role,display_stages,answer
+R122,reader,axolotl,artista,density_maps,display_1,summary,4 3 2 5 1,ECBAD
+R123,reader,axolotl,artista,density_maps,display_2,summary,4 3 1 2 5,CDBAE
+R124,reader,axolotl,artista,density_maps,display_3,summary,5 2 1 3 4,CBDEA
+R146,reader,axolotl,artista,density_modules,display_1,extension,2 1 5 3 4,ABDEC
+R147,reader,axolotl,artista,density_modules,display_2,extension,5 4 2 3 1,ECDBA
+R148,reader,axolotl,artista,density_modules,display_3,extension,2 5 3 4 1,EACDB
+R149,reader,axolotl,artista,density_modules_equal_counts,display_1,ablation,2 1 5 3 4,ABDEC
+R150,reader,axolotl,artista,density_modules_equal_counts,display_2,ablation,5 4 2 3 1,ECDBA
+R151,reader,axolotl,artista,density_modules_equal_counts,display_3,ablation,2 5 3 4 1,EACDB
+R125,reader,axolotl,artista,expression_modules,display_1,extension,2 1 5 3 4,BADEC
+R126,reader,axolotl,artista,expression_modules,display_2,extension,5 4 2 3 1,DECBA
+R127,reader,axolotl,artista,expression_modules,display_3,extension,2 5 3 4 1,AECDB
+R128,reader,axolotl,artista,hemisphere_summary,display_1,control,1 5 4 3 2,CDEAB
+R129,reader,axolotl,artista,hemisphere_summary,display_2,control,3 4 1 2 5,CBADE
+R130,reader,axolotl,artista,hemisphere_summary,display_3,control,2 1 3 4 5,DCABE
+D037,rule,axolotl,artista,expression_contrast,fixed,baseline,1 2 3 4 5,DCBAE
+D038,rule,axolotl,artista,hemisphere_distance,fixed,baseline,1 2 3 4 5,DACBE
+D039,rule,axolotl,artista,total_count,fixed,control,1 2 3 4 5,ABCDE
+R141,reader,axolotl,artista_geometry,equal_area_shape,display_1,ablation,5 4 3 1 2,EDCBA
+R142,reader,axolotl,artista_geometry,equal_area_shape,display_2,ablation,4 2 1 5 3,BCEAD
+R143,reader,axolotl,artista_geometry,equal_area_shape,display_3,ablation,4 2 5 1 3,BDEAC
+R144,reader,axolotl,artista_geometry,equal_area_shape,display_4,ablation,3 2 4 1 5,BDACE
+R145,reader,axolotl,artista_geometry,equal_area_shape,display_5,ablation,5 2 3 4 1,BECDA
+R131,reader,axolotl,artista_geometry,equal_points,display_1,ablation,4 2 3 1 5,BDCAE
+R132,reader,axolotl,artista_geometry,equal_points,display_2,ablation,3 1 5 2 4,DBEAC
+R133,reader,axolotl,artista_geometry,equal_points,display_3,ablation,4 1 3 2 5,BDACE
+R134,reader,axolotl,artista_geometry,equal_points,display_4,ablation,4 3 5 2 1,EDBAC
+R135,reader,axolotl,artista_geometry,equal_points,display_5,ablation,2 3 4 1 5,ADBCE
+R136,reader,axolotl,artista_geometry,matched_bounds,display_1,ablation,3 1 4 5 2,BECAD
+R137,reader,axolotl,artista_geometry,matched_bounds,display_2,ablation,1 5 3 4 2,AEDCB
+R138,reader,axolotl,artista_geometry,matched_bounds,display_3,ablation,1 2 4 5 3,ABECD
+R139,reader,axolotl,artista_geometry,matched_bounds,display_4,ablation,4 3 2 5 1,CEBAD
+R140,reader,axolotl,artista_geometry,matched_bounds,display_5,ablation,5 4 2 1 3,DCEBA
+R022,reader,chick_heart,chick,hundred_spots,set_1,ablation,4 2 3 1,DBCA
+R024,reader,chick_heart,chick,hundred_spots,set_2,ablation,2 3 1 4,CABD
+R026,reader,chick_heart,chick,hundred_spots,set_3,ablation,3 2 4 1,DBAC
+R028,reader,chick_heart,chick,hundred_spots,set_4,ablation,2 1 4 3,BADC
+R030,reader,chick_heart,chick,hundred_spots,set_5,ablation,1 2 3 4,ABCD
+R008,reader,chick_heart,chick,marker_maps,set_1,extension,2 4 3 1,DACB
+R017,reader,chick_heart,chick,marker_maps,set_2,extension,3 4 2 1,DCAB
+R009,reader,chick_heart,chick,marker_maps,set_3,extension,4 1 2 3,BCDA
+R001,reader,chick_heart,chick,marker_maps,set_4,extension,4 3 2 1,DCBA
+R016,reader,chick_heart,chick,marker_maps,set_5,extension,2 3 1 4,CABD
+R007,reader,chick_heart,chick,matched_genes,set_1,control,2 4 3 1,DACB
+R015,reader,chick_heart,chick,matched_genes,set_2,control,3 4 2 1,DCAB
+R012,reader,chick_heart,chick,matched_genes,set_3,control,4 1 2 3,BCDA
+R005,reader,chick_heart,chick,matched_genes,set_4,control,4 3 2 1,DCBA
+R010,reader,chick_heart,chick,matched_genes,set_5,control,2 3 1 4,CABD
+R021,reader,chick_heart,chick,mean_expression,set_1,ablation,4 2 3 1,DBCA
+R023,reader,chick_heart,chick,mean_expression,set_2,ablation,2 3 1 4,CABD
+R025,reader,chick_heart,chick,mean_expression,set_3,ablation,3 2 4 1,DBAC
+R027,reader,chick_heart,chick,mean_expression,set_4,ablation,2 1 4 3,BADC
+R029,reader,chick_heart,chick,mean_expression,set_5,ablation,1 2 3 4,ABCD
+R006,reader,chick_heart,chick,outline,set_1,ablation,2 4 3 1,DABC
+R014,reader,chick_heart,chick,outline,set_2,ablation,3 4 2 1,DCBA
+R018,reader,chick_heart,chick,outline,set_3,ablation,4 1 2 3,BCAD
+R013,reader,chick_heart,chick,outline,set_4,ablation,4 3 2 1,DCAB
+R011,reader,chick_heart,chick,outline,set_5,ablation,2 3 1 4,CADB
+R019,reader,chick_heart,chick,spatial_shuffle,set_1,control,2 4 3 1,DACB
+R003,reader,chick_heart,chick,spatial_shuffle,set_2,control,3 4 2 1,DCAB
+R004,reader,chick_heart,chick,spatial_shuffle,set_3,control,4 1 2 3,BCDA
+R020,reader,chick_heart,chick,spatial_shuffle,set_4,control,4 3 2 1,DCBA
+R002,reader,chick_heart,chick,spatial_shuffle,set_5,control,2 3 1 4,CABD
+D001,rule,chick_heart,chick,marker_contrast,set_1,baseline,4 2 3 1,DBCA
+D002,rule,chick_heart,chick,marker_contrast,set_2,baseline,2 3 1 4,CABD
+D003,rule,chick_heart,chick,marker_contrast,set_3,baseline,3 2 4 1,DBAC
+D004,rule,chick_heart,chick,marker_contrast,set_4,baseline,2 1 4 3,BADC
+D005,rule,chick_heart,chick,marker_contrast,set_5,baseline,1 2 3 4,ABCD
+R074,reader,mouse_brain_age,mouse,age_subset,subset_1,replication,1 2 3,ABC
+R075,reader,mouse_brain_age,mouse,age_subset,subset_2,replication,2 3 1,CAB
+R076,reader,mouse_brain_age,mouse,hidden_gene_names,display_1,ablation,1 1 2 3 2 3,ABCEDF
+R038,reader,mouse_infarction,mouse,hidden_gene_names,display_1,ablation,1 2 3 4,ABCD
+R063,reader,mouse_muscle,mouse,hidden_gene_names,display_1,ablation,2 1 3,BCA
+R050,reader,mouse_stroke,mouse,hidden_gene_names,display_1,ablation,1 2 4 3,ABDC
+R067,reader,mouse_brain_age,mouse,marker_maps,display_1,extension,1 1 2 3 2 3,ABCEDF
+R068,reader,mouse_brain_age,mouse,marker_maps,display_2,extension,1 2 3 1 3 2,ADBFCE
+R069,reader,mouse_brain_age,mouse,marker_maps,display_3,extension,1 2 2 1 3 3,ADBCEF
+R031,reader,mouse_infarction,mouse,marker_maps,display_1,extension,1 2 3 4,ABCD
+R032,reader,mouse_infarction,mouse,marker_maps,display_2,extension,3 4 1 2,CDAB
+R033,reader,mouse_infarction,mouse,marker_maps,display_3,extension,2 1 4 3,BADC
+R056,reader,mouse_muscle,mouse,marker_maps,display_1,extension,2 1 3,BAC
+R057,reader,mouse_muscle,mouse,marker_maps,display_2,extension,1 3 2,ACB
+R058,reader,mouse_muscle,mouse,marker_maps,display_3,extension,3 2 1,CBA
+R042,reader,mouse_stroke,mouse,marker_maps,display_1,extension,1 2 4 3,ABDC
+R043,reader,mouse_stroke,mouse,marker_maps,display_2,extension,2 3 4 1,DABC
+R044,reader,mouse_stroke,mouse,marker_maps,display_3,extension,4 1 3 2,BDCA
+R071,reader,mouse_brain_age,mouse,matched_genes,panel_1,control,1 1 2 3 2 3,ABCEDF
+R078,reader,mouse_brain_age,mouse,matched_genes,panel_2,control,1 1 2 3 2 3,ABCEDF
+R079,reader,mouse_brain_age,mouse,matched_genes,panel_3,control,1 1 2 3 2 3,ABDFCE
+R035,reader,mouse_infarction,mouse,matched_genes,panel_1,control,1 2 3 4,ABCD
+R040,reader,mouse_infarction,mouse,matched_genes,panel_2,control,1 2 3 4,ABDC
+R041,reader,mouse_infarction,mouse,matched_genes,panel_3,control,1 2 3 4,ABDC
+R060,reader,mouse_muscle,mouse,matched_genes,panel_1,control,2 1 3,BAC
+R065,reader,mouse_muscle,mouse,matched_genes,panel_2,control,2 1 3,BAC
+R066,reader,mouse_muscle,mouse,matched_genes,panel_3,control,2 1 3,BAC
+R046,reader,mouse_stroke,mouse,matched_genes,panel_1,control,1 2 4 3,ABDC
+R052,reader,mouse_stroke,mouse,matched_genes,panel_2,control,1 2 4 3,ACBD
+R053,reader,mouse_stroke,mouse,matched_genes,panel_3,control,1 2 4 3,ACBD
+R072,reader,mouse_brain_age,mouse,mean_expression,display_1,ablation,1 1 2 3 2 3,ABECDF
+R036,reader,mouse_infarction,mouse,mean_expression,display_1,ablation,1 2 3 4,ABCD
+R061,reader,mouse_muscle,mouse,mean_expression,display_1,ablation,2 1 3,BCA
+R047,reader,mouse_stroke,mouse,mean_expression,display_1,ablation,1 2 4 3,ABDC
+R073,reader,mouse_brain_age,mouse,outline,display_1,ablation,1 1 2 3 2 3,DFCEAB
+R037,reader,mouse_infarction,mouse,outline,display_1,ablation,1 2 3 4,CDBA
+R062,reader,mouse_muscle,mouse,outline,display_1,ablation,2 1 3,BCA
+R048,reader,mouse_stroke,mouse,outline,display_1,ablation,1 2 4 3,CDBA
+R070,reader,mouse_brain_age,mouse,spatial_shuffle,display_1,control,1 1 2 3 2 3,ABCEDF
+R034,reader,mouse_infarction,mouse,spatial_shuffle,display_1,control,1 2 3 4,ABDC
+R059,reader,mouse_muscle,mouse,spatial_shuffle,display_1,control,2 1 3,BAC
+R045,reader,mouse_stroke,mouse,spatial_shuffle,display_1,control,1 2 4 3,ABDC
+R049,reader,mouse_stroke,mouse,stroke_replacement,display_1,control,4 1 2 3,BACD
+R054,reader,mouse_stroke,mouse,stroke_replacement,display_2,control,1 2 3 4,ADBC
+R055,reader,mouse_stroke,mouse,stroke_replacement,display_3,control,2 3 4 1,DCAB
+R077,reader,mouse_brain_age,mouse,within_section_ranks,display_1,control,1 1 2 3 2 3,ABCEDF
+R039,reader,mouse_infarction,mouse,within_section_ranks,display_1,control,1 2 3 4,ABDC
+R064,reader,mouse_muscle,mouse,within_section_ranks,display_1,control,2 1 3,BAC
+R051,reader,mouse_stroke,mouse,within_section_ranks,display_1,control,1 2 4 3,ABDC
+D011,rule,mouse_brain_age,mouse,age_subset,subset_1,baseline,1 2 3,ABC
+D012,rule,mouse_brain_age,mouse,age_subset,subset_2,baseline,2 3 1,CAB
+D010,rule,mouse_brain_age,mouse,early_late_contrast,display_1,baseline,1 1 2 3 2 3,BAECFD
+D006,rule,mouse_infarction,mouse,early_late_contrast,display_1,baseline,1 2 3 4,ABCD
+D009,rule,mouse_muscle,mouse,early_late_contrast,display_1,baseline,2 1 3,BCA
+D007,rule,mouse_stroke,mouse,early_late_contrast,display_1,baseline,1 2 4 3,ABCD
+D008,rule,mouse_stroke,mouse,stroke_replacement,display_1,baseline,4 1 2 3,BACD
+R088,reader,mouse_stroke,stroke_planes,depth_residuals,both_1,control,4 1 4 2 3,BDCEA
+R089,reader,mouse_stroke,stroke_planes,depth_residuals,both_2,control,4 4 3 2 1,EDBCA
+R086,reader,mouse_stroke,stroke_planes,filtered_markers,both_1,ablation,4 1 4 2 3,BDCEA
+R087,reader,mouse_stroke,stroke_planes,filtered_markers,both_2,ablation,4 4 3 2 1,EDBCA
+R102,reader,mouse_stroke,stroke_planes,four_module_maps,both_1,extension,4 1 4 2 3,BDEAC
+R103,reader,mouse_stroke,stroke_planes,four_module_maps,both_2,extension,4 4 3 2 1,EDCAB
+R104,reader,mouse_stroke,stroke_planes,four_module_maps,original_only,extension,3 1 2 4,BCAD
+R105,reader,mouse_stroke,stroke_planes,four_module_maps,replacement_only,extension,3 1 2 4,BCAD
+R096,reader,mouse_stroke,stroke_planes,four_statistics,both_1,extension,4 1 4 2 3,BCDAE
+R097,reader,mouse_stroke,stroke_planes,four_statistics,both_2,extension,4 4 3 2 1,EDBAC
+R098,reader,mouse_stroke,stroke_planes,four_statistics,original_only,extension,3 1 2 4,BCAD
+R099,reader,mouse_stroke,stroke_planes,four_statistics,replacement_only,extension,3 1 2 4,BCDA
+R092,reader,mouse_stroke,stroke_planes,image_orientation,both_1,control,4 1 4 2 3,BDEAC
+R093,reader,mouse_stroke,stroke_planes,image_orientation,both_2,control,4 4 3 2 1,EDCAB
+R094,reader,mouse_stroke,stroke_planes,image_orientation,original_only,control,3 1 2 4,BCAD
+R095,reader,mouse_stroke,stroke_planes,image_orientation,replacement_only,control,3 1 2 4,BCDA
+R106,reader,mouse_stroke,stroke_planes,means_24,both_1,extension,4 1 4 2 3,BDEAC
+R107,reader,mouse_stroke,stroke_planes,means_24,both_2,extension,4 4 3 2 1,EDCAB
+R108,reader,mouse_stroke,stroke_planes,means_24,original_only,extension,3 1 2 4,BCAD
+R109,reader,mouse_stroke,stroke_planes,means_24,replacement_only,extension,3 1 2 4,BCAD
+R110,reader,mouse_stroke,stroke_planes,means_24_reordered,both_1,control,4 1 4 2 3,BDEAC
+R111,reader,mouse_stroke,stroke_planes,means_24_reordered,both_2,control,4 4 3 2 1,EDCAB
+R112,reader,mouse_stroke,stroke_planes,means_24_reordered,original_only,control,3 1 2 4,BCAD
+R113,reader,mouse_stroke,stroke_planes,means_24_reordered,replacement_only,control,3 1 2 4,BCAD
+R118,reader,mouse_stroke,stroke_planes,means_6,both_1,ablation,4 1 4 2 3,BDCAE
+R119,reader,mouse_stroke,stroke_planes,means_6,both_2,ablation,4 4 3 2 1,EBDAC
+R120,reader,mouse_stroke,stroke_planes,means_6,original_only,ablation,3 1 2 4,BCAD
+R121,reader,mouse_stroke,stroke_planes,means_6,replacement_only,ablation,3 1 2 4,BCDA
+R114,reader,mouse_stroke,stroke_planes,means_8,both_1,ablation,4 1 4 2 3,BDEAC
+R115,reader,mouse_stroke,stroke_planes,means_8,both_2,ablation,4 4 3 2 1,EDCAB
+R116,reader,mouse_stroke,stroke_planes,means_8,original_only,ablation,3 1 2 4,BCAD
+R117,reader,mouse_stroke,stroke_planes,means_8,replacement_only,ablation,3 1 2 4,BCAD
+R100,reader,mouse_stroke,stroke_planes,regional_summary,both_1,extension,4 1 4 2 3,BDCAE
+R101,reader,mouse_stroke,stroke_planes,regional_summary,both_2,extension,4 4 3 2 1,EDBAC
+R080,reader,mouse_stroke,stroke_planes,smoothed_markers,both_1,extension,4 1 4 2 3,BDCAE
+R081,reader,mouse_stroke,stroke_planes,smoothed_markers,both_2,extension,4 4 3 2 1,EDBAC
+R082,reader,mouse_stroke,stroke_planes,smoothed_markers,original_only,extension,3 1 2 4,BCAD
+R083,reader,mouse_stroke,stroke_planes,smoothed_markers,replacement_only,extension,3 1 2 4,BDCA
+R084,reader,mouse_stroke,stroke_planes,unsmoothed_markers,both_1,ablation,4 1 4 2 3,BCDAE
+R085,reader,mouse_stroke,stroke_planes,unsmoothed_markers,both_2,ablation,4 4 3 2 1,EDBAC
+R090,reader,mouse_stroke,stroke_planes,within_section_ranks,both_1,control,4 1 4 2 3,BDCAE
+R091,reader,mouse_stroke,stroke_planes,within_section_ranks,both_2,control,4 4 3 2 1,EDBAC
+D015,rule,mouse_stroke,stroke_planes,24_marker_peaks,both_1,baseline,4 1 4 2 3,BDEAC
+D021,rule,mouse_stroke,stroke_planes,24_marker_peaks,both_2,baseline,4 4 3 2 1,EDCAB
+D027,rule,mouse_stroke,stroke_planes,24_marker_peaks,original_only,baseline,3 1 2 4,BCAD
+D033,rule,mouse_stroke,stroke_planes,24_marker_peaks,replacement_only,baseline,3 1 2 4,BCAD
+D016,rule,mouse_stroke,stroke_planes,24_mean_assignment,both_1,baseline,4 1 4 2 3,BDEAC
+D022,rule,mouse_stroke,stroke_planes,24_mean_assignment,both_2,baseline,4 4 3 2 1,EDCAB
+D028,rule,mouse_stroke,stroke_planes,24_mean_assignment,original_only,baseline,3 1 2 4,BCAD
+D034,rule,mouse_stroke,stroke_planes,24_mean_assignment,replacement_only,baseline,3 1 2 4,BCAD
+D014,rule,mouse_stroke,stroke_planes,4_module_assignment,both_1,baseline,4 1 4 2 3,BDCAE
+D020,rule,mouse_stroke,stroke_planes,4_module_assignment,both_2,baseline,4 4 3 2 1,EDBAC
+D026,rule,mouse_stroke,stroke_planes,4_module_assignment,original_only,baseline,3 1 2 4,BCAD
+D032,rule,mouse_stroke,stroke_planes,4_module_assignment,replacement_only,baseline,3 1 2 4,BCDA
+D013,rule,mouse_stroke,stroke_planes,6_marker_contrast,both_1,baseline,4 1 4 2 3,BCDAE
+D019,rule,mouse_stroke,stroke_planes,6_marker_contrast,both_2,baseline,4 4 3 2 1,EBDAC
+D025,rule,mouse_stroke,stroke_planes,6_marker_contrast,original_only,baseline,3 1 2 4,BCDA
+D031,rule,mouse_stroke,stroke_planes,6_marker_contrast,replacement_only,baseline,3 1 2 4,BDCA
+D017,rule,mouse_stroke,stroke_planes,8_marker_peaks,both_1,baseline,4 1 4 2 3,BDEAC
+D023,rule,mouse_stroke,stroke_planes,8_marker_peaks,both_2,baseline,4 4 3 2 1,EDCAB
+D029,rule,mouse_stroke,stroke_planes,8_marker_peaks,original_only,baseline,3 1 2 4,BCAD
+D035,rule,mouse_stroke,stroke_planes,8_marker_peaks,replacement_only,baseline,3 1 2 4,BCAD
+D018,rule,mouse_stroke,stroke_planes,8_mean_assignment,both_1,baseline,4 1 4 2 3,BDEAC
+D024,rule,mouse_stroke,stroke_planes,8_mean_assignment,both_2,baseline,4 4 3 2 1,EDCAB
+D030,rule,mouse_stroke,stroke_planes,8_mean_assignment,original_only,baseline,3 1 2 4,BCAD
+D036,rule,mouse_stroke,stroke_planes,8_mean_assignment,replacement_only,baseline,3 1 2 4,BCAD

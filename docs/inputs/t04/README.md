@@ -1,23 +1,25 @@
 # T04 · Cortical domain segmentation
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t04) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t04) · [Data source](https://doi.org/10.1038/s41593-020-00787-0) · [Attribution](../../../SOURCES.md)
 
-**Can it trace cortical layers across a tissue section?**
+**Can a generalist model trace the boundaries of named cortical layers on expression maps?**
 
-DLPFC, 8 sections · Image · One tissue section
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image | One tissue section | DLPFC, 8 sections |
 
 ## RGB composites and marker maps
 
 1. **Prepare the data.** Normalize spots, take log1p and calculate principal components from 1,000 variable genes. Smooth at 1.15 spot spacings and stretch each channel between its 1st and 99th percentiles.
 2. **Build the input.** Align a PC1–3 RGB composite, an MBP–CUX2–PCP4 composite and six single-gene views. Supply the layer names present in this section and a common coordinate frame.
 3. **Request a prediction.** Trace each named layer as an ordered polygon with at least three vertices on 0–1,000 axes.
-4. **Score the output.** Assign spots to polygons, resolving overlaps toward shallower layers and retaining uncovered spots. Average adjusted Rand index over eight expert-annotated sections.
+4. **Score the output.** Assign spots to polygons, resolving overlaps in favor of shallower layers. Count uncovered spots as a separate class. Average the adjusted Rand index over eight annotated sections.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the image. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t04` from the repository root to package the input.
 
-The English prompt contains **221 text tokens** using `o200k_base`. The archived text for this example contains 240. Both counts exclude images and chat formatting.
+**221 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![Cortical maps](01.png)](01.png)
 
@@ -28,11 +30,11 @@ The English prompt contains **221 text tokens** using `o200k_base`. The archived
 | [01.png](01.png) | Cortical maps | 1280 × 1280 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Layer 3 · first three vertices · `[[0,0],[1000,0],[1000,616]]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {
@@ -48,25 +50,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Adjusted Rand index ↑ | Value |
+| Method | Adjusted Rand index ↑ |
 |:---|---:|
-| Generalist model | 0.61922349 |
-| Smoothed Ward | 0.54480772 |
+| Generalist model | 0.6192 |
+| Smoothed Ward | 0.5448 |
 
-Ward clustering after smoothing, added as a later check.
+Ward clustering merged spatial neighbors after additional smoothing of the displayed features.
 
-Layer names and the number of regions were given. The test evaluates boundaries under that information.
+The prompt supplies the names and number of regions. The score measures how closely the predicted boundaries partition tissue into the annotated regions.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t04 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t04` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[GraphST](https://doi.org/10.1038/s41467-023-36796-3) · Literature reference, adaptation required for local evaluation
+[GraphST](https://doi.org/10.1038/s41467-023-36796-3) · Literature reference
 
-GraphST reports a median over 12 sections. T04 averages eight sections with known layer counts and a fixed mask.
+GraphST reports a median over 12 sections. This evaluation averages eight sections with a fixed tissue mask and a known number of regions.
 
-[Score evidence](../../../src/llm2bio/data/evidence/t04.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=6)
+[Score evidence](../../../src/llm2bio/data/evidence/t04.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=6)

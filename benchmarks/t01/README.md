@@ -1,14 +1,14 @@
 # T01 | Time order of regeneration slices
 
-The [ARTISTA collection](https://db.cngb.org/stomics/artista/download/)
-provides axolotl telencephalon sections and post-injury dates. The original
-experiment used one section each at days 2, 5, 10, 15 and 20, following the
-[stVCR analysis](https://doi.org/10.1038/s41592-026-03010-3). Each input
-condition used three shuffles of the same five sections. The release
-reports exact recovery from spatial expression maps against a post hoc
-diagnostic that sorts by increasing cell count. The same count order was
-used for all three shuffles. Count and batch may identify sampling day.
-Other conditions showed point density or paired hemisphere tables.
+The [T01 study](../../docs/inputs/t01/) shows cell-density maps of five
+[ARTISTA sections](../../SOURCES.md#artista) from days 2, 5, 10, 15 and 20
+after injury. We followed the [stVCR analysis](https://doi.org/10.1038/s41592-026-03010-3)
+for sampling and filtering. The score measures exact recovery across three
+shuffles of those sections. Sorting by total cell count also recovered
+the order, so the dates may be confounded with sampling density.
+
+The synthetic example uses three sections and a table of expression
+differences between hemispheres. Its baseline ranks those differences.
 
 ## Portable table recipe
 

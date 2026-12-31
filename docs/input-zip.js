@@ -54,8 +54,9 @@
       const common = [[4,2,20],[12,2,33],[14,4,~checksum],[18,4,bytes.length],
         [22,4,bytes.length],[26,2,name.length]];
       parts.push(header(30, [[0,4,0x04034b50], ...common]), name, bytes);
-      directory.push(header(46, [[0,4,0x02014b50],[4,2,20],
-        ...common.map(([i, n, value]) => [i+2,n,value]),[42,4,offset]]), name);
+      // Match pack_input.py's fixed ZipInfo date, creator system and permissions.
+      directory.push(header(46, [[0,4,0x02014b50],[4,2,(3 << 8) | 20],
+        ...common.map(([i, n, value]) => [i+2,n,value]),[38,4,0o600 << 16],[42,4,offset]]), name);
       offset += 30 + name.length + bytes.length;
       size += 46 + name.length;
     }

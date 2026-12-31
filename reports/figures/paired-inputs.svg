@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420"
+     role="img" aria-labelledby="title description" font-family="Arial, Helvetica, sans-serif">
+  <title id="title">Errors corrected and new errors on the same biological targets</title>
+  <desc id="description">Bars show counts. New errors extend to the left of zero and corrections to the right. T06, the marker panel corrected 43 calls and introduced 1 error, moving from 53 to 95 correct out of 96 cells. T14, section maps corrected 35 and introduced 8, moving from 129 to 156 of 192 spots. T31, microscopy corrected 24 and introduced 4, moving from 31 to 51 of 60 pairs. T28, curves and sign strips corrected 2 and introduced 2, leaving 68 correct out of 80 profiles.</desc>
+  <rect width="1080" height="420" fill="#ffffff"/>
+  <g fill="#183249" font-size="21" font-weight="bold">
+    <text x="24" y="37">Input change</text>
+    <text x="366" y="37" text-anchor="end" fill="#9c441d">New errors</text>
+    <text x="404" y="37" fill="#006962">Errors corrected</text>
+    <text x="941" y="37" text-anchor="middle">Correct answers</text>
+  </g>
+  <g fill="#4a6072" font-size="18" text-anchor="middle">
+    <text x="295" y="67">10</text>
+    <text x="385" y="67">0</text>
+    <text x="475" y="67">10</text>
+    <text x="565" y="67">20</text>
+    <text x="655" y="67">30</text>
+    <text x="745" y="67">40</text>
+  </g>
+  <path d="M24 80H1056 M24 161H1056 M24 242H1056 M24 323H1056 M24 404H1056" stroke="#d9e2e8"/>
+  <path d="M295 80V187 M295 217V404 M475 80V404 M565 80V404 M655 80V404 M745 80V404" stroke="#e0e7eb" stroke-dasharray="4 4"/>
+  <path d="M385 80V404" stroke="#617687" stroke-width="2"/>
+  <g fill="#183249" font-size="21" font-weight="bold">
+    <text x="24" y="116">T06 · Islet cell type</text>
+    <text x="24" y="197">T14 · Cortical layer</text>
+    <text x="24" y="278">T31 · Cell division</text>
+    <text x="24" y="359">T28 · Profile matching</text>
+  </g>
+  <g fill="#465d70" font-size="19">
+    <text x="24" y="141">Use a marker panel</text>
+    <text x="24" y="222">Add section maps</text>
+    <text x="24" y="303">Add microscopy</text>
+    <text x="24" y="384">Add curves and sign strips</text>
+  </g>
+  <g fill="#b85825">
+    <rect x="376" y="108" width="9" height="26"/>
+    <rect x="313" y="189" width="72" height="26"/>
+    <rect x="349" y="270" width="36" height="26"/>
+    <rect x="367" y="351" width="18" height="26"/>
+  </g>
+  <g fill="#087971">
+    <rect x="385" y="108" width="387" height="26"/>
+    <rect x="385" y="189" width="315" height="26"/>
+    <rect x="385" y="270" width="216" height="26"/>
+    <rect x="385" y="351" width="18" height="26"/>
+  </g>
+  <g fill="#9c441d" font-size="21" font-weight="bold" text-anchor="end">
+    <text x="366" y="128">1</text>
+    <text x="303" y="209">8</text>
+    <text x="339" y="290">4</text>
+    <text x="357" y="371">2</text>
+  </g>
+  <g fill="#006962" font-size="21" font-weight="bold">
+    <text x="782" y="128">43</text>
+    <text x="710" y="209">35</text>
+    <text x="611" y="290">24</text>
+    <text x="413" y="371">2</text>
+  </g>
+  <g text-anchor="middle" fill="#183249" font-size="25" font-weight="bold">
+    <text x="941" y="118">53 → 95</text>
+    <text x="941" y="199">129 → 156</text>
+    <text x="941" y="280">31 → 51</text>
+    <text x="941" y="361">68 → 68</text>
+  </g>
+  <g text-anchor="middle" fill="#465d70" font-size="19">
+    <text x="941" y="142">of 96 cells</text>
+    <text x="941" y="223">of 192 spots</text>
+    <text x="941" y="304">of 60 pairs</text>
+    <text x="941" y="385">of 80 profiles</text>
+  </g>
+</svg>

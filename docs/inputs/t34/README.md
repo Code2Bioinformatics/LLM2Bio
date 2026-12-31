@@ -1,23 +1,25 @@
 # T34 · Regional RNA change
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t34) · [Data source](https://github.com/aristoteleo/spateo-viewer/tree/4b9552b7f1e67df5532104ab538a2a6a553ff83c/stviewer/assets/dataset) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t34) · [Data source](https://github.com/aristoteleo/spateo-viewer/tree/4b9552b7f1e67df5532104ab538a2a6a553ff83c/stviewer/assets/dataset) · [Attribution](../../../SOURCES.md)
 
-**How will spliced RNA levels change in each tissue band at the next stage?**
+**Can regional RNA maps predict the direction of expression change in corresponding tissue bands at the next stage?**
 
-Drosophila, 36 tissue bands · Image + table · Six tissue bands and ten genes
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Image + table | Six tissue bands and ten genes | Drosophila, 36 tissue bands |
 
 ## Spliced and unspliced RNA by region
 
 1. **Prepare the data.** Divide each tissue into four bands by rank of 3D ellipsoidal radius. Pool early spliced (S) and unspliced (U) counts within each band. Compute A as log2(1 + 10,000 × S / spliced library size).
 2. **Build the input.** Show one map per gene and the exact S, U and A values by tissue band. Include cell count, radius and library totals. Withhold all later observations.
 3. **Request a prediction.** Predict ten signed changes in A per band using grades −2 to +2. Use magnitude cutoffs of 0.10 and 0.50 for small and large changes.
-4. **Score the output.** Compare with later changes for the same tissue and radius rank using vector cosine. Average the 36 band cosines in the first full map reading.
+4. **Score the output.** Compare each vector of ten grades with the measured change in the corresponding tissue and radius rank. Average the 36 cosine similarities from the first complete reading of the maps.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt) and the numbered images below in file order. Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt) and the numbered images in file order. Keep the response and evaluation files separate. Run `python scripts/pack_input.py t34` from the repository root to package the input.
 
-The English prompt contains **2,390 text tokens** using `o200k_base`. The archived text for this example contains 2,372. Both counts exclude images and chat formatting.
+**2,390 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 [![lola](01.png)](01.png)
 
@@ -37,11 +39,11 @@ The English prompt contains **2,390 text tokens** using `o200k_base`. The archiv
 | [10.png](10.png) | Cys | 1800 × 1344 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Band F01Q1 · signed changes · `[1,-1,-1,-1,-1,2,2,1,0,-2]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {"page": "F01", "predictions": {"F01Q1": [1, -1, -1, -1, -1, 2, 2, 1, 0, -2], "F01Q2": [1, -1, -2, -1, 1, 1, 1, 0, 1, -2], "F01Q3": [2, 1, -1, 1, -1, -1, 2, 2, 2, -2], "F01Q4": [-2, -1, -2, -2, 0, 1, 1, -2, -2, -2], "F01Q5": [-1, -1, -1, -2, -1, 0, 1, -1, -1, -2], "F01Q6": [-1, -1, -2, -1, 1, -1, 1, -2, 1, -2]}}
@@ -51,25 +53,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| Mean cosine ↑ | Value |
+| Method | Mean cosine ↑ |
 |:---|---:|
-| Generalist model | 0.33481259 |
-| U/S residual | 0.18308670 |
+| Generalist model | 0.3348 |
+| U/S residual | 0.1831 |
 
-The control estimates excess unspliced RNA from the early specimen and returns signed grades.
+The regional control estimated excess unspliced RNA in the early embryo and converted the residuals to signed grades.
 
-The two stages come from different embryos. The target is regional RNA change. Two fresh readings of the same map design averaged 0.2860.
+The two stages come from different embryos. The target describes regional change without tracking individual cells. Two additional readings of the same maps averaged 0.2860.
 
-The first complete map reading had the highest recorded score. The two later readings are reported separately as a repeatability check.
-
-Run `llm2bio verify t34 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t34` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
 [scVelo](https://doi.org/10.1038/s41587-020-0591-3) · Local kinetic fit
 
-The panel graph scored −0.1155 on the log scale. Pooled velocities from a 3D graph scored 0.3784.
+The paired control uses regional residuals. Separate scVelo fits gave a mean cosine of −0.1155 for a panel graph on the log scale and 0.3784 for velocities pooled from a 3D graph.
 
-[Score evidence](../../../src/llm2bio/data/evidence/selected-t34.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=36)
+[Score evidence](../../../src/llm2bio/data/evidence/t34-model.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=36)

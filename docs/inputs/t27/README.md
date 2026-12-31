@@ -1,23 +1,25 @@
 # T27 · Blood cell responses
 
-[All 38 tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t27) · [Data source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583) · [Attribution](../../../SOURCES.md)
+[All tasks](../) · [Interactive example](https://code2bioinformatics.github.io/LLM2Bio/#input-t27) · [Data source](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96583) · [Attribution](../../../SOURCES.md)
 
-**How do expression changes differ between two blood cell types?**
+**Can a generalist model recover missing expression differences between two conditions for the same donor and blood cell population?**
 
-Kang, 640 values · Table · 20 missing values
+| Input format | Example | Full evaluation |
+|:---|:---|:---|
+| Table | 20 missing values | Kang, 640 values |
 
 ## Anonymous expression differences
 
-1. **Prepare the data.** Pool measured counts by donor, population and condition. Take log1p counts per 10,000 UMI. Compute the mean control and mean within-donor difference across four reference donors.
-2. **Build the input.** Give the held-out baseline and four pairs of reference values on each anonymous row. Include the average of the four differences. Withhold the target difference.
+1. **Prepare the data.** Pool counts by donor, cell population and condition. Take log1p counts per 10,000 UMI. For each of four reference populations, average the control levels and within-donor differences over four other donors.
+2. **Build the input.** For each anonymous feature, show the query baseline, the mean control and mean change for each reference population, and the average of those four changes. Hide the query change.
 3. **Request a prediction.** Estimate the signed difference between the second condition and control in the same expression units, one value per row.
-4. **Score the output.** Compare with separately measured samples from the same donor and population. Compute RMSE across 640 held-out values.
+4. **Score the output.** Compare predictions with the measured differences for each donor and population. Compute root mean squared error across 640 hidden values.
 
-## Try the example
+## Try the English example
 
-Send [prompt.txt](prompt.txt). Keep the recorded answer and evaluation files separate. The website offers the same input as a ZIP file.
+Send [prompt.txt](prompt.txt). Keep the response and evaluation files separate. Run `python scripts/pack_input.py t27` from the repository root to package the input.
 
-The English prompt contains **1,326 text tokens** using `o200k_base`. The archived text for this example contains 1,660. Both counts exclude images and chat formatting.
+**1,326 text tokens** in the English prompt (`o200k_base`, excluding images and chat formatting).
 
 **Query table excerpt** · The full table is in the prompt.
 
@@ -31,11 +33,11 @@ The English prompt contains **1,326 text tokens** using `o200k_base`. The archiv
 | B01 | CD4 T cells | R06 | 0.348 | 0.746 |
 
 <details>
-<summary>Reveal the recorded model response</summary>
+<summary>See the model response from the study</summary>
 
 Case B01 · first four differences · `[-0.041,-0.097,-0.254,0.037]`
 
-This is the model’s recorded answer for the example above. The study scores follow below.
+The response comes from the research session. We [adapted the instructions](../) for the English example.
 
 ```text
 {"case":"B01","delta":[-0.041,-0.097,-0.254,0.037,0.069,-0.009,-0.068,-0.196,0.007,-0.033,-0.060,0.015,0.041,-0.017,-0.004,0.041,-0.017,-0.133,-0.146,-0.089]}
@@ -45,25 +47,23 @@ This is the model’s recorded answer for the example above. The study scores fo
 
 </details>
 
-## Evaluation across the study
+## Full evaluation
 
-| RMSE ↓ | Value |
+| Method | RMSE ↓ |
 |:---|---:|
-| Generalist model | 0.13365651 |
-| Gene-wise ridge | 0.16957659 |
+| Generalist model | 0.1337 |
+| Gene-wise ridge | 0.1696 |
 
-The control fits each feature using the displayed reference data.
+Ridge regression fitted a separate model for each feature using the displayed reference data.
 
-The test concerns missing entries in this table. A same-type reference from other donors achieved lower error.
+This is completion of a table of measured responses. An additional comparison using the same cell type from other donors achieved lower error.
 
-The register contains one eligible design for this endpoint.
-
-Run `llm2bio verify t27 --edition selected` to recompute both reported scores across the full evaluation from the saved evidence.
+Run `llm2bio verify t27` to recompute both scores from the saved evidence. See [study methods](../../../reports/METHODS.md) for the comparison design and aggregation rules.
 
 ### Related published method
 
-[scGen](https://doi.org/10.1038/s41592-019-0494-8) · Literature reference, adaptation required for local evaluation
+[scGen](https://doi.org/10.1038/s41592-019-0494-8) · Literature reference
 
-scGen models single-cell profiles. T27 estimates differences between two measured aggregates for each donor and cell population.
+scGen models single-cell profiles. The target here is a difference between two measured aggregates from the same donor and cell population.
 
-[Score evidence](../../../src/llm2bio/data/evidence/handbook-t27.json) · [All results](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=29)
+[Score evidence](../../../src/llm2bio/data/evidence/t27-paired.json) · [Full-precision scores](../../results-38.csv) · [Guide PDF](https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf#page=29)
