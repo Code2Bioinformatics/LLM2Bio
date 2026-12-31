@@ -20,6 +20,7 @@
   <meta name="citation_author" content="Wen Zhang">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_doi" content="10.13140/RG.2.2.24864.42240">
+  <meta name="citation_pdf_url" content="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=19fde702ee6a">
   <link rel="cite-as" href="https://doi.org/10.13140/RG.2.2.24864.42240">
   <link rel="alternate" type="application/x-bibtex" href="LLM2Bio.bib">
   <link rel="canonical" href="https://code2bioinformatics.github.io/LLM2Bio/">
@@ -158,7 +159,7 @@
     <p class="paper-abstract">A cell can appear as a row of gene counts, a point on a tissue map or a track under a microscope. Across <b>38 tasks</b>, <b>LLM2Bio</b> asks what a generalist model can infer from these data and <a href="#representations">how each representation shapes its predictions</a>.</p>
     <a class="protocol-link" href="#protocol"><strong>GPT-6.3-Astra</strong> <span>Multimodal LLM</span> <span>Experiment rules ↘</span></a>
     <div class="paper-links">
-      <a id="manuscript-link" href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener" aria-label="Read the LLM2Bio preprint via DOI"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>Preprint</small></a>
+      <a id="manuscript-link" href="manuscript.pdf?v=19fde702ee6a" target="_blank" rel="noopener" type="application/pdf" title="Full preprint · 152 pages · 94 MB" aria-label="Read the full LLM2Bio preprint, PDF, 152 pages, 94 MB"><svg aria-hidden="true"><use href="#paper"/></svg>Paper <small>152 pages</small></a>
       <a href="#gallery"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Task gallery</a>
       <a href="#motion"><svg viewBox="0 0 24 24"><path d="M6 4.5 19 12 6 19.5z"/></svg>Cell paths</a>
       <a href="https://github.com/Code2Bioinformatics/LLM2Bio"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>Code <small>GitHub</small></a>
@@ -203,7 +204,7 @@
           <p id="view-caption"></p>
           <div id="view-result"></div>
           <a id="view-input" href="#inputs" aria-haspopup="dialog">See the model input <svg><use href="#arrow"/></svg></a>
-          <div class="vlinks"><a class="inline" id="view-data" href="#">Source <svg><use href="#ext"/></svg></a><a class="inline" href="#" id="view-study">Study details <svg><use href="#arrow"/></svg></a><a class="inline" id="view-paper" href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener" hidden>Preprint</a></div>
+          <div class="vlinks"><a class="inline" id="view-data" href="#">Source <svg><use href="#ext"/></svg></a><a class="inline" href="#" id="view-study">Study details <svg><use href="#arrow"/></svg></a><a class="inline" id="view-paper" href="manuscript.pdf?v=19fde702ee6a" type="application/pdf" target="_blank" rel="noopener" hidden>Preprint</a></div>
         </div>
       </div>
       <div class="view-controls"><button class="ic" id="view-prev" aria-label="Previous task"><svg class="back"><use href="#arrow"/></svg></button>
@@ -722,7 +723,7 @@
   <div class="wrap">
     <div class="kicker">05 &nbsp; / &nbsp; Paper figures</div>
     <h2 id="plates-title">From whole brains <em>to single molecules.</em></h2>
-    <p class="paper-findings">A band of cells can reveal where a section belongs in a brain. A cluster of RNA molecules can reveal where a transcript accumulates inside a cell. These ten figures show the evidence available to the model at each scale.</p>
+    <p class="paper-findings">A band of cells can reveal where a section belongs in a brain. A cluster of RNA molecules can reveal where a transcript accumulates inside a cell. Explore 15 panels from the six main figures. In Figure 6, follow how a prediction changes when the model gets images, gene names or examples.</p>
     <div class="plate-picker" role="group" aria-label="Choose a figure">
       <button type="button" data-plate="1e" aria-pressed="true" aria-controls="panel-1e">
         <img src="assets/figures/1e-detail.webp?v=views38" alt="" height="140" width="164" loading="lazy">
@@ -764,6 +765,26 @@
         <img src="assets/figures/5d-detail.webp?v=views38" alt="" height="140" width="164" loading="lazy">
         <span><small>Fig. 5d</small>Brain repair</span>
       </button>
+      <button type="button" data-plate="6a" aria-pressed="false" aria-controls="panel-6a">
+        <img src="assets/figures/6a-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 6a</small>Cell division</span>
+      </button>
+      <button type="button" data-plate="6b" aria-pressed="false" aria-controls="panel-6b">
+        <img src="assets/figures/6b-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 6b</small>Gene names</span>
+      </button>
+      <button type="button" data-plate="6c" aria-pressed="false" aria-controls="panel-6c">
+        <img src="assets/figures/6c-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 6c</small>Embryo maps</span>
+      </button>
+      <button type="button" data-plate="6d" aria-pressed="false" aria-controls="panel-6d">
+        <img src="assets/figures/6d-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 6d</small>Protein patterns</span>
+      </button>
+      <button type="button" data-plate="6e" aria-pressed="false" aria-controls="panel-6e">
+        <img src="assets/figures/6e-detail.webp" alt="" height="140" width="164" loading="lazy">
+        <span><small>Fig. 6e</small>Ion gradients</span>
+      </button>
     </div>
     <div aria-live="polite" class="plate-stage">
       <figure id="panel-1e" class="plate-panel wide-plate">
@@ -774,7 +795,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 1e &nbsp; / &nbsp; Mouse brain</small><h3>Can the model put a brain back in order?</h3></div>
           <div class="plate-reading"><p>The model saw 147 shuffled cell density maps without gene expression data or original section numbers. In the first shuffle it ordered 99.5% of section pairs correctly. The colored bands trace each section across the three stacks.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-brain-merfish">Zhang et al. · Allen Brain Cell Atlas <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t20">Model input ↗</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=7" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 7</a><a href="#input-t20">Model input ↗</a><a href="#t20">T20 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-2b" class="plate-panel split-plate" hidden>
@@ -785,7 +806,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 2b &nbsp; / &nbsp; Human stem cells and live microscopy</small><h3>How far has a cell moved through its cycle?</h3></div>
           <div class="plate-reading"><p>Each curve joins a fluorescence measurement to a phase estimated from RNA in one of 96 cells. A separate microscopy example at right follows a living cell up to the last visible frame.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#fucci">Hsiao et al. · FUCCI <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t07">Model input ↗</a><a href="#t07">T07 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 8</a><a href="#input-t07">Model input ↗</a><a href="#t07">T07 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-2c" class="plate-panel wide-plate" hidden>
@@ -796,7 +817,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 2c &nbsp; / &nbsp; Human endoderm</small><h3>Can a model read developmental time?</h3></div>
           <div class="plate-reading"><p>From left to right, colors show collection day, progress inferred from marker bars and progress inferred with daily reference profiles. All three views show the same 384 cells.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#differentiation">Cuomo et al. · Human iPSCs <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t02">Model input ↗</a><a href="#t02">T02 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 8</a><a href="#input-t02">Model input ↗</a><a href="#t02">T02 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-2g" class="plate-panel wide-plate" hidden>
@@ -807,7 +828,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 2g &nbsp; / &nbsp; Mouse pancreas</small><h3>Which way does RNA expression change?</h3></div>
           <div class="plate-reading"><p>For 159 pre-endocrine cells, we used half the RNA counts for input and half to score direction. Mean cosine similarity was 0.5810 for the model with spliced RNA and stage cues and 0.5155 for rescaled scVelo. The T10 summary covers 145 other cells.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t10">T10 input ↗</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=8" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 8</a><a href="#input-t10">T10 input ↗</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-3c" class="plate-panel split-plate" hidden>
@@ -818,7 +839,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 3c &nbsp; / &nbsp; Human cortex</small><h3>Where does a tissue map help?</h3></div>
           <div class="plate-reading"><p>Across 192 spots, adding a tissue map corrected 35 layer assignments and introduced eight errors. Teal dots mark corrections, orange crosses mark new errors and open circles mark errors in both readings.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t14">Model input ↗</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 9</a><a href="#input-t14">Model input ↗</a><a href="#t14">T14 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-3g" class="plate-panel split-plate" hidden>
@@ -829,7 +850,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 3g &nbsp; / &nbsp; Human cortex</small><h3>Which gene follows the cortical layers?</h3></div>
           <div class="plate-reading"><p>The model chose LANCL2 over NELFB from two cortical sections. Independent donors confirmed the stronger layer pattern. With landmark maps, the model chose the stronger gene in 49 of 64 pairs.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#human-cortical-sections">Maynard et al. · Hu and Zhou <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t11">Model input ↗</a><a href="#t11">T11 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=9" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 9</a><a href="#input-t11">Model input ↗</a><a href="#t11">T11 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-4f" class="plate-panel split-plate" hidden>
@@ -840,7 +861,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 4f &nbsp; / &nbsp; Breast tissue</small><h3>Which sites contain a lymphoid structure?</h3></div>
           <div class="plate-reading"><p>Each column shows one tissue section. Compare the circles across rows to see how adding histology to local RNA measurements changed the scores for lymphoid structures and other immune cell clusters.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#breast-visium">van der Leij and Swarbrick · Visium <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t08">Model input ↗</a><a href="#t08">T08 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 10</a><a href="#input-t08">Model input ↗</a><a href="#t08">T08 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-4g" class="plate-panel split-plate" hidden>
@@ -851,7 +872,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 4g &nbsp; / &nbsp; Single molecules</small><h3>Where does RNA collect inside a cell?</h3></div>
           <div class="plate-reading"><p>Each row shows molecules from a different imaging assay. Compare the yellow dots at the cell edge with the purple dots inside the nucleus. The numbers give the model’s score for each pattern.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#bento">Mah et al. · Bento <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t13">Model input ↗</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=10" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 10</a><a href="#input-t13">Model input ↗</a><a href="#t13">T13 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-5a" class="plate-panel wide-plate" hidden>
@@ -862,7 +883,7 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 5a &nbsp; / &nbsp; Mouse brain atlas</small><h3>What fills the gaps between 17 sections?</h3></div>
           <div class="plate-reading"><p>The model drew one hemisphere for each of 112 missing planes. We mirrored the masks to reconstruct the volume. The ticks identify the 17 known sections, the predicted midpoints and the remaining estimates.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#allen-mouse-brain-ccfv3">Allen Institute · CCFv3 <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t18">Model input ↗</a><a href="#t18">T18 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 11</a><a href="#input-t18">Model input ↗</a><a href="#t18">T18 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
       <figure id="panel-5d" class="plate-panel split-plate" hidden>
@@ -873,7 +894,62 @@
         <figcaption>
           <div class="plate-info"><small>Fig. 5d &nbsp; / &nbsp; Axolotl forebrain</small><h3>How does expression shift after injury?</h3></div>
           <div class="plate-reading"><p>Read each row from day 2 to day 20. The red signal concentrates along the injured side on day 15. Each column shows a measured section, with a shared color scale across each row.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#artista">Wei et al. · ARTISTA <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
-          <div class="plate-jumps"><a href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Preprint</a><a href="#input-t19">Model input ↗</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=11" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 11</a><a href="#input-t19">Model input ↗</a><a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-6a" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 6a, Cell division" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/6a.webp" alt="Phase contrast and nuclear fluorescence images show two cells at three times before the prediction. Cell B divides 15 minutes after the cutoff." width="3246" height="754" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 6a &nbsp; / &nbsp; U87 glioblastoma cells</small><h3>Which cell will divide within an hour?</h3></div>
+          <div class="plate-reading"><p>Cell B’s nucleus narrowed into a bright bar before it divided. Across 60 pairs, the model picked the dividing cell 31 times from motion records and 51 times when it also saw microscopy images.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#cell-division-forecasting">Gachloo et al. · LFCT <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=12" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 12</a><a href="#input-t31">T31 input ↗</a><a href="#t31">T31 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-6b" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 6b, Gene names" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/6b.webp" alt="Red points show predicted or reference increases in Ins2. The scatter plot compares eight-gene direction scores with and without gene names." width="3246" height="767" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 6b &nbsp; / &nbsp; Mouse pancreas</small><h3>What changes when the genes have names?</h3></div>
+          <div class="plate-reading"><p>With the same RNA values for 159 cells, the model predicted rising Ins2 in 8 cells with gene names hidden and 108 with names visible. The reference indicated 132 rises. The T10 summary covers a separate set of 145 cells.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#mouse-pancreas">Bastidas-Ponce et al. · scVelo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=12" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 12</a><a href="#input-t10">T10 input ↗</a><a href="#t10">T10 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-6c" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 6c, Embryo maps" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/6c.webp" alt="The early embryo is colored by tissue. Spliced and unspliced RNA maps sit beside expression measurements at 7–8 and 8–9 hours and predictions for 36 regions." width="3246" height="782" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 6c &nbsp; / &nbsp; Fly embryos</small><h3>Where will Obp99a expression fall?</h3></div>
+          <div class="plate-reading"><p>Obp99a expression fell in 34 of 36 regions between the two embryos sampled an hour apart. The model predicted the direction correctly in 13 regions from a table and 31 with maps. Across the other nine genes combined, maps yielded three fewer correct calls.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#regional-rna-change">Wang et al. · Spateo <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=12" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 12</a><a href="#input-t34">T34 input ↗</a><a href="#t34">T34 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-6d" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 6d, Protein patterns" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/6d.webp" alt="Three chord diagrams compare measured, model and Seurat directions. Each ribbon starts on the PD-L1 side and points to the PD-1 side." width="3246" height="658" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 6d &nbsp; / &nbsp; Human tonsil</small><h3>Which side is richer in PD-L1 relative to PD-1?</h3></div>
+          <div class="plate-reading"><p>The ribbons show protein orientation across 72 boundaries with distinct RNA profiles. The dots cover all 128 windows. The model matched the measured direction in 100 windows and Seurat in 98.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#protein-orientation">10x Genomics · Visium <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=12" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 12</a><a href="#input-t36">T36 input ↗</a><a href="#t36">T36 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+        </figcaption>
+      </figure>
+      <figure id="panel-6e" class="plate-panel wide-plate" hidden>
+        <button class="plate-zoom" aria-label="Enlarge Figure 6e, Ion gradients" aria-haspopup="dialog" type="button">
+          <img src="assets/figures/6e.webp" alt="Histology and maps of Snap25 and Mbp sit beside six ion maps. Colors show the number of correct predictions in two readings." width="3246" height="880" loading="lazy" decoding="async">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+        </button>
+        <figcaption>
+          <div class="plate-info"><small>Fig. 6e &nbsp; / &nbsp; Mouse brain</small><h3>Which neighboring region has the stronger ion signal?</h3></div>
+          <div class="plate-reading"><p>Each line joins two brain regions. The larger dot marks the stronger ion signal. For the top three peaks, replacing a summary table with 73 reference pairs raised mean balanced accuracy from 0.595 to 0.648 across 61 test pairs.</p><a class="plate-credit" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#spatial-ion-gradients">Causer · SpaMTP <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+          <div class="plate-jumps"><a href="manuscript.pdf?v=19fde702ee6a#page=12" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#paper"/></svg>Paper p. 12</a><a href="#input-t38">T38 input ↗</a><a href="#t38">T38 results <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
         </figcaption>
       </figure>
     </div>
@@ -937,7 +1013,7 @@
     <noscript><p>The interactive views require JavaScript. Read the <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md">study methods</a> or <a href="results-38.csv?v=views38">download all 38 score pairs</a>.</p></noscript>
     <div id="score-list" hidden>
     <p class="lead">Each row compares the model with a baseline or control on the same cases. Arrows indicate whether higher or lower values are preferable. Open a row to compare the inputs available to each method.</p>
-    <p class="credit footnote"><a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md#task-level-summaries">How we summarized each task</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/representations.csv">143 input conditions</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/controls.csv">Comparison methods</a></p>
+    <p class="credit footnote"><a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md#task-level-summaries">How we summarized each task</a> &nbsp; · &nbsp; <a href="manuscript.pdf?v=19fde702ee6a#page=146" target="_blank" rel="noopener">Paper table E68</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/representations.csv">143 input conditions</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/controls.csv">Comparison methods</a></p>
     <div class="filters">
       <div id="groups" role="group" aria-label="Filter tasks"></div>
       <label class="searchbox"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search tasks" placeholder="Find a task"></label>
@@ -978,6 +1054,7 @@ llm2bio results t14</code></pre>
         Yinbo Liu et al. · ResearchGate preprint · 2026</p>
       <a class="inline" href="https://doi.org/10.13140/RG.2.2.24864.42240" target="_blank" rel="noopener">DOI 10.13140/RG.2.2.24864.42240 <svg aria-hidden="true"><use href="#ext"/></svg></a>
       <p class="cite-files">
+        <a href="manuscript.pdf?v=19fde702ee6a" target="_blank" rel="noopener" type="application/pdf">Full paper (PDF, 94 MB)</a>
         <a href="LLM2Bio-38-Research-Report.pdf?v=views38" target="_blank" rel="noopener">Research report</a>
         <a href="LLM2Bio-Task-Tokenization.pdf?v=views38" target="_blank" rel="noopener">Input guide</a>
         <a href="LLM2Bio-Single-Cell-Velocity.pdf?v=views38" target="_blank" rel="noopener">RNA velocity study</a>

@@ -9,7 +9,7 @@
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/#gallery"><img src="docs/assets/icons/gallery.svg" width="17" height="17" alt="" align="absmiddle"> <strong>38 tasks</strong></a>
   &nbsp; &nbsp; &nbsp;
-  <a href="https://doi.org/10.13140/RG.2.2.24864.42240"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Preprint</strong></a>
+  <a href="https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=19fde702ee6a"><img src="docs/assets/icons/paper.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Paper · 152 pages</strong></a>
   &nbsp; &nbsp; &nbsp;
   <a href="https://code2bioinformatics.github.io/LLM2Bio/LLM2Bio-Task-Tokenization.pdf"><img src="docs/assets/icons/book.svg" width="17" height="17" alt="" align="absmiddle"> <strong>Input guide</strong></a>
   <br>
@@ -71,7 +71,7 @@ We use **task tokenization** to describe how we turn measurements into a questio
 
 In [T28](reports/REPRESENTATIONS.md#how-stable-are-the-differences-across-readings), the plots corrected two matches and introduced two errors under the shared shuffle. In a separate comparison, the model matched 65 of 80 profiles with tables and 70 with tables and plots. The instructions also differed, and each session covered two groups with tables alone and four with plots.
 
-[Explore the paired analyses](reports/REPRESENTATIONS.md) · [Check the paired counts](reports/paired-inputs.csv) · [Compare the six study designs](reports/METHODS.md#biological-data-representations)
+[Explore Figure 6](https://code2bioinformatics.github.io/LLM2Bio/#fig-6a) · [Read the paired analyses](reports/REPRESENTATIONS.md) · [Check the paired counts](reports/paired-inputs.csv) · [Compare the six study designs](reports/METHODS.md#biological-data-representations)
 
 ## Who makes the prediction?
 
@@ -171,6 +171,6 @@ Designing how to present biological evidence may become as important as designin
 
 Yinbo Liu, Handi Gao, Shun Chen, Xiaodi Yan, Peiting Shi, Ningfeng Que, Kun Qian, Shigui Li, Hong Wang and Wen Zhang (2026). **[General-purpose multimodal LLMs directly tackle diverse spatiotemporal transcriptomics tasks](https://doi.org/10.13140/RG.2.2.24864.42240).** ResearchGate preprint.
 
-[DOI 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [Copy BibTeX](https://code2bioinformatics.github.io/LLM2Bio/#cite) · [Download BibTeX](docs/LLM2Bio.bib) · [Software citation](docs/LLM2Bio-software.bib)
+[Full preprint (PDF, 94 MB)](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=19fde702ee6a) · [DOI 10.13140/RG.2.2.24864.42240](https://doi.org/10.13140/RG.2.2.24864.42240) · [Copy BibTeX](https://code2bioinformatics.github.io/LLM2Bio/#cite) · [Download BibTeX](docs/LLM2Bio.bib) · [Software citation](docs/LLM2Bio-software.bib)
 
 Please cite the [original data and methods](SOURCES.md) relevant to your analysis. [Citation metadata](CITATION.cff) covers the project and its preprint. Third-party materials retain their own terms.

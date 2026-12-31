@@ -195,11 +195,22 @@ class GalleryTests(unittest.TestCase):
         page.feed(source)
         page.close()
         doi = re.search(r'doi\s*=\s*\{([^}]+)\}', read(SITE / "LLM2Bio.bib"))[1]
+        digest = sha256()
+        with (SITE / "manuscript.pdf").open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        paper = "manuscript.pdf?v=" + digest.hexdigest()[:12]
+        url = "https://code2bioinformatics.github.io/LLM2Bio/" + paper
+        self.assertIn(f'<link rel="cite-as" href="https://doi.org/{doi}">', source)
+        self.assertIn(f'<meta name="citation_pdf_url" content="{url}">', source)
+        self.assertIn(f'href="{url}"', read(ROOT / "README.md"))
         for ident in ("manuscript-link", "view-paper"):
-            self.assertIn(f'id="{ident}" href="https://doi.org/{doi}"', source)
+            self.assertIn(f'id="{ident}" href="{paper}"', source)
+        links = re.findall(r'href="(manuscript\.pdf[^"#]*)', source)
+        self.assertEqual(set(links), {paper})
         self.assertNotIn("#page=", read(SITE / "gallery.js"))
         documents = {"LLM2Bio-Single-Cell-Velocity.pdf", "LLM2Bio-Task-Tokenization.pdf",
-                     "LLM2Bio-38-Research-Report.pdf"}
+                     "LLM2Bio-38-Research-Report.pdf", "manuscript.pdf"}
         self.assertEqual({p.name for p in page.paths if p.suffix == ".pdf"}, documents)
         for name in documents:
             with self.subTest(document=name):
@@ -210,6 +221,25 @@ class GalleryTests(unittest.TestCase):
                     self.assertEqual(stream.read(5), b"%PDF-")
                     stream.seek(-1024, 2)
                     self.assertIn(b"%%EOF", stream.read())
+
+    def test_paper_panels_link_to_their_figure_and_task(self):
+        source = read(SITE / "index.html")
+        controls = re.findall(r'data-plate="(\d+[a-z])"', source)
+        panels = re.findall(r'<figure id="panel-(\d+[a-z])"(.*?)</figure>', source, re.S)
+        self.assertEqual(controls, [code for code, _ in panels])
+        self.assertEqual(len(set(controls)), 15)
+        self.assertEqual({code[0] for code in controls}, set("123456"))
+        paper = re.search(r'id="manuscript-link" href="([^"]+)"', source)[1]
+        for code, body in panels:
+            with self.subTest(panel=code):
+                page = int(code[0]) + 6
+                self.assertIn(f'href="{paper}#page={page}"', body)
+                self.assertIn(f'aria-controls="panel-{code}"', source)
+                self.assertIn(f'assets/figures/{code}-detail.webp', source)
+                self.assertIn(f'assets/figures/{code}.webp', body)
+                task = re.search(r'href="#input-(t\d+)"', body)[1]
+                self.assertIn(task, self.tasks)
+                self.assertIn(f'href="#{task}"', body)
 
     def test_illustrations_and_captions_follow_catalog_order(self):
         script = SITE / "gallery.js"

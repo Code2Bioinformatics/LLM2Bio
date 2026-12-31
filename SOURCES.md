@@ -388,7 +388,9 @@ rescaling. The gallery plots four hourly observations on a log scale.
 
 Andrew Causer released the [SpaMTP mouse brain dataset](https://doi.org/10.5281/zenodo.17246900)
 in 2025 under [CC BY 4.0]. The registered Visium and MALDI measurements
-support T38. See [Vicari et al.](https://doi.org/10.1038/s41587-023-01937-y)
+support [T38](docs/inputs/t38/), the ion-gradient study labeled T39 in
+[Table E68](https://code2bioinformatics.github.io/LLM2Bio/manuscript.pdf?v=19fde702ee6a#page=146).
+See [Vicari et al.](https://doi.org/10.1038/s41587-023-01937-y)
 for the paired assays and [Causer et al.](https://doi.org/10.1038/s41592-026-03140-8)
 for SpaMTP. We computed RNA differences between neighboring blocks and
 withheld the changes in three ion signals. Their molecular identities remain
