@@ -34,12 +34,18 @@ def evidence(task):
 
 def test_studies_are_in_the_document_with_links_to_inputs_results_and_papers():
     page = read(DOCS / "index.html")
+    sections = ["gallery", "studies", "method", "explore"]
+    nav = page.split('id="nav"', 1)[1].split("</nav>", 1)[0]
+    assert re.findall(r'href="#([^"]+)"', nav)[:4] == sections
+    assert re.findall(r'<section [^>]*id="([^"]+)"', page)[:5] == ["top", *sections]
+    assert "02 &nbsp; / &nbsp; Interactive studies" in page
+    assert "03 &nbsp; / &nbsp; How LLM2Bio differs" in page
     section = page.split('id="studies"', 1)[1].split("</section>", 1)[0]
     articles = section.split('<article class="s3-case"')[1:]
     order = ["t03", "t06", "t04", "t17", "t21", "t38", "t19"]
     for i, (task, article) in enumerate(zip(order, articles, strict=True), 1):
         assert f'data-task="{task}"' in article.split(">", 1)[0]
-        assert f"<span>3.{i}</span>" in article
+        assert f"<span>2.{i}</span>" in article
         assert f'href="#input-{task}"' in article and f'href="#{task}"' in article
         assert 'href="https://doi.org/' in article.split('class="s3-refs"', 1)[1]
         assert ('id="flow"' if task == "t19" else f'id="demo-{task}"') in article

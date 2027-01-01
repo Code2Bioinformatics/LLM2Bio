@@ -72,10 +72,10 @@
   <script defer src="paths.js?v=views38"></script>
   <script defer src="figures.js?v=views38"></script>
   <script defer src="workflow.js?v=views38"></script>
-  <link rel="stylesheet" href="method.css?v=views38">
+  <link rel="stylesheet" href="method.css?v=047b09ad10">
   <script defer src="method.js?v=views38"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
-  <link rel="stylesheet" href="studies/studies.css?v=6c88871474">
+  <link rel="stylesheet" href="studies/studies.css?v=79da5f7a60">
   <link rel="stylesheet" href="studies/t03.css?v=e2295d1021">
   <link rel="stylesheet" href="studies/t06.css?v=bf210a6d1a">
   <link rel="stylesheet" href="studies/t04.css?v=1fa8186f5f">
@@ -120,7 +120,7 @@
   <div class="wrap head">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">LLM2Bio</a>
     <nav aria-label="Main" id="nav">
-      <a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#studies">In motion</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
+      <a href="#gallery">Gallery</a><a href="#studies">Studies</a><a href="#method">Method</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
     </nav>
     <div class="tools">
       <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="LLM2Bio on GitHub"><svg><use href="#git"/></svg></a>
@@ -321,189 +321,16 @@
       <a href="assets/LLM2Bio-38-tasks.png?v=views38" target="_blank" rel="noopener"><img id="poster-pic" width="3840" height="2160" alt="All 38 tasks in the visual atlas. Open the full-size poster."></a>
     </dialog>
   </section>
-  <section class="wrap part" id="method" aria-labelledby="method-title">
-    <div class="kicker">02 &nbsp; / &nbsp; How LLM2Bio differs</div>
-    <div class="rowhead">
-      <h2 id="method-title">Who makes the <em>prediction?</em></h2>
-      <a class="line-button method-export" href="assets/LLM2Bio-method.png" download><svg aria-hidden="true"><use href="#save-movie"/></svg>Download diagram</a>
-    </div>
-    <div id="protocol" aria-labelledby="protocol-title" role="region">
-      <h3 id="protocol-title">Experiment rules</h3>
-      <p class="method-lead">Our primary multimodal language model, <strong>GPT-6.3-Astra</strong>, worked offline. Given a brief question and an answer format, it refined its own prompts and made predictions directly from the supplied figures and tables.</p>
-      <dl class="protocol-rules">
-        <div>
-          <dt>Allowed</dt>
-          <dd>We used preprocessing, statistical analysis and visualization to prepare the inputs. The model could use the figures, tables and reference examples supplied for each task.</dd>
-        </div>
-        <div>
-          <dt>Prohibited during prediction</dt>
-          <dd>The protocol prohibited web searches, external lookups and access to the raw datasets. It also prohibited using other models, specialist tools, scripts or open-source methods to generate predictions.</dd>
-        </div>
-      </dl>
-      <p class="protocol-note">We used no task-specific training, biological foundation model or bioinformatics agent. We ran the comparison methods separately and withheld their outputs, the scoring key and accuracy feedback during prediction.</p>
-      <details id="five-models">
-        <summary>
-          <span class="five-copy">
-            <strong>Five models on three text-only tasks</strong>
-            <span>All five models correctly classified the eight cortical regions. They recovered the full six-stage sequence in 24 of 50 runs.</span>
-          </span>
-          <span class="five-brands">
-            <span title="GPT-6.3 Astra"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Astra</span>
-            <span title="GPT-5.6 Luna"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Luna</span>
-            <span title="Claude-Sonnet-5.6"><img src="assets/five-models/claude-color.svg" width="28" height="28" alt="">Claude</span>
-            <span title="DeepSeek-V4.1-Flash-1214"><img src="assets/five-models/deepseek-color.svg" width="28" height="28" alt="">DeepSeek</span>
-            <span title="Gemini Helium (2026-12)"><img src="assets/five-models/gemini-color.svg" width="28" height="28" alt="">Gemini</span>
-          </span>
-          <span class="five-toggle">Results <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
-        </summary>
-        <div id="five-model-results">
-          <p>Each model answered the same two text prompts ten times. The three tasks were to identify the types of eight islet cells, classify eight cortical regions as gray or white matter and order six stages of endoderm differentiation. The repeats measured consistency on the same examples.</p>
-          <table>
-            <caption class="sr-only">Correct predictions over ten runs per model. Each complete order requires all six time points in the correct sequence.</caption>
-            <thead><tr><th scope="col">Model</th><th scope="col">Cell types</th><th scope="col">Regions</th><th scope="col">Time pairs</th><th scope="col">Full order</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">GPT-6.3 Astra</th><td>80/80</td><td>80/80</td><td>149/150</td><td>9/10</td></tr>
-              <tr><th scope="row">GPT-5.6 Luna</th><td>80/80</td><td>80/80</td><td>148/150</td><td>8/10</td></tr>
-              <tr><th scope="row">Claude-Sonnet-5.6</th><td>74/80</td><td>80/80</td><td>147/150</td><td>7/10</td></tr>
-              <tr><th scope="row">DeepSeek-V4.1-Flash-1214</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
-              <tr><th scope="row">Gemini Helium (2026-12)</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total correct</th><td>394/400</td><td>400/400</td><td>724/750</td><td>24/50</td></tr></tfoot>
-          </table>
-          <p>All 26 ordering errors involved a swap between 72 and 96 hours. The rounded profiles for these time points differed in <i>SOX17</i> and <i>CXCR4</i>.</p>
-          <div class="five-links">
-            <a href="assets/five-models/figure.png" target="_blank" rel="noopener">View full figure ↗</a>
-            <a href="assets/five-models/scores.csv" download="LLM2Bio-five-models.csv">Scores CSV ↓</a>
-            <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#five-models-on-three-text-only-tasks">Study notes ↗</a>
-          </div>
-        </div>
-      </details>
-    </div>
-    <div class="routes">
-      <div class="route-sample">
-        <div class="route-heading">
-          <span>T14 &nbsp; / &nbsp; Human cortex</span>
-          <h3>Which layer contains this spot?</h3>
-        </div>
-        <div id="route-map" role="group" aria-label="Select a spot on the expression map">
-          <img loading="lazy" src="assets/cortex-spots.webp" alt="Gene expression in a human prefrontal cortex section. Red, green and blue encode the first three principal components." width="960" height="960">
-        </div>
-        <div class="route-chooser">
-          <button id="route-prev" type="button" aria-label="Previous spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <span id="route-index">Spot 01 / 14</span>
-          <button id="route-next" type="button" aria-label="Next spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-        <div class="route-readout" aria-live="polite" aria-atomic="true">
-          <div>LLM2Bio <strong id="route-answer">L4</strong></div>
-          <div>Reference <strong id="route-key">L4</strong></div>
-        </div>
-      </div>
-      <div class="route-list">
-        <article class="route route-classic">
-          <div>
-            <h3>Traditional modeling</h3>
-            <p>A statistical rule or a fitted classifier assigns the layer from expression and location.</p>
-          </div>
-          <div class="route-diagram" aria-label="Example traditional workflow" role="group">
-            <span><svg aria-hidden="true"><use href="#rt-features"/></svg>Features</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-label"/></svg>Layer label</span>
-          </div>
-        </article>
-        <article class="route route-bio">
-          <div>
-            <h3>Biological foundation model</h3>
-            <p>A model pretrained on biological data turns each expression profile into a vector. A classifier uses that vector to assign the layer.</p>
-          </div>
-          <div class="route-diagram" aria-label="Example biological foundation model workflow" role="group">
-            <span><svg aria-hidden="true"><use href="#rt-matrix"/></svg>Expression</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-encoder"/></svg>Pretrained model</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
-          </div>
-        </article>
-        <article class="route route-agent">
-          <div>
-            <h3>Bioinformatics agent</h3>
-            <p>A language model plans the analysis, runs code or calls specialist tools, then interprets their outputs.</p>
-          </div>
-          <div class="route-diagram" aria-label="Example agent workflow" role="group">
-            <span><svg aria-hidden="true"><use href="#rt-plan"/></svg>Plan</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-tools"/></svg>Run tools</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-review"/></svg>Review</span>
-          </div>
-        </article>
-        <article class="route route-direct">
-          <div>
-            <h3>LLM2Bio</h3>
-            <p>The generalist model reads the maps and spot table, then assigns a cortical layer to each spot directly.</p>
-          </div>
-          <div class="route-diagram" aria-label="LLM2Bio workflow" role="group">
-            <span><svg aria-hidden="true"><use href="#rt-packet"/></svg>Maps + table</span>
-            <i></i>
-            <span><svg aria-hidden="true"><use href="#rt-reader"/></svg>Generalist LLM</span>
-            <i></i>
-            <span><b id="route-output">L4</b>Direct answer</span>
-          </div>
-        </article>
-      </div>
-    </div>
-    <div class="method-context">
-      <p>Choose one of 14 spots to compare its predicted layer with the expert label. Map colors encode gene expression alone. We kept the expert labels hidden until scoring.</p>
-      <a class="inline" href="#workflow" id="route-study">See the T14 experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
-    <p class="credit">The <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md#study-design">study methods</a> describe the model, prompt design, prediction rules and scoring procedure.</p>
-    <p class="credit">Related work &nbsp; <a href="https://doi.org/10.1038/s41587-021-00935-2">BayesSpace</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-026-03029-6">CellVoyager</a> &nbsp; &nbsp; Map adapted from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> with annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-    <div id="representations" role="region" aria-labelledby="representation-title">
-      <div class="rowhead">
-        <h3 id="representation-title">Biological data <em>representation</em></h3>
-        <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/REPRESENTATIONS.md">Explore the comparisons <svg aria-hidden="true"><use href="#ext"/></svg></a>
-      </div>
-      <p>Which genes, spatial cues or images help the model make a prediction? Each pair of bars counts correct answers for the same cases under two input conditions.</p>
-      <div class="representation-plots">
-        <article style="--cases:96">
-          <h4><a href="#input-t06" aria-haspopup="dialog"><span>T06</span> Islet cell identity <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>What makes an islet cell recognizable when we hide <i>INS</i>, <i>GCG</i>, <i>SST</i> and <i>PPY</i>?</p>
-          <dl>
-            <div style="--hits:53"><dt>20 most abundant transcripts</dt><dd>53/96</dd></div>
-            <div style="--hits:95"><dt>32 standardized markers</dt><dd>95/96</dd></div>
-          </dl>
-        </article>
-        <article style="--cases:192">
-          <h4><a href="#input-t14" aria-haspopup="dialog"><span>T14</span> Cortical layers <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Does seeing the whole section help the model place a spot in the right layer?</p>
-          <dl>
-            <div style="--hits:129"><dt>Local RNA table</dt><dd>129/192</dd></div>
-            <div style="--hits:156"><dt>Table + expression map</dt><dd>156/192</dd></div>
-          </dl>
-        </article>
-        <article style="--cases:60">
-          <h4><a href="#input-t31" aria-haspopup="dialog"><span>T31</span> Cell division <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
-          <p>Which cell divides in the next hour? We reversed the A/B labels in both views of each pair.</p>
-          <dl>
-            <div style="--hits:31"><dt>Motion and neighbors</dt><dd>31/60</dd></div>
-            <div style="--hits:51"><dt>Same input + microscopy</dt><dd>51/60</dd></div>
-          </dl>
-        </article>
-      </div>
-      <p class="representation-check"><b>What if the measurements stay the same?</b> In <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/REPRESENTATIONS.md#how-stable-are-the-differences-across-readings">T28</a>, we held the values, instructions and shuffled order fixed. Adding curves and sign strips to the table corrected two matches and introduced two errors. Both formats yielded <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/paired-inputs.csv">68 correct matches out of 80</a>.</p>
-    </div>
-  </section>
   <section class="part band" id="studies" aria-labelledby="studies-title">
     <div class="wrap">
       <div class="s3-lead">
-        <div class="kicker">03 &nbsp; / &nbsp; In motion</div>
+        <div class="kicker">02 &nbsp; / &nbsp; Interactive studies</div>
         <h2 id="studies-title">Seven views of <em>gene expression.</em></h2>
       </div>
       <article class="s3-case" id="study-t03" data-task="t03" aria-labelledby="heading-t03">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.1</span> Section registration <span>T03</span></div>
+            <div class="s3-label"><span>2.1</span> Section registration <span>T03</span></div>
             <h3 id="heading-t03">Aligning sections with <em>four genes.</em></h3>
           </div>
           <p>The model used <strong>MBP, CUX2, PCP4 and RELN</strong> expression maps to specify how to rotate, resize and shift a section. Watch it realign a transformed copy, then try six pairs of human cortex sections.</p>
@@ -691,7 +518,7 @@
       <article class="s3-case" id="study-t06" data-task="t06" aria-labelledby="heading-t06">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.2</span> Cell-type annotation <span>T06</span></div>
+            <div class="s3-label"><span>2.2</span> Cell-type annotation <span>T06</span></div>
             <h3 id="heading-t06">Which islet cell <em>is this?</em></h3>
           </div>
           <p>The model read a table of <strong>32 RNA markers per cell</strong> to identify alpha, beta, delta and PP cells. We hid the four major hormone genes. Select a dot to inspect the cell’s expression profile.</p>
@@ -772,7 +599,7 @@
       <article class="s3-case" id="study-t04" data-task="t04" aria-labelledby="heading-t04">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.3</span> Spatial domain segmentation <span>T04</span></div>
+            <div class="s3-label"><span>2.3</span> Spatial domain segmentation <span>T04</span></div>
             <h3 id="heading-t04">Where does a cortical layer <em>end?</em></h3>
           </div>
           <p>Given the layer names, <strong>six gene maps</strong> and two color composites of RNA expression, the model drew the boundaries of each region. Select a layer to compare its outline with the expert labels.</p>
@@ -843,7 +670,7 @@
       <article class="s3-case" id="study-t17" data-task="t17" aria-labelledby="heading-t17">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.4</span> Expression from histology <span>T17</span></div>
+            <div class="s3-label"><span>2.4</span> Expression from histology <span>T17</span></div>
             <h3 id="heading-t17">Reading gene expression <em>from a stain.</em></h3>
           </div>
           <p>The model saw H&amp;E images of breast tumors and eight gene names. It scored relative expression for each gene in each window. <strong>Visium RNA measurements</strong> provide the independent check.</p>
@@ -928,7 +755,7 @@
       <article class="s3-case" id="study-t21" data-task="t21" aria-labelledby="heading-t21">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.5</span> Spatial super-resolution <span>T21</span></div>
+            <div class="s3-label"><span>2.5</span> Spatial super-resolution <span>T21</span></div>
             <h3 id="heading-t21">One RNA total, <em>four cells.</em></h3>
           </div>
           <p>We pooled each target gene’s RNA count across four cells. From <strong>29 guide genes</strong>, cell sizes, positions and summaries of 302 reference cells, the model assigned each cell a share of the total.</p>
@@ -1017,7 +844,7 @@
       <article class="s3-case" id="study-t38" data-task="t38" aria-labelledby="heading-t38">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.6</span> RNA to MALDI imaging <span>T38</span></div>
+            <div class="s3-label"><span>2.6</span> RNA to MALDI imaging <span>T38</span></div>
             <h3 id="heading-t38">Can RNA predict <em>an ion signal?</em></h3>
           </div>
           <p>The model read differences in <strong>ten gene panels</strong> between neighboring regions of mouse brain. With 73 example pairs, it predicted whether each of three MALDI peaks would rise or fall from A to B.</p>
@@ -1110,7 +937,7 @@
       <article class="s3-case" id="motion" data-task="t19" aria-labelledby="heading-t19">
         <div class="s3-head">
           <div>
-            <div class="s3-label"><span>3.7</span> Spatiotemporal reconstruction <span>T19</span></div>
+            <div class="s3-label"><span>2.7</span> Spatiotemporal reconstruction <span>T19</span></div>
             <h3 id="heading-t19">A regenerating brain <em>in motion.</em></h3>
           </div>
           <p>The model used <strong>cell density and three RNA marker groups</strong> from days 2 and 20 after injury to predict maps for days 5, 10 and 15. Compare the maps below the animation.</p>
@@ -1232,6 +1059,180 @@
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="wrap part" id="method" aria-labelledby="method-title">
+    <div class="kicker">03 &nbsp; / &nbsp; How LLM2Bio differs</div>
+    <div class="rowhead">
+      <h2 id="method-title">Who makes the <em>prediction?</em></h2>
+      <a class="line-button method-export" href="assets/LLM2Bio-method.png" download><svg aria-hidden="true"><use href="#save-movie"/></svg>Download diagram</a>
+    </div>
+    <div id="protocol" aria-labelledby="protocol-title" role="region">
+      <h3 id="protocol-title">Experiment rules</h3>
+      <p class="method-lead">Our primary multimodal language model, <strong>GPT-6.3-Astra</strong>, worked offline. Given a brief question and an answer format, it refined its own prompts and made predictions directly from the supplied figures and tables.</p>
+      <dl class="protocol-rules">
+        <div>
+          <dt>Allowed</dt>
+          <dd>We used preprocessing, statistical analysis and visualization to prepare the inputs. The model could use the figures, tables and reference examples supplied for each task.</dd>
+        </div>
+        <div>
+          <dt>Prohibited during prediction</dt>
+          <dd>The protocol prohibited web searches, external lookups and access to the raw datasets. It also prohibited using other models, specialist tools, scripts or open-source methods to generate predictions.</dd>
+        </div>
+      </dl>
+      <p class="protocol-note">We used no task-specific training, biological foundation model or bioinformatics agent. We ran the comparison methods separately and withheld their outputs, the scoring key and accuracy feedback during prediction.</p>
+      <details id="five-models">
+        <summary>
+          <span class="five-copy">
+            <strong>Five models on three text-only tasks</strong>
+            <span>All five models correctly classified the eight cortical regions. They recovered the full six-stage sequence in 24 of 50 runs.</span>
+          </span>
+          <span class="five-brands">
+            <span title="GPT-6.3 Astra"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Astra</span>
+            <span title="GPT-5.6 Luna"><img src="assets/five-models/openai.svg" width="28" height="28" alt="">Luna</span>
+            <span title="Claude-Sonnet-5.6"><img src="assets/five-models/claude-color.svg" width="28" height="28" alt="">Claude</span>
+            <span title="DeepSeek-V4.1-Flash-1214"><img src="assets/five-models/deepseek-color.svg" width="28" height="28" alt="">DeepSeek</span>
+            <span title="Gemini Helium (2026-12)"><img src="assets/five-models/gemini-color.svg" width="28" height="28" alt="">Gemini</span>
+          </span>
+          <span class="five-toggle">Results <svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></span>
+        </summary>
+        <div id="five-model-results">
+          <p>Each model answered the same two text prompts ten times. The three tasks were to identify the types of eight islet cells, classify eight cortical regions as gray or white matter and order six stages of endoderm differentiation. The repeats measured consistency on the same examples.</p>
+          <table>
+            <caption class="sr-only">Correct predictions over ten runs per model. Each complete order requires all six time points in the correct sequence.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Cell types</th><th scope="col">Regions</th><th scope="col">Time pairs</th><th scope="col">Full order</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">GPT-6.3 Astra</th><td>80/80</td><td>80/80</td><td>149/150</td><td>9/10</td></tr>
+              <tr><th scope="row">GPT-5.6 Luna</th><td>80/80</td><td>80/80</td><td>148/150</td><td>8/10</td></tr>
+              <tr><th scope="row">Claude-Sonnet-5.6</th><td>74/80</td><td>80/80</td><td>147/150</td><td>7/10</td></tr>
+              <tr><th scope="row">DeepSeek-V4.1-Flash-1214</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
+              <tr><th scope="row">Gemini Helium (2026-12)</th><td>80/80</td><td>80/80</td><td>140/150</td><td>0/10</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total correct</th><td>394/400</td><td>400/400</td><td>724/750</td><td>24/50</td></tr></tfoot>
+          </table>
+          <p>All 26 ordering errors involved a swap between 72 and 96 hours. The rounded profiles for these time points differed in <i>SOX17</i> and <i>CXCR4</i>.</p>
+          <div class="five-links">
+            <a href="assets/five-models/figure.png" target="_blank" rel="noopener">View full figure ↗</a>
+            <a href="assets/five-models/scores.csv" download="LLM2Bio-five-models.csv">Scores CSV ↓</a>
+            <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/SOURCES.md#five-models-on-three-text-only-tasks">Study notes ↗</a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="routes">
+      <div class="route-sample">
+        <div class="route-heading">
+          <span>T14 &nbsp; / &nbsp; Human cortex</span>
+          <h3>Which layer contains this spot?</h3>
+        </div>
+        <div id="route-map" role="group" aria-label="Select a spot on the expression map">
+          <img loading="lazy" src="assets/cortex-spots.webp" alt="Gene expression in a human prefrontal cortex section. Red, green and blue encode the first three principal components." width="960" height="960">
+        </div>
+        <div class="route-chooser">
+          <button id="route-prev" type="button" aria-label="Previous spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span id="route-index">Spot 01 / 14</span>
+          <button id="route-next" type="button" aria-label="Next spot"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+        <div class="route-readout" aria-live="polite" aria-atomic="true">
+          <div>LLM2Bio <strong id="route-answer">L4</strong></div>
+          <div>Reference <strong id="route-key">L4</strong></div>
+        </div>
+      </div>
+      <div class="route-list">
+        <article class="route route-classic">
+          <div>
+            <h3>Traditional modeling</h3>
+            <p>A statistical rule or a fitted classifier assigns the layer from expression and location.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example traditional workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-features"/></svg>Features</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-label"/></svg>Layer label</span>
+          </div>
+        </article>
+        <article class="route route-bio">
+          <div>
+            <h3>Biological foundation model</h3>
+            <p>A model pretrained on biological data turns each expression profile into a vector. A classifier uses that vector to assign the layer.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example biological foundation model workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-matrix"/></svg>Expression</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-encoder"/></svg>Pretrained model</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-boundary"/></svg>Classifier</span>
+          </div>
+        </article>
+        <article class="route route-agent">
+          <div>
+            <h3>Bioinformatics agent</h3>
+            <p>A language model plans the analysis, runs code or calls specialist tools, then interprets their outputs.</p>
+          </div>
+          <div class="route-diagram" aria-label="Example agent workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-plan"/></svg>Plan</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-tools"/></svg>Run tools</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-review"/></svg>Review</span>
+          </div>
+        </article>
+        <article class="route route-direct">
+          <div>
+            <h3>LLM2Bio</h3>
+            <p>The generalist model reads the maps and spot table, then assigns a cortical layer to each spot directly.</p>
+          </div>
+          <div class="route-diagram" aria-label="LLM2Bio workflow" role="group">
+            <span><svg aria-hidden="true"><use href="#rt-packet"/></svg>Maps + table</span>
+            <i></i>
+            <span><svg aria-hidden="true"><use href="#rt-reader"/></svg>Generalist LLM</span>
+            <i></i>
+            <span><b id="route-output">L4</b>Direct answer</span>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="method-context">
+      <p>Choose one of 14 spots to compare its predicted layer with the expert label. Map colors encode gene expression alone. We kept the expert labels hidden until scoring.</p>
+      <a class="inline" href="#workflow" id="route-study">See the T14 experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <p class="credit">The <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/METHODS.md#study-design">study methods</a> describe the model, prompt design, prediction rules and scoring procedure.</p>
+    <p class="credit">Related work &nbsp; <a href="https://doi.org/10.1038/s41587-021-00935-2">BayesSpace</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-024-02201-0">scGPT</a> &nbsp; · &nbsp; <a href="https://doi.org/10.1038/s41592-026-03029-6">CellVoyager</a> &nbsp; &nbsp; Map adapted from <a href="https://doi.org/10.1038/s41593-020-00787-0">Maynard et al.</a> with annotations from <a href="https://doi.org/10.5281/zenodo.7591162">Hu and Zhou</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
+    <div id="representations" role="region" aria-labelledby="representation-title">
+      <div class="rowhead">
+        <h3 id="representation-title">Biological data <em>representation</em></h3>
+        <a class="inline" href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/REPRESENTATIONS.md">Explore the comparisons <svg aria-hidden="true"><use href="#ext"/></svg></a>
+      </div>
+      <p>Which genes, spatial cues or images help the model make a prediction? Each pair of bars counts correct answers for the same cases under two input conditions.</p>
+      <div class="representation-plots">
+        <article style="--cases:96">
+          <h4><a href="#input-t06" aria-haspopup="dialog"><span>T06</span> Islet cell identity <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>What makes an islet cell recognizable when we hide <i>INS</i>, <i>GCG</i>, <i>SST</i> and <i>PPY</i>?</p>
+          <dl>
+            <div style="--hits:53"><dt>20 most abundant transcripts</dt><dd>53/96</dd></div>
+            <div style="--hits:95"><dt>32 standardized markers</dt><dd>95/96</dd></div>
+          </dl>
+        </article>
+        <article style="--cases:192">
+          <h4><a href="#input-t14" aria-haspopup="dialog"><span>T14</span> Cortical layers <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Does seeing the whole section help the model place a spot in the right layer?</p>
+          <dl>
+            <div style="--hits:129"><dt>Local RNA table</dt><dd>129/192</dd></div>
+            <div style="--hits:156"><dt>Table + expression map</dt><dd>156/192</dd></div>
+          </dl>
+        </article>
+        <article style="--cases:60">
+          <h4><a href="#input-t31" aria-haspopup="dialog"><span>T31</span> Cell division <svg aria-hidden="true"><use href="#arrow"/></svg></a></h4>
+          <p>Which cell divides in the next hour? We reversed the A/B labels in both views of each pair.</p>
+          <dl>
+            <div style="--hits:31"><dt>Motion and neighbors</dt><dd>31/60</dd></div>
+            <div style="--hits:51"><dt>Same input + microscopy</dt><dd>51/60</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="representation-check"><b>What if the measurements stay the same?</b> In <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/REPRESENTATIONS.md#how-stable-are-the-differences-across-readings">T28</a>, we held the values, instructions and shuffled order fixed. Adding curves and sign strips to the table corrected two matches and introduced two errors. Both formats yielded <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/paired-inputs.csv">68 correct matches out of 80</a>.</p>
     </div>
   </section>
 

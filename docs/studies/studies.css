@@ -1,4 +1,4 @@
-/* Section 03. The seven experiments share a header, an interactive figure
+/* The seven experiments share a header, an interactive figure
    and citations. Each figure owns its controls and uses a fixed dark palette. */
 #studies {
   padding-block:clamp(54px,5vw,78px);

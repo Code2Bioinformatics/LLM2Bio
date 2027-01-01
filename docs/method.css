@@ -1,7 +1,7 @@
 /* One shared question, four illustrative routes to a prediction. */
 #method{
   container-type:inline-size;
-  padding-top:clamp(52px,5vw,88px);border-top:1px solid var(--line);
+  padding-block:clamp(52px,5vw,88px);border-bottom:1px solid var(--line);
   --route-paper:var(--panel);--ice:#99d3ff;--orchid:#ceadff;--gold:#ffb782;
 }
 [data-theme=light] #method{--ice:#165e9b;--orchid:#7447a4;--gold:#a34d12}
