@@ -75,6 +75,21 @@
   <link rel="stylesheet" href="method.css?v=views38">
   <script defer src="method.js?v=views38"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
+  <link rel="stylesheet" href="studies/studies.css?v=6c88871474">
+  <link rel="stylesheet" href="studies/t03.css?v=e2295d1021">
+  <link rel="stylesheet" href="studies/t06.css?v=bf210a6d1a">
+  <link rel="stylesheet" href="studies/t04.css?v=1fa8186f5f">
+  <link rel="stylesheet" href="studies/t17.css?v=26908fb18f">
+  <link rel="stylesheet" href="studies/t21.css?v=8c93efa329">
+  <link rel="stylesheet" href="studies/t38.css?v=153341ec8a">
+  <link rel="stylesheet" href="studies/t19.css?v=099a9d3fd7">
+  <script defer src="studies/t03.js?v=954c2f9bc7"></script>
+  <script defer src="studies/t06.js?v=8f450fbf76"></script>
+  <script defer src="studies/t04.js?v=d39b613085"></script>
+  <script defer src="studies/t17.js?v=c24cec0687"></script>
+  <script defer src="studies/t21.js?v=de50f8a2b3"></script>
+  <script defer src="studies/t38.js?v=23ed8ba281"></script>
+  <script defer src="studies/t19.js?v=f3ad797260"></script>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -105,7 +120,7 @@
   <div class="wrap head">
     <a class="brand" href="#top"><img src="assets/mark.svg" width="36" height="36" alt="">LLM2Bio</a>
     <nav aria-label="Main" id="nav">
-      <a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#motion">In motion</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
+      <a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#studies">In motion</a><a href="#explore">Lab</a><a href="#figures">Figures</a><a href="#workflow">Workflow</a><a href="#results">Results</a>
     </nav>
     <div class="tools">
       <a class="ic" href="https://github.com/Code2Bioinformatics/LLM2Bio" aria-label="LLM2Bio on GitHub"><svg><use href="#git"/></svg></a>
@@ -479,101 +494,744 @@
       <p class="representation-check"><b>What if the measurements stay the same?</b> In <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/REPRESENTATIONS.md#how-stable-are-the-differences-across-readings">T28</a>, we held the values, instructions and shuffled order fixed. Adding curves and sign strips to the table corrected two matches and introduced two errors. Both formats yielded <a href="https://github.com/Code2Bioinformatics/LLM2Bio/blob/main/reports/paired-inputs.csv">68 correct matches out of 80</a>.</p>
     </div>
   </section>
-  <section class="part band" id="motion">
+  <section class="part band" id="studies" aria-labelledby="studies-title">
     <div class="wrap">
-      <div class="kicker">03 &nbsp; / &nbsp; In motion</div>
-      <div class="rowhead">
-        <h2>A regenerating brain <em>in motion.</em></h2>
-        <div class="tools-board flow-files" role="group" aria-label="Download the animation">
-          <a class="line-button paths-download" href="assets/cell-paths.mp4" download="LLM2Bio-cell-paths.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>1080p</span></a>
-          <a class="line-button paths-download" href="assets/cell-paths-4k.mp4" download="LLM2Bio-cell-paths-4K.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>4K</span></a>
-          <a class="line-button field-download" hidden href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
-          <a class="line-button field-download" hidden href="assets/cell-flight-4k.mp4" download="LLM2Bio-4K.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>4K</span></a>
-          <a class="line-button" title="Whole section GIF" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">Tissue GIF <svg><use href="#ext"/></svg></a>
-        </div>
+      <div class="s3-lead">
+        <div class="kicker">03 &nbsp; / &nbsp; In motion</div>
+        <h2 id="studies-title">Seven views of <em>gene expression.</em></h2>
       </div>
-      <p class="motion-copy" id="motion-guide">Follow the highlighted region of the axolotl forebrain. Select a cell in the enlarged view to inspect its path.</p>
-      <article id="flow" aria-label="Interactive reconstruction of axolotl brain regeneration">
-        <div class="flow-tools">
-<div id="paths" class="paths-main">
-  <div class="mode-switch" role="group" aria-label="Motion view">
-    <button type="button" data-field="wall" aria-pressed="true">Medial wall</button>
-    <button type="button" data-field="rim" aria-pressed="false">Outer rim</button>
-    <button type="button" data-field="whole" aria-pressed="false">Whole section</button>
-  </div>
-  <div class="path-tools">
-    <button id="toggle-tails" aria-pressed="true" title="Show recent motion">Trails</button>
-    <button id="path-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
-  </div>
-</div>
-
-
-          <div class="flow-opts">
-            <select id="flow-shade" aria-label="Color cells by">
-              <option>Cell annotation</option><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option>
-            </select>
-            <button id="flow-magnify" aria-pressed="true" title="Toggle magnifier"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg>3× lens</button>
-            <button id="flow-arrows" aria-pressed="false" title="Show the 12 regional displacements from the start of the interval"><svg viewBox="0 0 24 24"><path d="M3 15C11 15 10 6 19 6M14 2l5 4-4 5M7 21c7 0 9-6 14-6"/></svg>Vectors</button>
-            <button id="flow-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+      <article class="s3-case" id="study-t03" data-task="t03" aria-labelledby="heading-t03">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.1</span> Section registration <span>T03</span></div>
+            <h3 id="heading-t03">Aligning sections with <em>four genes.</em></h3>
           </div>
+          <p>The model used <strong>MBP, CUX2, PCP4 and RELN</strong> expression maps to specify how to rotate, resize and shift a section. Watch it realign a transformed copy, then try six pairs of human cortex sections.</p>
         </div>
-        <div class="field-window">
-          <div class="flow-lead"><span>Day after injury</span><strong id="flow-date">2.0</strong><b id="flow-origin">Measured section</b><small id="flow-caption">7,668 cells</small></div>
-          <canvas id="flow-screen" tabindex="0" aria-label="Moving cell map. Point or tap to move the lens. Use the arrow keys to step through frames and the space bar to play."></canvas>
-          <div class="flow-magnifier" id="lens-readout"><canvas id="flow-micro" aria-label="Three times magnification of the selected area"></canvas><span id="lens-text">3× detail</span></div>
-          <div class="flow-key" id="flow-key"></div>
-<div class="path-locator">
-  <canvas id="path-locator-map" width="480" height="384" aria-label="Window within the forebrain"></canvas>
-</div>
-<div class="path-aside">
-  <div class="path-legend"><b>Linked</b><b>Branching</b><b>Leaving</b></div>
-  <div id="path-record" hidden><span id="path-number"></span><span id="path-pair"></span></div>
-</div>
-
+        <div class="s3-stage" id="demo-t03" role="group" aria-labelledby="heading-t03">
+          <div class="t03-lab">
+            <div class="t03-tools">
+              <div class="t03-switch" role="group" aria-label="Gene to display on both sections">
+                <span>Gene expression</span>
+                <button type="button" aria-pressed="true">MBP</button>
+                <button type="button" aria-pressed="false">CUX2</button>
+                <button type="button" aria-pressed="false">PCP4</button>
+                <button type="button" aria-pressed="false">RELN</button>
+              </div>
+              <div class="t03-picker">
+                <label class="t03-pair"><span>Example</span>
+                  <select aria-label="Rotation control or real section pair"></select>
+                </label>
+                <button type="button" class="t03-original" aria-haspopup="dialog">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+                  Original maps
+                </button>
+              </div>
+            </div>
+            <div class="t03-views">
+              <div class="t03-reads">
+                <figure class="t03-ref">
+                  <figcaption><span>Reference</span> <span class="t03-id"></span></figcaption>
+                  <canvas role="img"></canvas>
+                  <div class="t03-scale">Low<i></i>High</div>
+                </figure>
+                <figure class="t03-moving">
+                  <figcaption><span>Moving</span> <span class="t03-id"></span></figcaption>
+                  <canvas role="img"></canvas>
+                  <div class="t03-scale">Low<i></i>High</div>
+                </figure>
+              </div>
+              <div class="t03-world">
+                <div class="t03-steps" role="group" aria-label="Jump to an alignment stage">
+                  <button type="button" data-progress="0" aria-label="Show the two inputs separately">Inputs</button>
+                  <button type="button" data-progress="310" aria-label="Overlay the inputs before alignment">Before</button>
+                  <button type="button" data-progress="510" aria-label="Show alignment in progress">Aligning</button>
+                  <button type="button" data-progress="1000" aria-label="Show the model registration">Aligned</button>
+                </div>
+                <canvas role="img"></canvas>
+                <div class="t03-caption"></div>
+              </div>
+              <div class="t03-answer">
+                <div class="t03-answer-label">LLM answer</div>
+                <dl>
+                  <div>
+                    <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 4v5h5"/></svg>Rotation</dt>
+                    <dd></dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h7v7H3zM10 17h7v-7M17 17l-5-5"/></svg>Scale</dt>
+                    <dd></dd>
+                  </div>
+                  <div>
+                    <dt><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16M6 6l-4 4 4 4M14 6l4 4-4 4M10 2v16M7 5l3-3 3 3M7 15l3 3 3-3"/></svg>Shift (x, y)</dt>
+                    <dd></dd>
+                  </div>
+                </dl>
+                <span class="t03-units">0–1,000 grid</span>
+              </div>
+            </div>
+            <div class="t03-controls">
+              <button class="t03-toggle" type="button" aria-label="Play alignment">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="t03-play" d="M5 3 17 10 5 17Z"></path>
+                  <path class="t03-pause" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"></path>
+                </svg>
+              </button>
+              <button class="t03-replay" type="button" aria-label="Replay alignment from the start" title="Replay">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 4v5h5"/></svg>
+              </button>
+              <div class="t03-track">
+                <input type="range" min="0" max="1000" value="1000" step="1" aria-label="Alignment animation">
+              </div>
+              <div class="t03-score" role="status"></div>
+            </div>
+            <noscript>Enable JavaScript to compare RNA maps for the rotation control and six pairs of human cortical sections.</noscript>
+          </div>
+          <dialog class="t03-modal" aria-label="Original gene expression maps and model response">
+            <div class="t03-modal-body">
+              <div class="t03-modal-head">
+                <h4>Original expression maps</h4>
+                <button type="button" class="t03-close" aria-label="Close original maps" autofocus>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg>
+                </button>
+              </div>
+              <p>The model used all four genes to align B to A. Open either image for full resolution.</p>
+              <div class="t03-packet" data-packet="control" hidden>
+                <a href="studies/t03-06-1a.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151669 ↗</span>
+                  <img src="studies/t03-06-1a.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151669. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-06-1b.png" target="_blank" rel="noopener">
+                  <span>B · Rotated copy ↗</span>
+                  <img src="studies/t03-06-1b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Rotated copy. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": 30.9, "scale": 1.126, "dx": -52, "dy": 0}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="0" hidden>
+                <a href="inputs/t03/03.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151671 ↗</span>
+                  <img src="inputs/t03/03.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151671. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="inputs/t03/04.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151672 ↗</span>
+                  <img src="inputs/t03/04.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151672. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": 0, "scale": 1.00, "dx": -2, "dy": 56}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="1" hidden>
+                <a href="studies/t03-02-2a.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151670 ↗</span>
+                  <img src="studies/t03-02-2a.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151670. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-02-2b.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151671 ↗</span>
+                  <img src="studies/t03-02-2b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151671. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": -4.8, "scale": 0.98, "dx": 3, "dy": 58}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="2" hidden>
+                <a href="studies/t03-03-1a.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151509 ↗</span>
+                  <img src="studies/t03-03-1a.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151509. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-03-1b.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151510 ↗</span>
+                  <img src="studies/t03-03-1b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151510. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": 0.3, "scale": 1.015, "dx": 5, "dy": -12}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="3" hidden>
+                <a href="studies/t03-04-2a.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151669 ↗</span>
+                  <img src="studies/t03-04-2a.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151669. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-04-2b.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151670 ↗</span>
+                  <img src="studies/t03-04-2b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151670. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": 0.1, "scale": 1.033, "dx": 6, "dy": -1}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="4" hidden>
+                <a href="inputs/t03/01.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151507 ↗</span>
+                  <img src="inputs/t03/01.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151507. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-05-1b.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151508 ↗</span>
+                  <img src="studies/t03-05-1b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151508. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": -0.5, "scale": 0.984, "dx": -6, "dy": -25}</code></div>
+              </div>
+              <div class="t03-packet" data-packet="5" hidden>
+                <a href="studies/t03-06-2a.png" target="_blank" rel="noopener">
+                  <span>A · Reference 151508 ↗</span>
+                  <img src="studies/t03-06-2a.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Reference 151508. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <a href="studies/t03-06-2b.png" target="_blank" rel="noopener">
+                  <span>B · Moving 151509 ↗</span>
+                  <img src="studies/t03-06-2b.png" width="1200" height="1240" loading="lazy" decoding="async" alt="Moving 151509. MBP, CUX2, PCP4 and RELN expression at individual spots.">
+                </a>
+                <div class="t03-json"><span>LLM answer</span><code>{"angle": -10.5, "scale": 1.03, "dx": 24, "dy": -127}</code></div>
+              </div>
+            </div>
+          </dialog>
         </div>
-        <div class="flow-controls">
-          <div class="transport">
-            <button id="flow-back" aria-label="Previous frame" title="Previous 0.1 day"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14-9 7 9 7z"/></svg></button>
-            <button id="flow-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></svg></button>
-            <button id="flow-forward" aria-label="Next frame" title="Next 0.1 day"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41592-022-01459-6" target="_blank" rel="noopener"><b>PASTE</b> · Zeira et al., Nature Methods (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1016/j.cell.2024.10.011" target="_blank" rel="noopener"><b>Spateo</b> · Qiu et al., Cell (2024)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
-          <div class="scrub">
-            <input id="flow-seek" type="range" min="20" max="200" step="1" value="20" aria-label="Time after injury in 0.1-day increments">
-            <div id="flow-marks" role="group" aria-label="Measured sections"></div>
-          </div>
-          <div class="flow-pace"><output for="flow-seek" id="flow-number">001 / 181</output>
-            <select id="flow-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+          <div class="s3-links">
+            <a href="#input-t03" aria-haspopup="dialog" aria-label="Open a model input example for T03">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t03">T03 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </article>
-      <div class="motion-note"><p><strong>A multimodal LLM planned and generated the motion in this LLM2Bio animation.</strong> From five independently sampled sections, it proposed cell paths and branch times in the two close-ups and regional movement across the whole section at 0.1-day intervals.</p><a class="inline" id="path-output" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/paths">Inspect the model outputs <svg><use href="#ext"/></svg></a></div>
-      <div class="credit">ARTISTA data &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; We followed the <a href="https://github.com/QiangweiPeng/stVCR/blob/26aa79a63eba7a5e21726b1eb95bf6bb61cfe699/tutorial/03_ARTISTA_dynamics.ipynb">stVCR tutorial</a> for sampling days and cell filtering. Outside the two close-ups, our renderer uses geometric matching to connect cells.</div>
-      <button class="grid-toggle" id="grid-toggle" aria-expanded="false" aria-controls="old-grid"><span>Compare predictions for three hidden days</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
-      <div id="old-grid" hidden>
-        <p class="motion-copy">In T19, the model used maps from days 2 and 20 to predict days 5, 10 and 15. Compare its predictions with the measurements on the same 16 × 8 grid.</p>
-        <article id="story">
-        <div class="film">
-          <div class="framehead"><div class="view-meta"><i></i> Measured tissue</div><span id="daycount"></span></div>
-          <div id="tissues" role="img" aria-label="Annotated axolotl forebrain cells by observation day"></div>
-          <div class="tissue-credit">Each point is a cell. Color marks the atlas cell annotation.</div>
-        </div>
-        <div class="signal-maps">
-          <div class="framehead">
-            <label class="view-meta" for="channel">Signal</label>
-            <select id="channel"><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option></select>
+
+      <article class="s3-case" id="study-t06" data-task="t06" aria-labelledby="heading-t06">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.2</span> Cell-type annotation <span>T06</span></div>
+            <h3 id="heading-t06">Which islet cell <em>is this?</em></h3>
           </div>
-          <div class="pair">
-            <figure><figcaption>Measured <span>16 × 8</span></figcaption><canvas id="signal-real" width="512" height="256" aria-label="Measured signal map"></canvas></figure>
-            <figure><figcaption id="signal-name">Model prediction</figcaption><canvas id="signal-est" width="512" height="256" aria-label="Model signal map"></canvas></figure>
-          </div>
-          <div class="colorline">Low <i></i> High</div>
-          <div id="channel-label"></div>
+          <p>The model read a table of <strong>32 RNA markers per cell</strong> to identify alpha, beta, delta and PP cells. We hid the four major hormone genes. Select a dot to inspect the cell’s expression profile.</p>
         </div>
-        <div class="clock-control"><button id="auto" class="ic" aria-label="Pause animation"></button><div id="daystrip"></div></div>
+        <div class="s3-stage" id="demo-t06" role="group" aria-labelledby="heading-t06">
+          <div class="islet-head">
+            <strong>96 human islet cells</strong>
+            <div class="islet-mask">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+              <span>Hidden<span class="islet-long"> hormone genes</span></span>
+              <code>GCG</code><code>INS</code><code>SST</code><code>PPY</code>
+            </div>
+          </div>
+          <div class="islet-layout">
+            <div class="islet-map">
+              <div class="islet-heading">
+                <div class="islet-switch" role="group" aria-label="Color cells by">
+                  <button type="button" aria-pressed="true" data-color="type">LLM labels</button>
+                  <button type="button" aria-pressed="false" data-color="gene">Gene expression</button>
+                </div>
+                <span class="islet-key"></span>
+              </div>
+              <div class="islet-field">
+                <span class="islet-y">PC2 · 16.4%</span>
+                <span class="islet-x">PC1 · 26.4%</span>
+                <div class="islet-cells" role="group" aria-label="Principal components of all 32 marker values. Select a cell or use the arrow keys to step through the 96 profiles.">
+                  <div class="islet-selector" aria-hidden="true"><span></span></div>
+                </div>
+              </div>
+              <p class="islet-hint">Select a cell on the RNA map to inspect its profile.</p>
+            </div>
+            <div class="islet-inspect">
+              <div class="islet-heading">
+                <strong>Cell <span class="islet-number">01</span> <small>/ 96</small></strong>
+                <div class="islet-transport" role="group" aria-label="Browse single-cell marker profiles">
+                  <button type="button" data-cell-nav="-1" aria-label="Previous islet cell" title="Previous cell">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                  </button>
+                  <button type="button" class="islet-play" aria-label="Play cell profiles">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="islet-run" d="M7 4v16l13-8z"/><path class="islet-stop" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                  </button>
+                  <button type="button" data-cell-nav="1" aria-label="Next islet cell" title="Next cell">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                  </button>
+                </div>
+                <span class="islet-scale">RNA z-score <i>−3</i><b></b><i>+3</i></span>
+              </div>
+              <div class="islet-markers" role="group" aria-label="RNA z-scores of the 32 markers provided to the model. Select a marker to color all 96 cells."></div>
+              <div class="islet-page" role="group" aria-label="Show markers by input column"></div>
+              <p class="islet-hint">Select a gene to color every cell by its expression.</p>
+            </div>
+          </div>
+          <div class="islet-result">
+            <div class="islet-pair">
+              <span>LLM <b class="islet-call"></b></span>
+              <span>Published <b class="islet-reference"></b></span>
+            </div>
+            <div class="islet-compare">
+              <span><b>95 / 96</b> agree</span>
+              <button class="islet-difference" type="button">View mismatch
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+          <span class="sr-only islet-status" aria-live="polite"></span>
+        </div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41590-018-0276-y" target="_blank" rel="noopener"><b>SingleR</b> · Aran et al., Nature Immunology (2019)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t06" aria-haspopup="dialog" aria-label="Open a model input example for T06">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t06">T06 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
       </article>
-      <div class="motion-note"><p>Each day comes from a different tissue section. This comparison evaluates spatial distributions.</p><a class="inline" href="#dynamics">Watch the 34-second study <svg><use href="#arrow"/></svg></a></div>
-      <div class="credit">T19 &nbsp; / &nbsp; ARTISTA &nbsp; · &nbsp; <a href="https://doi.org/10.1126/science.abp9444">Wei et al., Science</a> &nbsp; · &nbsp; <a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics">Reproduce the four signal maps</a></div>
-    <div class="tools-board"><a href="assets/gallery-motion.gif" download class="line-button">Grid GIF</a><a href="assets/gallery-motion.mp4" download class="line-button">Grid MP4</a></div></div>
+
+      <article class="s3-case" id="study-t04" data-task="t04" aria-labelledby="heading-t04">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.3</span> Spatial domain segmentation <span>T04</span></div>
+            <h3 id="heading-t04">Where does a cortical layer <em>end?</em></h3>
+          </div>
+          <p>Given the layer names, <strong>six gene maps</strong> and two color composites of RNA expression, the model drew the boundaries of each region. Select a layer to compare its outline with the expert labels.</p>
+        </div>
+        <div class="s3-stage" id="demo-t04" role="group" aria-labelledby="heading-t04">
+          <div class="t04-lab">
+            <div class="t04-tools">
+              <label>Section
+                <select class="t04-section" aria-label="Human cortex section"></select>
+              </label>
+              <label>RNA view
+                <select class="t04-channel" aria-label="Gene expression view">
+                  <option value="3">Marker RGB</option>
+                  <option value="0">PC RGB</option>
+                  <option>MBP</option><option>CUX2</option><option>PCP4</option>
+                  <option>RELN</option><option>RORB</option><option>TLE4</option>
+                </select>
+              </label>
+              <div class="t04-score" role="status"><span>Section <abbr title="Adjusted Rand index">ARI</abbr></span> <b></b></div>
+            </div>
+            <div class="t04-views">
+              <figure>
+                <figcaption>RNA input</figcaption>
+                <div class="t04-field"><canvas role="img"></canvas><i hidden></i></div>
+                <div class="t04-key"></div>
+              </figure>
+              <figure>
+                <figcaption>LLM polygons</figcaption>
+                <div class="t04-field"><canvas role="img"></canvas><i hidden></i></div>
+                <div class="t04-count"></div>
+              </figure>
+              <figure>
+                <figcaption>Expert labels</figcaption>
+                <div class="t04-field"><canvas role="img"></canvas><i hidden></i></div>
+                <div class="t04-count"></div>
+              </figure>
+            </div>
+            <div class="t04-controls">
+              <button class="t04-toggle" type="button" aria-label="Play layer comparison">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="t04-play" d="M5 3 17 10 5 17Z"></path>
+                  <path class="t04-pause" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"></path>
+                </svg>
+              </button>
+              <div class="t04-layers" role="group" aria-label="Compare cortical layers and white matter"></div>
+              <button class="t04-inspect" type="button" aria-pressed="false" aria-describedby="t04-help">Inspect a spot
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>
+              </button>
+            </div>
+            <div class="sr-only" id="t04-help">Select a spot on any map or use the arrow keys while inspecting. Press Escape to return to the section.</div>
+            <span class="sr-only t04-status" role="status"></span>
+            <noscript>Enable JavaScript to compare RNA maps, model polygons and expert labels across eight sections.</noscript>
+          </div>
+        </div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41467-022-29439-6" target="_blank" rel="noopener"><b>STAGATE</b> · Dong &amp; Zhang, Nat. Commun. (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41467-023-36796-3" target="_blank" rel="noopener"><b>GraphST</b> · Long et al., Nat. Commun. (2023)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t04" aria-haspopup="dialog" aria-label="Open a model input example for T04">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t04">T04 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="s3-attribution">Layer labels adapted from <a href="https://doi.org/10.5281/zenodo.7591162" target="_blank" rel="noopener">Hu and Zhou</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      </article>
+
+      <article class="s3-case" id="study-t17" data-task="t17" aria-labelledby="heading-t17">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.4</span> Expression from histology <span>T17</span></div>
+            <h3 id="heading-t17">Reading gene expression <em>from a stain.</em></h3>
+          </div>
+          <p>The model saw H&amp;E images of breast tumors and eight gene names. It scored relative expression for each gene in each window. <strong>Visium RNA measurements</strong> provide the independent check.</p>
+        </div>
+        <div class="s3-stage" id="demo-t17" role="group" aria-labelledby="heading-t17">
+          <div class="t17-lab">
+            <div class="t17-tools">
+              <label class="t17-select">Section
+                <select aria-label="Breast tissue section">
+                  <option>P02</option><option>P22</option><option>P26</option>
+                  <option>P30</option><option>P31</option><option>P32</option>
+                </select>
+              </label>
+              <div class="t17-genes" role="group" aria-label="Target gene"></div>
+              <button class="t17-play" type="button" aria-label="Play gene tour">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="t17-start" d="M5 3 17 10 5 17Z"></path>
+                  <path class="t17-stop" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"></path>
+                </svg><span>Play</span>
+              </button>
+            </div>
+            <div class="t17-panels">
+              <figure class="t17-field">
+                <figcaption>H&amp;E section <small>16 windows</small></figcaption>
+                <div class="t17-map" role="group" aria-label="Window locations on the H&amp;E section">
+                  <img src="studies/t17-p02.webp" alt="" width="880" height="880" loading="lazy">
+                  <img src="studies/t17-p22.webp" alt="" width="880" height="880" loading="lazy" hidden>
+                  <img src="studies/t17-p26.webp" alt="" width="880" height="880" loading="lazy" hidden>
+                  <img src="studies/t17-p30.webp" alt="" width="880" height="880" loading="lazy" hidden>
+                  <img src="studies/t17-p31.webp" alt="" width="880" height="880" loading="lazy" hidden>
+                  <img src="studies/t17-p32.webp" alt="" width="880" height="880" loading="lazy" hidden>
+                  <span class="t17-lens" aria-hidden="true"></span>
+                </div>
+              </figure>
+              <figure class="t17-focus">
+                <figcaption>Model input <small>H&amp;E</small></figcaption>
+                <div class="t17-window" role="img" aria-label="H&amp;E window shown to the model">
+                  <img src="studies/t17-p02-windows.webp" alt="" width="1176" height="1176" loading="lazy">
+                  <img src="studies/t17-p22-windows.webp" alt="" width="1176" height="1176" loading="lazy" hidden>
+                  <img src="studies/t17-p26-windows.webp" alt="" width="1176" height="1176" loading="lazy" hidden>
+                  <img src="studies/t17-p30-windows.webp" alt="" width="1176" height="1176" loading="lazy" hidden>
+                  <img src="studies/t17-p31-windows.webp" alt="" width="1176" height="1176" loading="lazy" hidden>
+                  <img src="studies/t17-p32-windows.webp" alt="" width="1176" height="1176" loading="lazy" hidden>
+                </div>
+                <div class="t17-reading">
+                  <span class="t17-region"></span><span class="t17-spots"></span>
+                  <div class="t17-pred">LLM score <strong></strong></div>
+                  <div class="t17-rna">Log RNA <strong></strong></div>
+                </div>
+              </figure>
+              <figure class="t17-chart">
+                <figcaption><span class="t17-title"></span><small>Pearson <i>r</i> <b></b></small></figcaption>
+                <div class="t17-key">
+                  <span class="t17-pred">LLM prediction</span><span class="t17-rna">Measured RNA</span>
+                </div>
+                <div class="t17-plot">
+                  <div class="t17-axis" aria-hidden="true"></div>
+                  <div class="t17-bars" role="group" aria-label="Paired z-scores by window. Select a window to inspect its image and values."></div>
+                </div>
+                <p>Each series is standardized across the 16 windows.</p>
+              </figure>
+            </div>
+            <div class="t17-note">
+              <span>Select a window on the tissue or chart.</span>
+              <span>LLM scores range from 0 to 100. RNA is the mean log-normalized expression across Visium spots.</span>
+            </div>
+            <span class="t17-status sr-only" aria-live="polite"></span>
+            <noscript>Enable JavaScript to compare eight gene predictions with Visium RNA measurements in six tissue sections.</noscript>
+          </div>
+        </div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41551-020-0578-x" target="_blank" rel="noopener"><b>ST-Net</b> · He et al., Nature Biomedical Engineering (2020)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t17" aria-haspopup="dialog" aria-label="Open a model input example for T17">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t17">T17 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="s3-case" id="study-t21" data-task="t21" aria-labelledby="heading-t21">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.5</span> Spatial super-resolution <span>T21</span></div>
+            <h3 id="heading-t21">One RNA total, <em>four cells.</em></h3>
+          </div>
+          <p>We pooled each target gene’s RNA count across four cells. From <strong>29 guide genes</strong>, cell sizes, positions and summaries of 302 reference cells, the model assigned each cell a share of the total.</p>
+        </div>
+        <div class="s3-stage" id="demo-t21" role="group" aria-labelledby="heading-t21">
+          <div class="t21-lab">
+            <div class="t21-tools">
+              <div class="t21-genes" role="group" aria-label="Target RNA in the four-cell square">
+                <span>Target gene</span>
+                <button type="button" aria-pressed="true">Tbr1</button>
+                <button type="button" aria-pressed="false">Gad2</button>
+                <button type="button" aria-pressed="false">Aldoc</button>
+                <button type="button" aria-pressed="false">Plp1</button>
+              </div>
+              <button class="t21-play" type="button" aria-label="Play target genes">
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path class="t21-start" d="M5 3 17 10 5 17Z"></path>
+                  <path class="t21-stop" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"></path>
+                </svg><span>Play</span>
+              </button>
+            </div>
+            <div class="t21-grid">
+              <figure class="t21-guides">
+                <figcaption>Guide gene counts</figcaption>
+                <div class="t21-heat">
+                  <table aria-label="RNA molecules measured for each guide gene in cells A through D">
+                    <thead><tr><th scope="col">Gene</th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th></tr></thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="t21-page">
+                  <button type="button" aria-label="Previous guide genes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5 7 10 12 15"/></svg></button>
+                  <span aria-live="polite"></span>
+                  <button type="button" aria-label="Next guide genes"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+                </div>
+              </figure>
+              <figure class="t21-map">
+                <figcaption></figcaption>
+                <svg viewBox="-12 -19 404 442" role="img" aria-label="Model shares at four cell centers in a 40 micrometer square">
+                  <defs>
+                    <pattern id="t21-grid" width="70" height="70" patternUnits="userSpaceOnUse" x="50" y="50">
+                      <path d="M0 70V0H70" fill="none" stroke="#7999b9" stroke-opacity=".27" stroke-width="1" stroke-dasharray="3 5"/>
+                    </pattern>
+                    <radialGradient id="t21-glass">
+                      <stop stop-color="#81ebd6" stop-opacity=".07"/>
+                      <stop offset=".74" stop-color="#81ebd6" stop-opacity=".18"/>
+                      <stop offset="1" stop-color="#81ebd6" stop-opacity=".37"/>
+                    </radialGradient>
+                  </defs>
+                  <rect x="50" y="50" width="280" height="280" rx="1" fill="#0c1f34" stroke="#375371"/>
+                  <rect x="50" y="50" width="280" height="280" fill="url(#t21-grid)"/>
+                  <path fill="none" stroke="#95b5ce" stroke-width="1.8" d="M50 68V50H68 M312 50H330V68 M330 312V330H312 M68 330H50V312"/>
+                  <g class="t21-discs"></g>
+                  <g class="t21-labels"></g>
+                  <text x="190" y="414" fill="#c5d5e5" font-size="18" text-anchor="middle">40 × 40 µm</text>
+                </svg>
+                <div class="t21-key">Disc area shows cell size. <span>Arc shows model share.</span></div>
+              </figure>
+              <figure class="t21-comparison">
+                <figcaption>LLM weights → RNA counts</figcaption>
+                <div class="t21-bars" role="list"></div>
+                <div class="t21-key"><span class="t21-estimate">LLM estimate</span><span class="t21-observed">Measured</span></div>
+              </figure>
+            </div>
+            <div class="t21-fields">
+              <button type="button" aria-label="Previous four-cell square"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 5 7 10 12 15"/></svg></button>
+              <input type="range" min="1" max="217" step="1" value="1" aria-label="Four-cell square">
+              <button type="button" aria-label="Next four-cell square"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+              <span>Field 001 / 217</span>
+            </div>
+            <noscript>Enable JavaScript to inspect the 217 osmFISH fields and compare the estimated and measured counts for four genes.</noscript>
+          </div>
+        </div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41467-025-62593-1" target="_blank" rel="noopener"><b>Thor</b> · Zhang et al., Nat. Commun. (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41587-021-00935-2" target="_blank" rel="noopener"><b>BayesSpace</b> · Zhao et al., Nat. Biotechnol. (2021)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t21" aria-haspopup="dialog" aria-label="Open a model input example for T21">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t21">T21 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="s3-case" id="study-t38" data-task="t38" aria-labelledby="heading-t38">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.6</span> RNA to MALDI imaging <span>T38</span></div>
+            <h3 id="heading-t38">Can RNA predict <em>an ion signal?</em></h3>
+          </div>
+          <p>The model read differences in <strong>ten gene panels</strong> between neighboring regions of mouse brain. With 73 example pairs, it predicted whether each of three MALDI peaks would rise or fall from A to B.</p>
+        </div>
+        <div class="s3-stage" id="demo-t38" role="group" aria-labelledby="heading-t38">
+          <div class="t38-lab">
+            <div class="t38-content">
+              <div class="t38-maps">
+                <figure class="t38-rna">
+                  <figcaption>
+                    <strong>Spatial RNA</strong>
+                    <div class="t38-tabs" role="group" aria-label="Show a gene map or the tissue image">
+                      <button type="button" aria-pressed="true" data-t38-layer="0">Snap25</button>
+                      <button type="button" aria-pressed="false" data-t38-layer="1">Mbp</button>
+                      <button type="button" aria-pressed="false" data-t38-layer="2">H&amp;E</button>
+                    </div>
+                  </figcaption>
+                  <div class="t38-map">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-snap25.webp" alt="Visium expression of Snap25 across the mouse brain section">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-mbp.webp" aria-hidden="true" alt="Visium expression of Mbp across the same section">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-he.webp" aria-hidden="true" alt="H&amp;E histology of the section for spatial context">
+                  </div>
+                  <div class="t38-scale"><span>Low</span><i></i><span>High</span></div>
+                </figure>
+                <figure class="t38-ion">
+                  <figcaption>
+                    <strong>Measured MALDI</strong>
+                    <label><span>m/z</span>
+                      <select aria-label="MALDI peak mass-to-charge ratio">
+                        <option value="0">432.08618</option>
+                        <option value="1">427.14125</option>
+                        <option value="2">622.27135</option>
+                      </select>
+                    </label>
+                  </figcaption>
+                  <div class="t38-map">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-p1.webp" alt="Measured relative MALDI signal at m/z 432.08618">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-p2.webp" aria-hidden="true" alt="Measured relative MALDI signal at m/z 427.14125">
+                    <img width="1050" height="886" loading="lazy" decoding="async" src="studies/t38-p3.webp" aria-hidden="true" alt="Measured relative MALDI signal at m/z 622.27135">
+                  </div>
+                  <div class="t38-scale"><span>Low</span><i></i><span>High</span></div>
+                </figure>
+                <p class="t38-note">Snap25 is one of six genes in the neuron panel. The model read ten RNA changes in a table.</p>
+              </div>
+              <div class="t38-profile">
+                <div class="t38-input"><strong>LLM input</strong><span>Scaled RNA change</span></div>
+                <div class="t38-rows" role="list" aria-label="Changes from block A to B for ten gene panels"></div>
+                <div class="t38-call">
+                  <div class="t38-heading">Ion intensity at B <span>relative to A</span></div>
+                  <div class="t38-calls">
+                    <div>LLM · run 1 <b></b></div>
+                    <div>LLM · run 2 <b></b></div>
+                    <div>Measured <b></b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="t38-toolbar">
+              <div class="t38-nav" role="group" aria-label="Browse neighboring blocks">
+                <button type="button" data-t38-step="-1" aria-label="Previous pair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+                <button type="button" class="t38-toggle" aria-label="Play pairs">
+                  <svg viewBox="0 0 20 20" aria-hidden="true">
+                    <path class="t38-play" d="M5 3 17 10 5 17Z"></path>
+                    <path class="t38-pause" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"></path>
+                  </svg>
+                </button>
+                <button type="button" data-t38-step="1" aria-label="Next pair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <span class="t38-id">Pair <b>E01</b> / 61</span>
+              <input type="range" min="1" max="61" step="1" value="1" aria-label="Tissue block pair">
+              <span class="t38-key">A <span>Origin</span><i>→</i> B <span>Destination</span></span>
+            </div>
+            <span class="sr-only t38-status" aria-live="polite"></span>
+            <noscript>Enable JavaScript to inspect the two predictions and measured direction for all 61 pairs.</noscript>
+          </div>
+        </div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://www.biorxiv.org/content/10.1101/2022.03.16.484643v2" target="_blank" rel="noopener"><b>PoE-VAE</b> · Litinetskaya et al., bioRxiv (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41592-026-03140-8" target="_blank" rel="noopener"><b>SpaMTP</b> · Causer et al., Nat. Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t38" aria-haspopup="dialog" aria-label="Open a model input example for T38">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t38">T38 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="s3-attribution">Maps adapted from <a href="https://doi.org/10.5281/zenodo.17246900" target="_blank" rel="noopener">A. Causer’s SpaMTP data</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+      </article>
+
+      <article class="s3-case" id="motion" data-task="t19" aria-labelledby="heading-t19">
+        <div class="s3-head">
+          <div>
+            <div class="s3-label"><span>3.7</span> Spatiotemporal reconstruction <span>T19</span></div>
+            <h3 id="heading-t19">A regenerating brain <em>in motion.</em></h3>
+          </div>
+          <p>The model used <strong>cell density and three RNA marker groups</strong> from days 2 and 20 after injury to predict maps for days 5, 10 and 15. Compare the maps below the animation.</p>
+        </div>
+        <div class="s3-player-head">
+          <p class="motion-copy" id="motion-guide">Follow the highlighted region of the axolotl forebrain. Select a cell in the enlarged view to inspect its path.</p>
+          <div class="tools-board flow-files" role="group" aria-label="Download the animation">
+            <a class="line-button paths-download" href="assets/cell-paths.mp4" download="LLM2Bio-cell-paths.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>1080p</span></a>
+            <a class="line-button paths-download" href="assets/cell-paths-4k.mp4" download="LLM2Bio-cell-paths-4K.mp4"><svg><use href="#save-movie"/></svg>Cell paths <span>4K</span></a>
+            <a class="line-button field-download" hidden href="assets/cell-flight.mp4" download="LLM2Bio-1080p.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>1080p</span></a>
+            <a class="line-button field-download" hidden href="assets/cell-flight-4k.mp4" download="LLM2Bio-4K.mp4"><svg><use href="#save-movie"/></svg>MP4 <span>4K</span></a>
+            <a class="line-button" title="Whole section GIF" href="assets/cell-flight.gif" download="LLM2Bio-cells.gif">Tissue GIF <svg><use href="#ext"/></svg></a>
+          </div>
+        </div>
+        <div id="flow" role="group" aria-label="Interactive reconstruction of axolotl brain regeneration">
+          <div class="flow-tools">
+        <div id="paths" class="paths-main">
+          <div class="mode-switch" role="group" aria-label="Motion view">
+            <button type="button" data-field="wall" aria-pressed="true">Medial wall</button>
+            <button type="button" data-field="rim" aria-pressed="false">Outer rim</button>
+            <button type="button" data-field="whole" aria-pressed="false">Whole section</button>
+          </div>
+          <div class="path-tools">
+            <button id="toggle-tails" aria-pressed="true" title="Show recent motion">Trails</button>
+            <button id="path-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+          </div>
+        </div>
+
+
+            <div class="flow-opts">
+              <select id="flow-shade" aria-label="Color cells by">
+                <option>Cell annotation</option><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option>
+              </select>
+              <button id="flow-magnify" aria-pressed="true" title="Toggle magnifier"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5m-2.5-2.5v5"/></svg>3× lens</button>
+              <button id="flow-arrows" aria-pressed="false" title="Show the 12 regional displacements from the start of the interval"><svg viewBox="0 0 24 24"><path d="M3 15C11 15 10 6 19 6M14 2l5 4-4 5M7 21c7 0 9-6 14-6"/></svg>Vectors</button>
+              <button id="flow-expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+            </div>
+          </div>
+          <div class="t19-markers" role="group" aria-label="Show marker RNA across the whole section" hidden>
+            <div class="t19-rna-title">View RNA expression <span>Measured on day <b>2</b></span></div>
+            <button type="button" aria-pressed="false" aria-controls="flow-screen" aria-label="Injury markers, ATF3, TNC and S100A10">
+              <canvas width="170" height="136" aria-hidden="true"></canvas>
+              <span>Injury<small>ATF3 · TNC · S100A10</small></span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="flow-screen" aria-label="Progenitor markers, SOX2, NES and SLC1A3">
+              <canvas width="170" height="136" aria-hidden="true"></canvas>
+              <span>Progenitor<small>SOX2 · NES · SLC1A3</small></span>
+            </button>
+            <button type="button" aria-pressed="false" aria-controls="flow-screen" aria-label="Neuronal markers, DCX, GAP43 and NPTX1">
+              <canvas width="170" height="136" aria-hidden="true"></canvas>
+              <span>Neuronal<small>DCX · GAP43 · NPTX1</small></span>
+            </button>
+            <p hidden>Colors show RNA measured in 21-cell neighborhoods. Between sampling days, the colors travel with the cells in the animation.</p>
+          </div>
+          <div class="field-window">
+            <div class="flow-lead"><span>Day after injury</span><strong id="flow-date">2.0</strong><b id="flow-origin">Measured section</b><small id="flow-caption">7,668 cells</small></div>
+            <canvas id="flow-screen" tabindex="0" aria-label="Moving cell map. Point or tap to move the lens. Use the arrow keys to step through frames and the space bar to play."></canvas>
+            <div class="flow-magnifier" id="lens-readout"><canvas id="flow-micro" aria-label="Three times magnification of the selected area"></canvas><span id="lens-text">3× detail</span></div>
+            <div class="flow-key" id="flow-key"></div>
+        <div class="path-locator">
+          <canvas id="path-locator-map" width="480" height="384" aria-label="Window within the forebrain"></canvas>
+        </div>
+        <div class="path-aside">
+          <div class="path-legend"><b>Linked</b><b>Branching</b><b>Leaving</b></div>
+          <div id="path-record" hidden><span id="path-number"></span><span id="path-pair"></span></div>
+        </div>
+
+          </div>
+          <div class="flow-controls">
+            <div class="transport">
+              <button id="flow-back" aria-label="Previous frame" title="Previous 0.1 day"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14-9 7 9 7z"/></svg></button>
+              <button id="flow-play" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></svg></button>
+              <button id="flow-forward" aria-label="Next frame" title="Next 0.1 day"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+            </div>
+            <div class="scrub">
+              <input id="flow-seek" type="range" min="20" max="200" step="1" value="20" aria-label="Time after injury in 0.1-day increments">
+              <div id="flow-marks" role="group" aria-label="Measured sections"></div>
+            </div>
+            <div class="flow-pace"><output for="flow-seek" id="flow-number">001 / 181</output>
+              <select id="flow-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+            </div>
+          </div>
+        </div>
+        <div class="motion-note"><p><strong>The LLM planned and generated the motion</strong> between five independently sampled sections. It proposed cell paths and branch times in the close-ups. The whole-section view combines its regional shifts with geometric matching.</p><a class="inline" id="path-output" href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics/paths">Model outputs <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+        <button class="grid-toggle" id="grid-toggle" aria-expanded="true" aria-controls="old-grid"><span>Predicted and measured maps</span><span>T19 &nbsp; / &nbsp; 16 × 8 grids</span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button>
+        <div id="old-grid">
+          <p class="motion-copy">Select days 5, 10 or 15 to compare the model’s 16 × 8 grid with the measured distribution. Days 2 and 20 show the input maps.</p>
+          <article id="story">
+          <div class="film">
+            <div class="framehead"><div class="view-meta"><i></i> Measured tissue</div><span id="daycount"></span></div>
+            <div id="tissues" role="img" aria-label="Annotated axolotl forebrain cells by observation day"></div>
+            <div class="tissue-credit">Each point is a cell. Color marks the atlas cell annotation.</div>
+          </div>
+          <div class="signal-maps">
+            <div class="framehead">
+              <label class="view-meta" for="channel">Signal</label>
+              <select id="channel"><option>Cell density</option><option>Injury markers</option><option>Progenitor markers</option><option>Neuronal markers</option></select>
+            </div>
+            <div class="pair">
+              <figure><figcaption>Measured <span>16 × 8</span></figcaption><canvas id="signal-real" width="512" height="256" aria-label="Measured signal map"></canvas></figure>
+              <figure><figcaption id="signal-name">Model prediction</figcaption><canvas id="signal-est" width="512" height="256" aria-label="Model signal map"></canvas></figure>
+            </div>
+            <div class="colorline">Low <i></i> High</div>
+            <div id="channel-label"></div>
+          </div>
+          <div class="clock-control"><button id="auto" class="ic" aria-label="Pause animation"></button><div id="daystrip"></div></div>
+        </article>
+        <div class="motion-note"><p>Each day comes from a different tissue section. This comparison evaluates spatial distributions.</p><a class="inline" href="#dynamics">Watch the 34-second study <svg><use href="#arrow"/></svg></a></div>
+
+        <div class="tools-board"><a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics" class="line-button">Reproduce maps</a><a href="assets/gallery-motion.gif" download class="line-button">Grid GIF</a><a href="assets/gallery-motion.mp4" download class="line-button">Grid MP4</a></div></div>
+        <div class="s3-foot">
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41592-026-03010-3" target="_blank" rel="noopener"><b>stVCR</b> · Peng et al., Nature Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1126/science.abp9444" target="_blank" rel="noopener"><b>ARTISTA</b> · Wei et al., Science (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <div class="s3-links">
+            <a href="#input-t19" aria-haspopup="dialog" aria-label="Open a model input example for T19">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 

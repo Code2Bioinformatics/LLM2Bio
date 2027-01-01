@@ -1,0 +1,204 @@
+#demo-t04 .t04-lab {
+  --t04-ink:#eef6ff;
+  --t04-mute:#b7c9df;
+  --t04-rim:#a0c2e429;
+  --t04-aqua:#81ebd6;
+  --t04-pad:clamp(14px,2.1cqw,26px);
+  container:t04 / inline-size;
+  background:#081424;
+  color:var(--t04-ink);
+  color-scheme:dark;
+  font:600 13px/1.35 var(--sans,Arial,sans-serif);
+}
+#demo-t04 :focus-visible {outline:2px solid var(--t04-aqua);outline-offset:3px}
+#demo-t04 .t04-tools,
+#demo-t04 .t04-tools label,
+#demo-t04 .t04-score,
+#demo-t04 .t04-controls,
+#demo-t04 .t04-layers,
+#demo-t04 .t04-key,
+#demo-t04 .t04-count,
+#demo-t04 .t04-controls button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+}
+#demo-t04 .t04-tools,
+#demo-t04 .t04-controls {
+  flex-wrap:wrap;
+  padding:12px var(--t04-pad);
+  justify-content:space-between;
+  background:#a0c8f309;
+  color:var(--t04-mute);
+  gap:10px clamp(14px,2cqw,28px);
+}
+#demo-t04 .t04-tools {border-bottom:1px solid var(--t04-rim)}
+#demo-t04 .t04-tools select {
+  font:600 13px/1.3 var(--mono,monospace);
+  margin:0;
+  padding:0 10px 0 14px;
+  min-height:36px;
+  background:#101f33;
+  border:1px solid #a5c8ec45;
+  border-radius:20px;
+  color:var(--t04-ink);
+  cursor:pointer;
+}
+#demo-t04 .t04-score {margin-left:auto}
+#demo-t04 .t04-score abbr {text-decoration:none}
+#demo-t04 .t04-score b {
+  font:600 14px/1.35 var(--mono,monospace);
+  color:var(--t04-aqua);
+}
+#demo-t04 .t04-views {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  background-image:linear-gradient(to right,#a7c7f108 1px,transparent 1px),linear-gradient(#a7c7f108 1px,transparent 1px);
+  background-size:36px 36px;
+}
+#demo-t04 figure {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  gap:9px;
+  margin:0;
+  padding:17px min(1.7cqw,25px) 14px;
+  background:radial-gradient(ellipse at 50% 50%,#5181ad20,transparent 72%);
+}
+#demo-t04 figure+figure {border-left:1px solid var(--t04-rim)}
+#demo-t04 figcaption {
+  letter-spacing:-.02em;
+  color:var(--t04-ink);
+  font:700 clamp(13px,1.35cqw,16px)/1.3 var(--sans,Arial,sans-serif);
+  text-align:center;
+}
+#demo-t04 figure:first-child figcaption {color:var(--t04-aqua)}
+#demo-t04 figcaption span {display:inline-block;white-space:nowrap}
+#demo-t04 figure:nth-child(2) figcaption {color:#ffb47c}
+#demo-t04 .t04-field {
+  position:relative;
+  aspect-ratio:1;
+  width:100%;
+  max-width:350px;
+  margin:auto;
+  cursor:crosshair;
+}
+#demo-t04 canvas {display:block;width:100%;height:auto;aspect-ratio:1}
+#demo-t04 .t04-field i {
+  position:absolute;
+  pointer-events:none;
+  width:clamp(12px,1.4cqw,18px);
+  aspect-ratio:1;
+  border:2px solid white;
+  border-radius:50%;
+  box-shadow:0 0 0 2px #071323,inset 0 0 0 1px #071323;
+  transform:translate(-50%,-50%);
+}
+#demo-t04 .t04-count,
+#demo-t04 .t04-key {
+  color:var(--t04-mute);
+  font:500 clamp(11px,1.2cqw,13px)/1.5 var(--mono,monospace);
+  min-height:22px;
+  flex-wrap:wrap;
+  gap:3px clamp(6px,1cqw,14px);
+}
+#demo-t04 .t04-key span,
+#demo-t04 .t04-count span {
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+#demo-t04 .t04-count span {
+  color:#f4faff;
+  font:700 clamp(12px,1.3cqw,15px)/1.3 var(--sans,Arial,sans-serif);
+}
+#demo-t04 .t04-key i {
+  height:6px;
+  width:clamp(48px,8cqw,90px);
+  border-radius:4px;
+  background:linear-gradient(90deg,#281557,#35518b,#1b8b93,#53c166,#f9e645);
+}
+#demo-t04 [data-dot]::before {
+  content:"";
+  display:inline-block;
+  flex:none;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--t04-swatch);
+}
+#demo-t04 .t04-controls {border-top:1px solid var(--t04-rim)}
+#demo-t04 .t04-controls button {
+  gap:6px;
+  padding:0 10px;
+  min-height:35px;
+  border:1px solid transparent;
+  border-radius:20px;
+}
+#demo-t04 .t04-layers {gap:3px;flex-wrap:wrap}
+#demo-t04 .t04-layers button {font:600 13px/1.2 var(--mono,monospace)}
+#demo-t04 .t04-controls button[aria-pressed=true] {
+  border-color:#81ebd661;
+  background:#81ebd61f;
+  color:var(--t04-ink);
+}
+#demo-t04 .t04-controls button:hover,
+#demo-t04 .t04-tools select:hover {background:#223a50;color:white}
+#demo-t04 .t04-controls .t04-toggle {
+  border:1px solid #81ebd64d;
+  height:38px;
+  width:38px;
+  padding:0;
+  border-radius:50%;
+  background:#81ebd61a;
+  color:var(--t04-aqua);
+}
+#demo-t04 .t04-toggle svg {fill:currentColor;stroke:none;width:17px;height:17px}
+#demo-t04 .t04-toggle .t04-pause,
+#demo-t04 .t04-toggle.is-playing .t04-play {display:none}
+#demo-t04 .t04-toggle.is-playing .t04-pause {display:block}
+#demo-t04 .t04-controls .t04-inspect {font-size:13px;border-color:#a5c8ec45}
+#demo-t04 .t04-inspect svg {height:16px;width:16px;color:var(--t04-aqua)}
+@container t04 (max-width:825px) {
+  #demo-t04 .t04-layers {gap:0}
+  #demo-t04 .t04-layers button {padding:0 6px;font-size:12px}
+  #demo-t04 .t04-controls {gap:7px}
+}
+@container t04 (max-width:620px) {
+  #demo-t04 .t04-views {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #demo-t04 figure {gap:6px;padding:13px 10px 10px}
+  #demo-t04 figure:first-child {
+    grid-column:1/-1;
+    grid-template-columns:56% minmax(0,1fr);
+    grid-template-rows:1fr 1.5fr;
+    column-gap:12px;
+    padding:13px 6%;
+    border-bottom:1px solid var(--t04-rim);
+  }
+  #demo-t04 figure:first-child .t04-field {
+    grid-area:1/1/3/2;
+    max-width:212px;
+  }
+  #demo-t04 figure:first-child figcaption {align-self:end}
+  #demo-t04 figure:nth-child(2) {border-left:none}
+  #demo-t04 .t04-key {flex-direction:column;justify-content:flex-start;gap:6px}
+  #demo-t04 .t04-key span {min-width:50px}
+  #demo-t04 .t04-layers {order:1;width:100%;gap:3px}
+  #demo-t04 .t04-layers button {min-width:38px}
+  #demo-t04 .t04-tools {gap:10px}
+  #demo-t04 .t04-tools label {gap:6px}
+}
+@container t04 (max-width:540px) {
+  #demo-t04 .t04-tools label {flex-direction:column;align-items:flex-start;font-size:12px}
+  #demo-t04 .t04-tools select {padding:0 6px 0 9px;font-size:12px}
+  #demo-t04 .t04-score {flex-direction:column;gap:8px;font-size:12px}
+}
+@container t04 (max-width:342px) {
+  #demo-t04 .t04-layers {gap:1px}
+  #demo-t04 .t04-layers button {padding:0 4px;min-width:34px;gap:4px}
+  #demo-t04 .t04-score {margin:0 auto;flex-direction:row}
+  #demo-t04 .t04-tools {gap:7px}
+  #demo-t04 .t04-count {font-size:10px}
+  #demo-t04 figure {padding-inline:6px}
+}

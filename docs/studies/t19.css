@@ -1,0 +1,116 @@
+/* Keep the measured marker controls inside the existing dark player. */
+#flow .t19-markers {
+  display:grid;
+  grid-template-columns:auto repeat(3,minmax(0,1fr));
+  align-items:center;
+  gap:9px clamp(8px,1vw,18px);
+  padding:10px clamp(16px,2vw,34px);
+  border-bottom:1px solid var(--edges);
+  background:#0b182a;
+}
+#flow .t19-rna-title {font-size:13px;font-weight:700;color:var(--ink);padding-right:clamp(0px,1.3vw,20px)}
+#flow .t19-rna-title span,
+#flow .t19-markers small {display:block;margin-top:3px;color:var(--silver);font:12px/1.4 var(--mono)}
+#flow .t19-rna-title b {font-weight:500;color:var(--cyan)}
+#flow .t19-markers button {
+  height:58px;
+  justify-content:flex-start;
+  gap:clamp(7px,1vw,18px);
+  text-align:left;
+  color:var(--ink);
+  border:1px solid #2a405b;
+  background:#091422;
+}
+#flow .t19-markers canvas {display:block;width:58px;height:auto;flex:none}
+#flow .t19-markers button:hover {border-color:#538391;background:#10293b}
+#flow .t19-markers button[aria-pressed=true] {
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:#13313e;
+}
+#flow .t19-markers p {
+  grid-column:1/-1;
+  color:var(--silver);
+  font-size:12px;
+  line-height:1.55;
+}
+#motion #grid-toggle {
+  margin-top:20px;
+  padding:15px 19px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel2);
+  color:var(--mint);
+}
+#motion #grid-toggle:hover, #motion #grid-toggle[aria-expanded=true] {border-color:var(--mint)}
+/* Keep the measurement and prediction adjacent at every screen width. */
+#motion #story {grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#motion #story .film, #motion #story .signal-maps {padding:clamp(16px,1.9vw,27px)}
+#motion #story .signal-maps {display:flex;flex-direction:column;justify-content:center}
+#motion #story .pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.7vw,24px)}
+#motion #story .pair figure {width:100%}
+#motion #story .colorline {width:min(330px,100%);margin-top:20px}
+#motion #story .framehead {flex-wrap:wrap;gap:3px 12px}
+#motion #story .film .framehead {justify-content:space-between}
+#motion #story #tissues {mix-blend-mode:screen}
+#motion #story #daycount {font-size:12px}
+#motion #story #daystrip button {gap:6px}
+#motion #story #daystrip button::after {
+  content:attr(data-phase);
+  color:inherit;
+  font:11px/1.2 var(--mono);
+}
+#motion #story #daystrip button:is(:first-child,:last-child)::after {color:#ffbb8e}
+@media(max-width:1024px) {
+  #motion #story .film .framehead {display:block}
+  #motion #story #daycount {display:block;margin-top:3px}
+  #motion #story .tissue-credit {font-size:11px}
+}
+@media(max-width:760px) {
+  #motion #story {grid-template-columns:100%}
+  #motion #story .film {
+    display:grid;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+    gap:8px 14px;
+    align-items:center;
+  }
+  #motion #story .film .framehead {align-self:end}
+  #motion #story #tissues {grid-area:1/2/3/3;max-width:210px}
+  #motion #story .tissue-credit {text-align:left;align-self:start}
+  #motion #story .signal-maps {padding-top:12px}
+  #motion #story .colorline {margin-top:13px}
+}
+@media(max-width:500px) {
+  #motion #story .film, #motion #story .signal-maps {padding:12px}
+  #motion #story #daycount {font-size:10.5px}
+  #motion #story #daystrip button {min-width:36px}
+  #motion #story #daystrip button:not(:first-child,:last-child)::after {content:"LLM"}
+  #motion #story #daystrip button::after {font-size:10px}
+}
+@media(max-width:1100px) {
+  #flow .t19-markers {padding:9px 12px}
+  #flow .t19-markers button {height:52px;padding:0 6px}
+  #flow .t19-markers canvas {width:46px}
+  #flow .t19-rna-title span, #flow .t19-markers small {font-size:11px}
+}
+@media(max-width:950px) {
+  #flow .t19-markers {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  #flow .t19-rna-title {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 3px}
+  #flow .t19-rna-title span {margin:0}
+}
+@media(max-width:770px) {
+  #flow .t19-markers {padding:9px}
+  #flow .t19-markers button {height:44px;justify-content:center;gap:4px;font-size:12px}
+  #flow .t19-markers canvas {width:40px}
+  #flow .t19-markers small {display:none}
+}
+@media(max-width:470px) {
+  #flow .t19-markers {gap:6px;padding:7px}
+  #flow .t19-rna-title {font-size:12px}
+  #flow .t19-rna-title span {font-size:10px}
+  #flow .t19-markers button {height:55px;flex-direction:column;gap:1px;font-size:11px}
+  #flow .t19-markers p {font-size:11px}
+}
+@media(max-height:700px), (max-width:760px) {
+  #flow:is(.theater,:fullscreen) .t19-markers {display:none}
+}
