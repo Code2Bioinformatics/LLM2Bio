@@ -75,7 +75,7 @@
   <link rel="stylesheet" href="method.css?v=047b09ad10">
   <script defer src="method.js?v=views38"></script>
   <link rel="stylesheet" href="authors.css?v=contacts2">
-  <link rel="stylesheet" href="studies/studies.css?v=79da5f7a60">
+  <link rel="stylesheet" href="studies/studies.css?v=8d88c2ff94">
   <link rel="stylesheet" href="studies/t03.css?v=e2295d1021">
   <link rel="stylesheet" href="studies/t06.css?v=bf210a6d1a">
   <link rel="stylesheet" href="studies/t04.css?v=1fa8186f5f">
@@ -83,7 +83,7 @@
   <link rel="stylesheet" href="studies/t21.css?v=8c93efa329">
   <link rel="stylesheet" href="studies/t38.css?v=153341ec8a">
   <link rel="stylesheet" href="studies/t19.css?v=099a9d3fd7">
-  <script defer src="studies/t03.js?v=954c2f9bc7"></script>
+  <script defer src="studies/t03.js?v=e6a8762f9c"></script>
   <script defer src="studies/t06.js?v=8f450fbf76"></script>
   <script defer src="studies/t04.js?v=d39b613085"></script>
   <script defer src="studies/t17.js?v=c24cec0687"></script>
@@ -333,7 +333,11 @@
             <div class="s3-label"><span>2.1</span> Section registration <span>T03</span></div>
             <h3 id="heading-t03">Aligning sections with <em>four genes.</em></h3>
           </div>
-          <p>The model used <strong>MBP, CUX2, PCP4 and RELN</strong> expression maps to specify how to rotate, resize and shift a section. Watch it realign a transformed copy, then try six pairs of human cortex sections.</p>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41592-022-01459-6" target="_blank" rel="noopener"><b>PASTE</b> · Zeira et al., Nature Methods (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1016/j.cell.2024.10.011" target="_blank" rel="noopener"><b>Spateo</b> · Qiu et al., Cell (2024)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+          </div>
+          <p>The model used <strong>MBP, CUX2, PCP4 and RELN</strong> expression maps to specify how to rotate, resize and shift a section. Watch the orange section move onto the teal reference across six pairs of human cortex sections.</p>
         </div>
         <div class="s3-stage" id="demo-t03" role="group" aria-labelledby="heading-t03">
           <div class="t03-lab">
@@ -504,10 +508,6 @@
           </dialog>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41592-022-01459-6" target="_blank" rel="noopener"><b>PASTE</b> · Zeira et al., Nature Methods (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            <a href="https://doi.org/10.1016/j.cell.2024.10.011" target="_blank" rel="noopener"><b>Spateo</b> · Qiu et al., Cell (2024)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t03" aria-haspopup="dialog" aria-label="Open a model input example for T03">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t03">T03 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -520,6 +520,9 @@
           <div>
             <div class="s3-label"><span>2.2</span> Cell-type annotation <span>T06</span></div>
             <h3 id="heading-t06">Which islet cell <em>is this?</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41590-018-0276-y" target="_blank" rel="noopener"><b>SingleR</b> · Aran et al., Nature Immunology (2019)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>The model read a table of <strong>32 RNA markers per cell</strong> to identify alpha, beta, delta and PP cells. We hid the four major hormone genes. Select a dot to inspect the cell’s expression profile.</p>
         </div>
@@ -586,9 +589,6 @@
           <span class="sr-only islet-status" aria-live="polite"></span>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41590-018-0276-y" target="_blank" rel="noopener"><b>SingleR</b> · Aran et al., Nature Immunology (2019)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t06" aria-haspopup="dialog" aria-label="Open a model input example for T06">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t06">T06 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -601,6 +601,10 @@
           <div>
             <div class="s3-label"><span>2.3</span> Spatial domain segmentation <span>T04</span></div>
             <h3 id="heading-t04">Where does a cortical layer <em>end?</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41467-022-29439-6" target="_blank" rel="noopener"><b>STAGATE</b> · Dong &amp; Zhang, Nat. Commun. (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41467-023-36796-3" target="_blank" rel="noopener"><b>GraphST</b> · Long et al., Nat. Commun. (2023)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>Given the layer names, <strong>six gene maps</strong> and two color composites of RNA expression, the model drew the boundaries of each region. Select a layer to compare its outline with the expert labels.</p>
         </div>
@@ -655,10 +659,6 @@
           </div>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41467-022-29439-6" target="_blank" rel="noopener"><b>STAGATE</b> · Dong &amp; Zhang, Nat. Commun. (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            <a href="https://doi.org/10.1038/s41467-023-36796-3" target="_blank" rel="noopener"><b>GraphST</b> · Long et al., Nat. Commun. (2023)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t04" aria-haspopup="dialog" aria-label="Open a model input example for T04">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t04">T04 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -672,6 +672,11 @@
           <div>
             <div class="s3-label"><span>2.4</span> Expression from histology <span>T17</span></div>
             <h3 id="heading-t17">Reading gene expression <em>from a stain.</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41551-020-0578-x" target="_blank" rel="noopener"><b>ST-Net</b> · He et al., Nat. Biomed. Eng. (2020)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41592-025-02795-z" target="_blank" rel="noopener"><b>GHIST</b> · Fu et al., Nature Methods (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41467-025-67965-1" target="_blank" rel="noopener"><b>sCellST</b> · Chadoutaud et al., Nat. Commun. (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>The model saw H&amp;E images of breast tumors and eight gene names. It scored relative expression for each gene in each window. <strong>Visium RNA measurements</strong> provide the independent check.</p>
         </div>
@@ -742,9 +747,6 @@
           </div>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41551-020-0578-x" target="_blank" rel="noopener"><b>ST-Net</b> · He et al., Nature Biomedical Engineering (2020)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t17" aria-haspopup="dialog" aria-label="Open a model input example for T17">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t17">T17 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -757,6 +759,10 @@
           <div>
             <div class="s3-label"><span>2.5</span> Spatial super-resolution <span>T21</span></div>
             <h3 id="heading-t21">One RNA total, <em>four cells.</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41467-025-62593-1" target="_blank" rel="noopener"><b>Thor</b> · Zhang et al., Nat. Commun. (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41587-021-00935-2" target="_blank" rel="noopener"><b>BayesSpace</b> · Zhao et al., Nat. Biotechnol. (2021)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>We pooled each target gene’s RNA count across four cells. From <strong>29 guide genes</strong>, cell sizes, positions and summaries of 302 reference cells, the model assigned each cell a share of the total.</p>
         </div>
@@ -830,10 +836,6 @@
           </div>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41467-025-62593-1" target="_blank" rel="noopener"><b>Thor</b> · Zhang et al., Nat. Commun. (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            <a href="https://doi.org/10.1038/s41587-021-00935-2" target="_blank" rel="noopener"><b>BayesSpace</b> · Zhao et al., Nat. Biotechnol. (2021)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t21" aria-haspopup="dialog" aria-label="Open a model input example for T21">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t21">T21 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -846,6 +848,10 @@
           <div>
             <div class="s3-label"><span>2.6</span> RNA to MALDI imaging <span>T38</span></div>
             <h3 id="heading-t38">Can RNA predict <em>an ion signal?</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://www.biorxiv.org/content/10.1101/2022.03.16.484643v2" target="_blank" rel="noopener"><b>PoE-VAE</b> · Litinetskaya et al., bioRxiv (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1038/s41592-026-03140-8" target="_blank" rel="noopener"><b>SpaMTP</b> · Causer et al., Nat. Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>The model read differences in <strong>ten gene panels</strong> between neighboring regions of mouse brain. With 73 example pairs, it predicted whether each of three MALDI peaks would rise or fall from A to B.</p>
         </div>
@@ -922,10 +928,6 @@
           </div>
         </div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://www.biorxiv.org/content/10.1101/2022.03.16.484643v2" target="_blank" rel="noopener"><b>PoE-VAE</b> · Litinetskaya et al., bioRxiv (2025)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            <a href="https://doi.org/10.1038/s41592-026-03140-8" target="_blank" rel="noopener"><b>SpaMTP</b> · Causer et al., Nat. Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t38" aria-haspopup="dialog" aria-label="Open a model input example for T38">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t38">T38 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -939,6 +941,10 @@
           <div>
             <div class="s3-label"><span>2.7</span> Spatiotemporal reconstruction <span>T19</span></div>
             <h3 id="heading-t19">A regenerating brain <em>in motion.</em></h3>
+          </div>
+          <div class="s3-refs" role="group" aria-label="Related work">
+            <a href="https://doi.org/10.1038/s41592-026-03010-3" target="_blank" rel="noopener"><b>stVCR</b> · Peng et al., Nature Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
+            <a href="https://doi.org/10.1126/science.abp9444" target="_blank" rel="noopener"><b>ARTISTA</b> · Wei et al., Science (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
           </div>
           <p>The model used <strong>cell density and three RNA marker groups</strong> from days 2 and 20 after injury to predict maps for days 5, 10 and 15. Compare the maps below the animation.</p>
         </div>
@@ -1049,10 +1055,6 @@
 
         <div class="tools-board"><a href="https://github.com/Code2Bioinformatics/LLM2Bio/tree/main/pipelines/dynamics" class="line-button">Reproduce maps</a><a href="assets/gallery-motion.gif" download class="line-button">Grid GIF</a><a href="assets/gallery-motion.mp4" download class="line-button">Grid MP4</a></div></div>
         <div class="s3-foot">
-          <div class="s3-refs" role="group" aria-label="Related work">
-            <a href="https://doi.org/10.1038/s41592-026-03010-3" target="_blank" rel="noopener"><b>stVCR</b> · Peng et al., Nature Methods (2026)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-            <a href="https://doi.org/10.1126/science.abp9444" target="_blank" rel="noopener"><b>ARTISTA</b> · Wei et al., Science (2022)&nbsp;<svg aria-hidden="true"><use href="#ext"/></svg></a>
-          </div>
           <div class="s3-links">
             <a href="#input-t19" aria-haspopup="dialog" aria-label="Open a model input example for T19">Input example <svg aria-hidden="true"><use href="#ext"/></svg></a>
             <a href="#t19">T19 results <svg aria-hidden="true"><use href="#arrow"/></svg></a>

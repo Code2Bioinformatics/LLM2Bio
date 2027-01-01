@@ -22,7 +22,7 @@
   display:grid;
   grid-template-columns:1fr 1.05fr;
   align-items:center;
-  gap:clamp(20px,4vw,64px);
+  gap:12px clamp(20px,4vw,64px);
   margin-bottom:clamp(18px,1.8vw,28px);
 }
 .s3-label {
@@ -63,7 +63,7 @@
   text-wrap:balance;
 }
 .s3-head em {color:var(--accent)}
-.s3-head p {font-size:clamp(15px,1.12vw,17px);line-height:1.65;text-wrap:pretty}
+.s3-head p {grid-area:1/2;font-size:clamp(15px,1.12vw,17px);line-height:1.65;text-wrap:pretty}
 .s3-head strong {font-weight:680}
 .s3-stage {
   --ink:#eef6ff;--muted:#b5c3d7;--mint:#81ebd6;--peach:#ffb47c;
@@ -85,13 +85,22 @@
   gap:8px 20px;
 }
 .s3-foot {
-  justify-content:space-between;
+  justify-content:flex-end;
   margin-top:15px;
   font-size:12.5px;
   line-height:1.65;
   color:var(--dim);
 }
-.s3-refs b {color:var(--muted);font-weight:750}
+.s3-refs {
+  grid-column:1/-1;
+  grid-row:2;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.65;
+  gap:5px 22px;
+}
+.s3-refs a:hover {text-decoration:underline;text-underline-offset:3px}
+.s3-refs b {color:var(--accent);font-weight:750}
 .s3-refs svg,.s3-links svg {height:13px;width:13px;vertical-align:-2px}
 .s3-refs a:hover,.s3-refs a:hover b,.s3-links a:hover,.s3-attribution a:hover {color:var(--ink)}
 .s3-foot a:hover,.s3-attribution a {text-decoration:underline;text-underline-offset:3px}
@@ -108,7 +117,7 @@
 #motion #old-grid .tools-board {margin-top:14px}
 @media (max-width:950px) {
   .s3-head {grid-template-columns:1fr;gap:11px}
-  .s3-head p {max-width:74ch}
+  .s3-head p {grid-area:auto;max-width:74ch}
   .s3-refs {gap:5px 16px}
   .s3-foot {row-gap:12px}
   .s3-player-head {row-gap:13px}
@@ -123,7 +132,7 @@
   .s3-head {gap:10px}
   .s3-head h3 {font-size:clamp(30px,8.35vw,38px)}
   .s3-head p {font-size:14px;line-height:1.62}
-  .s3-foot {font-size:12px}
+  .s3-foot,.s3-refs {font-size:12px}
   .s3-stage {border-radius:13px}
   .s3-player-head .flow-files {gap:6px}
   .s3-player-head .line-button {font-size:11px;padding:9px 7px;gap:4px}

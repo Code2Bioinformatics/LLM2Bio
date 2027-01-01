@@ -47,7 +47,8 @@ def test_studies_are_in_the_document_with_links_to_inputs_results_and_papers():
         assert f'data-task="{task}"' in article.split(">", 1)[0]
         assert f"<span>2.{i}</span>" in article
         assert f'href="#input-{task}"' in article and f'href="#{task}"' in article
-        assert 'href="https://doi.org/' in article.split('class="s3-refs"', 1)[1]
+        header = article.split("</h3>", 1)[1].split("<p>", 1)[0]
+        assert 'class="s3-refs"' in header and 'href="https://doi.org/' in header
         assert ('id="flow"' if task == "t19" else f'id="demo-{task}"') in article
     assert '<div id="old-grid" hidden' not in section
     assert len(set(re.findall(r' id="([^"]+)"', page))) == page.count(' id="')
@@ -78,6 +79,11 @@ def test_registration_separates_the_control_from_the_six_scored_pairs():
         rmse = np.sqrt(np.mean(np.sum((xy - coords) ** 2, axis=1)))
         assert rmse == pytest.approx(control[key], abs=0.001)
     pairs = re.findall(r"n: (\d+), before: \d+, after: (\d+)", js)
+    menu = records("t03", "menuOrder")
+    assert sorted(menu) == list(range(6))
+    sections = re.findall(r"{a: (\d+), b: (\d+), angle:", js)
+    assert sections[menu[0]] == ("151509", "151510")
+    assert sections[menu[-1]] == ("151670", "151671")
     assert len(pairs) == 6
     assert [int(hit) / int(n) for n, hit in pairs] == pytest.approx(evidence("t03")["model"])
 

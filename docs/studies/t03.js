@@ -40,7 +40,9 @@
   const duration = 10800;
   const setupDuration = 1900;
   const setupEnd = setupDuration / (duration + setupDuration);
-  let pair = control;
+  // Menu order is independent of the six archive and image packet indices.
+  const menuOrder = [2, 0, 3, 4, 5, 1];
+  let pair = pairs[menuOrder[0]];
   let gene = 0;
   let onscreen = false;
   let playing = !motion.matches;
@@ -277,11 +279,14 @@
     sync();
     if (initialized) drawOverlay();
   }
-  select.add(new Option('Rotation control','control'));
   const optgroup=document.createElement('optgroup');
   optgroup.label='Section pairs';
-  pairs.forEach((p,i)=>optgroup.append(new Option(p.b+' → '+p.a,i)));
-  select.append(optgroup);
+  for (const i of menuOrder) {
+    const p=pairs[i];
+    optgroup.append(new Option(p.b+' → '+p.a,i));
+  }
+  select.append(optgroup, new Option('Rotation control','control'));
+  select.selectedIndex=0;
   select.addEventListener('change',()=>{
     const fromControl=pair===control;
     let position=fromControl ? Math.max(0,(progress-setupEnd)/(1-setupEnd)) : progress;
